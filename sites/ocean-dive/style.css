@@ -126,3 +126,32 @@ body.shake .dive,body.shake .sub,body.shake #creatures{animation:quake .09s line
 .stress{display:block;margin-top:6px;height:6px;border-radius:3px;background:rgba(255,255,255,.15);overflow:hidden}
 .stress i{display:block;height:100%;background:linear-gradient(90deg,#fbbf24,#f87171)}
 @media (prefers-reduced-motion:reduce){body.shake .dive,body.shake .sub,body.shake #creatures{animation:none}.creature{display:none}}
+
+/* language switch */
+.lang{position:fixed;left:16px;top:16px;z-index:7;display:flex;background:rgba(3,12,24,.7);border:1px solid var(--line);border-radius:10px;overflow:hidden;backdrop-filter:blur(6px)}
+.lang button{font:inherit;font-weight:700;font-size:.8rem;padding:6px 10px;border:0;background:none;color:var(--muted);cursor:pointer}
+.lang button[aria-pressed="true"]{background:var(--accent);color:#04243a}
+.intro{padding-top:70px}
+
+/* depth guide */
+.guide{position:fixed;right:16px;top:330px;z-index:5;width:min(300px,38vw);max-height:calc(100vh - 346px);overflow:auto;background:rgba(3,12,24,.84);border:1px solid var(--line);border-radius:16px;backdrop-filter:blur(6px);transition:opacity .3s}
+.guide.away{opacity:0;pointer-events:none}
+.guide-toggle{display:flex;justify-content:space-between;width:100%;font:inherit;font-weight:700;font-size:.8rem;letter-spacing:.06em;text-transform:uppercase;color:var(--accent);background:none;border:0;padding:10px 14px;cursor:pointer}
+.guide.closed .guide-body{display:none}
+.guide.closed .guide-toggle span:last-child{transform:rotate(-90deg);display:inline-block}
+.guide-body{padding:0 16px 14px}
+.guide-body.flash-in{animation:guideIn .45s ease}
+@keyframes guideIn{from{opacity:.2;transform:translateY(6px)}}
+.guide h2{font-size:1.05rem;margin-bottom:6px}
+.guide h3{font-size:.78rem;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin:10px 0 4px}
+.guide h3.risk{color:var(--warn)}
+.guide ul{margin-left:18px;display:grid;gap:4px;font-size:.88rem}
+.guide .fact{margin-top:10px;font-size:.85rem;color:#cfe3f2;background:rgba(90,209,255,.08);border-radius:10px;padding:8px 10px}
+.risk-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:10px}
+.risk-grid h3{margin:0 0 8px}
+.risk-grid ul{margin-left:18px;display:grid;gap:6px;font-size:.93rem}
+.foot p+p{margin-top:6px}
+@media (max-width:760px){
+  .guide{left:10px;right:10px;width:auto;bottom:auto;top:58px;max-height:45vh}
+  .risk-grid{grid-template-columns:minmax(0,1fr)}
+}

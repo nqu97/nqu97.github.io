@@ -16,88 +16,82 @@
 <div id="flash" class="flash" aria-hidden="true"></div>
 <div id="crash" class="crash" role="status" hidden></div>
 
-<aside class="hud" id="hud" aria-label="Current depth">
+<div class="lang" role="group" aria-label="Language / Språk">
+  <button data-lang="en" aria-pressed="true">EN</button><button data-lang="sv" aria-pressed="false">SV</button>
+</div>
+
+<aside class="hud" id="hud" data-i18n-aria="hudLabel">
   <div class="hud-depth"><span id="depth">0</span> m</div>
-  <div class="hud-zone" id="zone">Surface</div>
+  <div class="hud-zone" id="zone"></div>
   <dl>
-    <div><dt>Pressure</dt><dd id="pressure">1 atm</dd></div>
-    <div><dt>On every cm²</dt><dd id="kg">1 kg</dd></div>
-    <div><dt>Temperature</dt><dd id="temp">~20 °C</dd></div>
-    <div><dt>Sunlight</dt><dd id="light">100 %</dd></div>
+    <div><dt data-i18n="pressure"></dt><dd id="pressure">1 atm</dd></div>
+    <div><dt data-i18n="perCm"></dt><dd id="kg">1 kg</dd></div>
+    <div><dt data-i18n="temp"></dt><dd id="temp">~20 °C</dd></div>
+    <div><dt data-i18n="light"></dt><dd id="light">100 %</dd></div>
   </dl>
   <div class="vessel-status" id="vesselStatus" hidden></div>
   <div class="hud-track" aria-hidden="true"><i id="hudMarker"></i></div>
 </aside>
 
+<aside class="guide" id="guide" aria-live="polite">
+  <button class="guide-toggle" id="guideToggle" aria-expanded="true"><span data-i18n="guideToggle"></span> <span aria-hidden="true">▾</span></button>
+  <div class="guide-body" id="guideBody">
+    <h2 id="gTitle"></h2>
+    <h3 data-i18n="guideWhat"></h3><ul id="gWhat"></ul>
+    <h3 class="risk" data-i18n="guideRisk"></h3><ul id="gRisk"></ul>
+    <p class="fact"><b data-i18n="guideFact"></b> <span id="gFact"></span></p>
+  </div>
+</aside>
+
 <header class="intro">
-  <a class="back" href="../">← All sites</a>
-  <h1>Dive into the deep ocean</h1>
-  <p>Scroll down to sink from the surface to the deepest point on Earth, almost 11 km down. Watch the pressure, light and life change, and see how deep different submarines can go.</p>
-  <label class="ride">Ride along in:
-    <select id="vessel">
-      <option value="">Nothing, just watch</option>
-    </select>
+  <a class="back" href="../" data-i18n="back"></a>
+  <h1 data-i18n="h1"></h1>
+  <p data-i18n="intro"></p>
+  <label class="ride"><span data-i18n="ride"></span>
+    <select id="vessel"></select>
   </label>
-  <label class="ride"><input type="checkbox" id="fishOpt" checked> Show fish and sharks</label>
-  <p class="scroll-hint">↓ Scroll to dive ↓</p>
+  <label class="ride"><input type="checkbox" id="fishOpt" checked> <span data-i18n="fish"></span></label>
+  <p class="scroll-hint" data-i18n="scroll"></p>
 </header>
 
-<section class="dive" id="dive" aria-label="Depth scale from the surface to the Challenger Deep">
-</section>
+<section class="dive" id="dive"></section>
 
 <main class="after">
+  <section class="card" id="risks"><h2 data-i18n="risksH"></h2><div id="risksBody"></div></section>
+
   <section class="card" id="lab">
-    <h2>🔬 Pressure lab</h2>
-    <p class="muted">Choose a vessel and a depth. See how much the water presses on it, and whether it's inside what it was built for.</p>
+    <h2 data-i18n="labH"></h2>
+    <p class="muted" data-i18n="labP"></p>
     <div class="lab-controls">
-      <label>Vessel <select id="labVessel"></select></label>
-      <label class="lab-depth">Depth <input id="labDepth" type="range" min="0" max="10935" step="5" value="3800"> <output id="labDepthOut">3 800 m</output></label>
+      <label><span data-i18n="vessel"></span> <select id="labVessel"></select></label>
+      <label class="lab-depth"><span data-i18n="depth"></span> <input id="labDepth" type="range" min="0" max="10935" step="5" value="3800"> <output id="labDepthOut">3 800 m</output></label>
     </div>
     <div class="lab-grid">
       <div class="lab-vis" aria-hidden="true">
-        <svg viewBox="0 0 200 200" id="labSvg">
-          <g id="arrows"></g>
-          <circle id="hull" cx="100" cy="100" r="46" />
-          <circle id="window" cx="100" cy="100" r="14" />
-          <g id="shards" opacity="0"></g>
-        </svg>
+        <svg viewBox="0 0 200 200" id="labSvg"><g id="arrows"></g><circle id="hull" cx="100" cy="100" r="46" /><circle id="window" cx="100" cy="100" r="14" /><g id="shards" opacity="0"></g></svg>
       </div>
       <dl class="lab-stats">
-        <div><dt>Water pressure</dt><dd id="labP"></dd></div>
-        <div><dt>Force on a 50 cm window</dt><dd id="labF"></dd></div>
-        <div><dt>That's like the weight of</dt><dd id="labLike"></dd></div>
-        <div><dt>Rated depth</dt><dd id="labRated"></dd></div>
-        <div class="wide"><dt>Status</dt><dd id="labStatus"></dd></div>
+        <div><dt data-i18n="labPress"></dt><dd id="labP"></dd></div>
+        <div><dt data-i18n="labForce"></dt><dd id="labF"></dd></div>
+        <div><dt data-i18n="labLike"></dt><dd id="labLike"></dd></div>
+        <div><dt data-i18n="labRated"></dt><dd id="labRated"></dd></div>
+        <div class="wide"><dt data-i18n="labStatus"></dt><dd id="labStatus"></dd></div>
       </dl>
     </div>
-    <p class="small muted">The implosion animation is an illustration. Real vessels are designed with safety margins and the exact depth at which a hull fails is not known in advance; it depends on its material, flaws and how many dives it has already done.</p>
+    <p class="small muted" data-i18n="labNote"></p>
   </section>
 
-  <section class="card titan" id="titan">
-    <h2>What happened to Titan?</h2>
-    <p class="lead">On 18 June 2023 the submersible <b>Titan</b>, run by the company OceanGate, imploded during a dive to the wreck of the Titanic in the North Atlantic. All <b>five people</b> on board died.</p>
-    <ol class="timeline">
-      <li><b>The dive:</b> Titan started its descent toward the Titanic wreck, about <b>3 800 m</b> down, where the water pressure is around <b>380 times</b> the pressure at the surface. Contact with the support ship was lost about 1 hour 45 minutes into the dive.</li>
-      <li><b>The search:</b> a large international search followed. On 22 June, a remotely operated vehicle found Titan's debris on the seabed about 500 m from the Titanic's bow, consistent with a catastrophic implosion.</li>
-      <li><b>The hull:</b> most deep submersibles use a hull of steel or titanium, often a sphere, the best shape for spreading pressure evenly. Titan's passenger hull was an unusual <b>carbon-fibre composite cylinder</b> with titanium end caps. Composites can be damaged by repeated loading in ways that are hard to detect, and Titan was not certified by an independent classification society.</li>
-      <li><b>The investigation:</b> the US Coast Guard's Marine Board of Investigation concluded in its 2025 report that the disaster was preventable, pointing to inadequate design, testing and maintenance of the hull and to serious problems with the company's safety culture.</li>
-    </ol>
-    <div class="physics">
-      <h3>Why an implosion is so fast</h3>
-      <p>At 3 800 m every square centimetre of the hull carries the weight of about <b>390 kg</b>. As long as the hull holds, nothing happens. When it fails, the water has nothing to hold it back: the hull collapses inward in a few <b>milliseconds</b>, faster than the nervous system can register. The air inside is compressed so quickly that it heats up sharply.</p>
-      <button id="replay" class="btn">▶ Show the illustration in the pressure lab</button>
-    </div>
-    <p class="small muted">Written with respect for those who died and their families. Sources: US Coast Guard Marine Board of Investigation; reporting on the 2023 search and recovery.</p>
-  </section>
+  <section class="card titan" id="titan"><div id="titanBody"></div><button id="replay" class="btn" data-i18n="replay"></button></section>
 
   <section class="card">
-    <h2>Deepest dives at a glance</h2>
-    <div class="bars" id="bars" role="img" aria-label="Bar chart of how deep each vessel or animal can go"></div>
-    <p class="small muted">Rated or record depths from public sources. Military submarine depths are secret; the value shown is a common public estimate.</p>
+    <h2 data-i18n="barsH"></h2>
+    <div class="bars" id="bars" role="img"></div>
+    <p class="small muted" data-i18n="barsNote"></p>
   </section>
 
-  <footer class="foot small muted">Pressure is calculated as 1 atm + water weight (seawater ≈ 1 025 kg/m³). Temperatures and light levels are typical values; they vary with place and season.</footer>
+  <footer class="foot small muted"><p data-i18n="foot"></p><p data-i18n="sources"></p></footer>
 </main>
+<script src="i18n.js"></script>
 <script src="script.js"></script>
 </body>
 </html>
