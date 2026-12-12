@@ -103,5 +103,19 @@
     ],
     "status": "in progress",
     "created": "2026-12-12"
+  },
+  {
+    "slug": "text-crypto",
+    "title": "Text encryption",
+    "description": "Encrypt and decrypt text with a password (AES-256-GCM in the browser), plus classic ciphers for learning",
+    "tags": [
+      "html",
+      "css",
+      "js",
+      "crypto",
+      "security"
+    ],
+    "status": "in progress",
+    "created": "2026-12-12"
   }
 ]
