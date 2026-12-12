@@ -1,1 +1,15 @@
-[]
+[
+  {
+    "slug": "landing-page",
+    "title": "Landing page",
+    "description": "Practice landing page: hero, features, pricing, FAQ and signup",
+    "tags": [
+      "html",
+      "css",
+      "js",
+      "landing"
+    ],
+    "status": "in progress",
+    "created": "2026-12-12"
+  }
+]

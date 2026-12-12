@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Flowbase — Landing page practice</title>
+<meta name="description" content="Flowbase is a fictional task tool used to practice building a landing page.">
+<meta name="robots" content="noindex">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="practice-bar">Practice site · Flowbase is fictional · <a href="../">← All sites</a></div>
+
+<header class="nav" id="nav">
+  <div class="container nav-inner">
+    <a href="#top" class="logo"><span class="logo-mark">◆</span> Flowbase</a>
+    <nav class="nav-links" id="navLinks" aria-label="Main">
+      <a href="#features">Features</a>
+      <a href="#how">How it works</a>
+      <a href="#pricing">Pricing</a>
+      <a href="#faq">FAQ</a>
+      <a href="#signup" class="btn btn-small">Get started</a>
+    </nav>
+    <button class="menu-btn" id="menuBtn" aria-label="Open menu" aria-expanded="false" aria-controls="navLinks">☰</button>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <div class="container hero-grid">
+      <div>
+        <span class="pill">New · Automations 2.0</span>
+        <h1>Plan less.<br><span class="grad">Ship more.</span></h1>
+        <p class="lead">Flowbase turns scattered to-dos into one calm workflow. Boards, docs and automations in a single place, built for small teams that move fast.</p>
+        <div class="hero-cta">
+          <a href="#signup" class="btn">Start free</a>
+          <a href="#how" class="btn btn-ghost">See how it works →</a>
+        </div>
+        <p class="tiny">No credit card · Free for teams up to 3</p>
+      </div>
+      <div class="mock" aria-hidden="true">
+        <div class="mock-bar"><i></i><i></i><i></i></div>
+        <div class="mock-board">
+          <div class="col"><h4>To do</h4><div class="task">Design hero</div><div class="task">Write copy</div><div class="task t-new">Pricing table</div></div>
+          <div class="col"><h4>Doing</h4><div class="task t-active">FAQ accordion</div><div class="task">Mobile menu</div></div>
+          <div class="col"><h4>Done</h4><div class="task t-done">Wireframe</div><div class="task t-done">Color palette</div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="logos container" aria-label="Sample customer logos">
+    <span>NORTHWIND</span><span>Acme&nbsp;Co</span><span>Globex</span><span>Initech</span><span>Umbrella</span>
+  </section>
+
+  <section id="features" class="section container">
+    <p class="eyebrow">Features</p>
+    <h2>Everything your team needs, nothing it doesn't.</h2>
+    <div class="features">
+      <article class="feature reveal"><div class="icon">🗂️</div><h3>Boards & lists</h3><p>Drag tasks between stages and see where work stands at a glance.</p></article>
+      <article class="feature reveal"><div class="icon">⚡</div><h3>Automations</h3><p>Move cards, assign people and send reminders automatically.</p></article>
+      <article class="feature reveal"><div class="icon">📝</div><h3>Docs built in</h3><p>Write specs next to the tasks they describe. No more lost links.</p></article>
+      <article class="feature reveal"><div class="icon">🔔</div><h3>Smart notifications</h3><p>Only hear about what matters to you, batched into one daily digest.</p></article>
+      <article class="feature reveal"><div class="icon">📊</div><h3>Insights</h3><p>Track cycle time and throughput without building a spreadsheet.</p></article>
+      <article class="feature reveal"><div class="icon">🔒</div><h3>Private by default</h3><p>Granular permissions and SSO for when your team grows.</p></article>
+    </div>
+  </section>
+
+  <section class="stats">
+    <div class="container stats-grid">
+      <div><b data-count="12000">0</b><span>teams onboard</span></div>
+      <div><b data-count="98" data-suffix="%">0</b><span>uptime goal met</span></div>
+      <div><b data-count="4" data-suffix="h">0</b><span>saved per week</span></div>
+      <div><b data-count="60" data-suffix="+">0</b><span>integrations</span></div>
+    </div>
+    <p class="container tiny center">Sample numbers for practice.</p>
+  </section>
+
+  <section id="how" class="section container">
+    <p class="eyebrow">How it works</p>
+    <h2>Up and running in three steps.</h2>
+    <ol class="steps">
+      <li class="reveal"><span>1</span><h3>Create a space</h3><p>Pick a template or start blank. Invite your team with a link.</p></li>
+      <li class="reveal"><span>2</span><h3>Add your work</h3><p>Import from a CSV or just start typing. Tasks, docs and dates.</p></li>
+      <li class="reveal"><span>3</span><h3>Let it flow</h3><p>Turn on automations and watch busywork disappear.</p></li>
+    </ol>
+  </section>
+
+  <section id="pricing" class="section container">
+    <p class="eyebrow">Pricing</p>
+    <h2>Simple pricing that grows with you.</h2>
+    <div class="billing" role="group" aria-label="Billing period">
+      <span id="lblMonthly" class="on">Monthly</span>
+      <button class="switch" id="billing" role="switch" aria-checked="false" aria-label="Bill yearly"><i></i></button>
+      <span id="lblYearly">Yearly <em>−20%</em></span>
+    </div>
+    <div class="plans">
+      <article class="plan reveal">
+        <h3>Starter</h3><p class="price"><span class="amount" data-m="0" data-y="0">$0</span><small>/user/mo</small></p>
+        <ul><li>Up to 3 members</li><li>Unlimited tasks</li><li>Basic boards</li></ul>
+        <a href="#signup" class="btn btn-ghost">Start free</a>
+      </article>
+      <article class="plan plan-pop reveal">
+        <span class="badge">Most popular</span>
+        <h3>Team</h3><p class="price"><span class="amount" data-m="10" data-y="8">$10</span><small>/user/mo</small></p>
+        <ul><li>Unlimited members</li><li>Automations</li><li>Docs & insights</li><li>Priority support</li></ul>
+        <a href="#signup" class="btn">Try Team free</a>
+      </article>
+      <article class="plan reveal">
+        <h3>Business</h3><p class="price"><span class="amount" data-m="20" data-y="16">$20</span><small>/user/mo</small></p>
+        <ul><li>Everything in Team</li><li>SSO & audit log</li><li>Advanced permissions</li></ul>
+        <a href="#signup" class="btn btn-ghost">Contact sales</a>
+      </article>
+    </div>
+  </section>
+
+  <section class="section container">
+    <p class="eyebrow">Testimonials</p>
+    <h2>Teams like the calm.</h2>
+    <p class="tiny">Sample quotes written for practice, not from real people.</p>
+    <div class="quotes">
+      <figure class="quote reveal"><blockquote>“We replaced three tools with one and our stand-ups got shorter.”</blockquote><figcaption>— Sample quote, product lead</figcaption></figure>
+      <figure class="quote reveal"><blockquote>“Automations alone save me an hour a day.”</blockquote><figcaption>— Sample quote, project manager</figcaption></figure>
+      <figure class="quote reveal"><blockquote>“The first planning tool our designers actually enjoy.”</blockquote><figcaption>— Sample quote, design lead</figcaption></figure>
+    </div>
+  </section>
+
+  <section id="faq" class="section container narrow">
+    <p class="eyebrow">FAQ</p>
+    <h2>Questions, answered.</h2>
+    <div class="faq">
+      <details><summary>Is there a free plan?</summary><p>Yes. Starter is free forever for teams of up to 3 people.</p></details>
+      <details><summary>Can I cancel anytime?</summary><p>Of course. Plans are month-to-month unless you choose yearly billing.</p></details>
+      <details><summary>Do you offer discounts for students?</summary><p>Students and non-profits get Team for free. Just reach out.</p></details>
+      <details><summary>Can I import from other tools?</summary><p>You can import CSV files today, with more importers on the way.</p></details>
+    </div>
+  </section>
+
+  <section id="signup" class="cta">
+    <div class="container narrow center">
+      <h2>Ready to find your flow?</h2>
+      <p class="lead">Join the waitlist and get early access.</p>
+      <form id="form" class="signup" novalidate>
+        <label for="email" class="sr-only">Email address</label>
+        <input id="email" type="email" placeholder="you@example.com" autocomplete="email" required>
+        <button class="btn" type="submit">Join waitlist</button>
+      </form>
+      <p id="formMsg" class="form-msg" role="status"></p>
+      <p class="tiny">Practice form: nothing is sent anywhere.</p>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="container footer-inner">
+    <span><span class="logo-mark">◆</span> Flowbase · fictional practice site</span>
+    <a href="#top">Back to top ↑</a>
+  </div>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
