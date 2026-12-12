@@ -37,5 +37,18 @@
     ],
     "status": "in progress",
     "created": "2026-12-12"
+  },
+  {
+    "slug": "digital-world",
+    "title": "Digital world 3D",
+    "description": "Walk around a neon 3D world in first person and collect data cubes (three.js)",
+    "tags": [
+      "3d",
+      "three.js",
+      "webgl",
+      "game"
+    ],
+    "status": "in progress",
+    "created": "2026-12-12"
   }
 ]
