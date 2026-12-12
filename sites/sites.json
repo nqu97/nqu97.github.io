@@ -24,5 +24,18 @@
     ],
     "status": "in progress",
     "created": "2026-12-12"
+  },
+  {
+    "slug": "image-gallery",
+    "title": "Image gallery",
+    "description": "Practice image gallery: masonry grid, filters, lightbox with keyboard and swipe, slideshow, upload your own",
+    "tags": [
+      "html",
+      "css",
+      "js",
+      "gallery"
+    ],
+    "status": "in progress",
+    "created": "2026-12-12"
   }
 ]

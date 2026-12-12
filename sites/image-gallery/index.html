@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Image gallery</title>
+<meta name="robots" content="noindex">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="top">
+    <a class="back" href="../">← All sites</a>
+    <h1>🖼️ Gallery</h1>
+    <p class="sub">Generated artwork (no external images) · add your own photos too</p>
+  </header>
+
+  <div class="toolbar">
+    <div class="filters" id="filters" role="group" aria-label="Filter by category"></div>
+    <div class="actions">
+      <label class="btn" for="upload">＋ Add photos</label>
+      <input id="upload" type="file" accept="image/*" multiple hidden>
+      <button class="btn" id="favOnly" aria-pressed="false">♡ Favorites</button>
+      <button class="btn" id="shuffle">⤮ Shuffle</button>
+      <label class="size">Size <input id="size" type="range" min="160" max="360" value="240" aria-label="Thumbnail size"></label>
+    </div>
+  </div>
+
+  <main id="grid" class="grid" aria-live="polite"></main>
+  <p id="empty" class="empty" hidden>No images here yet.</p>
+  <div id="drop" class="drop" hidden>Drop images to add them</div>
+
+  <dialog id="lightbox" class="lightbox" aria-label="Image viewer">
+    <div class="lb-top">
+      <span id="lbCount"></span>
+      <span class="lb-actions">
+        <button id="lbFav" aria-label="Toggle favorite">♡</button>
+        <button id="lbPlay" aria-label="Start slideshow">▶</button>
+        <a id="lbDownload" aria-label="Download" download>⤓</a>
+        <button id="lbClose" aria-label="Close">✕</button>
+      </span>
+    </div>
+    <button class="lb-nav prev" id="lbPrev" aria-label="Previous image">‹</button>
+    <figure class="lb-stage" id="lbStage">
+      <img id="lbImg" alt="">
+      <figcaption id="lbCap"></figcaption>
+    </figure>
+    <button class="lb-nav next" id="lbNext" aria-label="Next image">›</button>
+    <div class="lb-thumbs" id="lbThumbs"></div>
+  </dialog>
+
+  <p class="hint">Click an image to open · ← → to navigate · Space for slideshow · F to favorite · double-click to zoom · swipe on touch · uploaded photos stay in this tab only</p>
+
+  <script src="script.js"></script>
+</body>
+</html>
