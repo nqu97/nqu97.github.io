@@ -50,5 +50,19 @@
     ],
     "status": "in progress",
     "created": "2026-12-12"
+  },
+  {
+    "slug": "weather-dashboard",
+    "title": "Weather dashboard",
+    "description": "Practice weather dashboard: city search, current conditions, hourly charts and 7-day forecast (Open-Meteo)",
+    "tags": [
+      "html",
+      "css",
+      "js",
+      "api",
+      "charts"
+    ],
+    "status": "in progress",
+    "created": "2026-12-12"
   }
 ]
