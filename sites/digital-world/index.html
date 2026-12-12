@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>Digital world 3D</title>
+<meta name="robots" content="noindex">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <canvas id="scene"></canvas>
+
+  <div class="hud" id="hud" hidden>
+    <span>💠 <b id="score">0</b> / <b id="total">0</b></span>
+    <span id="fps"></span>
+    <span id="zone">Sector 0</span>
+  </div>
+  <div class="crosshair" id="crosshair" hidden></div>
+  <canvas id="minimap" width="160" height="160" hidden></canvas>
+  <div class="toast" id="toast"></div>
+
+  <div class="overlay" id="overlay">
+    <div class="panel">
+      <a class="back" href="../">← All sites</a>
+      <h1>Digital world</h1>
+      <p>Walk through a neon world and collect the floating data cubes.</p>
+      <button id="start">Enter</button>
+      <table class="keys">
+        <tr><td><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> / arrows</td><td>move</td></tr>
+        <tr><td>Mouse</td><td>look around</td></tr>
+        <tr><td><kbd>Space</kbd></td><td>jump</td></tr>
+        <tr><td><kbd>Shift</kbd></td><td>run</td></tr>
+        <tr><td><kbd>M</kbd></td><td>toggle map</td></tr>
+        <tr><td><kbd>Esc</kbd></td><td>pause</td></tr>
+        <tr><td>Touch</td><td>left stick moves, drag right side to look, tap ⤒ to jump</td></tr>
+      </table>
+      <p class="small" id="loadMsg">Loading…</p>
+    </div>
+  </div>
+
+  <div class="touch" id="touch" hidden>
+    <div class="stick" id="stick"><i id="knob"></i></div>
+    <button class="jump" id="jumpBtn" aria-label="Jump">⤒</button>
+    <button class="pause" id="pauseBtn" aria-label="Pause">⏸</button>
+  </div>
+
+  <script type="module" src="script.js"></script>
+</body>
+</html>
