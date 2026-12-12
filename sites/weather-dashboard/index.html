@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Weather dashboard</title>
+<meta name="robots" content="noindex">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="wrap">
+  <a class="back" href="../">← All sites</a>
+  <header class="top">
+    <h1>🌦️ Weather</h1>
+    <div class="controls">
+      <div class="search">
+        <label for="q" class="sr-only">Search city</label>
+        <input id="q" type="search" placeholder="Search city…" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="results" aria-autocomplete="list">
+        <ul id="results" class="results" role="listbox" hidden></ul>
+      </div>
+      <button id="locate" title="Use my location" aria-label="Use my location">📍</button>
+      <div class="units" role="group" aria-label="Units">
+        <button data-unit="c" class="on">°C</button><button data-unit="f">°F</button>
+      </div>
+    </div>
+  </header>
+
+  <div id="saved" class="saved" aria-label="Saved places"></div>
+  <p id="status" class="status" role="status"></p>
+
+  <main id="dash" hidden>
+    <section class="now card">
+      <div>
+        <h2 id="place"></h2>
+        <p id="updated" class="muted small"></p>
+        <div class="now-main"><span id="nowIcon" class="big-icon"></span><span id="nowTemp" class="big-temp"></span></div>
+        <p id="nowDesc" class="desc"></p>
+        <p id="nowRange" class="muted"></p>
+        <button id="star" class="star" aria-pressed="false">☆ Save place</button>
+      </div>
+      <dl class="facts" id="facts"></dl>
+    </section>
+
+    <section class="card">
+      <div class="card-head">
+        <h3>Temperature, next 24 hours</h3>
+        <button class="link" data-table="tempTable" aria-expanded="false">Show table</button>
+      </div>
+      <div class="chart" id="tempChart"></div>
+      <div class="table-wrap" id="tempTable" hidden></div>
+    </section>
+
+    <section class="card">
+      <div class="card-head">
+        <h3>Precipitation, next 24 hours</h3>
+        <button class="link" data-table="rainTable" aria-expanded="false">Show table</button>
+      </div>
+      <div class="chart" id="rainChart"></div>
+      <div class="table-wrap" id="rainTable" hidden></div>
+    </section>
+
+    <section class="card">
+      <h3>7-day forecast</h3>
+      <ol class="days" id="days"></ol>
+    </section>
+  </main>
+
+  <div id="tip" class="tip" role="tooltip" hidden></div>
+  <footer class="foot muted small">Data: <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a> (free, no key) · times shown in the place's local time</footer>
+</div>
+<script src="script.js"></script>
+</body>
+</html>
