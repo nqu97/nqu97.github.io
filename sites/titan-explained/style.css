@@ -120,3 +120,7 @@ button,select,input{font:inherit;color:var(--text)}
 .chart .tg{stroke:#8fa0bb;stroke-dasharray:4 4}
 .chart .tgl{fill:#c9d6ea;font-size:11px}
 @media (max-width:760px){.sim-grid,.lab-grid{grid-template-columns:minmax(0,1fr)}}
+.crack-grid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:18px;margin:14px 0 10px;align-items:start}
+.crack .findings{margin-bottom:6px}
+.verdict[hidden]{display:none}
+@media (max-width:760px){.crack-grid{grid-template-columns:minmax(0,1fr)}}

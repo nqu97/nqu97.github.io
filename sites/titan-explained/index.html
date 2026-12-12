@@ -48,6 +48,7 @@
     </div>
     <div class="implode-row">
       <button id="implodeBtn" class="danger" data-i18n="implodeBtn"></button>
+      <button id="crackBtn" class="danger" data-i18n="crackBtn"></button>
       <label class="speed"><span data-i18n="slowmo"></span>
         <select id="slow"><option value="100">× 100</option><option value="300" selected>× 300</option><option value="1000">× 1 000</option></select>
       </label>
@@ -58,6 +59,26 @@
   </section>
 
   <section class="stats" id="stats"></section>
+
+  <section class="card crack" id="crack">
+    <h2 data-i18n="crH"></h2>
+    <div id="crackText"></div>
+    <div class="crack-grid">
+      <div class="sim-controls">
+        <label><span data-i18n="depth"></span> <input type="range" id="crDepth" min="0" max="4000" step="50" value="3800"> <output id="crDepthOut"></output></label>
+        <label><span data-i18n="crHole"></span> <input type="range" id="crHole" min="0.5" max="50" step="0.5" value="2"> <output id="crHoleOut"></output></label>
+        <div class="row"><button id="crShow" class="primary" data-i18n="crShow"></button></div>
+      </div>
+      <dl class="sim-read">
+        <div><dt data-i18n="crJet"></dt><dd id="crJet"></dd></div>
+        <div><dt data-i18n="crFlow"></dt><dd id="crFlow"></dd></div>
+        <div><dt data-i18n="crFill"></dt><dd id="crFill"></dd></div>
+        <div><dt data-i18n="crForce"></dt><dd id="crForce"></dd></div>
+      </dl>
+    </div>
+    <p class="verdict fail" id="crVerdict"></p>
+    <p class="small muted" data-i18n="crNote"></p>
+  </section>
 
   <section class="card sim" id="sim">
     <h2 data-i18n="simH"></h2>
