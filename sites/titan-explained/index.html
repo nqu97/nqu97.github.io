@@ -36,6 +36,9 @@
       </div>
       <label class="check"><input type="checkbox" id="showLabels" checked> <span data-i18n="labels"></span></label>
       <label class="check"><input type="checkbox" id="showArrows" checked> <span data-i18n="arrows"></span></label>
+      <label class="check"><input type="checkbox" id="showPeople" checked> <span data-i18n="people"></span></label>
+      <label class="check"><input type="checkbox" id="showScale"> <span data-i18n="scale"></span></label>
+      <label class="check"><input type="checkbox" id="sound"> <span data-i18n="sound"></span></label>
       <label class="check"><input type="checkbox" id="spin" checked> <span data-i18n="spin"></span></label>
     </div>
     <div class="depth-row">
@@ -55,6 +58,61 @@
   </section>
 
   <section class="stats" id="stats"></section>
+
+  <section class="card sim" id="sim">
+    <h2 data-i18n="simH"></h2>
+    <p class="muted" data-i18n="simP"></p>
+    <div class="sim-grid">
+      <div class="sim-controls">
+        <label><span data-i18n="simTarget"></span> <input type="range" id="simTarget" min="200" max="6000" step="100" value="3800"> <output id="simTargetOut"></output></label>
+        <label><span data-i18n="simWarp"></span>
+          <select id="simWarp"><option value="60">× 60</option><option value="300" selected>× 300</option><option value="1200">× 1 200</option></select>
+        </label>
+        <div class="row">
+          <button id="simStart" class="primary" data-i18n="simStart"></button>
+          <button id="simPause" data-i18n="simPause" disabled></button>
+          <button id="simStop" data-i18n="simStop" disabled></button>
+        </div>
+      </div>
+      <dl class="sim-read">
+        <div><dt data-i18n="simTime"></dt><dd id="simTime">0:00:00</dd></div>
+        <div><dt data-i18n="rdDepth"></dt><dd id="simDepth">0 m</dd></div>
+        <div><dt data-i18n="simSpeed"></dt><dd id="simSpeedV">0.0 m/s</dd></div>
+        <div><dt data-i18n="simLoad"></dt><dd id="simLoad">0 %</dd></div>
+      </dl>
+    </div>
+    <div class="loadbar" aria-hidden="true"><i id="simLoadBar"></i></div>
+    <ol class="log" id="simLog" aria-live="polite"></ol>
+  </section>
+
+  <section class="card lab" id="lab">
+    <h2 data-i18n="labH"></h2>
+    <p class="muted" data-i18n="labP"></p>
+    <div class="lab-grid">
+      <div class="lab-controls">
+        <div class="seg" role="group" data-i18n-aria="labShape">
+          <button data-shape="cylinder" class="on" data-i18n="shapeCyl"></button><button data-shape="sphere" data-i18n="shapeSph"></button>
+        </div>
+        <label><span data-i18n="labMat"></span>
+          <select id="labMat"><option value="carbon" data-i18n="matCarbon"></option><option value="titanium" data-i18n="matTi"></option><option value="steel" data-i18n="matSteel"></option></select>
+        </label>
+        <label><span data-i18n="labThick"></span> <input type="range" id="labThick" min="40" max="200" step="1" value="127"> <output id="labThickOut"></output></label>
+        <label><span data-i18n="labDives"></span> <input type="range" id="labDives" min="0" max="120" step="1" value="0"> <output id="labDivesOut"></output></label>
+        <label class="check"><input type="checkbox" id="labDamage"> <span data-i18n="labDamage"></span></label>
+        <div class="row">
+          <button id="labTitan" data-i18n="labTitanPreset"></button>
+          <button id="labTest" class="primary" data-i18n="labTest"></button>
+        </div>
+      </div>
+      <div class="lab-out">
+        <div class="big"><span data-i18n="labFail"></span><b id="labFailOut"></b></div>
+        <div class="big"><span data-i18n="labSF"></span><b id="labSFOut"></b></div>
+        <p id="labVerdict" class="verdict"></p>
+        <div class="chart" id="labChart" role="img"></div>
+      </div>
+    </div>
+    <p class="small muted" data-i18n="labToy"></p>
+  </section>
 
   <div id="content"></div>
 
