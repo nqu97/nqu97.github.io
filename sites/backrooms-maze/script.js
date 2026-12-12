@@ -277,7 +277,7 @@ function tick(){
     if (!won && Math.hypot(ex - player.pos.x, ez - player.pos.z) < 1.1) {
       won = true;
       const prev = +localStorage.getItem(bestKey(grid.length >> 1)) || Infinity;
-      if (elapsed < prev) localStorage.setItem(bestKey(grid.length >> 1), Math.round(elapsed));
+      if (elapsed < prev) localStorage.setItem(bestKey(grid.length >> 1), Math.floor(elapsed));
       document.exitPointerLock?.();
       pause(`Escaped in ${fmtTime(elapsed)}`);
       $("#intro").innerHTML = elapsed < prev ? "New best time! 🎉<br>But the door just leads to another level…" : "The door just leads to another level…";
