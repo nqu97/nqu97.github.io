@@ -1,6 +1,6 @@
 import * as THREE from "./vendor/three.module.min.js";
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
-const { STR, CONTENT } = window.I18N;
+const { STR, CONTENT, CRACK } = window.I18N;
 const fmt = (n, d = 0) => n.toLocaleString("en-US", { maximumFractionDigits: d, minimumFractionDigits: d }).replace(/,/g, " ");
 
 /* ---------- language ---------- */
@@ -14,7 +14,8 @@ function applyLang(){
   $("#content").innerHTML = CONTENT[lang]; // static text shipped with the page
   $("#stats").innerHTML = [["statDepthV", "statDepth"], ["statPressV", "statPress"], ["statTimeV", "statTime"], ["statPeopleV", "statPeople"]].map(([v, l]) => `<div class="stat"><b>${t(v)}</b><span>${t(l)}</span></div>`).join("");
   for (const L of LABELS) L.el.textContent = t(L.key);
-  updateDepth(); updateLab(); if (!sim.running) renderLog();
+  $("#crackText").innerHTML = CRACK[lang]; // static text shipped with the page
+  updateDepth(); updateLab(); updateCrackCalc(); if (!sim.running) renderLog();
 }
 $$("[data-lang]").forEach(b => b.addEventListener("click", () => { lang = b.dataset.lang; localStorage.setItem("titan:lang", lang); applyLang(); }));
 
@@ -55,7 +56,7 @@ const mats = {
   person: new THREE.MeshStandardMaterial({ color: 0x8aa4c8, roughness: .9 }),
   ruler: new THREE.MeshStandardMaterial({ color: 0xfbbf24, roughness: .5 })
 };
-const clippable = [mats.carbon, mats.carbonIn, mats.titanium, mats.white, mats.dark, mats.floor, mats.sensor, mats.person];
+const clippable = [mats.carbon, mats.carbonIn, mats.titanium, mats.white, mats.dark, mats.floor, mats.sensor, mats.person, mats.glass];
 
 /* ---------- the model (metres; the long axis is x, front is +x) ---------- */
 const sub = new THREE.Group(); scene.add(sub);
@@ -158,7 +159,7 @@ function setView(v){
   mats.carbonIn.visible = !xray; floor.visible = v !== "normal"; syncPeople();
 }
 $$("[data-view]").forEach(b => b.addEventListener("click", () => setView(b.dataset.view)));
-function syncPeople(){ people.visible = $("#showPeople").checked && view !== "normal" && !imploding && !done; }
+function syncPeople(){ people.visible = $("#showPeople").checked && view !== "normal" && !imploding && !done && !crack.active; }
 $("#showPeople").addEventListener("change", () => { syncPeople(); if ($("#showPeople").checked && view === "normal") setView("cutaway"); });
 $("#showScale").addEventListener("change", e => ruler.visible = e.target.checked);
 
@@ -196,7 +197,7 @@ function updateDepth(over){
   for (const a of arrowList) { a.setLength(.3 + k * .55, .14 + k * .08, .08 + k * .05); a.setColor(col);
     if (a.userData.end) a.position.x = a.userData.end * (2.9 + k * .55) + .3;
     else { const rr = 1.2 + k * .55; a.position.y = Math.cos(a.userData.a) * rr; a.position.z = Math.sin(a.userData.a) * rr; } }
-  arrows.visible = $("#showArrows").checked && !imploding && !done;
+  arrows.visible = $("#showArrows").checked && !imploding && !done && !crack.active;
   // a faint warm tint on the hull near the depth where Titan was lost
   if (!imploding) mats.carbon.emissive.setRGB(k > .9 ? (k - .9) * .5 : 0, k > .9 ? (k - .9) * .1 : 0, 0);
 }
@@ -289,6 +290,7 @@ function resetModel(){
   capF.position.set(L / 2 + .08, 0, 0); capF.rotation.set(0, 0, 0); capA.position.set(-L / 2 - .08, 0, 0); capA.rotation.set(0, 0, 0);
   ringF.position.x = L / 2; ringA.position.x = -L / 2; frame.position.set(0, 0, 0); frame.rotation.set(0, 0, 0); sub.position.set(.3, 0, 0);
   debris.clear(); bubbles.clear(); pieces = []; mats.carbon.emissive.setRGB(0, 0, 0);
+  if (!crack.active) crackGroup.clear(); // runs only after the page has loaded, when crack exists
   $("#clock").textContent = ""; $("#implodeBtn").disabled = false; arrows.visible = $("#showArrows").checked; syncPeople();
 }
 $("#implodeBtn").addEventListener("click", () => startImplosion(3800));
@@ -364,6 +366,83 @@ function boom(){
   f.type = "lowpass"; f.frequency.value = 220; g.gain.value = .9; src.buffer = buf; src.connect(f).connect(g).connect(actx.destination); src.start();
 }
 
+/* ---------- window crack: calculator ---------- */
+const CABIN_M3 = 4.5, WINDOW_D = .48, CD = .6;
+function crackNumbers(depth, holeMm){
+  const p = RHO * G * depth, v = Math.sqrt(2 * p / RHO);                 // Bernoulli: jet speed from the pressure difference
+  const A = Math.PI * (holeMm / 2000) ** 2, Q = CD * A * v;              // m³/s
+  const force = p * Math.PI * (WINDOW_D / 2) ** 2 / G / 1000;            // tonnes-force on the whole window
+  return { v, Q, fill: Q > 0 ? CABIN_M3 / Q : Infinity, force };
+}
+const dur = s => s < 1 ? "< 1 s" : s < 120 ? `${Math.round(s)} s` : s < 7200 ? `${Math.round(s / 60)} min` : `${(s / 3600).toFixed(1)} h`;
+function updateCrackCalc(){
+  const d = +$("#crDepth").value, h = +$("#crHole").value, n = crackNumbers(d, h);
+  $("#crDepthOut").textContent = fmt(d) + " m"; $("#crHoleOut").textContent = (h < 10 ? h.toFixed(1) : fmt(h)) + " mm";
+  $("#crJet").textContent = d === 0 ? "0" : `${fmt(n.v)} m/s · ${fmt(n.v * 3.6)} km/h`;
+  $("#crFlow").textContent = d === 0 ? "0" : `${n.Q * 1000 < 10 ? (n.Q * 1000).toFixed(2) : fmt(n.Q * 1000)} L/s`;
+  $("#crFill").textContent = d === 0 ? "–" : dur(n.fill);
+  $("#crForce").textContent = `${fmt(n.force)} ${t("tonnes")}`;
+  const v = $("#crVerdict");
+  v.hidden = d < 50;
+  v.textContent = n.fill < 30 ? t("crV3") : n.fill < 1800 ? t("crV2") : t("crV1");
+}
+["#crDepth", "#crHole"].forEach(sel => $(sel).addEventListener("input", updateCrackCalc));
+
+/* ---------- window crack: 3D illustration ---------- */
+const crack = { active: false, t0: 0, lines: null, jet: null, depth: 3800 };
+const crackGroup = new THREE.Group(); capF.add(crackGroup); // moves with the front cap
+function buildCrack(){
+  crackGroup.clear();
+  const pts = [], winX = R + .045;
+  for (let b = 0; b < 9; b++) { // branching cracks from a point near the centre
+    let y = (Math.random() - .5) * .06, z = (Math.random() - .5) * .06; const a0 = Math.random() * Math.PI * 2;
+    for (let k = 0; k < 7; k++) { const a = a0 + (Math.random() - .5) * .9, l = .03 + Math.random() * .03; const ny = y + Math.cos(a) * l, nz = z + Math.sin(a) * l;
+      if (Math.hypot(ny, nz) > .235) break; pts.push(winX, y, z, winX, ny, nz); y = ny; z = nz; }
+  }
+  const g = new THREE.BufferGeometry(); g.setAttribute("position", new THREE.Float32BufferAttribute(pts, 3)); g.setDrawRange(0, 0);
+  crack.lines = new THREE.LineSegments(g, new THREE.LineBasicMaterial({ color: 0xffffff, transparent: true, opacity: .95 }));
+  crackGroup.add(crack.lines);
+  const n = 900, jp = new Float32Array(n * 3), jv = new Float32Array(n * 3);
+  const jg = new THREE.BufferGeometry(); jg.setAttribute("position", new THREE.BufferAttribute(jp, 3));
+  crack.jet = new THREE.Points(jg, new THREE.PointsMaterial({ color: 0xd8f3ff, size: .075, transparent: true, opacity: .95, depthWrite: false, depthTest: false, blending: THREE.AdditiveBlending }));
+  crack.jet.userData = { jv, n, born: 0 };
+  crack.jet.frustumCulled = false; // particles start parked far away, so precomputed bounds would hide them
+  for (let i = 0; i < n; i++) jp[i * 3] = 999; // parked far away until emitted
+  crackGroup.add(crack.jet);
+}
+function startCrack(){
+  if (imploding || crack.active) return;
+  resetModel(); if (view === "normal") setView("cutaway");
+  crack.depth = +$("#crDepth").value; $("#depth").value = Math.min(4000, crack.depth); updateDepth(crack.depth);
+  buildCrack(); crack.active = true; crack.t0 = performance.now(); syncPeople(); arrows.visible = false; $("#spin").checked = false;
+  $("#crackBtn").disabled = true; $("#implodeBtn").disabled = true;
+}
+function stepCrack(now){
+  if (!crack.active) return;
+  const s = (now - crack.t0) / 1000, total = crack.lines.geometry.attributes.position.count;
+  crack.lines.geometry.setDrawRange(0, Math.floor(Math.min(1, s / 4) * total));
+  // the jet: particles shoot in from the window centre, faster and wider as the crack grows
+  const { jv, n } = crack.jet.userData, pos = crack.jet.geometry.attributes.position.array;
+  const speed = Math.min(1, Math.sqrt(crack.depth / 3800)) * (1 + s * .6), spawn = Math.floor(Math.min(n, (s > .8 ? (s - .8) * 260 : 0)));
+  for (let i = 0; i < spawn; i++) {
+    if (pos[i * 3] > 900 || pos[i * 3] < -R * 2) { pos[i * 3] = R; pos[i * 3 + 1] = (Math.random() - .5) * .02; pos[i * 3 + 2] = (Math.random() - .5) * .02;
+      const spread = .05 + s * .03; jv[i * 3] = -(2.5 + Math.random()) * speed; jv[i * 3 + 1] = (Math.random() - .5) * spread * 4; jv[i * 3 + 2] = (Math.random() - .5) * spread * 4; }
+    pos[i * 3] += jv[i * 3] * .016; pos[i * 3 + 1] += jv[i * 3 + 1] * .016 - .002; pos[i * 3 + 2] += jv[i * 3 + 2] * .016;
+  }
+  crack.jet.geometry.attributes.position.needsUpdate = true;
+  capF.position.x = L / 2 + .08 + (Math.random() - .5) * .006 * Math.min(1, s / 3);
+  const phase = s < 1 ? 0 : s < 2.5 ? 1 : s < 5 ? 2 : 3;
+  phaseHtml = `<div class="phase">${t("crPhases")[phase]}</div>`; updateDepth();
+  $("#clock").textContent = "";
+  if (s >= 5.2) {
+    crack.active = false; $("#crackBtn").disabled = false;
+    if (crack.depth >= 1300) { crackGroup.clear(); startImplosion(crack.depth); } // at Titan's depth the window would fail completely
+    else { $("#implodeBtn").disabled = false; }
+  }
+}
+$("#crackBtn").addEventListener("click", startCrack);
+$("#crShow").addEventListener("click", () => { $(".viewer").scrollIntoView({ behavior: "smooth", block: "start" }); setTimeout(startCrack, 500); });
+
 /* ---------- dive simulator ---------- */
 const sim = { running: false, paused: false, depth: 0, time: 0, last: 0, log: [], nextMark: 500, warned: false, failDepth: Infinity };
 const hms = s => `${Math.floor(s / 3600)}:${String(Math.floor(s / 60) % 60).padStart(2, "0")}:${String(Math.floor(s % 60)).padStart(2, "0")}`;
@@ -423,7 +502,7 @@ function tick(now){
   camera.position.set(Math.cos(pitch) * Math.sin(yaw), Math.sin(pitch), Math.cos(pitch) * Math.cos(yaw)).multiplyScalar(dist);
   camera.lookAt(0, 0, 0);
   if (view === "cutaway") cut.normal.copy(camera.position).setY(0).normalize().negate(), cut.constant = 0; // always cut the side facing you
-  stepSim(now);
+  stepSim(now); stepCrack(now);
   if (imploding) stepImplosion(now);
   updateLabels();
   renderer.render(scene, camera);
@@ -432,4 +511,4 @@ function tick(now){
 setView("normal");
 applyLang();
 requestAnimationFrame(tick);
-window.__titan = { startImplosion, resetModel, setView, get imploding(){ return imploding; }, get done(){ return done; } };
+window.__titan = { startImplosion, resetModel, setView, crack, get imploding(){ return imploding; }, get done(){ return done; } };

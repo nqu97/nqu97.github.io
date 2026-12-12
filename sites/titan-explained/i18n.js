@@ -21,6 +21,15 @@ STR: {
     statDepth: "Titanic wreck", statPress: "Pressure there", statTime: "Collapse time", statPeople: "People on board",
     statDepthV: "~3 800 m", statPressV: "~380 atm", statTimeV: "milliseconds", statPeopleV: "5",
     tonnes: "tonnes", mtonnes: "million tonnes",
+    crackBtn: "🪟 Crack the window (illustration)",
+    crH: "🪟 What if the window cracks?",
+    crHole: "Hole / crack opening (diameter)", crShow: "▶ Show it on the model",
+    crJet: "Speed of the water jet", crFlow: "Water coming in", crFill: "Time to fill the cabin*", crForce: "Force on the whole window",
+    crPhases: ["A crack appears in the acrylic", "Water starts to jet in", "The crack spreads under the load", "The window gives way: the hull floods instantly"],
+    crV1: "Even a pin-sized hole lets in a jet strong enough to cut skin and to fill the cabin with spray. More dangerous still: a cracked window has lost much of its strength.",
+    crV2: "A leak this size would flood the cabin within minutes, and the crack would very likely grow until the whole window failed.",
+    crV3: "At this size the window is effectively gone: water would enter as a solid jet and the cabin would flood in seconds, just like an implosion.",
+    crNote: "* Cabin air space taken as about 4.5 m³. Simple physics (Bernoulli, discharge coefficient 0.6) for a steady hole; a real crack in a loaded window usually grows, so the steady numbers are the best case. Titan's window size is approximate (≈ 48 cm here).",
     memorial: "Five people died in this accident. In the cut-away and x-ray views the model shows five anonymous figures to give a sense of how cramped the cabin was; they are not likenesses of real people, and they are removed before the implosion illustration.",
     people: "5 people (scale)", scale: "Height ruler", sound: "Sound", lblPeople: "5 on board: pilot + 4 passengers", lblRuler: "1.8 m",
     simH: "🎮 Dive simulator", simP: "Descend like Titan did, at about 0.5 m per second. Speed up time, watch the load on the hull rise and listen for creaks. It uses the hull you set up in the lab below: a new, undamaged Titan-like hull by default; press “Titan-like settings” to add wear from many dives.",
@@ -58,6 +67,15 @@ STR: {
     statDepth: "Titanics vrak", statPress: "Tryck där", statTime: "Kollapsens längd", statPeople: "Personer ombord",
     statDepthV: "~3 800 m", statPressV: "~380 atm", statTimeV: "millisekunder", statPeopleV: "5",
     tonnes: "ton", mtonnes: "miljoner ton",
+    crackBtn: "🪟 Spräck fönstret (illustration)",
+    crH: "🪟 Vad händer om fönstret spricker?",
+    crHole: "Hålets / sprickans öppning (diameter)", crShow: "▶ Visa det på modellen",
+    crJet: "Vattenstrålens fart", crFlow: "Vatten som strömmar in", crFill: "Tid tills kabinen är full*", crForce: "Kraft på hela fönstret",
+    crPhases: ["En spricka uppstår i akrylglaset", "Vatten börjar spruta in", "Sprickan växer under belastningen", "Fönstret ger vika: skrovet vattenfylls ögonblickligen"],
+    crV1: "Redan ett hål stort som ett knappnålshuvud släpper in en stråle som kan skära i hud och fylla kabinen med vattendimma. Ännu farligare: ett sprucket fönster har förlorat mycket av sin styrka.",
+    crV2: "En läcka av den här storleken skulle fylla kabinen på några minuter, och sprickan skulle med stor sannolikhet växa tills hela fönstret gav vika.",
+    crV3: "I den här storleken är fönstret i praktiken borta: vattnet skulle komma in som en massiv stråle och kabinen fyllas på sekunder, precis som vid en implosion.",
+    crNote: "* Kabinens luftvolym antas vara ungefär 4,5 m³. Enkel fysik (Bernoulli, utflödeskoefficient 0,6) för ett hål som inte växer; en verklig spricka i ett belastat fönster växer oftast, så de jämna siffrorna är det bästa fallet. Titans fönsterstorlek är ungefärlig (≈ 48 cm här).",
     memorial: "Fem personer omkom i olyckan. I genomskärnings- och röntgenvyn visar modellen fem anonyma gestalter för att ge en känsla av hur trång kabinen var; de föreställer inte verkliga personer, och de tas bort innan implosionen illustreras.",
     people: "5 personer (skala)", scale: "Längdskala", sound: "Ljud", lblPeople: "5 ombord: pilot + 4 passagerare", lblRuler: "1,8 m",
     simH: "🎮 Dyksimulator", simP: "Dyk ner som Titan, med ungefär 0,5 m per sekund. Snabba upp tiden, se belastningen på skrovet öka och lyssna efter knakanden. Simulatorn använder skrovet du ställer in i labbet nedan: från början ett nytt, oskadat Titan-likt skrov; tryck på ”Titan-liknande inställningar” för att lägga till slitage från många dyk.",
@@ -269,5 +287,22 @@ sv: `
     <li>Lyssna på dem som lyfter säkerhetsproblem.</li>
   </ul>
 </section>`
+},
+
+CRACK: {
+en: `<p>Titan's front window was a thick, cone-shaped piece of acrylic (a plastic glass). Windows like this are designed so that the water pressure pushes them <b>tighter</b> into their seat. Its maker reportedly certified it only to <b>1 300 m</b>, while Titan dived to about 3 800 m.</p>
+  <ul class="findings">
+    <li><b>Acrylic creeps and crazes.</b> Under high load it slowly deforms, and repeated dives can create fine cracks (crazing) that weaken it.</li>
+    <li><b>A crack concentrates stress.</b> The load that was spread over the whole window now gathers at the tip of the crack, which helps it grow.</li>
+    <li><b>The water jet.</b> At 3 800 m water would shoot through even a tiny hole at hundreds of metres per second, faster than a passenger jet flies.</li>
+    <li><b>Most likely outcome at depth:</b> not a slow leak, but the window breaking completely in a moment, after which the cabin floods instantly.</li>
+  </ul>`,
+sv: `<p>Titans främre fönster var en tjock, konformad bit akryl (ett slags plastglas). Sådana fönster är byggda så att vattentrycket pressar dem <b>hårdare</b> in i sitt säte. Tillverkaren ska enligt uppgift bara ha certifierat det till <b>1 300 m</b>, medan Titan dök till ungefär 3 800 m.</p>
+  <ul class="findings">
+    <li><b>Akryl kryper och får mikrosprickor.</b> Under hög belastning deformeras det långsamt, och upprepade dyk kan ge fina sprickor som försvagar det.</li>
+    <li><b>En spricka samlar belastningen.</b> Kraften som var fördelad över hela fönstret samlas vid sprickans spets, vilket får den att växa.</li>
+    <li><b>Vattenstrålen.</b> På 3 800 m skulle vatten skjuta in genom även ett litet hål i hundratals meter per sekund, snabbare än ett passagerarflygplan flyger.</li>
+    <li><b>Troligast på djupet:</b> ingen långsam läcka, utan att fönstret går sönder helt på ett ögonblick, varefter kabinen fylls direkt.</li>
+  </ul>`
 }
 };
