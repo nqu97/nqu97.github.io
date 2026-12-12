@@ -14,7 +14,7 @@ function applyLang(){
   $("#content").innerHTML = CONTENT[lang]; // static text shipped with the page
   $("#stats").innerHTML = [["statDepthV", "statDepth"], ["statPressV", "statPress"], ["statTimeV", "statTime"], ["statPeopleV", "statPeople"]].map(([v, l]) => `<div class="stat"><b>${t(v)}</b><span>${t(l)}</span></div>`).join("");
   for (const L of LABELS) L.el.textContent = t(L.key);
-  updateDepth();
+  updateDepth(); updateLab(); if (!sim.running) renderLog();
 }
 $$("[data-lang]").forEach(b => b.addEventListener("click", () => { lang = b.dataset.lang; localStorage.setItem("titan:lang", lang); applyLang(); }));
 
@@ -51,9 +51,11 @@ const mats = {
   glass: new THREE.MeshPhysicalMaterial({ color: 0x9fd8ff, roughness: .05, transmission: .6, transparent: true, opacity: .55, thickness: .2 }),
   floor: new THREE.MeshStandardMaterial({ color: 0x55606e, roughness: .9 }),
   sensor: new THREE.MeshStandardMaterial({ color: 0x22c55e, emissive: 0x0a5a2a, roughness: .5 }),
-  debris: new THREE.MeshStandardMaterial({ color: 0x2a2d33, roughness: .6, metalness: .3 })
+  debris: new THREE.MeshStandardMaterial({ color: 0x2a2d33, roughness: .6, metalness: .3 }),
+  person: new THREE.MeshStandardMaterial({ color: 0x8aa4c8, roughness: .9 }),
+  ruler: new THREE.MeshStandardMaterial({ color: 0xfbbf24, roughness: .5 })
 };
-const clippable = [mats.carbon, mats.carbonIn, mats.titanium, mats.white, mats.dark, mats.floor, mats.sensor];
+const clippable = [mats.carbon, mats.carbonIn, mats.titanium, mats.white, mats.dark, mats.floor, mats.sensor, mats.person];
 
 /* ---------- the model (metres; the long axis is x, front is +x) ---------- */
 const sub = new THREE.Group(); scene.add(sub);
@@ -94,6 +96,21 @@ const sensors = new THREE.Group(); sub.add(sensors);
 for (const [x, z] of [[.4, .3], [-.5, -.35], [1, -.2]]) { const s = new THREE.Mesh(new THREE.BoxGeometry(.1, .04, .1), mats.sensor); s.position.set(x, Math.sqrt(R * R - z * z) + .02, z); sensors.add(s); }
 // cabin floor (visible in cut-away and x-ray)
 const floor = new THREE.Mesh(new THREE.BoxGeometry(L + .3, .04, 1.1), mats.floor); floor.position.y = -.45; sub.add(floor);
+// five anonymous seated figures (simple shapes, no likeness), to show how little room there was
+const people = new THREE.Group(); sub.add(people);
+function seated(x, z, faceAngle){
+  const g = new THREE.Group();
+  const torso = new THREE.Mesh(new THREE.CapsuleGeometry(.14, .3, 4, 12), mats.person); torso.position.y = -.14;
+  const head = new THREE.Mesh(new THREE.SphereGeometry(.1, 16, 12), mats.person); head.position.y = .16;
+  const legs = new THREE.Mesh(new THREE.CapsuleGeometry(.07, .42, 4, 8).rotateZ(Math.PI / 2), mats.person); legs.position.set(.26, -.36, 0);
+  g.add(torso, head, legs); g.position.set(x, 0, z); g.rotation.y = faceAngle; return g;
+}
+people.add(seated(-.95, 0, 0), seated(-.25, .36, -Math.PI / 2), seated(-.25, -.36, Math.PI / 2), seated(.45, .36, -Math.PI / 2), seated(.45, -.36, Math.PI / 2));
+// a 1.8 m height ruler beside the vessel
+const ruler = new THREE.Group(); scene.add(ruler);
+const bar = new THREE.Mesh(new THREE.BoxGeometry(.05, 1.8, .05), mats.ruler); bar.position.y = -1.1 + .9; ruler.add(bar);
+for (let i = 0; i <= 6; i++) { const tick = new THREE.Mesh(new THREE.BoxGeometry(.14, .015, .015), mats.ruler); tick.position.y = -1.1 + i * .3; ruler.add(tick); }
+ruler.position.set(.3, 0, 1.55); ruler.visible = false;
 sub.position.x = .3;
 
 /* ---------- pressure arrows ---------- */
@@ -110,16 +127,17 @@ for (const s of [-1, 1]) { const arr = new THREE.ArrowHelper(new THREE.Vector3(-
 const LABELS = [
   { key: "lblHull", pos: [0, .95, .3] }, { key: "lblCapF", pos: [2.0, .55, 0] }, { key: "lblRing", pos: [-1.0, .97, -.2], obj: ringA },
   { key: "lblCapA", pos: [-1.6, .7, .2] }, { key: "lblThr", pos: [-2.95, 1.05, .75] }, { key: "lblSkid", pos: [1.2, -1.05, .62] },
-  { key: "lblSensor", pos: [.7, .9, .3] }, { key: "lblCabin", pos: [.3, -.3, 0], inside: true }
+  { key: "lblSensor", pos: [.7, .9, .3] }, { key: "lblPeople", pos: [-.25, .25, 0], inside: true, people: true }, { key: "lblCabin", pos: [.3, -.42, 0], inside: true },
+  { key: "lblRuler", pos: [0, .85, 1.55], ruler: true }
 ];
 for (const L of LABELS) { L.el = document.createElement("span"); $("#labels").append(L.el); L.v = new THREE.Vector3(...L.pos); }
 function updateLabels(){
   const show = $("#showLabels").checked && !imploding && !done;
   const r = stage.getBoundingClientRect(), placed = [];
   for (const L of LABELS) {
-    const visible = show && (!L.inside || view !== "normal");
+    const visible = show && (!L.inside || view !== "normal") && (!L.people || people.visible) && (!L.ruler || ruler.visible);
     if (!visible) { L.el.style.opacity = 0; continue; }
-    const w = L.v.clone().applyMatrix4(sub.matrixWorld).project(camera);
+    const w = (L.ruler ? L.v.clone().add(new THREE.Vector3(.3, 0, 0)) : L.v.clone().applyMatrix4(sub.matrixWorld)).project(camera);
     const x = (w.x + 1) / 2 * r.width, y = (1 - w.y) / 2 * r.height, wd = L.el.offsetWidth || 120;
     // hide a label if it would overlap one already placed (earlier labels win)
     const clash = placed.some(q => Math.abs(q.y - y) < 24 && Math.abs(q.x - x) < (q.w + wd) / 2 + 4);
@@ -137,9 +155,12 @@ function setView(v){
   for (const m of clippable) { m.clippingPlanes = v === "cutaway" ? [cut] : []; m.needsUpdate = true; }
   const xray = v === "xray";
   for (const m of [mats.carbon, mats.titanium, mats.white, mats.dark]) { m.transparent = xray; m.opacity = xray ? .22 : 1; m.depthWrite = !xray; m.needsUpdate = true; }
-  mats.carbonIn.visible = !xray; floor.visible = v !== "normal";
+  mats.carbonIn.visible = !xray; floor.visible = v !== "normal"; syncPeople();
 }
 $$("[data-view]").forEach(b => b.addEventListener("click", () => setView(b.dataset.view)));
+function syncPeople(){ people.visible = $("#showPeople").checked && view !== "normal" && !imploding && !done; }
+$("#showPeople").addEventListener("change", () => { syncPeople(); if ($("#showPeople").checked && view === "normal") setView("cutaway"); });
+$("#showScale").addEventListener("change", e => ruler.visible = e.target.checked);
 
 /* ---------- orbit controls ---------- */
 let yaw = .7, pitch = .28, dist = 9.5, lastUser = 0, userZoomed = false;
@@ -158,12 +179,14 @@ stage.addEventListener("wheel", e => { e.preventDefault(); dist = Math.min(26, M
 /* ---------- depth and pressure ---------- */
 const RHO = 1025, G = 9.81;
 const AREA = 2 * Math.PI * R * L + 4 * Math.PI * R * R; // simple model: cylinder + two hemispheres ≈ 22 m²
-function updateDepth(){
-  const d = +$("#depth").value, gauge = RHO * G * d, atm = 1 + gauge / 101325;
+let depthOverride = null;
+function updateDepth(over){
+  if (over !== undefined) depthOverride = over;
+  const d = depthOverride ?? +$("#depth").value, gauge = RHO * G * d, atm = 1 + gauge / 101325;
   $("#depthOut").textContent = fmt(d) + " m";
   const perCm = atm * 1.0332, totalT = gauge * AREA / G / 1000;
   const total = totalT >= 1e6 ? `${fmt(totalT / 1e6, 1)} ${t("mtonnes")}` : `${fmt(totalT)} ${t("tonnes")}`;
-  const st = d >= 3700 ? ["lost", t("stLost")] : d >= 3000 ? ["risk", t("stRisk")] : ["ok", t("stOk")];
+  const st = d >= 3700 && d <= 3900 ? ["lost", t("stLost")] : d >= 3000 && d < 3700 ? ["risk", t("stRisk")] : ["ok", t("stOk")];
   $("#readout").innerHTML = `<dl><dt>${t("rdDepth")}</dt><dd>${fmt(d)} m</dd><dt>${t("rdPress")}</dt><dd>${fmt(atm, atm < 10 ? 1 : 0)} atm</dd><dt>${t("rdPerCm")}</dt><dd>${fmt(perCm, perCm < 10 ? 1 : 0)} kg</dd><dt>${t("rdTotal")}</dt><dd>${total}</dd></dl><div class="st ${st[0]}">${st[1]}</div>${phaseHtml}`;
   const calc = $("#physicsCalc");
   if (calc) calc.innerHTML = `<div class="calc"><div><b>${fmt(atm, 0)} atm</b><span>${t("rdPress")} @ ${fmt(d)} m</span></div><div><b>${fmt(perCm, 0)} kg</b><span>${t("rdPerCm")}</span></div><div><b>${total}</b><span>${t("rdTotal")}</span></div></div>`;
@@ -178,7 +201,7 @@ function updateDepth(){
   if (!imploding) mats.carbon.emissive.setRGB(k > .9 ? (k - .9) * .5 : 0, k > .9 ? (k - .9) * .1 : 0, 0);
 }
 let phaseHtml = "";
-$("#depth").addEventListener("input", () => { if (!imploding) updateDepth(); });
+$("#depth").addEventListener("input", () => { if (!imploding && !sim.running) { depthOverride = null; updateDepth(); } });
 $("#showArrows").addEventListener("change", e => arrows.visible = e.target.checked);
 
 /* ---------- implosion (illustration) ---------- */
@@ -202,12 +225,12 @@ function deformHull(p){ // p = 0..1 collapse
     geo.attributes.position.needsUpdate = true; geo.computeVertexNormals();
   }
 }
-function startImplosion(){
+function startImplosion(atDepth = 3800){
   if (imploding) return;
   resetModel();
-  $("#depth").value = 3800; updateDepth();
+  $("#depth").value = Math.min(4000, atDepth); updateDepth(atDepth);
   imploding = true; done = false; tStart = performance.now(); slow = +$("#slow").value; crackSeed = Math.random() * 10;
-  $("#implodeBtn").disabled = true; $("#spin").checked = false; arrows.visible = false;
+  $("#implodeBtn").disabled = true; $("#spin").checked = false; arrows.visible = false; people.visible = false;
 }
 function makeDebris(){
   pieces = [];
@@ -266,10 +289,126 @@ function resetModel(){
   capF.position.set(L / 2 + .08, 0, 0); capF.rotation.set(0, 0, 0); capA.position.set(-L / 2 - .08, 0, 0); capA.rotation.set(0, 0, 0);
   ringF.position.x = L / 2; ringA.position.x = -L / 2; frame.position.set(0, 0, 0); frame.rotation.set(0, 0, 0); sub.position.set(.3, 0, 0);
   debris.clear(); bubbles.clear(); pieces = []; mats.carbon.emissive.setRGB(0, 0, 0);
-  $("#clock").textContent = ""; $("#implodeBtn").disabled = false; arrows.visible = $("#showArrows").checked;
+  $("#clock").textContent = ""; $("#implodeBtn").disabled = false; arrows.visible = $("#showArrows").checked; syncPeople();
 }
-$("#implodeBtn").addEventListener("click", startImplosion);
+$("#implodeBtn").addEventListener("click", () => startImplosion(3800));
 $("#resetBtn").addEventListener("click", () => { resetModel(); updateDepth(); });
+
+/* ---------- toy hull model ---------- */
+const MATS = { // compressive strength (MPa), stiffness E (GPa)
+  carbon: { s: 435, E: 70, fatigue: true },
+  titanium: { s: 830, E: 114 },
+  steel: { s: 550, E: 200 }
+};
+let shape = "cylinder";
+const depthFromPa = p => p / (RHO * G);
+function failPressure(o){ // Pa
+  const m = MATS[o.mat], tt = o.t / 1000;
+  const Rr = o.shape === "sphere" ? 1.05 : R;
+  let yieldP, buckP;
+  if (o.shape === "sphere") { yieldP = 2 * tt * m.s * 1e6 / Rr; buckP = 0.3 * 1.21 * m.E * 1e9 * (tt / Rr) ** 2; }
+  else { const D = 2 * Rr, tD = tt / D; yieldP = tt * m.s * 1e6 / Rr; buckP = 0.5 * 2.42 * m.E * 1e9 / Math.pow(1 - .09, .75) * Math.pow(tD, 2.5) / (L / D - .45 * Math.sqrt(tD)); }
+  let p = Math.min(yieldP, buckP);
+  // invented weakening per dive for composites (metals barely change in this toy)
+  const f = m.fatigue ? (1 - .45 * (1 - Math.exp(-o.dives / 35))) * (o.damage ? .85 : 1) : (1 - .0006 * o.dives) * (o.damage ? .95 : 1);
+  return p * f;
+}
+const labOpts = () => ({ shape, mat: $("#labMat").value, t: +$("#labThick").value, dives: +$("#labDives").value, damage: $("#labDamage").checked });
+function updateLab(){
+  const o = labOpts(), pf = failPressure(o), dFail = depthFromPa(pf), target = +$("#simTarget").value;
+  $("#labThickOut").textContent = o.t + " mm"; $("#labDivesOut").textContent = o.dives;
+  $("#simTargetOut").textContent = fmt(target) + " m";
+  $("#labFailOut").textContent = dFail > 12000 ? t("beyond") : `${fmt(Math.round(dFail / 10) * 10)} m`;
+  const sf = pf / (RHO * G * target);
+  $("#labSFOut").textContent = sf > 9.9 ? "> 9.9" : sf.toFixed(2);
+  const v = $("#labVerdict"); v.className = "verdict " + (sf >= 1.5 ? "ok" : sf >= 1 ? "tight" : "fail");
+  v.textContent = sf >= 1.5 ? t("vSafe") : sf >= 1 ? t("vTight") : t("vFail");
+  drawChart(o, target);
+}
+function drawChart(o, target){
+  const W = 520, H = 200, M = { l: 54, r: 14, t: 14, b: 34 }, maxD = 12000;
+  const pts = []; for (let n = 0; n <= 120; n += 2) pts.push([n, Math.min(maxD, depthFromPa(failPressure({ ...o, dives: n })))]);
+  const x = n => M.l + n / 120 * (W - M.l - M.r), y = d => M.t + d / maxD * (H - M.t - M.b); // depth grows downward, like the sea
+  const grid = [0, 3000, 6000, 9000, 12000].map(d => `<line x1="${M.l}" x2="${W - M.r}" y1="${y(d)}" y2="${y(d)}" class="g"/><text x="${M.l - 6}" y="${y(d) + 4}" text-anchor="end">${fmt(d)}</text>`).join("");
+  const xt = [0, 40, 80, 120].map(n => `<text x="${x(n)}" y="${H - 14}" text-anchor="middle">${n}</text>`).join("");
+  const path = pts.map((p, i) => `${i ? "L" : "M"}${x(p[0]).toFixed(1)},${y(p[1]).toFixed(1)}`).join("");
+  const cur = Math.min(maxD, depthFromPa(failPressure(o)));
+  $("#labChart").setAttribute("aria-label", t("chartAria"));
+  $("#labChart").innerHTML = `<svg viewBox="0 0 ${W} ${H}">${grid}${xt}
+    <text x="${(W + M.l) / 2}" y="${H - 1}" text-anchor="middle" class="ax">${t("chartX")}</text>
+    <text x="12" y="${H / 2}" transform="rotate(-90 12 ${H / 2})" text-anchor="middle" class="ax">${t("chartY")} (m)</text>
+    <line x1="${M.l}" x2="${W - M.r}" y1="${y(target)}" y2="${y(target)}" class="tg"/><text x="${W - M.r}" y="${y(target) - 5}" text-anchor="end" class="tgl">${t("chartTarget")} ${fmt(target)} m</text>
+    <path d="${path}" class="ln"/><circle cx="${x(o.dives)}" cy="${y(cur)}" r="5" class="dot"/></svg>`;
+}
+$$("[data-shape]").forEach(b => b.addEventListener("click", () => { shape = b.dataset.shape; $$("[data-shape]").forEach(x => x.classList.toggle("on", x === b)); updateLab(); }));
+["#labMat", "#labThick", "#labDives", "#labDamage", "#simTarget"].forEach(sel => $(sel).addEventListener("input", updateLab));
+$("#labTitan").addEventListener("click", () => { shape = "cylinder"; $$("[data-shape]").forEach(x => x.classList.toggle("on", x.dataset.shape === "cylinder")); $("#labMat").value = "carbon"; $("#labThick").value = 127; $("#labDives").value = 80; $("#labDamage").checked = true; $("#simTarget").value = 3800; updateLab(); });
+$("#labTest").addEventListener("click", () => { $("#sim").scrollIntoView({ behavior: "smooth", block: "start" }); setTimeout(startSim, 600); });
+
+/* ---------- sound: short creaks made with Web Audio ---------- */
+let actx = null;
+function creak(intensity){
+  if (!$("#sound").checked) return;
+  actx ||= new (window.AudioContext || window.webkitAudioContext)();
+  const len = .12 + intensity * .25, buf = actx.createBuffer(1, actx.sampleRate * len, actx.sampleRate), d = buf.getChannelData(0);
+  for (let i = 0; i < d.length; i++) { const k = i / d.length; d[i] = (Math.random() * 2 - 1) * Math.pow(1 - k, 2) * (Math.sin(i / (30 + Math.random() * 40)) > 0 ? 1 : .3); }
+  const src = actx.createBufferSource(), f = actx.createBiquadFilter(), g = actx.createGain();
+  f.type = "bandpass"; f.frequency.value = 180 + Math.random() * 400; f.Q.value = 3; g.gain.value = .25 + intensity * .5;
+  src.buffer = buf; src.connect(f).connect(g).connect(actx.destination); src.start();
+}
+function boom(){
+  if (!$("#sound").checked || !actx) return;
+  const len = 1.2, buf = actx.createBuffer(1, actx.sampleRate * len, actx.sampleRate), d = buf.getChannelData(0);
+  for (let i = 0; i < d.length; i++) d[i] = (Math.random() * 2 - 1) * Math.exp(-i / (actx.sampleRate * .25));
+  const src = actx.createBufferSource(), f = actx.createBiquadFilter(), g = actx.createGain();
+  f.type = "lowpass"; f.frequency.value = 220; g.gain.value = .9; src.buffer = buf; src.connect(f).connect(g).connect(actx.destination); src.start();
+}
+
+/* ---------- dive simulator ---------- */
+const sim = { running: false, paused: false, depth: 0, time: 0, last: 0, log: [], nextMark: 500, warned: false, failDepth: Infinity };
+const hms = s => `${Math.floor(s / 3600)}:${String(Math.floor(s / 60) % 60).padStart(2, "0")}:${String(Math.floor(s % 60)).padStart(2, "0")}`;
+const logMsg = msg => { sim.log.unshift({ time: sim.time, msg }); sim.log.length = Math.min(sim.log.length, 9); renderLog(); };
+function renderLog(){ $("#simLog").innerHTML = ""; for (const l of sim.log) { const li = document.createElement("li"); li.textContent = `${hms(l.time)}  ${typeof l.msg === "function" ? l.msg() : l.msg}`; $("#simLog").append(li); } }
+function startSim(){
+  if (imploding) return;
+  resetModel(); setView(view);
+  const target = +$("#simTarget").value;
+  Object.assign(sim, { running: true, paused: false, depth: 0, time: 0, last: performance.now(), log: [], nextMark: 500, warned: false, failDepth: depthFromPa(failPressure(labOpts())) });
+  logMsg(() => t("logStart", fmt(target)));
+  $("#simStart").disabled = true; $("#simPause").disabled = false; $("#simStop").disabled = false; $("#simPause").textContent = t("simPause");
+  $("#spin").checked = false;
+}
+function stopSim(msgKey){
+  sim.running = false; $("#simStart").disabled = false; $("#simPause").disabled = true; $("#simStop").disabled = true;
+  if (msgKey) logMsg(() => t(msgKey));
+}
+$("#simStart").addEventListener("click", startSim);
+$("#simPause").addEventListener("click", () => { sim.paused = !sim.paused; sim.last = performance.now(); $("#simPause").textContent = sim.paused ? t("simResume") : t("simPause"); });
+$("#simStop").addEventListener("click", () => { stopSim("logStop"); depthOverride = null; updateDepth(); });
+function stepSim(now){
+  if (!sim.running || sim.paused) return;
+  const real = Math.min(.1, (now - sim.last) / 1000); sim.last = now;
+  const dt = real * +$("#simWarp").value, target = +$("#simTarget").value;
+  const speed = sim.depth < target - 50 ? .5 : Math.max(.05, (target - sim.depth) / 100); // slow down near the bottom
+  sim.time += dt; sim.depth = Math.min(target, sim.depth + speed * dt);
+  const load = (RHO * G * sim.depth) / (RHO * G * sim.failDepth);
+  $("#simTime").textContent = hms(sim.time); $("#simDepth").textContent = fmt(sim.depth) + " m";
+  $("#simSpeedV").textContent = (sim.depth >= target ? 0 : speed).toFixed(2) + " m/s";
+  $("#simLoad").textContent = Math.min(999, Math.round(load * 100)) + " %";
+  const bar = $("#simLoadBar"); bar.style.width = Math.min(100, load * 100) + "%"; bar.style.background = load < .6 ? "var(--ok)" : load < .85 ? "var(--warn)" : "var(--bad)";
+  $("#depth").value = Math.min(4000, sim.depth); updateDepth(sim.depth);
+  while (sim.depth >= sim.nextMark) { const m = sim.nextMark; logMsg(() => t("logPass", fmt(m))); sim.nextMark += 500; }
+  // creaks become more frequent as the load rises (toy behaviour)
+  const rate = Math.max(0, load - .5) ** 2 * 4; // events per real second
+  if (Math.random() < rate * real) { creak(Math.min(1, load)); if (load > .65) logMsg(() => t("logCreak")); sub.position.y = (Math.random() - .5) * .03; }
+  if (load > .8 && !sim.warned) { sim.warned = true; logMsg(() => t("logWarn")); }
+  if (sim.depth >= sim.failDepth) {
+    const d = sim.failDepth; logMsg(() => t("logFail", fmt(d))); stopSim(); boom();
+    startImplosion(d);
+    return;
+  }
+  if (sim.depth >= target) { const tt = hms(sim.time), d = target; logMsg(() => t("logArrive", fmt(d), tt)); stopSim(); }
+}
 
 /* ---------- loop ---------- */
 function resize(){
@@ -284,6 +423,7 @@ function tick(now){
   camera.position.set(Math.cos(pitch) * Math.sin(yaw), Math.sin(pitch), Math.cos(pitch) * Math.cos(yaw)).multiplyScalar(dist);
   camera.lookAt(0, 0, 0);
   if (view === "cutaway") cut.normal.copy(camera.position).setY(0).normalize().negate(), cut.constant = 0; // always cut the side facing you
+  stepSim(now);
   if (imploding) stepImplosion(now);
   updateLabels();
   renderer.render(scene, camera);

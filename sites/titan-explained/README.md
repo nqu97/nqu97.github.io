@@ -8,6 +8,7 @@
 ## Notes
 
 - What it shows: a simplified 3D model of the Titan submersible (carbon-fibre cylinder, titanium rings and end caps, viewport, thrusters, skids) with outside / cut-away / x-ray views and labels; a depth slider with pressure arrows and live numbers; an illustrated, slowed-down implosion; and sections on the design, the physics, the timeline, the investigation, a comparison with other submersibles and the lessons. English and Swedish.
+- Play: a dive simulator (time speed, load on the hull, creak sounds, event log) and a toy "build your own hull" lab (cylinder or sphere, carbon fibre / titanium / steel, wall thickness, number of previous dives, hidden damage) with a chart of failure depth against dives; test your hull in the simulator. Five anonymous seated figures show the cabin's scale in the cut-away and x-ray views, and a 1.8 m ruler shows the vessel's size.
 - Care: the page is written respectfully, does not depict the people on board, and labels the model and the implosion as simplified illustrations. Figures are approximate and as publicly reported.
 - What I'm practicing: building a model from three.js primitives, clipping planes for a cut-away, deforming geometry per vertex, a debris/bubble effect, custom orbit controls, projected HTML labels, and i18n.
 - Library: three.js r170 vendored in `vendor/` (MIT).
