@@ -50,5 +50,18 @@
     ],
     "status": "in progress",
     "created": "2026-12-12"
+  },
+  {
+    "slug": "backrooms-maze",
+    "title": "Backrooms maze",
+    "description": "First-person 3D maze in endless yellow rooms: find the exit (three.js)",
+    "tags": [
+      "3d",
+      "three.js",
+      "game",
+      "maze"
+    ],
+    "status": "in progress",
+    "created": "2026-12-12"
   }
 ]
