@@ -94,7 +94,7 @@ const tempAt = d => d < 50 ? 20 - d * .05 : d < 200 ? 17.5 - (d - 50) * .05 : d 
 const lightAt = d => 100 * Math.exp(-d / 30); // rough: clear ocean water
 
 /* ---------- scroll → depth ---------- */
-let depth = 0, rider = null, imploded = false;
+let depth = 0, rider = null;
 function update(){
   const top = dive.offsetTop, h = dive.offsetHeight - innerHeight;
   const p = (scrollY + innerHeight * .46 - top) / h;
@@ -114,26 +114,77 @@ function update(){
   $("#hud").classList.toggle("away", scrollY > dive.offsetTop + dive.offsetHeight - innerHeight * .9);
   updateRider();
 }
+/* hull stress: warnings start a bit before the rated depth; the failure point is illustrative
+   (rated × 1.25), except for Titan, which was lost at about 3 800 m */
+const failDepth = v => v.lostAt || v.rated * 1.25;
+const warnDepth = v => Math.min(v.rated, failDepth(v)) * 0.85;
+let crashed = false;
+function makeCracks(){
+  const svg = $("#cracks"); svg.innerHTML = "";
+  const r = (a, b) => a + Math.random() * (b - a);
+  for (let c = 0; c < 7; c++) {
+    let x = r(100, 900), y = r(100, 900);
+    let d = `M${x},${y}`;
+    const dir = r(0, Math.PI * 2);
+    for (let k = 0; k < 14; k++) { x += Math.cos(dir + r(-.7, .7)) * r(20, 60); y += Math.sin(dir + r(-.7, .7)) * r(20, 60); d += ` L${x.toFixed(0)},${y.toFixed(0)}`;
+      if (Math.random() < .25) { const bx = x + r(-60, 60), by = y + r(-60, 60); d += ` M${bx.toFixed(0)},${by.toFixed(0)} L${x.toFixed(0)},${y.toFixed(0)}`; } }
+    const p = document.createElementNS("http://www.w3.org/2000/svg", "path"); p.setAttribute("d", d);
+    const len = 2000; p.style.strokeDasharray = len; p.dataset.len = len; svg.append(p);
+  }
+}
+function setStress(level){ // 0 = fine, 1 = at the failure point
+  const cracks = $("#cracks"), alarm = $("#alarm");
+  const over = Math.max(0, level);
+  cracks.style.opacity = over > 0 ? Math.min(1, .25 + over) : 0;
+  for (const p of cracks.children) p.style.strokeDashoffset = p.dataset.len * (1 - Math.min(1, over * 1.1));
+  alarm.style.opacity = over > 0 ? Math.min(1, .3 + over) : 0;
+  alarm.classList.toggle("on", over > .3);
+  document.body.classList.toggle("shake", over > .05);
+  document.body.style.setProperty("--q", (1 + over * 5).toFixed(1) + "px");
+}
+function crash(){
+  if (crashed) return; crashed = true;
+  $("#sub").classList.add("gone");
+  const f = $("#flash"); f.classList.remove("go"); void f.offsetWidth; f.classList.add("go");
+  setStress(0); $("#cracks").style.opacity = 0;
+  const box = $("#crash"); box.hidden = false;
+  box.innerHTML = rider.id === "titan"
+    ? `<b>Titan's hull failed near this depth</b><span>On 18 June 2023 the hull collapsed in a few milliseconds at about 3 800 m. All five people on board died. This sequence is an illustration.</span>`
+    : `<b>💥 Hull failure (illustration)</b><span>${rider.name} went far beyond its rated depth of ${fmt(rider.rated)} m. Real vessels are designed with safety margins, and the exact failure depth can't be known in advance.</span>`;
+  const btn = document.createElement("button"); btn.textContent = "Back to the surface"; btn.addEventListener("click", () => { box.hidden = true; scrollTo({ top: 0, behavior: "smooth" }); });
+  box.append(btn);
+  setTimeout(() => { box.hidden = true; }, 9000);
+}
+function resetCrash(){ crashed = false; $("#sub").classList.remove("gone"); $("#crash").hidden = true; }
 function updateRider(){
   const sub = $("#sub"), st = $("#vesselStatus");
-  if (!rider) { sub.hidden = true; st.hidden = true; return; }
+  if (!rider) { sub.hidden = true; st.hidden = true; setStress(-1); return; }
   sub.hidden = false; st.hidden = false;
   $("#subIcon").textContent = rider.icon; $("#subName").textContent = rider.name;
   const inDive = depth > 0 && scrollY < dive.offsetTop + dive.offsetHeight - innerHeight * .6;
   sub.style.visibility = inDive ? "visible" : "hidden";
-  const over = depth > rider.rated;
-  const lost = rider.lostAt && depth >= rider.lostAt;
-  if (lost) {
-    if (!imploded) { imploded = true; sub.classList.add("gone"); }
-    st.className = "vessel-status lost"; st.textContent = `Titan was lost near this depth on 18 June 2023. Its hull imploded in milliseconds.`;
-  } else {
-    if (imploded) { imploded = false; sub.classList.remove("gone"); }
-    sub.classList.toggle("danger", over);
-    st.className = "vessel-status " + (over ? "over" : "ok");
-    st.textContent = over ? `⚠ Deeper than ${rider.name} was built for (${fmt(rider.rated)} m).` : `✓ Within ${rider.name}'s rated depth (${fmt(rider.rated)} m).`;
+  const fail = failDepth(rider), warn = warnDepth(rider);
+  if (depth >= fail) {
+    crash(); setStress(-1);
+    st.className = "vessel-status lost";
+    st.textContent = rider.id === "titan" ? "Titan was lost near this depth on 18 June 2023." : `Hull failure (illustration): far beyond ${fmt(rider.rated)} m.`;
+    return;
   }
+  if (crashed && depth < fail * 0.97) resetCrash();
+  const level = depth <= warn ? -1 : (depth - warn) / (fail - warn); // 0..1 between warning and failure
+  setStress(level);
+  sub.classList.toggle("danger", level > 0);
+  const over = depth > rider.rated;
+  st.className = "vessel-status " + (level > 0 || over ? "over" : "ok");
+  const pct = Math.round(Math.max(0, level) * 100);
+  st.innerHTML = "";
+  st.append(level > 0
+    ? (over ? `⚠ Deeper than ${rider.name} was built for (${fmt(rider.rated)} m). Hull stress ${pct} %` : `⚠ The hull is creaking. Hull stress ${pct} %`)
+    : `✓ Within ${rider.name}'s rated depth (${fmt(rider.rated)} m).`);
+  if (level > 0) { const bar = document.createElement("span"); bar.className = "stress"; bar.innerHTML = `<i style="width:${pct}%"></i>`; st.append(bar); }
 }
-$("#vessel").addEventListener("change", e => { rider = VESSELS.find(v => v.id === e.target.value) || null; imploded = false; $("#sub").classList.remove("gone", "danger"); update(); });
+$("#vessel").addEventListener("change", e => { rider = VESSELS.find(v => v.id === e.target.value) || null; resetCrash(); makeCracks(); $("#sub").classList.remove("danger"); update(); });
+makeCracks();
 addEventListener("scroll", () => requestAnimationFrame(update), { passive: true });
 addEventListener("resize", () => { declutter(); update(); resizeCanvas(); });
 
@@ -156,6 +207,57 @@ function drawParticles(t){
   requestAnimationFrame(drawParticles);
 }
 requestAnimationFrame(drawParticles);
+
+/* ---------- swimming creatures: what you meet depends on the depth ---------- */
+const POOLS = [
+  [0, 200, [["🐠", 3, 26, 40], ["🐟", 3, 26, 44], ["🐡", 1, 30, 40], ["🐬", 1, 54, 80], ["🐢", 1, 40, 56], ["🦈", 2, 70, 120], ["🐙", .5, 34, 44]]],
+  [200, 1000, [["🐟", 3, 20, 34], ["🦑", 2, 34, 60], ["🦈", 1.5, 70, 110], ["🪼", 2, 26, 40]]],
+  [1000, 4000, [["🪼", 3, 26, 44], ["🦑", 2, 40, 80], ["🐙", 1, 30, 46], ["🐋", .6, 110, 170], ["🐟", 2, 18, 28], ["🦈", .4, 80, 120]]],
+  [4000, 6000, [["🦐", 3, 16, 26], ["🪼", 2, 22, 34], ["🐟", 1, 18, 26]]],
+  [6000, 11000, [["🦐", 3, 12, 20], ["🐟", .6, 16, 24]]]
+];
+const creatureBox = $("#creatures");
+let lastSpawn = 0;
+function pickCreature(d){
+  const pool = POOLS.find(p => d >= p[0] && d < p[1])?.[2] || POOLS[4][2];
+  const list = pool.filter(([e]) => !(e === "🐋" && d > 2200)); // sperm whales stay above ~2 000 m
+  let r = Math.random() * list.reduce((a, c) => a + c[1], 0);
+  for (const c of list) { r -= c[1]; if (r <= 0) return c; }
+  return list[0];
+}
+const zoneIndex = d => POOLS.findIndex(p => d >= p[0] && d < p[1]);
+function spawnCreature(){
+  const [emoji, , min, max] = pickCreature(depth);
+  const el = document.createElement("div"), i = document.createElement("i");
+  const size = min + Math.random() * (max - min), right = Math.random() < .5;
+  const y = Math.random() * innerHeight * .85 + innerHeight * .05, drift = (Math.random() - .5) * 120;
+  el.className = "creature" + (right ? " flip" : "");
+  el.dataset.zone = zoneIndex(depth);
+  el.style.fontSize = size + "px";
+  const x0 = right ? -size * 2 : innerWidth + size, x1 = right ? innerWidth + size : -size * 2;
+  el.style.setProperty("--x0", x0 + "px"); el.style.setProperty("--x1", x1 + "px");
+  el.style.setProperty("--y0", y + "px"); el.style.setProperty("--y1", (y + drift) + "px");
+  el.style.setProperty("--wig", (1 + Math.random() * 1.5) + "s");
+  const speed = emoji === "🦈" ? 9 : emoji === "🐬" ? 7 : emoji === "🪼" ? 26 : emoji === "🐋" ? 22 : 14;
+  el.style.animation = `swim ${speed * (0.7 + Math.random() * .6)}s linear forwards`;
+  // darker and glowing the deeper you are
+  const deep = Math.min(1, depth / 1500);
+  el.style.filter = depth > 1000 ? `brightness(${.55 - deep * .1}) drop-shadow(0 0 6px rgba(110,255,230,.7))` : `brightness(${1 - deep * .5})`;
+  i.textContent = emoji; el.append(i);
+  el.addEventListener("animationend", e => { if (e.target === el) el.remove(); });
+  creatureBox.append(el);
+}
+function creatureLoop(t){
+  const inDive = depth > 2 && scrollY < dive.offsetTop + dive.offsetHeight - innerHeight * .4 && $("#fishOpt").checked && !reduce;
+  const density = depth < 200 ? 650 : depth < 1000 ? 900 : depth < 4000 ? 1400 : 2200; // ms between spawns
+  if (inDive && t - lastSpawn > density && creatureBox.childElementCount < 14) { lastSpawn = t; spawnCreature(); }
+  if (!inDive && creatureBox.childElementCount && !$("#fishOpt").checked) creatureBox.innerHTML = "";
+  // animals from another depth zone fade away when you scroll far past them
+  const zi = String(zoneIndex(depth));
+  for (const c of creatureBox.children) if (c.dataset.zone !== zi && !c.dataset.leaving) { c.dataset.leaving = 1; c.style.transition = "opacity .8s"; c.style.opacity = 0; setTimeout(() => c.remove(), 800); }
+  requestAnimationFrame(creatureLoop);
+}
+requestAnimationFrame(creatureLoop);
 
 /* ---------- pressure lab ---------- */
 const labHull = $("#hull"), shards = $("#shards"), arrows = $("#arrows");

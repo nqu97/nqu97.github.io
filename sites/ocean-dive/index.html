@@ -9,6 +9,12 @@
 </head>
 <body>
 <canvas id="particles" aria-hidden="true"></canvas>
+<div id="creatures" class="creatures" aria-hidden="true"></div>
+<div class="sub" id="sub" aria-hidden="true" hidden><span id="subIcon">🚢</span><small id="subName"></small></div>
+<div id="alarm" class="alarm" aria-hidden="true"></div>
+<svg id="cracks" class="cracks" viewBox="0 0 1000 1000" preserveAspectRatio="none" aria-hidden="true"></svg>
+<div id="flash" class="flash" aria-hidden="true"></div>
+<div id="crash" class="crash" role="status" hidden></div>
 
 <aside class="hud" id="hud" aria-label="Current depth">
   <div class="hud-depth"><span id="depth">0</span> m</div>
@@ -32,11 +38,11 @@
       <option value="">Nothing, just watch</option>
     </select>
   </label>
+  <label class="ride"><input type="checkbox" id="fishOpt" checked> Show fish and sharks</label>
   <p class="scroll-hint">↓ Scroll to dive ↓</p>
 </header>
 
 <section class="dive" id="dive" aria-label="Depth scale from the surface to the Challenger Deep">
-  <div class="sub" id="sub" aria-hidden="true" hidden><span id="subIcon">🚢</span><small id="subName"></small></div>
 </section>
 
 <main class="after">

@@ -98,3 +98,31 @@ select{padding:8px 12px;border-radius:10px;border:1px solid #0b4d73;background:#
 }
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 .hud.away{opacity:0;pointer-events:none}
+
+/* swimming creatures */
+.creatures{position:fixed;inset:0;z-index:1;pointer-events:none;overflow:hidden}
+.creature{position:absolute;left:0;top:0;line-height:1;will-change:transform;user-select:none}
+.creature i{display:inline-block;font-style:normal}
+.creature.flip i{transform:scaleX(-1)}
+@keyframes swim{from{transform:translate(var(--x0),var(--y0))}to{transform:translate(var(--x1),var(--y1))}}
+@keyframes wiggle{50%{translate:0 -6px}}
+.creature i{animation:wiggle var(--wig,1.6s) ease-in-out infinite}
+
+/* hull stress and crash */
+.alarm{position:fixed;inset:0;z-index:3;pointer-events:none;opacity:0;box-shadow:inset 0 0 160px 40px rgba(255,30,30,.55);transition:opacity .3s}
+.alarm.on{animation:pulse 1s ease-in-out infinite}
+@keyframes pulse{50%{box-shadow:inset 0 0 220px 70px rgba(255,30,30,.8)}}
+.cracks{position:fixed;inset:0;width:100%;height:100%;z-index:3;pointer-events:none;opacity:0}
+.cracks path{fill:none;stroke:rgba(230,245,255,.85);stroke-width:2.2;vector-effect:non-scaling-stroke;filter:drop-shadow(0 0 2px rgba(0,0,0,.8))}
+body.shake .dive,body.shake .sub,body.shake #creatures{animation:quake .09s linear infinite}
+@keyframes quake{25%{translate:calc(var(--q,2px) * -1) 1px}75%{translate:var(--q,2px) -1px}}
+.flash{position:fixed;inset:0;z-index:6;background:#fff;opacity:0;pointer-events:none}
+.flash.go{animation:flash .7s ease-out}
+@keyframes flash{0%{opacity:.95}100%{opacity:0}}
+.crash{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);z-index:6;max-width:min(520px,90vw);background:rgba(20,4,6,.92);border:1px solid #f8717188;border-radius:16px;padding:18px 22px;text-align:center;box-shadow:0 20px 60px rgba(0,0,0,.6)}
+.crash b{display:block;font-size:1.3rem;margin-bottom:6px;color:#fecaca}
+.crash span{display:block;color:#e5c9cb;font-size:.95rem}
+.crash button{margin-top:12px;padding:8px 14px;border-radius:10px;border:1px solid #f87171;background:transparent;color:#fff;cursor:pointer}
+.stress{display:block;margin-top:6px;height:6px;border-radius:3px;background:rgba(255,255,255,.15);overflow:hidden}
+.stress i{display:block;height:100%;background:linear-gradient(90deg,#fbbf24,#f87171)}
+@media (prefers-reduced-motion:reduce){body.shake .dive,body.shake .sub,body.shake #creatures{animation:none}.creature{display:none}}
