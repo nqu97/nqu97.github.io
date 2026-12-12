@@ -117,5 +117,18 @@
     ],
     "status": "in progress",
     "created": "2026-12-12"
+  },
+  {
+    "slug": "password-strength",
+    "title": "Password strength",
+    "description": "Test how strong a password is: estimated crack time, detected patterns and tips (runs offline)",
+    "tags": [
+      "html",
+      "css",
+      "js",
+      "security"
+    ],
+    "status": "in progress",
+    "created": "2026-12-12"
   }
 ]
