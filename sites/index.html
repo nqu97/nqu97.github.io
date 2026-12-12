@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Practice sites — nqu97</title>
+<meta name="robots" content="noindex">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:#0d1017;color:#e6e9ef;line-height:1.6;padding:32px 20px}
+.wrap{max-width:960px;margin:0 auto}
+a{color:#f59e0b;text-decoration:none}
+h1{font-size:2rem;margin:12px 0 6px}
+.sub{color:#8b93a5;margin-bottom:24px}
+input{width:100%;font:inherit;padding:10px 14px;border-radius:9px;border:1px solid #262d3b;background:#151a24;color:inherit;margin-bottom:20px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:16px}
+.card{display:block;background:#151a24;border:1px solid #262d3b;border-radius:14px;padding:20px;color:inherit;transition:border-color .2s,transform .2s}
+.card:hover{border-color:#f59e0b;transform:translateY(-2px)}
+.card h2{font-size:1.1rem;margin-bottom:6px}
+.card p{color:#8b93a5;font-size:.9rem}
+.meta{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.tag{font-family:ui-monospace,Menlo,monospace;font-size:.75rem;padding:2px 8px;border-radius:6px;background:#0d1017;border:1px solid #262d3b;color:#8b93a5}
+.status{color:#22c55e;border-color:#22c55e55}
+.empty{color:#8b93a5;border:1px dashed #262d3b;border-radius:14px;padding:28px;text-align:center}
+code{font-family:ui-monospace,Menlo,monospace;background:#151a24;padding:1px 6px;border-radius:5px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <a href="../">← Test page</a>
+  <h1>📁 Practice sites</h1>
+  <p class="sub">One folder per site under <code>sites/</code>. Each one is built, tested and developed on its own.</p>
+  <input id="q" placeholder="Filter by name or tag…" aria-label="Filter sites">
+  <div class="grid" id="grid"></div>
+</div>
+<script>
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+let sites = [];
+function render(){
+  const q = document.getElementById("q").value.toLowerCase();
+  const list = sites.filter(s => [s.title, s.slug, ...(s.tags || [])].join(" ").toLowerCase().includes(q));
+  document.getElementById("grid").innerHTML = list.length ? list.map(s => `
+    <a class="card" href="${encodeURIComponent(s.slug)}/">
+      <h2>${esc(s.title)}</h2><p>${esc(s.description)}</p>
+      <div class="meta"><span class="tag status">${esc(s.status || "in progress")}</span>${(s.tags || []).map(t => `<span class="tag">${esc(t)}</span>`).join("")}${s.created ? `<span class="tag">${esc(s.created)}</span>` : ""}</div>
+    </a>`).join("") : `<div class="empty">${sites.length ? "No sites match." : "No sites yet. Create one with <code>scripts/new-site.sh my-site \"My site\"</code>."}</div>`;
+}
+document.getElementById("q").oninput = render;
+fetch("sites.json", { cache: "no-store" }).then(r => r.json()).then(d => { sites = d; render(); }).catch(() => render());
+</script>
+</body>
+</html>
