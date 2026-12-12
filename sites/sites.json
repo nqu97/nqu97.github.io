@@ -157,5 +157,18 @@
     ],
     "status": "in progress",
     "created": "2026-12-12"
+  },
+  {
+    "slug": "titan-explained",
+    "title": "Titan submersible explained",
+    "description": "3D model of the Titan submersible, the pressure on its hull, an illustrated implosion and the facts (EN/SV)",
+    "tags": [
+      "3d",
+      "three.js",
+      "science",
+      "ocean"
+    ],
+    "status": "in progress",
+    "created": "2026-12-12"
   }
 ]
