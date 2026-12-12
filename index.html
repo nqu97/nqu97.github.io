@@ -22,8 +22,10 @@ h1 span{color:var(--accent);font-family:var(--mono)}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px}
 .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px}
 .card h2{font-size:1rem;margin-bottom:12px;display:flex;justify-content:space-between}
-ul.checks{list-style:none;font-family:var(--mono);font-size:.85rem}
+ul.checks{list-style:none;max-height:420px;overflow:auto;font-family:var(--mono);font-size:.85rem}
 ul.checks li{display:flex;justify-content:space-between;padding:5px 0;border-bottom:1px dashed var(--line)}
+ul.checks li.group{border:0;padding-top:12px;color:var(--accent);font-weight:700}
+.muted{color:var(--muted)}
 .ok{color:var(--ok)}.bad{color:var(--bad)}
 dl{font-family:var(--mono);font-size:.82rem;display:grid;grid-template-columns:auto 1fr;gap:6px 14px}
 dt{color:var(--muted)}dd{word-break:break-all}
@@ -48,11 +50,29 @@ footer{margin-top:32px;color:var(--muted);font-size:.82rem;text-align:center}
     <section class="card">
       <h2>✅ Self-tests <span id="score"></span></h2>
       <ul class="checks" id="checks"></ul>
+      <div class="row"><button id="rerun">Run again</button></div>
     </section>
 
     <section class="card">
       <h2>🌐 Environment</h2>
       <dl id="env"></dl>
+    </section>
+
+    <section class="card">
+      <h2>⏱️ Performance</h2>
+      <dl id="perf"><dt>Measuring…</dt><dd></dd></dl>
+    </section>
+
+    <section class="card">
+      <h2>🏎️ CPU benchmark</h2>
+      <div class="row"><button id="benchBtn">Run benchmark</button></div>
+      <pre id="benchOut">Press "Run benchmark".</pre>
+    </section>
+
+    <section class="card">
+      <h2>📡 Latency test</h2>
+      <div class="row"><button id="pingBtn">Ping</button></div>
+      <pre id="pingOut">Press "Ping" (3 requests per target).</pre>
     </section>
 
     <section class="card">
@@ -90,22 +110,134 @@ const $ = s => document.querySelector(s);
 const log = (...a) => { const l = $("#log"); l.textContent += `[${new Date().toLocaleTimeString()}] ${a.join(" ")}\n`; l.scrollTop = l.scrollHeight; };
 $("#loaded").textContent = new Date().toLocaleString();
 
-/* self-tests */
-const tests = [
-  ["JavaScript runs", () => true],
-  ["Modern JS syntax", () => { try { new Function("const {a=1}={}; return a?.toString()"); return true; } catch { return false; } }],
-  ["fetch API", () => "fetch" in window],
-  ["localStorage", () => { try { localStorage.setItem("_t", "1"); localStorage.removeItem("_t"); return true; } catch { return false; } }],
-  ["Served over HTTPS", () => location.protocol === "https:"],
-  ["CSS variables", () => CSS.supports("color", "var(--x)")],
-  ["Service Worker support", () => "serviceWorker" in navigator],
-  ["Online", () => navigator.onLine]
-];
-let pass = 0;
-$("#checks").innerHTML = tests.map(([name, fn]) => { const ok = !!fn(); pass += ok; return `<li>${name}<span class="${ok ? "ok" : "bad"}">${ok ? "PASS" : "FAIL"}</span></li>`; }).join("");
-$("#score").textContent = `${pass}/${tests.length}`;
-$("#status").textContent = pass === tests.length ? "all tests passing" : `${tests.length - pass} failing`;
-log("Self-tests:", pass + "/" + tests.length, "passed");
+/* self-tests (sync or async; each returns true/false or a Promise) */
+const tryIt = f => { try { return !!f(); } catch { return false; } };
+const timeout = (p, ms = 4000) => Promise.race([p, new Promise(r => setTimeout(() => r(false), ms))]);
+const tests = {
+  "Core": [
+    ["JavaScript runs", () => true],
+    ["Modern JS syntax", () => tryIt(() => new Function("const {a=1}={}; return a?.toString() ?? 'x'")())],
+    ["Async/await", async () => (await Promise.resolve(42)) === 42],
+    ["BigInt", () => tryIt(() => BigInt(2) ** 64n > 0n)],
+    ["Intl date formatting", () => tryIt(() => new Intl.DateTimeFormat("en").format(new Date()))],
+    ["structuredClone", () => typeof structuredClone === "function"],
+    ["Web Workers", () => tryIt(() => { const w = new Worker(URL.createObjectURL(new Blob([""], { type: "text/javascript" }))); w.terminate(); return true; })]
+  ],
+  "Storage": [
+    ["localStorage", () => tryIt(() => { localStorage.setItem("_t", "1"); localStorage.removeItem("_t"); return true; })],
+    ["sessionStorage", () => tryIt(() => { sessionStorage.setItem("_t", "1"); sessionStorage.removeItem("_t"); return true; })],
+    ["Cookies enabled", () => navigator.cookieEnabled],
+    ["IndexedDB read/write", () => timeout(new Promise(res => {
+      try {
+        const rq = indexedDB.open("selftest", 1);
+        rq.onupgradeneeded = () => rq.result.createObjectStore("s");
+        rq.onerror = () => res(false);
+        rq.onsuccess = () => { const db = rq.result, tx = db.transaction("s", "readwrite"); tx.objectStore("s").put("ok", "k"); tx.oncomplete = () => { db.close(); res(true); }; tx.onerror = () => res(false); };
+      } catch { res(false); }
+    }))],
+    ["Cache API", async () => { try { const c = await caches.open("selftest"); await c.put("/selftest", new Response("ok")); const ok = await (await c.match("/selftest")).text() === "ok"; await caches.delete("selftest"); return ok; } catch { return false; } }]
+  ],
+  "Network & security": [
+    ["Served over HTTPS", () => location.protocol === "https:"],
+    ["Secure context", () => window.isSecureContext],
+    ["Online", () => navigator.onLine],
+    ["fetch API", () => "fetch" in window],
+    ["GitHub API reachable", async () => { try { return (await timeout(fetch("https://api.github.com/zen"))).ok; } catch { return false; } }],
+    ["Web Crypto SHA-256", async () => { try { const h = await crypto.subtle.digest("SHA-256", new TextEncoder().encode("abc")); return new Uint8Array(h)[0] === 0xba; } catch { return false; } }],
+    ["crypto.randomUUID", () => tryIt(() => crypto.randomUUID().length === 36)],
+    ["Service Worker support", () => "serviceWorker" in navigator]
+  ],
+  "Graphics & media": [
+    ["CSS variables", () => CSS.supports("color", "var(--x)")],
+    ["CSS grid", () => CSS.supports("display", "grid")],
+    ["CSS :has()", () => tryIt(() => CSS.supports("selector(:has(a))"))],
+    ["Canvas 2D", () => tryIt(() => !!document.createElement("canvas").getContext("2d"))],
+    ["WebGL", () => tryIt(() => !!document.createElement("canvas").getContext("webgl"))],
+    ["WebGL2", () => tryIt(() => !!document.createElement("canvas").getContext("webgl2"))],
+    ["Web Audio", () => "AudioContext" in window || "webkitAudioContext" in window],
+    ["WebP image decode", () => timeout(new Promise(r => { const i = new Image(); i.onload = () => r(i.width === 1); i.onerror = () => r(false); i.src = "data:image/webp;base64,UklGRhoAAABXRUJQVlA4TA0AAAAvAAAAEAcQERGIiP4HAA=="; }))]
+  ],
+  "Device APIs": [
+    ["Clipboard API", () => !!navigator.clipboard],
+    ["Notifications API", () => "Notification" in window],
+    ["Geolocation API", () => "geolocation" in navigator],
+    ["Touch support", () => "ontouchstart" in window || navigator.maxTouchPoints > 0],
+    ["WebSocket", () => "WebSocket" in window],
+    ["WebRTC", () => "RTCPeerConnection" in window]
+  ]
+};
+async function runTests(){
+  const ul = $("#checks"); ul.innerHTML = ""; let pass = 0, total = 0;
+  $("#status").textContent = "running…";
+  const t0 = performance.now();
+  for (const [group, list] of Object.entries(tests)) {
+    ul.insertAdjacentHTML("beforeend", `<li class="group">${group}</li>`);
+    const rows = list.map(([name]) => { const li = document.createElement("li"); li.innerHTML = `<span></span><span class="muted">…</span>`; li.firstChild.textContent = name; ul.append(li); return li; });
+    await Promise.all(list.map(async ([name, fn], i) => {
+      let ok; try { ok = !!(await fn()); } catch { ok = false; }
+      total++; pass += ok;
+      rows[i].lastChild.className = ok ? "ok" : "bad"; rows[i].lastChild.textContent = ok ? "PASS" : "FAIL";
+      if (!ok) log("FAIL:", group, "›", name);
+    }));
+  }
+  const ms = Math.round(performance.now() - t0);
+  $("#score").textContent = `${pass}/${total}`;
+  $("#status").textContent = pass === total ? "all tests passing" : `${total - pass} failing`;
+  log("Self-tests:", `${pass}/${total}`, "passed in", ms + "ms");
+}
+$("#rerun").onclick = runTests;
+runTests();
+
+/* performance */
+addEventListener("load", () => setTimeout(() => {
+  const nav = performance.getEntriesByType("navigation")[0] || {};
+  const paint = Object.fromEntries(performance.getEntriesByType("paint").map(p => [p.name, p.startTime]));
+  const perf = {
+    "DNS": nav.domainLookupEnd - nav.domainLookupStart,
+    "TTFB": nav.responseStart - nav.requestStart,
+    "First paint": paint["first-paint"],
+    "First contentful paint": paint["first-contentful-paint"],
+    "DOM ready": nav.domContentLoadedEventEnd,
+    "Load complete": nav.loadEventEnd || performance.now(),
+    "Transfer size": nav.transferSize != null ? (nav.transferSize / 1024).toFixed(1) + " KB" : null,
+    "JS heap": performance.memory ? (performance.memory.usedJSHeapSize / 1048576).toFixed(1) + " MB" : null
+  };
+  $("#perf").innerHTML = "";
+  for (const [k, v] of Object.entries(perf)) {
+    const val = v == null || Number.isNaN(v) ? "n/a" : typeof v === "number" ? Math.round(v) + " ms" : v;
+    $("#perf").insertAdjacentHTML("beforeend", `<dt>${k}</dt><dd>${val}</dd>`);
+  }
+  let frames = 0; const f0 = performance.now();
+  (function tick(t){ frames++; if (t - f0 < 1000) requestAnimationFrame(tick); else $("#perf").insertAdjacentHTML("beforeend", `<dt>Frame rate</dt><dd>${frames} fps</dd>`); })(f0);
+}, 0));
+
+/* benchmark */
+$("#benchBtn").onclick = () => {
+  $("#benchOut").textContent = "Running…";
+  setTimeout(() => {
+    const r = {};
+    let t = performance.now(); let x = 0; for (let i = 0; i < 5e6; i++) x += Math.sqrt(i); r["5M sqrt loop"] = performance.now() - t;
+    t = performance.now(); const a = Array.from({ length: 2e5 }, () => Math.random()).sort((p, q) => p - q); r["Sort 200k numbers"] = performance.now() - t;
+    t = performance.now(); JSON.parse(JSON.stringify(Array.from({ length: 5e4 }, (_, i) => ({ i, s: "x" + i })))); r["JSON 50k objects"] = performance.now() - t;
+    t = performance.now(); const d = document.createElement("div"); for (let i = 0; i < 5000; i++) d.appendChild(document.createElement("span")); r["Create 5k DOM nodes"] = performance.now() - t;
+    $("#benchOut").textContent = Object.entries(r).map(([k, v]) => `${k.padEnd(22)} ${v.toFixed(1)} ms`).join("\n") + (x && a.length ? "" : "");
+    log("Benchmark done");
+  }, 30);
+};
+
+/* network latency */
+$("#pingBtn").onclick = async () => {
+  const targets = { "GitHub API": "https://api.github.com/zen", "This site": location.origin && location.protocol.startsWith("http") ? location.href.split("#")[0] + "?ping=" : null };
+  $("#pingOut").textContent = "";
+  for (const [name, url] of Object.entries(targets)) {
+    if (!url) { $("#pingOut").textContent += `${name.padEnd(12)} n/a (local file)\n`; continue; }
+    const times = [];
+    for (let i = 0; i < 3; i++) { const t = performance.now(); try { await fetch(url + (url.endsWith("=") ? Date.now() : ""), { cache: "no-store" }); times.push(performance.now() - t); } catch { times.push(NaN); } }
+    const ok = times.filter(n => !Number.isNaN(n));
+    $("#pingOut").textContent += `${name.padEnd(12)} ${ok.length ? `avg ${(ok.reduce((p, q) => p + q, 0) / ok.length).toFixed(0)} ms (${ok.map(n => n.toFixed(0)).join(", ")})` : "failed"}\n`;
+  }
+  log("Latency test done");
+};
 
 /* environment */
 const env = {
