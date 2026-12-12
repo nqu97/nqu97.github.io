@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>To-do app</title>
+<meta name="robots" content="noindex">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a class="back" href="../">← All sites</a>
+  <main class="app">
+    <header class="head">
+      <h1>✅ To-do</h1>
+      <p class="date" id="today"></p>
+    </header>
+
+    <form id="addForm" class="add" autocomplete="off">
+      <label for="newText" class="sr-only">New task</label>
+      <input id="newText" placeholder="What needs doing?" maxlength="200" required>
+      <label for="newPrio" class="sr-only">Priority</label>
+      <select id="newPrio"><option value="low">Low</option><option value="med" selected>Medium</option><option value="high">High</option></select>
+      <label for="newDue" class="sr-only">Due date</label>
+      <input id="newDue" type="date">
+      <button type="submit">Add</button>
+    </form>
+
+    <div class="progress" aria-hidden="true"><i id="bar"></i></div>
+
+    <div class="toolbar">
+      <div class="filters" role="group" aria-label="Filter tasks">
+        <button data-filter="all" class="on">All</button>
+        <button data-filter="active">Active</button>
+        <button data-filter="done">Done</button>
+      </div>
+      <label for="search" class="sr-only">Search tasks</label>
+      <input id="search" type="search" placeholder="Search…">
+      <label for="sort" class="sr-only">Sort</label>
+      <select id="sort"><option value="manual">My order</option><option value="due">Due date</option><option value="prio">Priority</option></select>
+    </div>
+
+    <ul id="list" class="list" aria-live="polite"></ul>
+    <p id="empty" class="empty" hidden></p>
+
+    <footer class="foot">
+      <span id="count"></span>
+      <span class="foot-actions">
+        <button id="toggleAll">Toggle all</button>
+        <button id="clearDone">Clear done</button>
+        <button id="undo" hidden>Undo delete</button>
+      </span>
+    </footer>
+
+    <p class="hint">Double-click a task (or press Enter on it) to edit · drag ⋮⋮ to reorder · <kbd>/</kbd> to focus the input · saved in this browser only</p>
+  </main>
+  <script src="script.js"></script>
+</body>
+</html>
