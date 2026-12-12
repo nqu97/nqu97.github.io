@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>Endless space zoom</title>
+<meta name="robots" content="noindex">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <canvas id="scene"></canvas>
+  <div id="labels" class="labels" aria-hidden="true"></div>
+
+  <header class="top">
+    <a class="back" href="../">← All sites</a>
+    <div class="where">
+      <div class="scale" id="scale">10 000 km</div>
+      <div class="region" id="region">Earth</div>
+      <p class="info" id="info"></p>
+    </div>
+  </header>
+
+  <div class="ruler" aria-hidden="true"><div class="track"><i id="marker"></i></div><span id="power">10⁷ m</span></div>
+
+  <nav class="controls" aria-label="Controls">
+    <button id="zoomIn" title="Zoom in (W / scroll up)" aria-label="Zoom in">＋</button>
+    <button id="zoomOut" title="Zoom out (S / scroll down)" aria-label="Zoom out">－</button>
+    <button id="auto" title="Fly out automatically (Space)" aria-pressed="false">▶ Fly out</button>
+    <label class="speed">Speed <input id="speed" type="range" min="0.2" max="4" step="0.1" value="1" aria-label="Auto flight speed"></label>
+    <button id="home" title="Back to Earth (H)">🌍 Home</button>
+    <button id="labelsBtn" aria-pressed="true" title="Toggle labels (L)">🏷 Labels</button>
+  </nav>
+
+  <p class="hint" id="hint">Scroll / pinch to zoom · drag to rotate · Space to fly out · there is no end</p>
+  <script type="module" src="script.js"></script>
+</body>
+</html>

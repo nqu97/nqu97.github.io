@@ -90,5 +90,18 @@
     ],
     "status": "in progress",
     "created": "2026-12-12"
+  },
+  {
+    "slug": "space-zoom",
+    "title": "Endless space zoom",
+    "description": "Start at Earth and zoom out through the Moon, Solar System, Milky Way and cosmic web, then keep going forever (three.js)",
+    "tags": [
+      "3d",
+      "three.js",
+      "space",
+      "science"
+    ],
+    "status": "in progress",
+    "created": "2026-12-12"
   }
 ]
