@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Titan submersible explained</title>
+<meta name="robots" content="noindex">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <a class="back" href="../" data-i18n="back"></a>
+  <div class="lang" role="group" aria-label="Language / Språk"><button data-lang="en">EN</button><button data-lang="sv">SV</button></div>
+</header>
+
+<main class="wrap">
+  <section class="hero">
+    <h1 data-i18n="h1"></h1>
+    <p class="lead" data-i18n="lead"></p>
+    <p class="memorial" data-i18n="memorial"></p>
+  </section>
+
+  <section class="viewer card">
+    <div class="stage" id="stage">
+      <canvas id="scene" aria-label="3D model"></canvas>
+      <div class="stage-hint" id="hint" data-i18n="hint"></div>
+      <div class="labels" id="labels" aria-hidden="true"></div>
+      <div class="readout" id="readout" aria-live="polite"></div>
+      <div class="flash" id="flash" aria-hidden="true"></div>
+    </div>
+    <div class="controls">
+      <div class="seg" role="group" data-i18n-aria="viewMode">
+        <button data-view="normal" class="on" data-i18n="viewNormal"></button>
+        <button data-view="cutaway" data-i18n="viewCut"></button>
+        <button data-view="xray" data-i18n="viewXray"></button>
+      </div>
+      <label class="check"><input type="checkbox" id="showLabels" checked> <span data-i18n="labels"></span></label>
+      <label class="check"><input type="checkbox" id="showArrows" checked> <span data-i18n="arrows"></span></label>
+      <label class="check"><input type="checkbox" id="spin" checked> <span data-i18n="spin"></span></label>
+    </div>
+    <div class="depth-row">
+      <label for="depth" data-i18n="depthLbl"></label>
+      <input type="range" id="depth" min="0" max="4000" step="10" value="0">
+      <output id="depthOut">0 m</output>
+    </div>
+    <div class="implode-row">
+      <button id="implodeBtn" class="danger" data-i18n="implodeBtn"></button>
+      <label class="speed"><span data-i18n="slowmo"></span>
+        <select id="slow"><option value="100">× 100</option><option value="300" selected>× 300</option><option value="1000">× 1 000</option></select>
+      </label>
+      <button id="resetBtn" data-i18n="resetBtn"></button>
+      <span class="clock" id="clock"></span>
+    </div>
+    <p class="small muted" data-i18n="modelNote"></p>
+  </section>
+
+  <section class="stats" id="stats"></section>
+
+  <div id="content"></div>
+
+  <footer class="foot small muted" data-i18n="foot"></footer>
+</main>
+<script src="i18n.js"></script>
+<script type="module" src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,243 @@
+/* English and Swedish text. CONTENT holds the longer sections as trusted, static HTML. */
+window.I18N = {
+STR: {
+  en: {
+    title: "Titan submersible explained",
+    back: "← All sites",
+    h1: "The Titan submersible, explained",
+    lead: "A 3D look at the submersible that was lost on 18 June 2023 on its way to the Titanic, the enormous pressure its hull had to hold back, what an implosion is, and what investigators found.",
+    memorial: "Five people died in this accident. This page explains the engineering and physics; it does not show or speculate about the people on board.",
+    hint: "Drag to rotate · scroll or pinch to zoom",
+    viewMode: "View", viewNormal: "Outside", viewCut: "Cut-away", viewXray: "X-ray",
+    labels: "Labels", arrows: "Pressure arrows", spin: "Rotate",
+    depthLbl: "Depth",
+    implodeBtn: "▶ Show implosion (illustration)", resetBtn: "↺ Reset", slowmo: "Slow motion",
+    modelNote: "Simplified model based on public photos and descriptions; proportions are approximate. The implosion is an illustration of the physics, not a reconstruction of the actual event.",
+    foot: "Figures are approximate and as publicly reported. Sources: US Coast Guard Marine Board of Investigation (report 2025), NOAA, and news reporting on the 2023 search. This page is for learning.",
+    lblHull: "Carbon-fibre hull (~127 mm)", lblCapF: "Titanium end cap + viewport", lblCapA: "Titanium end cap", lblRing: "Titanium ring (glued joint)", lblThr: "Electric thrusters", lblSkid: "Landing skids", lblSensor: "Hull monitoring sensors", lblCabin: "Cabin (no seats)",
+    rdDepth: "Depth", rdPress: "Pressure", rdPerCm: "On each cm²", rdTotal: "On the whole hull*", rdStatus: "Status",
+    stOk: "Normal operation", stRisk: "Near the depth where Titan was lost", stLost: "Titan was lost at about this depth",
+    rdT: t => `t = ${t} ms after failure begins (slowed down)`,
+    phases: ["Hull starts to fail", "Water forces the hull inward", "Collapse: air compressed and heated", "Debris and end caps scattered"],
+    statDepth: "Titanic wreck", statPress: "Pressure there", statTime: "Collapse time", statPeople: "People on board",
+    statDepthV: "~3 800 m", statPressV: "~380 atm", statTimeV: "milliseconds", statPeopleV: "5",
+    tonnes: "tonnes", mtonnes: "million tonnes"
+  },
+  sv: {
+    title: "Titan-ubåten förklarad",
+    back: "← Alla sidor",
+    h1: "Ubåten Titan förklarad",
+    lead: "En 3D-titt på farkosten som förliste den 18 juni 2023 på väg ner till Titanic, det enorma tryck skrovet skulle hålla emot, vad en implosion är och vad utredarna kom fram till.",
+    memorial: "Fem personer omkom i olyckan. Sidan förklarar tekniken och fysiken; den visar inte och spekulerar inte om personerna ombord.",
+    hint: "Dra för att snurra · scrolla eller nyp för att zooma",
+    viewMode: "Vy", viewNormal: "Utsida", viewCut: "Genomskärning", viewXray: "Röntgen",
+    labels: "Etiketter", arrows: "Tryckpilar", spin: "Rotera",
+    depthLbl: "Djup",
+    implodeBtn: "▶ Visa implosionen (illustration)", resetBtn: "↺ Återställ", slowmo: "Slow motion",
+    modelNote: "Förenklad modell baserad på offentliga bilder och beskrivningar; proportionerna är ungefärliga. Implosionen är en illustration av fysiken, inte en rekonstruktion av den verkliga händelsen.",
+    foot: "Siffrorna är ungefärliga och enligt offentliga uppgifter. Källor: amerikanska kustbevakningens haverikommission (rapport 2025), NOAA och nyhetsrapportering om sökinsatsen 2023. Sidan är till för att lära sig.",
+    lblHull: "Skrov av kolfiber (~127 mm)", lblCapF: "Gavel av titan + fönster", lblCapA: "Gavel av titan", lblRing: "Titanring (limmad fog)", lblThr: "Elektriska propellrar", lblSkid: "Landningsmedar", lblSensor: "Sensorer som övervakar skrovet", lblCabin: "Kabin (inga säten)",
+    rdDepth: "Djup", rdPress: "Tryck", rdPerCm: "På varje cm²", rdTotal: "På hela skrovet*", rdStatus: "Status",
+    stOk: "Normal drift", stRisk: "Nära djupet där Titan förliste", stLost: "Titan förliste på ungefär detta djup",
+    rdT: t => `t = ${t} ms efter att skrovet börjar ge vika (i slow motion)`,
+    phases: ["Skrovet börjar ge vika", "Vattnet trycker in skrovet", "Kollaps: luften pressas ihop och hettas upp", "Vrakdelar och gavlar slungas iväg"],
+    statDepth: "Titanics vrak", statPress: "Tryck där", statTime: "Kollapsens längd", statPeople: "Personer ombord",
+    statDepthV: "~3 800 m", statPressV: "~380 atm", statTimeV: "millisekunder", statPeopleV: "5",
+    tonnes: "ton", mtonnes: "miljoner ton"
+  }
+},
+
+CONTENT: {
+en: `
+<section class="card">
+  <h2>🔧 What was Titan?</h2>
+  <p>Titan was a five-person submersible built and run by the US company OceanGate to take paying passengers to the wreck of the Titanic. It had no engine to reach the site on its own: it was carried on a submerged launch platform, then sank slowly to the bottom under its own weight and came back up by dropping weights.</p>
+  <table class="spec">
+    <caption>Approximate, as publicly reported</caption>
+    <tr><th>Length</th><td>~6.7 m</td></tr>
+    <tr><th>Weight</th><td>~10 tonnes</td></tr>
+    <tr><th>People on board</th><td>5: a pilot and four passengers, sitting on the floor of the cabin</td></tr>
+    <tr><th>Pressure hull</th><td>Cylinder of <b>carbon-fibre composite</b>, about 127 mm thick, glued to <b>titanium</b> rings and end caps</td></tr>
+    <tr><th>Window</th><td>A single acrylic viewport in the front cap; its maker reportedly certified it only to 1 300 m</td></tr>
+    <tr><th>Claimed depth</th><td>4 000 m</td></tr>
+    <tr><th>Safety system</th><td>Acoustic sensors and strain gauges meant to give early warning that the hull was weakening</td></tr>
+    <tr><th>Speed</th><td>about 3 knots (5–6 km/h)</td></tr>
+  </table>
+</section>
+
+<section class="card">
+  <h2>🧱 Why the hull mattered so much</h2>
+  <div class="two">
+    <div>
+      <h3>The usual way: a metal sphere</h3>
+      <p>Almost every deep-diving crewed submersible (for example Alvin, Shinkai 6500, Limiting Factor and the Trieste) puts the people in a <b>sphere</b> of titanium or steel. A sphere spreads the pressure perfectly evenly, and metals behave predictably: they bend before they break, and they have been tested for decades.</p>
+    </div>
+    <div>
+      <h3>Titan's way: a carbon-fibre cylinder</h3>
+      <p>A <b>cylinder</b> holds more people for its weight, but the pressure is not spread as evenly. <b>Carbon fibre</b> is extremely strong when pulled, but much less proven when squeezed again and again. Repeated dives can cause hidden damage, for example layers separating (delamination), that is very hard to see from the outside. The glued joints between carbon fibre and titanium were another weak point.</p>
+    </div>
+  </div>
+  <p class="note">Titan was not checked or certified by an independent classification society such as DNV or ABS, which is normal practice for passenger submersibles.</p>
+</section>
+
+<section class="card" id="physics">
+  <h2>⚖️ The pressure, in numbers</h2>
+  <p>Seawater weighs about 1 025 kg per cubic metre. For every 10 m you go down, the pressure rises by about one atmosphere.</p>
+  <div id="physicsCalc"></div>
+  <p class="small muted">* For the whole hull we use a simple model: a 1.7 m-wide cylinder, 2.5 m long, with rounded ends. Real dimensions differ a little; the point is the scale.</p>
+</section>
+
+<section class="card">
+  <h2>💥 What an implosion is</h2>
+  <p>An <b>explosion</b> pushes outward from a high pressure inside. An <b>implosion</b> is the opposite: a very high pressure outside crushes a space with low pressure inside. Inside Titan the air was at normal pressure (1 atm); outside it was around 380 atm.</p>
+  <ol class="steps">
+    <li><b>The hull gives way.</b> Once a weak spot fails, the rest of the structure can no longer share the load.</li>
+    <li><b>Water rushes in.</b> Driven by hundreds of atmospheres, the hull walls are pushed inward at very high speed.</li>
+    <li><b>The air is crushed.</b> The air inside is compressed almost instantly, which heats it sharply.</li>
+    <li><b>It is over in milliseconds,</b> faster than the human nervous system can register anything.</li>
+  </ol>
+  <p class="small muted">Search teams found the debris on the seabed in several large pieces, including the end caps and the tail cone, consistent with a catastrophic implosion.</p>
+</section>
+
+<section class="card">
+  <h2>🗓️ Timeline</h2>
+  <ol class="timeline">
+    <li><b>2018–2021:</b> Titan's carbon-fibre hull is built and tested. Concerns about the design and the lack of independent certification are raised, including by an OceanGate employee and by experts in the industry.</li>
+    <li><b>2021–2022:</b> Titan makes dives to the Titanic with paying passengers. Investigators later reported that a loud bang during a 2022 dive likely marked damage to the hull, and that the hull was not adequately examined afterwards.</li>
+    <li><b>18 June 2023:</b> Titan begins its morning dive to the Titanic. Contact with the support ship is lost about 1 hour 45 minutes later.</li>
+    <li><b>18–22 June:</b> a large international search on the surface and under water.</li>
+    <li><b>22 June 2023:</b> a remotely operated vehicle finds the debris about 500 m from the Titanic's bow. Officials confirm that the five people on board died in a catastrophic implosion.</li>
+    <li><b>2025:</b> the US Coast Guard's Marine Board of Investigation publishes its report: the disaster was <b>preventable</b>.</li>
+  </ol>
+</section>
+
+<section class="card">
+  <h2>🔍 What the investigation found</h2>
+  <ul class="findings">
+    <li>The <b>design, certification, maintenance and inspection</b> of the carbon-fibre hull were inadequate for the loads of repeated deep dives.</li>
+    <li>Warning signs, including the damage event in 2022 and data from the hull monitoring system, were <b>not acted on</b>.</li>
+    <li>The report described a <b>toxic workplace culture</b> at the company, in which safety concerns were discouraged, and it avoided independent review.</li>
+    <li>Gaps in <b>regulation and oversight</b> allowed the vessel to operate outside the normal safety framework.</li>
+  </ul>
+</section>
+
+<section class="card">
+  <h2>📊 Titan compared with other deep submersibles</h2>
+  <div class="table-wrap"><table class="cmp">
+    <thead><tr><th>Vessel</th><th>Crew hull</th><th>Material</th><th>Rated depth</th><th>Independent certification</th></tr></thead>
+    <tbody>
+      <tr class="hl"><td>Titan</td><td>Cylinder</td><td>Carbon fibre + titanium</td><td>4 000 m (claimed)</td><td>No</td></tr>
+      <tr><td>Alvin</td><td>Sphere</td><td>Titanium</td><td>6 500 m</td><td>Yes (US Navy)</td></tr>
+      <tr><td>Limiting Factor</td><td>Sphere</td><td>Titanium (~90 mm)</td><td>11 000 m</td><td>Yes (DNV)</td></tr>
+      <tr><td>Trieste (1960)</td><td>Sphere</td><td>Steel</td><td>10 916 m (reached)</td><td>n/a</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<section class="card">
+  <h2>📚 Lessons</h2>
+  <ul class="findings">
+    <li>New materials need long, independent testing, especially under <b>repeated</b> loads.</li>
+    <li>Independent certification exists for a reason: it brings in people whose only job is to find problems.</li>
+    <li>A monitoring system that warns about failure is not a substitute for a hull that won't fail.</li>
+    <li>Listen to people who raise safety concerns.</li>
+  </ul>
+</section>`,
+
+sv: `
+<section class="card">
+  <h2>🔧 Vad var Titan?</h2>
+  <p>Titan var en farkost för fem personer som byggdes och drevs av det amerikanska företaget OceanGate för att ta betalande passagerare ner till Titanics vrak. Den kunde inte ta sig till platsen själv: den bars ut på en nedsänkt plattform, sjönk sedan långsamt till botten av sin egen vikt och kom upp igen genom att släppa vikter.</p>
+  <table class="spec">
+    <caption>Ungefärligt, enligt offentliga uppgifter</caption>
+    <tr><th>Längd</th><td>~6,7 m</td></tr>
+    <tr><th>Vikt</th><td>~10 ton</td></tr>
+    <tr><th>Personer ombord</th><td>5: en pilot och fyra passagerare som satt på golvet i kabinen</td></tr>
+    <tr><th>Tryckskrov</th><td>Cylinder av <b>kolfiberkomposit</b>, ungefär 127 mm tjock, limmad mot ringar och gavlar av <b>titan</b></td></tr>
+    <tr><th>Fönster</th><td>Ett enda akrylfönster i den främre gaveln; tillverkaren ska enligt uppgift bara ha certifierat det till 1 300 m</td></tr>
+    <tr><th>Påstått djup</th><td>4 000 m</td></tr>
+    <tr><th>Säkerhetssystem</th><td>Akustiska sensorer och töjningsgivare som skulle varna i förväg om skrovet försvagades</td></tr>
+    <tr><th>Fart</th><td>ungefär 3 knop (5–6 km/h)</td></tr>
+  </table>
+</section>
+
+<section class="card">
+  <h2>🧱 Varför skrovet var så viktigt</h2>
+  <div class="two">
+    <div>
+      <h3>Det vanliga sättet: en sfär av metall</h3>
+      <p>Nästan alla bemannade farkoster som dyker riktigt djupt (Alvin, Shinkai 6500, Limiting Factor, Trieste) har människorna i en <b>sfär</b> av titan eller stål. En sfär fördelar trycket helt jämnt, och metaller beter sig förutsägbart: de böjer sig innan de brister, och de har testats i årtionden.</p>
+    </div>
+    <div>
+      <h3>Titans sätt: en cylinder av kolfiber</h3>
+      <p>En <b>cylinder</b> rymmer fler personer för sin vikt, men trycket fördelas inte lika jämnt. <b>Kolfiber</b> är extremt starkt när det dras isär, men betydligt mindre beprövat när det pressas ihop om och om igen. Upprepade dyk kan ge dolda skador, till exempel att lagren släpper från varandra (delaminering), som är mycket svåra att se utifrån. De limmade fogarna mellan kolfiber och titan var ytterligare en svag punkt.</p>
+    </div>
+  </div>
+  <p class="note">Titan var inte kontrollerad eller certifierad av något oberoende klassningssällskap som DNV eller ABS, vilket är det normala för passagerarfarkoster.</p>
+</section>
+
+<section class="card" id="physics">
+  <h2>⚖️ Trycket i siffror</h2>
+  <p>Havsvatten väger ungefär 1 025 kg per kubikmeter. För varje 10 m du går ner ökar trycket med ungefär en atmosfär.</p>
+  <div id="physicsCalc"></div>
+  <p class="small muted">* För hela skrovet använder vi en enkel modell: en cylinder som är 1,7 m bred och 2,5 m lång, med rundade gavlar. De verkliga måtten skiljer sig något; poängen är storleksordningen.</p>
+</section>
+
+<section class="card">
+  <h2>💥 Vad en implosion är</h2>
+  <p>En <b>explosion</b> trycker utåt från ett högt tryck inuti. En <b>implosion</b> är tvärtom: ett mycket högt tryck utanför krossar ett utrymme med lågt tryck inuti. Inne i Titan var luften vid normalt tryck (1 atm); utanför var det runt 380 atm.</p>
+  <ol class="steps">
+    <li><b>Skrovet ger vika.</b> När en svag punkt brister kan resten av konstruktionen inte längre dela på belastningen.</li>
+    <li><b>Vattnet forsar in.</b> Driven av hundratals atmosfärer pressas skrovets väggar inåt i mycket hög hastighet.</li>
+    <li><b>Luften krossas.</b> Luften inuti pressas ihop nästan ögonblickligen, vilket hettar upp den kraftigt.</li>
+    <li><b>Allt är över på millisekunder,</b> snabbare än människans nervsystem hinner uppfatta något.</li>
+  </ol>
+  <p class="small muted">Sökteamen hittade vrakdelarna på havsbotten i flera stora delar, bland annat gavlarna och akterkonen, vilket stämde med en katastrofal implosion.</p>
+</section>
+
+<section class="card">
+  <h2>🗓️ Tidslinje</h2>
+  <ol class="timeline">
+    <li><b>2018–2021:</b> Titans kolfiberskrov byggs och testas. Oro över konstruktionen och bristen på oberoende certifiering lyfts, bland annat av en anställd på OceanGate och av experter i branschen.</li>
+    <li><b>2021–2022:</b> Titan gör dyk till Titanic med betalande passagerare. Utredarna rapporterade senare att en hög smäll under ett dyk 2022 troligen var tecken på skador på skrovet, och att skrovet inte undersöktes ordentligt efteråt.</li>
+    <li><b>18 juni 2023:</b> Titan börjar sitt förmiddagsdyk ner till Titanic. Kontakten med moderfartyget bryts ungefär 1 timme och 45 minuter senare.</li>
+    <li><b>18–22 juni:</b> en stor internationell sökinsats på ytan och under vattnet.</li>
+    <li><b>22 juni 2023:</b> en fjärrstyrd undervattensfarkost hittar vrakdelarna cirka 500 m från Titanics för. Myndigheterna bekräftar att de fem ombord omkom i en katastrofal implosion.</li>
+    <li><b>2025:</b> amerikanska kustbevakningens haverikommission publicerar sin rapport: olyckan gick att <b>förhindra</b>.</li>
+  </ol>
+</section>
+
+<section class="card">
+  <h2>🔍 Vad utredningen kom fram till</h2>
+  <ul class="findings">
+    <li><b>Konstruktionen, certifieringen, underhållet och inspektionerna</b> av kolfiberskrovet var otillräckliga för belastningen från upprepade djupa dyk.</li>
+    <li>Varningssignaler, bland annat skadan 2022 och data från skrovets övervakningssystem, <b>åtgärdades inte</b>.</li>
+    <li>Rapporten beskrev en <b>giftig arbetsplatskultur</b> på företaget, där säkerhetsfrågor motarbetades, och det undvek oberoende granskning.</li>
+    <li>Luckor i <b>regler och tillsyn</b> gjorde att farkosten kunde användas utanför de vanliga säkerhetsramarna.</li>
+  </ul>
+</section>
+
+<section class="card">
+  <h2>📊 Titan jämfört med andra djuphavsfarkoster</h2>
+  <div class="table-wrap"><table class="cmp">
+    <thead><tr><th>Farkost</th><th>Skrov för besättningen</th><th>Material</th><th>Byggd för</th><th>Oberoende certifiering</th></tr></thead>
+    <tbody>
+      <tr class="hl"><td>Titan</td><td>Cylinder</td><td>Kolfiber + titan</td><td>4 000 m (påstått)</td><td>Nej</td></tr>
+      <tr><td>Alvin</td><td>Sfär</td><td>Titan</td><td>6 500 m</td><td>Ja (amerikanska flottan)</td></tr>
+      <tr><td>Limiting Factor</td><td>Sfär</td><td>Titan (~90 mm)</td><td>11 000 m</td><td>Ja (DNV)</td></tr>
+      <tr><td>Trieste (1960)</td><td>Sfär</td><td>Stål</td><td>10 916 m (nådde)</td><td>–</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<section class="card">
+  <h2>📚 Lärdomar</h2>
+  <ul class="findings">
+    <li>Nya material behöver långa, oberoende tester, särskilt under <b>upprepad</b> belastning.</li>
+    <li>Oberoende certifiering finns av en anledning: den tar in människor vars enda uppgift är att hitta problem.</li>
+    <li>Ett övervakningssystem som varnar för haveri ersätter inte ett skrov som inte havererar.</li>
+    <li>Lyssna på dem som lyfter säkerhetsproblem.</li>
+  </ul>
+</section>`
+}
+};
