@@ -11,5 +11,18 @@
     ],
     "status": "in progress",
     "created": "2026-12-12"
+  },
+  {
+    "slug": "todo-app",
+    "title": "To-do app",
+    "description": "Practice to-do app: add, edit, filter, drag to reorder, saved in the browser",
+    "tags": [
+      "html",
+      "css",
+      "js",
+      "localStorage"
+    ],
+    "status": "in progress",
+    "created": "2026-12-12"
   }
 ]
