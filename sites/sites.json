@@ -77,5 +77,18 @@
     ],
     "status": "in progress",
     "created": "2026-12-12"
+  },
+  {
+    "slug": "markdown-editor",
+    "title": "Markdown editor",
+    "description": "Practice markdown editor: live preview, toolbar and shortcuts, several documents, import/export",
+    "tags": [
+      "html",
+      "css",
+      "js",
+      "parser"
+    ],
+    "status": "in progress",
+    "created": "2026-12-12"
   }
 ]

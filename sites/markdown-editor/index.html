@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Markdown editor</title>
+<meta name="robots" content="noindex">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="app" id="app" data-view="split">
+  <aside class="side" id="side">
+    <a class="back" href="../">← All sites</a>
+    <div class="side-head"><h1>📝 Notes</h1><button id="newDoc" title="New document (Alt+N)">＋ New</button></div>
+    <label for="filter" class="sr-only">Filter documents</label>
+    <input id="filter" type="search" placeholder="Filter…">
+    <ul id="docs" class="docs"></ul>
+    <div class="side-foot">
+      <label class="btn-like" for="importFile">Import .md</label>
+      <input id="importFile" type="file" accept=".md,.markdown,.txt,text/markdown,text/plain" hidden>
+    </div>
+  </aside>
+
+  <main class="main">
+    <header class="bar">
+      <button id="toggleSide" aria-label="Toggle document list" title="Documents">☰</button>
+      <div class="tools" role="toolbar" aria-label="Formatting">
+        <button data-cmd="h1" title="Heading">H</button>
+        <button data-cmd="bold" title="Bold (Ctrl+B)"><b>B</b></button>
+        <button data-cmd="italic" title="Italic (Ctrl+I)"><i>I</i></button>
+        <button data-cmd="strike" title="Strikethrough"><s>S</s></button>
+        <button data-cmd="code" title="Inline code (Ctrl+E)">&lt;/&gt;</button>
+        <button data-cmd="link" title="Link (Ctrl+K)">🔗</button>
+        <button data-cmd="quote" title="Quote">❝</button>
+        <button data-cmd="ul" title="Bullet list">•</button>
+        <button data-cmd="ol" title="Numbered list">1.</button>
+        <button data-cmd="task" title="Task list">☑</button>
+        <button data-cmd="codeblock" title="Code block">{ }</button>
+        <button data-cmd="table" title="Table">▦</button>
+        <button data-cmd="hr" title="Divider">―</button>
+      </div>
+      <div class="views" role="group" aria-label="View">
+        <button data-view="edit">Edit</button><button data-view="split" class="on">Split</button><button data-view="preview">Preview</button>
+      </div>
+      <div class="menu">
+        <button id="exportBtn" aria-haspopup="true" aria-expanded="false">Export ▾</button>
+        <div class="menu-list" id="exportMenu" hidden>
+          <button data-export="md">Download .md</button>
+          <button data-export="html">Download .html</button>
+          <button data-export="copy">Copy HTML</button>
+          <button data-export="print">Print / PDF</button>
+        </div>
+      </div>
+    </header>
+
+    <div class="panes">
+      <label for="editor" class="sr-only">Markdown</label>
+      <textarea id="editor" spellcheck="true" placeholder="Start writing markdown…"></textarea>
+      <article id="preview" class="preview" aria-live="off"></article>
+    </div>
+
+    <footer class="status">
+      <span id="stats"></span>
+      <span id="saved">Saved</span>
+    </footer>
+  </main>
+</div>
+<div id="toast" class="toast" role="status"></div>
+<script src="markdown.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
