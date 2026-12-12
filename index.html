@@ -88,6 +88,31 @@ footer{margin-top:32px;color:var(--muted);font-size:.82rem;text-align:center}
     </section>
 
     <section class="card">
+      <h2>⌨️ Input tester</h2>
+      <p class="muted" style="font-size:.85rem">Press keys, click, scroll or touch inside the box.</p>
+      <div id="inputBox" tabindex="0" style="margin-top:10px;height:90px;border:1px dashed var(--line);border-radius:9px;display:grid;place-items:center;font-family:var(--mono);font-size:.85rem;color:var(--muted);touch-action:none;outline-color:var(--accent)">focus me</div>
+      <pre id="inputOut"></pre>
+    </section>
+
+    <section class="card">
+      <h2>🔥 Render stress test</h2>
+      <div class="row"><button id="stressBtn">Run 5 s</button><select id="stressN" aria-label="Particles"><option>1000</option><option selected>5000</option><option>20000</option></select></div>
+      <canvas id="stressCv" width="300" height="120" style="width:100%;margin-top:10px;border-radius:9px;background:var(--bg)"></canvas>
+      <pre id="stressOut">Draws moving particles and measures fps.</pre>
+    </section>
+
+    <section class="card">
+      <h2>⏲️ Timer accuracy</h2>
+      <div class="row"><button id="timerBtn">Measure</button></div>
+      <pre id="timerOut">Checks setTimeout drift and performance.now() resolution.</pre>
+    </section>
+
+    <section class="card">
+      <h2>📶 Connection</h2>
+      <dl id="conn"></dl>
+    </section>
+
+    <section class="card">
       <h2>🔌 GitHub API test</h2>
       <div class="row"><input id="user" value="nqu97" aria-label="GitHub user"><button id="fetchBtn">Fetch</button></div>
       <pre id="apiOut">Press "Fetch" to query the GitHub API.</pre>
@@ -227,6 +252,57 @@ const tests = {
     ["Cascade layers", () => tryIt(() => { const st = new CSSStyleSheet(); st.replaceSync("@layer a{}"); return st.cssRules.length === 1; })],
     ["AVIF image decode", () => timeout(new Promise(r => { const i = new Image(); i.onload = () => r(true); i.onerror = () => r(false); i.src = "data:image/avif;base64,AAAAIGZ0eXBhdmlmAAAAAGF2aWZtaWYxbWlhZk1BMUIAAADybWV0YQAAAAAAAAAoaGRscgAAAAAAAAAAcGljdAAAAAAAAAAAAAAAAGxpYmF2aWYAAAAADnBpdG0AAAAAAAEAAAAeaWxvYwAAAABEAAABAAEAAAABAAABGgAAAB0AAAAoaWluZgAAAAAAAQAAABppbmZlAgAAAAABAABhdjAxQ29sb3IAAAAAamlwcnAAAABLaXBjbwAAABRpc3BlAAAAAAAAAAIAAAACAAAAEHBpeGkAAAAAAwgICAAAAAxhdjFDgQ0MAAAAABNjb2xybmNseAACAAIAAYAAAAAXaXBtYQAAAAAAAAABAAEEAQKDBAAAACVtZGF0EgAKCBgANogQEAwgMg8f8D///8WfhwB8+ErK42A="; }))]
   ],
+  "Workers & threads": [
+    ["Worker message round-trip", () => timeout(new Promise(r => { try { const w = new Worker(URL.createObjectURL(new Blob(["onmessage=e=>postMessage(e.data*2)"], { type: "text/javascript" }))); w.onmessage = e => { w.terminate(); r(e.data === 42); }; w.onerror = () => r(false); w.postMessage(21); } catch { r(false); } }), 3000)],
+    ["Transferable ArrayBuffer", () => tryIt(() => { const b = new ArrayBuffer(8); structuredClone(b, { transfer: [b] }); return b.byteLength === 0; })],
+    ["SharedArrayBuffer", () => typeof SharedArrayBuffer === "function"],
+    ["Cross-origin isolated", () => window.crossOriginIsolated === true],
+    ["Atomics", () => typeof Atomics === "object"],
+    ["MessageChannel", () => timeout(new Promise(r => { const c = new MessageChannel(); c.port2.onmessage = e => r(e.data === "ok"); c.port1.postMessage("ok"); }), 1000)],
+    ["queueMicrotask", () => timeout(new Promise(r => queueMicrotask(() => r(true))), 500)],
+    ["requestIdleCallback", () => "requestIdleCallback" in window],
+    ["Scheduler API", () => "scheduler" in window]
+  ],
+  "Media codecs": [
+    ["MP4 / H.264", () => !!document.createElement("video").canPlayType('video/mp4; codecs="avc1.42E01E"')],
+    ["WebM / VP9", () => !!document.createElement("video").canPlayType('video/webm; codecs="vp9"')],
+    ["AV1", () => !!document.createElement("video").canPlayType('video/mp4; codecs="av01.0.05M.08"')],
+    ["HEVC / H.265", () => !!document.createElement("video").canPlayType('video/mp4; codecs="hvc1.1.6.L93.B0"')],
+    ["MP3 audio", () => !!document.createElement("audio").canPlayType("audio/mpeg")],
+    ["AAC audio", () => !!document.createElement("audio").canPlayType('audio/mp4; codecs="mp4a.40.2"')],
+    ["Opus audio", () => !!document.createElement("audio").canPlayType('audio/ogg; codecs="opus"')],
+    ["FLAC audio", () => !!document.createElement("audio").canPlayType("audio/flac")],
+    ["Media Source Extensions", () => "MediaSource" in window || "ManagedMediaSource" in window],
+    ["MediaRecorder", () => "MediaRecorder" in window],
+    ["WebCodecs", () => "VideoEncoder" in window],
+    ["Generate WAV & decode", async () => { try { const AC = window.OfflineAudioContext || window.webkitOfflineAudioContext; const ctx = new AC(1, 4410, 44100); const o = ctx.createOscillator(); o.connect(ctx.destination); o.start(); const buf = await ctx.startRendering(); return buf.length === 4410 && buf.getChannelData(0).some(v => v !== 0); } catch { return false; } }]
+  ],
+  "Internationalization": [
+    ["Intl.NumberFormat (sv-SE)", () => tryIt(() => new Intl.NumberFormat("sv-SE").format(1234.5).replace(/\s/g, " ") === "1 234,5")],
+    ["Intl currency", () => tryIt(() => new Intl.NumberFormat("en-US", { style: "currency", currency: "EUR" }).format(5) === "€5.00")],
+    ["Intl.RelativeTimeFormat", () => tryIt(() => new Intl.RelativeTimeFormat("en").format(-1, "day") === "1 day ago")],
+    ["Intl.PluralRules", () => tryIt(() => new Intl.PluralRules("en").select(1) === "one")],
+    ["Intl.ListFormat", () => tryIt(() => new Intl.ListFormat("en").format(["a", "b", "c"]) === "a, b, and c")],
+    ["Intl.Segmenter (emoji)", () => tryIt(() => [...new Intl.Segmenter().segment("👨‍👩‍👧x")].length === 2)],
+    ["Intl.DisplayNames", () => tryIt(() => new Intl.DisplayNames(["en"], { type: "region" }).of("SE") === "Sweden")],
+    ["Collator sorts å ä ö (sv)", () => tryIt(() => ["ö", "a", "å", "ä"].sort(new Intl.Collator("sv").compare).join("") === "aåäö")],
+    ["Temporal API", () => typeof Temporal === "object"],
+    ["RTL text direction", () => tryIt(() => { const d = document.createElement("div"); d.dir = "rtl"; document.body.append(d); const ok = getComputedStyle(d).direction === "rtl"; d.remove(); return ok; })]
+  ],
+  "JavaScript features": [
+    ["Array.prototype.at / findLast", () => tryIt(() => [1, 2, 3].at(-1) === 3 && [1, 2, 3].findLast(x => x < 3) === 2)],
+    ["Array toSorted / toReversed", () => tryIt(() => [3, 1, 2].toSorted().join() === "1,2,3")],
+    ["Object.groupBy", () => typeof Object.groupBy === "function"],
+    ["Promise.withResolvers", () => typeof Promise.withResolvers === "function"],
+    ["Set methods (union)", () => typeof Set.prototype.union === "function"],
+    ["Iterator helpers", () => typeof Iterator === "function" && typeof Iterator.prototype.map === "function"],
+    ["String.isWellFormed", () => typeof "".isWellFormed === "function"],
+    ["RegExp v flag", () => tryIt(() => new RegExp("[\\p{L}--[a-z]]", "v").test("A"))],
+    ["Top-level class fields & #private", () => tryIt(() => new Function("class A{#x=1;static y=2;get x(){return this.#x}} return new A().x===1")())],
+    ["WeakRef / FinalizationRegistry", () => typeof WeakRef === "function" && typeof FinalizationRegistry === "function"],
+    ["Array.fromAsync", () => typeof Array.fromAsync === "function"],
+    ["Error cause", () => tryIt(() => new Error("x", { cause: 1 }).cause === 1)]
+  ],
   "User preferences (info)": [
     ["Prefers dark mode", () => matchMedia("(prefers-color-scheme: dark)").matches],
     ["Prefers reduced motion", () => matchMedia("(prefers-reduced-motion: reduce)").matches],
@@ -301,6 +377,58 @@ document.querySelectorAll("[data-it]").forEach(b => b.onclick = async () => {
   try { itOut("✅ " + await interactive[b.dataset.it]()); }
   catch (e) { itOut(`❌ ${b.textContent}: ${e.message || e.name || e}`); }
 });
+
+/* input tester */
+const ib = $("#inputBox"), inLines = [];
+const inLog = t => { inLines.unshift(t); inLines.length = Math.min(inLines.length, 6); $("#inputOut").textContent = inLines.join("\n"); ib.textContent = t; };
+ib.addEventListener("keydown", e => { e.preventDefault(); inLog(`key: ${[e.ctrlKey && "Ctrl", e.altKey && "Alt", e.shiftKey && "Shift", e.metaKey && "Meta"].filter(Boolean).concat(e.key === " " ? "Space" : e.key).join("+")} (code ${e.code})`); });
+ib.addEventListener("pointerdown", e => { ib.focus(); inLog(`${e.pointerType} down: button ${e.button} @ ${Math.round(e.offsetX)},${Math.round(e.offsetY)} pressure ${e.pressure.toFixed(2)}`); });
+ib.addEventListener("wheel", e => { e.preventDefault(); inLog(`wheel: dx ${Math.round(e.deltaX)} dy ${Math.round(e.deltaY)}`); }, { passive: false });
+ib.addEventListener("contextmenu", e => { e.preventDefault(); inLog("contextmenu (right click / long press)"); });
+ib.addEventListener("dblclick", () => inLog("double click"));
+
+/* render stress test */
+$("#stressBtn").onclick = () => {
+  const cv = $("#stressCv"), ctx = cv.getContext("2d"), N = +$("#stressN").value;
+  cv.width = cv.clientWidth * devicePixelRatio; cv.height = 120 * devicePixelRatio;
+  const W = cv.width, H = cv.height, pts = Array.from({ length: N }, () => [Math.random() * W, Math.random() * H, Math.random() * 2 - 1, Math.random() * 2 - 1]);
+  const color = getComputedStyle(document.documentElement).getPropertyValue("--accent");
+  let frames = 0, worst = 0, last = performance.now(); const t0 = last;
+  $("#stressBtn").disabled = true; $("#stressOut").textContent = `Running with ${N} particles…`;
+  (function frame(t){
+    worst = Math.max(worst, t - last); last = t; frames++;
+    ctx.clearRect(0, 0, W, H); ctx.fillStyle = color;
+    for (const p of pts) { p[0] += p[2]; p[1] += p[3]; if (p[0] < 0 || p[0] > W) p[2] *= -1; if (p[1] < 0 || p[1] > H) p[3] *= -1; ctx.fillRect(p[0], p[1], 2, 2); }
+    if (t - t0 < 5000) return requestAnimationFrame(frame);
+    const fps = frames / ((t - t0) / 1000);
+    $("#stressOut").textContent = `${N} particles: avg ${fps.toFixed(1)} fps, worst frame ${worst.toFixed(1)} ms`;
+    $("#stressBtn").disabled = false; log("Stress test:", fps.toFixed(1), "fps");
+  })(performance.now());
+};
+
+/* timer accuracy */
+$("#timerBtn").onclick = async () => {
+  $("#timerOut").textContent = "Measuring…";
+  const drift = [];
+  for (let i = 0; i < 10; i++) { const t = performance.now(); await new Promise(r => setTimeout(r, 10)); drift.push(performance.now() - t - 10); }
+  const deltas = new Set(); let prev = performance.now();
+  for (let i = 0; i < 20000 && deltas.size < 50; i++) { const n = performance.now(); if (n !== prev) { deltas.add(+(n - prev).toFixed(4)); prev = n; } }
+  const res = Math.min(...deltas);
+  const avg = drift.reduce((a, b) => a + b, 0) / drift.length;
+  $("#timerOut").textContent = `setTimeout(10) drift: avg ${avg.toFixed(2)} ms, max ${Math.max(...drift).toFixed(2)} ms\nperformance.now() resolution: ~${res} ms`;
+  log("Timer test done");
+};
+
+/* connection */
+const showConn = () => {
+  const c = navigator.connection || {};
+  const info = { Online: navigator.onLine ? "yes" : "no", "Effective type": c.effectiveType, Downlink: c.downlink != null ? c.downlink + " Mbps" : null, RTT: c.rtt != null ? c.rtt + " ms" : null, "Data saver": c.saveData != null ? (c.saveData ? "on" : "off") : null, "Device memory": navigator.deviceMemory ? navigator.deviceMemory + " GB" : null, "CPU cores": navigator.hardwareConcurrency };
+  $("#conn").innerHTML = Object.entries(info).map(([k, v]) => `<dt>${k}</dt><dd>${v ?? "n/a"}</dd>`).join("");
+};
+showConn();
+addEventListener("online", () => { showConn(); log("Went online"); });
+addEventListener("offline", () => { showConn(); log("Went offline"); });
+navigator.connection?.addEventListener?.("change", showConn);
 
 /* benchmark */
 $("#benchBtn").onclick = () => {
