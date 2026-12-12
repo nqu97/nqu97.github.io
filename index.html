@@ -26,6 +26,7 @@ ul.checks{list-style:none;max-height:420px;overflow:auto;font-family:var(--mono)
 ul.checks li{display:flex;justify-content:space-between;padding:5px 0;border-bottom:1px dashed var(--line)}
 ul.checks li.group{border:0;padding-top:12px;color:var(--accent);font-weight:700}
 .muted{color:var(--muted)}
+ul.checks.only-fail li.passed{display:none}
 .ok{color:var(--ok)}.bad{color:var(--bad)}
 dl{font-family:var(--mono);font-size:.82rem;display:grid;grid-template-columns:auto 1fr;gap:6px 14px}
 dt{color:var(--muted)}dd{word-break:break-all}
@@ -50,7 +51,7 @@ footer{margin-top:32px;color:var(--muted);font-size:.82rem;text-align:center}
     <section class="card">
       <h2>✅ Self-tests <span id="score"></span></h2>
       <ul class="checks" id="checks"></ul>
-      <div class="row"><button id="rerun">Run again</button></div>
+      <div class="row"><button id="rerun">Run again</button><button id="copyRes">Copy results</button><button id="dlRes">Download JSON</button><label style="display:flex;gap:6px;align-items:center;font-size:.85rem"><input type="checkbox" id="onlyFail" style="padding:0"> Only failures</label></div>
     </section>
 
     <section class="card">
@@ -110,6 +111,24 @@ footer{margin-top:32px;color:var(--muted);font-size:.82rem;text-align:center}
     <section class="card">
       <h2>📶 Connection</h2>
       <dl id="conn"></dl>
+    </section>
+
+    <section class="card">
+      <h2>🔍 Page audit</h2>
+      <div class="row"><button id="auditBtn">Audit this page</button></div>
+      <ul class="checks" id="auditOut" style="margin-top:10px"></ul>
+    </section>
+
+    <section class="card">
+      <h2>💽 Storage speed</h2>
+      <div class="row"><button id="storeBtn">Run</button></div>
+      <pre id="storeOut">Writes and reads 1 MB with localStorage, IndexedDB and OPFS.</pre>
+    </section>
+
+    <section class="card">
+      <h2>📜 Run history</h2>
+      <div class="row"><button id="histClear">Clear history</button></div>
+      <pre id="histOut"></pre>
     </section>
 
     <section class="card">
@@ -303,6 +322,37 @@ const tests = {
     ["Array.fromAsync", () => typeof Array.fromAsync === "function"],
     ["Error cause", () => tryIt(() => new Error("x", { cause: 1 }).cause === 1)]
   ],
+  "Security & identity": [
+    ["WebAuthn / passkeys", () => "PublicKeyCredential" in window],
+    ["Platform authenticator available", async () => { try { return await PublicKeyCredential.isUserVerifyingPlatformAuthenticatorAvailable(); } catch { return false; } }],
+    ["Credential Management", () => "credentials" in navigator],
+    ["Trusted Types", () => "trustedTypes" in window],
+    ["Sanitizer / setHTMLUnsafe", () => "setHTMLUnsafe" in Element.prototype],
+    ["Storage Access API", () => "requestStorageAccess" in document],
+    ["Referrer policy readable", () => typeof document.referrer === "string"],
+    ["iframe sandbox attribute", () => "sandbox" in document.createElement("iframe")],
+    ["Subresource integrity attr", () => "integrity" in document.createElement("script")],
+    ["CSP violation events", () => "SecurityPolicyViolationEvent" in window],
+    ["crypto.subtle AES-GCM round-trip", async () => { try { const k = await crypto.subtle.generateKey({ name: "AES-GCM", length: 256 }, false, ["encrypt", "decrypt"]); const iv = crypto.getRandomValues(new Uint8Array(12)); const ct = await crypto.subtle.encrypt({ name: "AES-GCM", iv }, k, new TextEncoder().encode("secret")); return new TextDecoder().decode(await crypto.subtle.decrypt({ name: "AES-GCM", iv }, k, ct)) === "secret"; } catch { return false; } }],
+    ["crypto.subtle ECDSA sign/verify", async () => { try { const k = await crypto.subtle.generateKey({ name: "ECDSA", namedCurve: "P-256" }, false, ["sign", "verify"]); const d = new TextEncoder().encode("msg"), alg = { name: "ECDSA", hash: "SHA-256" }; return await crypto.subtle.verify(alg, k.publicKey, await crypto.subtle.sign(alg, k.privateKey, d), d); } catch { return false; } }],
+    ["Ed25519 keys", async () => { try { await crypto.subtle.generateKey({ name: "Ed25519" }, false, ["sign", "verify"]); return true; } catch { return false; } }]
+  ],
+  "DOM & rendering": [
+    ["Custom elements", () => tryIt(() => { const n = "x-test-" + Date.now(); customElements.define(n, class extends HTMLElement {}); return !!customElements.get(n); })],
+    ["Shadow DOM", () => tryIt(() => !!document.createElement("div").attachShadow({ mode: "open" }))],
+    ["Declarative Shadow DOM", () => HTMLTemplateElement.prototype.hasOwnProperty("shadowRootMode")],
+    ["<template> content", () => tryIt(() => { const t = document.createElement("template"); t.innerHTML = "<b>x</b>"; return t.content.firstChild.tagName === "B"; })],
+    ["Web Animations API", () => tryIt(() => { const a = document.createElement("div").animate([{ opacity: 0 }, { opacity: 1 }], 10); a.cancel(); return true; })],
+    ["Element.checkVisibility", () => "checkVisibility" in Element.prototype],
+    ["inert attribute", () => "inert" in HTMLElement.prototype],
+    ["scrollend event", () => "onscrollend" in window],
+    ["Pointer Events", () => "PointerEvent" in window],
+    ["Pointer Lock", () => "requestPointerLock" in Element.prototype],
+    ["Selection API", () => typeof getSelection === "function"],
+    ["EyeDropper", () => "EyeDropper" in window],
+    ["File System Access", () => "showOpenFilePicker" in window],
+    ["Origin Private File System", async () => { try { const root = await navigator.storage.getDirectory(); const fh = await root.getFileHandle("selftest.txt", { create: true }); const w = await fh.createWritable(); await w.write("ok"); await w.close(); const ok = await (await fh.getFile()).text() === "ok"; await root.removeEntry("selftest.txt"); return ok; } catch { return false; } }]
+  ],
   "User preferences (info)": [
     ["Prefers dark mode", () => matchMedia("(prefers-color-scheme: dark)").matches],
     ["Prefers reduced motion", () => matchMedia("(prefers-reduced-motion: reduce)").matches],
@@ -314,8 +364,9 @@ const tests = {
     ["Installed as app (standalone)", () => matchMedia("(display-mode: standalone)").matches]
   ]
 };
+const results = [];
 async function runTests(){
-  const ul = $("#checks"); ul.innerHTML = ""; let pass = 0, total = 0;
+  const ul = $("#checks"); ul.innerHTML = ""; let pass = 0, total = 0; results.length = 0;
   $("#status").textContent = "running…";
   const t0 = performance.now();
   for (const [group, list] of Object.entries(tests)) {
@@ -327,6 +378,7 @@ async function runTests(){
       if (info) { rows[i].lastChild.className = "muted"; rows[i].lastChild.textContent = ok ? "YES" : "NO"; return; }
       total++; pass += ok;
       rows[i].lastChild.className = ok ? "ok" : "bad"; rows[i].lastChild.textContent = ok ? "PASS" : "FAIL";
+      results.push({ group, name, pass: ok }); if (ok) rows[i].classList.add("passed");
       if (!ok) log("FAIL:", group, "›", name);
     }));
   }
@@ -334,8 +386,17 @@ async function runTests(){
   $("#score").textContent = `${pass}/${total}`;
   $("#status").textContent = pass === total ? "all tests passing" : `${total - pass} failing`;
   log("Self-tests:", `${pass}/${total}`, "passed in", ms + "ms");
+  history_.unshift({ at: new Date().toLocaleString(), pass, total, ms }); history_.length = Math.min(history_.length, 10);
+  localStorage.setItem("testHistory", JSON.stringify(history_)); showHistory();
 }
 $("#rerun").onclick = runTests;
+const history_ = JSON.parse(localStorage.getItem("testHistory") || "[]");
+function showHistory(){ $("#histOut").textContent = history_.length ? history_.map(h => `${h.at}  ${h.pass}/${h.total}  ${h.ms} ms`).join("\n") : "No runs yet."; }
+$("#histClear").onclick = () => { history_.length = 0; localStorage.removeItem("testHistory"); showHistory(); };
+const report = () => ({ generated: new Date().toISOString(), url: location.href, userAgent: navigator.userAgent, score: $("#score").textContent, results });
+$("#copyRes").onclick = async () => { try { await navigator.clipboard.writeText(JSON.stringify(report(), null, 2)); log("Results copied"); } catch (e) { log("Copy failed:", e.message); } };
+$("#dlRes").onclick = () => { const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([JSON.stringify(report(), null, 2)], { type: "application/json" })); a.download = `test-results-${Date.now()}.json`; a.click(); URL.revokeObjectURL(a.href); log("Results downloaded"); };
+$("#onlyFail").onchange = e => $("#checks").classList.toggle("only-fail", e.target.checked);
 runTests();
 
 /* performance */
@@ -429,6 +490,50 @@ showConn();
 addEventListener("online", () => { showConn(); log("Went online"); });
 addEventListener("offline", () => { showConn(); log("Went offline"); });
 navigator.connection?.addEventListener?.("change", showConn);
+
+/* page audit */
+$("#auditBtn").onclick = () => {
+  const d = document, checks = [
+    ["Has <title>", !!d.title.trim()],
+    ["Has lang attribute", !!d.documentElement.lang],
+    ["Has meta viewport", !!d.querySelector('meta[name="viewport"]')],
+    ["Has meta description", !!d.querySelector('meta[name="description"]')?.content],
+    ["Has favicon", !!d.querySelector('link[rel~="icon"]')],
+    ["UTF-8 charset", d.characterSet === "UTF-8"],
+    ["Exactly one <h1>", d.querySelectorAll("h1").length === 1],
+    ["All images have alt", [...d.images].every(i => i.hasAttribute("alt"))],
+    ["All inputs labelled", [...d.querySelectorAll("input:not([type=checkbox]),select,textarea")].every(i => i.labels?.length || i.getAttribute("aria-label") || i.placeholder)],
+    ["All buttons have text", [...d.querySelectorAll("button")].every(b => b.textContent.trim() || b.getAttribute("aria-label"))],
+    ["target=_blank links use rel=noopener", [...d.querySelectorAll('a[target="_blank"]')].every(a => /noopener|noreferrer/.test(a.rel))],
+    ["No duplicate ids", (() => { const ids = [...d.querySelectorAll("[id]")].map(e => e.id); return new Set(ids).size === ids.length; })()],
+    ["No inline event handlers", ![...d.querySelectorAll("*")].some(e => [...e.attributes].some(a => a.name.startsWith("on")))],
+    ["DOM size < 1500 nodes", d.querySelectorAll("*").length < 1500],
+    ["No mixed content", ![...d.querySelectorAll("[src],[href]")].some(e => (e.src || e.href || "").startsWith("http:"))]
+  ];
+  const pass = checks.filter(c => c[1]).length;
+  $("#auditOut").innerHTML = checks.map(([n, ok]) => `<li>${n.replace(/</g, "&lt;")}<span class="${ok ? "ok" : "bad"}">${ok ? "PASS" : "FAIL"}</span></li>`).join("") + `<li><b>Score</b><b>${pass}/${checks.length}</b></li>`;
+  log("Page audit:", `${pass}/${checks.length}`);
+};
+
+/* storage speed */
+$("#storeBtn").onclick = async () => {
+  const out = [], data = "x".repeat(1024 * 1024), time = async f => { const t = performance.now(); await f(); return (performance.now() - t).toFixed(1) + " ms"; };
+  $("#storeOut").textContent = "Running…";
+  try { out.push(`localStorage   write ${await time(() => localStorage.setItem("_speed", data))}  read ${await time(() => localStorage.getItem("_speed"))}`); localStorage.removeItem("_speed"); } catch (e) { out.push("localStorage   failed: " + e.name); }
+  try {
+    const db = await new Promise((res, rej) => { const r = indexedDB.open("speedtest", 1); r.onupgradeneeded = () => r.result.createObjectStore("s"); r.onsuccess = () => res(r.result); r.onerror = () => rej(r.error); });
+    const tx = (mode, f) => new Promise((res, rej) => { const t = db.transaction("s", mode); const rq = f(t.objectStore("s")); t.oncomplete = () => res(rq.result); t.onerror = () => rej(t.error); });
+    out.push(`IndexedDB      write ${await time(() => tx("readwrite", s => s.put(data, "k")))}  read ${await time(() => tx("readonly", s => s.get("k")))}`);
+    db.close(); indexedDB.deleteDatabase("speedtest");
+  } catch (e) { out.push("IndexedDB      failed: " + (e?.name || e)); }
+  try {
+    const root = await navigator.storage.getDirectory(), fh = await root.getFileHandle("speed.bin", { create: true });
+    out.push(`OPFS           write ${await time(async () => { const w = await fh.createWritable(); await w.write(data); await w.close(); })}  read ${await time(async () => (await fh.getFile()).text())}`);
+    await root.removeEntry("speed.bin");
+  } catch (e) { out.push("OPFS           failed: " + (e?.name || e)); }
+  try { const e = await navigator.storage.estimate(); out.push(`Quota: ${(e.usage / 1048576).toFixed(1)} MB used of ${(e.quota / 1073741824).toFixed(1)} GB`); } catch {}
+  $("#storeOut").textContent = out.join("\n"); log("Storage speed test done");
+};
 
 /* benchmark */
 $("#benchBtn").onclick = () => {
