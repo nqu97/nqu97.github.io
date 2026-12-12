@@ -130,5 +130,19 @@
     ],
     "status": "in progress",
     "created": "2026-12-12"
+  },
+  {
+    "slug": "ocean-dive",
+    "title": "Deep ocean dive",
+    "description": "Dive from the surface to the deepest point of the ocean: pressure, light, life, submarines, and what happened to Titan",
+    "tags": [
+      "html",
+      "css",
+      "js",
+      "science",
+      "ocean"
+    ],
+    "status": "in progress",
+    "created": "2026-12-12"
   }
 ]
