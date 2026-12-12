@@ -1,1 +1,448 @@
-<html><head><title>nqu97</title></head><body><h1>nqu97</h1></<body></html>
+<!DOCTYPE html>
+<html lang="sv" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>nqu97 — Portfolio</title>
+<meta name="description" content="Portfolio för nqu97: utvecklare, projekt och kontakt.">
+<meta property="og:title" content="nqu97 — Portfolio">
+<meta property="og:description" content="Utvecklare som bygger snabba, genomtänkta digitala upplevelser.">
+<meta name="theme-color" content="#0b0d12">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%237c5cff'/><text x='50' y='66' font-size='52' text-anchor='middle' fill='white' font-family='monospace' font-weight='700'>n</text></svg>">
+<style>
+:root{
+  --bg:#0b0d12;--bg2:#12151d;--card:#161a24;--line:#252a37;
+  --text:#e8eaf0;--muted:#8a91a3;--accent:#7c5cff;--accent2:#22d3ee;
+  --radius:16px;--max:1120px;
+  --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  --sans:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+}
+[data-theme="light"]{
+  --bg:#f6f7fb;--bg2:#eceef5;--card:#ffffff;--line:#dde1ea;
+  --text:#141720;--muted:#5b6375;--accent:#5b3df5;--accent2:#0891b2;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:var(--sans);background:var(--bg);color:var(--text);line-height:1.6;overflow-x:hidden;transition:background .3s,color .3s}
+a{color:inherit;text-decoration:none}
+::selection{background:var(--accent);color:#fff}
+#bg{position:fixed;inset:0;z-index:-1;opacity:.55}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 24px}
+
+/* progress + nav */
+#progress{position:fixed;top:0;left:0;height:3px;width:0;background:linear-gradient(90deg,var(--accent),var(--accent2));z-index:100}
+nav{position:fixed;top:0;left:0;right:0;z-index:50;backdrop-filter:blur(14px);background:color-mix(in srgb,var(--bg) 70%,transparent);border-bottom:1px solid transparent;transition:border-color .3s}
+nav.scrolled{border-color:var(--line)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;height:64px}
+.logo{font-family:var(--mono);font-weight:700;font-size:1.1rem}
+.logo span{color:var(--accent)}
+.links{display:flex;gap:28px;align-items:center}
+.links a{font-size:.92rem;color:var(--muted);transition:color .2s;position:relative}
+.links a:hover,.links a.active{color:var(--text)}
+.links a.active::after{content:"";position:absolute;left:0;right:0;bottom:-6px;height:2px;background:var(--accent);border-radius:2px}
+.icon-btn{background:var(--card);border:1px solid var(--line);color:var(--text);width:38px;height:38px;border-radius:10px;cursor:pointer;display:grid;place-items:center;font-size:1rem}
+#menuBtn{display:none}
+
+/* hero */
+.hero{min-height:100vh;display:flex;align-items:center;padding-top:64px}
+.tag{display:inline-flex;align-items:center;gap:8px;font-family:var(--mono);font-size:.82rem;color:var(--muted);border:1px solid var(--line);padding:6px 14px;border-radius:99px;background:var(--card)}
+.dot{width:8px;height:8px;border-radius:50%;background:#22c55e;box-shadow:0 0 0 0 #22c55e;animation:pulse 2s infinite}
+@keyframes pulse{70%{box-shadow:0 0 0 8px transparent}}
+h1{font-size:clamp(2.6rem,7vw,5.2rem);line-height:1.05;letter-spacing:-.03em;margin:22px 0 18px;font-weight:800}
+.grad{background:linear-gradient(110deg,var(--accent),var(--accent2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.typed{font-family:var(--mono);font-size:clamp(1rem,2.2vw,1.3rem);color:var(--muted);min-height:1.8em}
+.typed b{color:var(--text);font-weight:500}
+.caret{display:inline-block;width:10px;background:var(--accent);margin-left:2px;animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+.cta{display:flex;gap:14px;margin-top:36px;flex-wrap:wrap}
+.btn{padding:13px 24px;border-radius:12px;font-weight:600;font-size:.95rem;border:1px solid var(--line);background:var(--card);transition:transform .2s,box-shadow .2s,border-color .2s;display:inline-flex;gap:8px;align-items:center}
+.btn:hover{transform:translateY(-2px);border-color:var(--accent)}
+.btn.primary{background:linear-gradient(110deg,var(--accent),var(--accent2));border:0;color:#fff;box-shadow:0 10px 30px -10px var(--accent)}
+.scroll-hint{margin-top:70px;font-family:var(--mono);font-size:.78rem;color:var(--muted)}
+
+/* sections */
+section{padding:110px 0}
+.eyebrow{font-family:var(--mono);color:var(--accent);font-size:.85rem;margin-bottom:10px}
+h2{font-size:clamp(1.8rem,4vw,2.7rem);letter-spacing:-.02em;margin-bottom:18px}
+.lead{color:var(--muted);max-width:640px}
+.reveal{opacity:0;transform:translateY(30px);transition:opacity .8s ease,transform .8s ease}
+.reveal.in{opacity:1;transform:none}
+
+/* about */
+.about{display:grid;grid-template-columns:1.2fr 1fr;gap:48px;align-items:start;margin-top:40px}
+.terminal{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;font-family:var(--mono);font-size:.86rem;box-shadow:0 30px 60px -30px rgba(0,0,0,.5)}
+.terminal .bar{display:flex;gap:7px;padding:12px 14px;border-bottom:1px solid var(--line);background:var(--bg2)}
+.terminal .bar i{width:11px;height:11px;border-radius:50%;background:#ff5f57}
+.terminal .bar i:nth-child(2){background:#febc2e}.terminal .bar i:nth-child(3){background:#28c840}
+.terminal pre{padding:20px;white-space:pre-wrap;color:var(--muted)}
+.terminal .k{color:var(--accent)}.terminal .s{color:var(--accent2)}.terminal .p{color:#22c55e}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:28px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;text-align:center}
+.stat b{display:block;font-size:1.8rem;font-weight:800}
+.stat span{font-size:.8rem;color:var(--muted)}
+
+/* skills */
+.skills{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:18px;margin-top:40px}
+.skill{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:26px}
+.skill h3{font-size:1.05rem;margin-bottom:14px;display:flex;gap:10px;align-items:center}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{font-family:var(--mono);font-size:.78rem;padding:5px 11px;border-radius:8px;background:var(--bg2);border:1px solid var(--line);color:var(--muted)}
+.meter{height:6px;background:var(--bg2);border-radius:6px;margin-top:18px;overflow:hidden}
+.meter i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--accent),var(--accent2));transition:width 1.4s cubic-bezier(.2,.8,.2,1)}
+
+/* projects */
+.filters{display:flex;gap:10px;flex-wrap:wrap;margin:32px 0 26px}
+.filter{font-size:.85rem;padding:8px 16px;border-radius:99px;border:1px solid var(--line);background:var(--card);color:var(--muted);cursor:pointer}
+.filter.on{background:var(--accent);color:#fff;border-color:var(--accent)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(310px,1fr));gap:20px}
+.card{position:relative;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:26px;display:flex;flex-direction:column;gap:12px;transition:transform .25s,border-color .25s;transform-style:preserve-3d;overflow:hidden}
+.card::before{content:"";position:absolute;inset:0;background:radial-gradient(400px circle at var(--mx,50%) var(--my,50%),color-mix(in srgb,var(--accent) 18%,transparent),transparent 40%);opacity:0;transition:opacity .3s;pointer-events:none}
+.card:hover{border-color:color-mix(in srgb,var(--accent) 60%,var(--line))}
+.card:hover::before{opacity:1}
+.card .top{display:flex;justify-content:space-between;align-items:center;font-size:1.4rem}
+.card h3{font-size:1.15rem}
+.card p{color:var(--muted);font-size:.92rem;flex:1}
+.card .meta{display:flex;gap:16px;font-family:var(--mono);font-size:.78rem;color:var(--muted)}
+.card .lang::before{content:"●";color:var(--accent2);margin-right:5px}
+.card.hide{display:none}
+.skeleton{height:190px;border-radius:var(--radius);background:linear-gradient(90deg,var(--card),var(--bg2),var(--card));background-size:200% 100%;animation:sh 1.3s infinite}
+@keyframes sh{to{background-position:-200% 0}}
+
+/* timeline */
+.timeline{margin-top:40px;border-left:2px solid var(--line);padding-left:30px;display:grid;gap:36px}
+.tl{position:relative}
+.tl::before{content:"";position:absolute;left:-38px;top:6px;width:14px;height:14px;border-radius:50%;background:var(--bg);border:3px solid var(--accent)}
+.tl small{font-family:var(--mono);color:var(--accent2)}
+.tl h3{margin:4px 0 6px}
+.tl p{color:var(--muted);max-width:620px}
+
+/* contact */
+.contact{display:grid;grid-template-columns:1fr 1fr;gap:40px;margin-top:40px}
+form{display:grid;gap:14px}
+input,textarea{width:100%;padding:14px 16px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--text);font:inherit;resize:vertical}
+input:focus,textarea:focus{outline:2px solid var(--accent);border-color:transparent}
+.socials{display:grid;gap:12px}
+.social{display:flex;align-items:center;justify-content:space-between;padding:18px 20px;border:1px solid var(--line);border-radius:14px;background:var(--card);transition:transform .2s,border-color .2s}
+.social:hover{transform:translateX(6px);border-color:var(--accent)}
+#toast{position:fixed;bottom:24px;left:50%;transform:translate(-50%,120px);background:var(--card);border:1px solid var(--accent);padding:12px 20px;border-radius:12px;transition:transform .4s;z-index:200}
+#toast.show{transform:translate(-50%,0)}
+
+footer{padding:40px 0;border-top:1px solid var(--line);color:var(--muted);font-size:.85rem}
+footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
+kbd{font-family:var(--mono);font-size:.75rem;border:1px solid var(--line);border-radius:5px;padding:1px 6px;background:var(--card)}
+
+/* command palette */
+#palette{position:fixed;inset:0;background:rgba(0,0,0,.5);backdrop-filter:blur(4px);display:none;align-items:flex-start;justify-content:center;padding-top:15vh;z-index:300}
+#palette.open{display:flex}
+#palette .box{width:min(560px,92vw);background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden}
+#palette input{border:0;border-bottom:1px solid var(--line);border-radius:0;outline:0;padding:18px 20px}
+#palette ul{list-style:none;max-height:320px;overflow:auto;padding:8px}
+#palette li{padding:11px 14px;border-radius:10px;cursor:pointer;display:flex;justify-content:space-between;color:var(--muted)}
+#palette li.sel{background:var(--bg2);color:var(--text)}
+
+@media (max-width:820px){
+  .links{position:fixed;top:64px;left:0;right:0;flex-direction:column;background:var(--bg);padding:24px;border-bottom:1px solid var(--line);transform:translateY(-120%);transition:transform .3s}
+  .links.open{transform:none}
+  #menuBtn{display:grid}
+  .about,.contact{grid-template-columns:1fr}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<canvas id="bg" aria-hidden="true"></canvas>
+<div id="progress"></div>
+
+<nav id="nav">
+  <div class="wrap">
+    <a href="#top" class="logo">&lt;nqu<span>97</span> /&gt;</a>
+    <div class="links" id="links">
+      <a href="#om">Om</a>
+      <a href="#kompetens">Kompetens</a>
+      <a href="#projekt">Projekt</a>
+      <a href="#resa">Resa</a>
+      <a href="#kontakt">Kontakt</a>
+      <button class="icon-btn" id="themeBtn" aria-label="Byt tema">◐</button>
+    </div>
+    <button class="icon-btn" id="menuBtn" aria-label="Meny">☰</button>
+  </div>
+</nav>
+
+<main id="top">
+  <header class="hero">
+    <div class="wrap">
+      <span class="tag"><i class="dot"></i> Tillgänglig för nya projekt</span>
+      <h1>Hej, jag är <span class="grad">nqu97</span>.<br>Jag bygger saker för webben.</h1>
+      <div class="typed" aria-live="polite"><span id="typed"></span><span class="caret">&nbsp;</span></div>
+      <div class="cta">
+        <a href="#projekt" class="btn primary">Se mina projekt →</a>
+        <a href="#kontakt" class="btn">Kontakta mig</a>
+        <a href="https://github.com/nqu97" target="_blank" rel="noopener" class="btn">GitHub ↗</a>
+      </div>
+      <p class="scroll-hint">Tryck <kbd>Ctrl</kbd> + <kbd>K</kbd> för snabbnavigering</p>
+    </div>
+  </header>
+
+  <section id="om">
+    <div class="wrap">
+      <p class="eyebrow reveal">01 / Om mig</p>
+      <h2 class="reveal">Kod, design och nyfikenhet.</h2>
+      <div class="about">
+        <div class="reveal">
+          <p class="lead">Jag är en utvecklare som gillar att ta idéer från skiss till färdig produkt. Fokus ligger på snabba, tillgängliga och genomtänkta gränssnitt — och på robust kod bakom dem.</p>
+          <p class="lead" style="margin-top:14px">När jag inte kodar experimenterar jag med nätverk, automation och nya verktyg. Jag lär mig hela tiden och delar gärna med mig.</p>
+          <div class="stats">
+            <div class="stat"><b data-count="0" id="statRepos">0</b><span>Publika repos</span></div>
+            <div class="stat"><b data-count="0" id="statStars">0</b><span>Stjärnor</span></div>
+            <div class="stat"><b data-count="0" id="statFollow">0</b><span>Följare</span></div>
+          </div>
+        </div>
+        <div class="terminal reveal">
+          <div class="bar"><i></i><i></i><i></i></div>
+<pre><span class="p">➜</span> <span class="k">cat</span> about.json
+{
+  <span class="s">"namn"</span>: "nqu97",
+  <span class="s">"roll"</span>: "Utvecklare",
+  <span class="s">"fokus"</span>: ["webb", "automation", "nätverk"],
+  <span class="s">"språk"</span>: ["svenska", "engelska"],
+  <span class="s">"kaffe"</span>: true,
+  <span class="s">"status"</span>: "bygger något nytt"
+}
+<span class="p">➜</span> <span class="caret">&nbsp;</span></pre>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="kompetens">
+    <div class="wrap">
+      <p class="eyebrow reveal">02 / Kompetens</p>
+      <h2 class="reveal">Verktygslådan.</h2>
+      <p class="lead reveal">Teknikerna jag använder mest — justera listan efter dina egna styrkor.</p>
+      <div class="skills">
+        <div class="skill reveal"><h3>🎨 Frontend</h3><div class="chips"><span class="chip">HTML</span><span class="chip">CSS</span><span class="chip">JavaScript</span><span class="chip">TypeScript</span><span class="chip">React</span></div><div class="meter"><i data-w="90"></i></div></div>
+        <div class="skill reveal"><h3>⚙️ Backend</h3><div class="chips"><span class="chip">Node.js</span><span class="chip">Python</span><span class="chip">REST</span><span class="chip">SQL</span></div><div class="meter"><i data-w="75"></i></div></div>
+        <div class="skill reveal"><h3>🌐 Nätverk & Drift</h3><div class="chips"><span class="chip">Linux</span><span class="chip">Docker</span><span class="chip">DNS</span><span class="chip">CI/CD</span></div><div class="meter"><i data-w="70"></i></div></div>
+        <div class="skill reveal"><h3>🧠 Verktyg</h3><div class="chips"><span class="chip">Git</span><span class="chip">GitHub Actions</span><span class="chip">Figma</span><span class="chip">AI-verktyg</span></div><div class="meter"><i data-w="85"></i></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="projekt">
+    <div class="wrap">
+      <p class="eyebrow reveal">03 / Projekt</p>
+      <h2 class="reveal">Utvalt arbete.</h2>
+      <p class="lead reveal">Hämtas live från GitHub. Filtrera efter språk.</p>
+      <div class="filters" id="filters"><button class="filter on" data-f="all">Alla</button></div>
+      <div class="grid" id="grid">
+        <div class="skeleton"></div><div class="skeleton"></div><div class="skeleton"></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="resa">
+    <div class="wrap">
+      <p class="eyebrow reveal">04 / Resa</p>
+      <h2 class="reveal">Vägen hit.</h2>
+      <div class="timeline">
+        <div class="tl reveal"><small>Nu</small><h3>Egna projekt & frilans</h3><p>Bygger webbplatser, verktyg och automationer. Den här portfolion är ett av dem.</p></div>
+        <div class="tl reveal"><small>Tidigare</small><h3>Fördjupning i nätverk & drift</h3><p>Linux, servrar, DNS och hur saker hänger ihop under huven.</p></div>
+        <div class="tl reveal"><small>Start</small><h3>Första raden kod</h3><p>Nyfikenheten väcktes — sedan dess har det inte slutat.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="kontakt">
+    <div class="wrap">
+      <p class="eyebrow reveal">05 / Kontakt</p>
+      <h2 class="reveal">Låt oss bygga något.</h2>
+      <p class="lead reveal">Har du en idé, ett uppdrag eller bara vill säga hej? Hör av dig.</p>
+      <div class="contact">
+        <form id="form" class="reveal">
+          <input name="name" placeholder="Ditt namn" required>
+          <input name="subject" placeholder="Ämne" required>
+          <textarea name="msg" rows="5" placeholder="Meddelande" required></textarea>
+          <button class="btn primary" type="submit">Skicka via GitHub →</button>
+        </form>
+        <div class="socials reveal">
+          <a class="social" href="https://github.com/nqu97" target="_blank" rel="noopener"><span>GitHub</span><span>@nqu97 ↗</span></a>
+          <a class="social" href="https://github.com/nqu97?tab=repositories" target="_blank" rel="noopener"><span>Repositories</span><span>↗</span></a>
+          <a class="social" href="#top"><span>Tillbaka upp</span><span>↑</span></a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer><div class="wrap"><span>© <span id="year"></span> nqu97</span><span>Byggd med HTML, CSS & JS · Hostad på GitHub Pages</span></div></footer>
+
+<div id="palette" role="dialog" aria-label="Snabbnavigering"><div class="box"><input id="pIn" placeholder="Sök sektion eller kommando…"><ul id="pList"></ul></div></div>
+<div id="toast"></div>
+
+<script>
+const USER = "nqu97";
+const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+$("#year").textContent = new Date().getFullYear();
+
+/* theme */
+const root = document.documentElement;
+root.dataset.theme = localStorage.theme || (matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark");
+const toggleTheme = () => { root.dataset.theme = root.dataset.theme === "dark" ? "light" : "dark"; localStorage.theme = root.dataset.theme; };
+$("#themeBtn").onclick = toggleTheme;
+$("#menuBtn").onclick = () => $("#links").classList.toggle("open");
+$$("#links a").forEach(a => a.onclick = () => $("#links").classList.remove("open"));
+
+/* typing */
+const phrases = ["Frontend-utvecklare", "Automationsnörd", "Problemlösare", "Alltid nyfiken"];
+let pi = 0, ci = 0, del = false;
+(function type(){
+  const w = phrases[pi];
+  $("#typed").innerHTML = "&gt; <b>" + w.slice(0, ci) + "</b>";
+  ci += del ? -1 : 1;
+  if (!del && ci > w.length) { del = true; return setTimeout(type, 1600); }
+  if (del && ci < 0) { del = false; ci = 0; pi = (pi + 1) % phrases.length; }
+  setTimeout(type, del ? 40 : 85);
+})();
+
+/* scroll: progress, nav, active link */
+const secs = $$("section");
+addEventListener("scroll", () => {
+  const h = document.documentElement;
+  $("#progress").style.width = (h.scrollTop / (h.scrollHeight - h.clientHeight)) * 100 + "%";
+  $("#nav").classList.toggle("scrolled", scrollY > 10);
+  let cur = ""; secs.forEach(s => { if (scrollY >= s.offsetTop - 200) cur = s.id; });
+  $$("#links a").forEach(a => a.classList.toggle("active", a.getAttribute("href") === "#" + cur));
+}, { passive: true });
+
+/* reveal + meters + counters */
+const io = new IntersectionObserver(es => es.forEach(e => {
+  if (!e.isIntersecting) return;
+  e.target.classList.add("in");
+  e.target.querySelectorAll?.(".meter i").forEach(m => m.style.width = m.dataset.w + "%");
+  io.unobserve(e.target);
+}), { threshold: .15 });
+const observe = () => $$(".reveal:not(.in)").forEach(el => io.observe(el));
+observe();
+
+function countUp(el, to){
+  const t0 = performance.now();
+  (function step(t){ const p = Math.min((t - t0) / 1200, 1); el.textContent = Math.round(to * (1 - Math.pow(1 - p, 3))); if (p < 1) requestAnimationFrame(step); })(t0);
+}
+
+/* GitHub projects */
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const fallback = [
+  { name: "nqu97.github.io", description: "Den här portfolion — avancerad, responsiv och beroendefri.", language: "HTML", stargazers_count: 0, forks_count: 0, html_url: "https://github.com/nqu97/nqu97.github.io", homepage: "https://nqu97.github.io" }
+];
+async function loadGitHub(){
+  let repos = fallback;
+  try {
+    const [u, r] = await Promise.all([
+      fetch(`https://api.github.com/users/${USER}`).then(x => x.ok ? x.json() : null),
+      fetch(`https://api.github.com/users/${USER}/repos?per_page=100&sort=updated`).then(x => x.ok ? x.json() : null)
+    ]);
+    if (Array.isArray(r) && r.length) repos = r.filter(x => !x.fork);
+    if (u) { countUp($("#statRepos"), u.public_repos); countUp($("#statFollow"), u.followers); }
+  } catch {}
+  countUp($("#statStars"), repos.reduce((a, b) => a + (b.stargazers_count || 0), 0));
+  repos.sort((a, b) => b.stargazers_count - a.stargazers_count);
+  const icons = { JavaScript:"🟨", TypeScript:"🔷", Python:"🐍", HTML:"🌐", CSS:"🎨", Shell:"🐚", Go:"🐹", Rust:"🦀" };
+  $("#grid").innerHTML = repos.map(r => `
+    <article class="card reveal" data-lang="${esc(r.language || "Övrigt")}">
+      <div class="top"><span>${icons[r.language] || "📁"}</span>
+        <span style="font-size:.9rem;display:flex;gap:12px">
+          ${r.homepage ? `<a href="${esc(r.homepage)}" target="_blank" rel="noopener" title="Live">🔗</a>` : ""}
+          <a href="${esc(r.html_url)}" target="_blank" rel="noopener" title="Kod">↗</a></span></div>
+      <h3>${esc(r.name)}</h3>
+      <p>${esc(r.description || "Ingen beskrivning ännu.")}</p>
+      <div class="meta"><span class="lang">${esc(r.language || "Övrigt")}</span><span>★ ${r.stargazers_count}</span><span>⑂ ${r.forks_count}</span></div>
+    </article>`).join("");
+  const langs = [...new Set(repos.map(r => r.language || "Övrigt"))];
+  $("#filters").innerHTML = `<button class="filter on" data-f="all">Alla</button>` + langs.map(l => `<button class="filter" data-f="${esc(l)}">${esc(l)}</button>`).join("");
+  $$(".filter").forEach(b => b.onclick = () => {
+    $$(".filter").forEach(x => x.classList.toggle("on", x === b));
+    $$(".card").forEach(c => c.classList.toggle("hide", b.dataset.f !== "all" && c.dataset.lang !== b.dataset.f));
+  });
+  $$(".card").forEach(c => {
+    c.addEventListener("mousemove", e => {
+      const r = c.getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top;
+      c.style.setProperty("--mx", x + "px"); c.style.setProperty("--my", y + "px");
+      c.style.transform = `perspective(800px) rotateX(${(y / r.height - .5) * -6}deg) rotateY(${(x / r.width - .5) * 6}deg)`;
+    });
+    c.addEventListener("mouseleave", () => c.style.transform = "");
+  });
+  observe();
+}
+loadGitHub();
+
+/* contact form -> prefilled GitHub issue (no backend needed) */
+function toast(t){ const el = $("#toast"); el.textContent = t; el.classList.add("show"); setTimeout(() => el.classList.remove("show"), 2600); }
+$("#form").onsubmit = e => {
+  e.preventDefault();
+  const f = new FormData(e.target);
+  const url = `https://github.com/${USER}/${USER}.github.io/issues/new?title=${encodeURIComponent(f.get("subject"))}&body=${encodeURIComponent(`Från: ${f.get("name")}\n\n${f.get("msg")}`)}`;
+  window.open(url, "_blank", "noopener");
+  toast("Öppnar GitHub — tack för ditt meddelande!");
+  e.target.reset();
+};
+
+/* command palette */
+const cmds = [
+  ["Om mig", () => location.hash = "om"], ["Kompetens", () => location.hash = "kompetens"],
+  ["Projekt", () => location.hash = "projekt"], ["Resa", () => location.hash = "resa"],
+  ["Kontakt", () => location.hash = "kontakt"], ["Byt tema", toggleTheme],
+  ["Öppna GitHub", () => open(`https://github.com/${USER}`, "_blank")]
+];
+let sel = 0, shown = cmds;
+const pal = $("#palette"), pIn = $("#pIn");
+function renderP(){
+  shown = cmds.filter(c => c[0].toLowerCase().includes(pIn.value.toLowerCase()));
+  sel = Math.min(sel, Math.max(shown.length - 1, 0));
+  $("#pList").innerHTML = shown.map((c, i) => `<li class="${i === sel ? "sel" : ""}" data-i="${i}">${c[0]}<span>↵</span></li>`).join("");
+  $$("#pList li").forEach(li => li.onclick = () => run(+li.dataset.i));
+}
+function openP(){ pal.classList.add("open"); pIn.value = ""; sel = 0; renderP(); pIn.focus(); }
+function closeP(){ pal.classList.remove("open"); }
+function run(i){ if (shown[i]) { closeP(); shown[i][1](); } }
+addEventListener("keydown", e => {
+  if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k") { e.preventDefault(); pal.classList.contains("open") ? closeP() : openP(); }
+  if (!pal.classList.contains("open")) return;
+  if (e.key === "Escape") closeP();
+  if (e.key === "ArrowDown") { sel = (sel + 1) % shown.length; renderP(); }
+  if (e.key === "ArrowUp") { sel = (sel - 1 + shown.length) % shown.length; renderP(); }
+  if (e.key === "Enter") run(sel);
+});
+pIn.oninput = () => { sel = 0; renderP(); };
+pal.onclick = e => { if (e.target === pal) closeP(); };
+
+/* animated particle network background */
+const cv = $("#bg"), ctx = cv.getContext("2d");
+let W, H, pts = [], mouse = { x: -999, y: -999 };
+function resize(){
+  W = cv.width = innerWidth; H = cv.height = innerHeight;
+  pts = Array.from({ length: Math.min(90, Math.floor(W * H / 16000)) }, () => ({ x: Math.random() * W, y: Math.random() * H, vx: (Math.random() - .5) * .4, vy: (Math.random() - .5) * .4 }));
+}
+addEventListener("resize", resize); resize();
+addEventListener("mousemove", e => { mouse.x = e.clientX; mouse.y = e.clientY; });
+const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+(function draw(){
+  ctx.clearRect(0, 0, W, H);
+  const col = getComputedStyle(root).getPropertyValue("--accent").trim();
+  for (const p of pts) {
+    if (!reduce) { p.x += p.vx; p.y += p.vy; }
+    if (p.x < 0 || p.x > W) p.vx *= -1; if (p.y < 0 || p.y > H) p.vy *= -1;
+    const dm = Math.hypot(p.x - mouse.x, p.y - mouse.y);
+    if (dm < 140) { p.x += (p.x - mouse.x) / dm; p.y += (p.y - mouse.y) / dm; }
+    ctx.fillStyle = col; ctx.globalAlpha = .7; ctx.beginPath(); ctx.arc(p.x, p.y, 1.6, 0, 7); ctx.fill();
+  }
+  ctx.strokeStyle = col;
+  for (let i = 0; i < pts.length; i++) for (let j = i + 1; j < pts.length; j++) {
+    const d = Math.hypot(pts[i].x - pts[j].x, pts[i].y - pts[j].y);
+    if (d < 130) { ctx.globalAlpha = (1 - d / 130) * .35; ctx.beginPath(); ctx.moveTo(pts[i].x, pts[i].y); ctx.lineTo(pts[j].x, pts[j].y); ctx.stroke(); }
+  }
+  ctx.globalAlpha = 1;
+  requestAnimationFrame(draw);
+})();
+</script>
+</body>
+</html>
