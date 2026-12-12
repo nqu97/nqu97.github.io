@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>Backrooms maze</title>
+<meta name="robots" content="noindex">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <canvas id="scene"></canvas>
+  <div class="vignette" aria-hidden="true"></div>
+
+  <div class="hud" id="hud" hidden>
+    <span id="level">Level 1</span>
+    <span id="timer">0:00</span>
+    <span id="compass" title="Direction to the exit">⬆</span>
+  </div>
+  <canvas id="map" width="420" height="420" hidden></canvas>
+  <div class="msg" id="msg"></div>
+
+  <div class="overlay" id="overlay">
+    <div class="panel">
+      <a class="back" href="../">← All sites</a>
+      <h1>The Backrooms</h1>
+      <p id="intro">You noclipped out of reality. Endless yellow rooms, buzzing lights, damp carpet.<br>Find the <b>exit door</b> to escape.</p>
+      <div class="opts">
+        <label>Maze size
+          <select id="size"><option value="9">Small</option><option value="15" selected>Medium</option><option value="23">Large</option></select>
+        </label>
+        <label><input type="checkbox" id="sound" checked> Sound</label>
+        <label><input type="checkbox" id="compassOpt"> Compass (easy)</label>
+      </div>
+      <button id="start">Enter</button>
+      <table class="keys">
+        <tr><td><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> / arrows</td><td>walk</td></tr>
+        <tr><td>Mouse</td><td>look around</td></tr>
+        <tr><td><kbd>Shift</kbd></td><td>run</td></tr>
+        <tr><td><kbd>F</kbd></td><td>flashlight</td></tr>
+        <tr><td><kbd>M</kbd> (hold)</td><td>sketch map of where you've been</td></tr>
+        <tr><td><kbd>Esc</kbd></td><td>pause</td></tr>
+        <tr><td>Touch</td><td>left stick walks, drag right side to look</td></tr>
+      </table>
+      <p class="small" id="best"></p>
+    </div>
+  </div>
+
+  <div class="touch" id="touch" hidden>
+    <div class="stick" id="stick"><i id="knob"></i></div>
+    <button class="tbtn map-btn" id="mapBtn" aria-label="Show map">🗺</button>
+    <button class="tbtn light-btn" id="lightBtn" aria-label="Flashlight">🔦</button>
+    <button class="tbtn pause-btn" id="pauseBtn" aria-label="Pause">❚❚</button>
+  </div>
+
+  <script type="module" src="script.js"></script>
+</body>
+</html>
