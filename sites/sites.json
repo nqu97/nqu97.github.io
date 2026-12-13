@@ -271,5 +271,20 @@
     ],
     "status": "in progress",
     "created": "2026-12-13"
+  },
+  {
+    "slug": "cyber-report",
+    "title": "Cybersecurity research report",
+    "description": "An example research report on cybersecurity: threats, case studies, defences and sources, with a chart, EN/SV, printable",
+    "tags": [
+      "html",
+      "css",
+      "js",
+      "report",
+      "security",
+      "svg"
+    ],
+    "status": "in progress",
+    "created": "2026-12-13"
   }
 ]
