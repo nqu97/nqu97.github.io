@@ -52,6 +52,46 @@ const UI = {
     importBad: "Filen är ingen säkerhetskopia av en webbplats.", imported: n => `Importerade ”${n}”`, linkQ: "Länkadress:",
     readme: n => `${n}\n\nGjord med Site editor (Bootstrap 5.3).\n\nÖppna index.html i en webbläsare. Allt fungerar offline.\nFiler:\n  *.html                en fil per sida\n  assets/css/style.css  ditt tema (färger, typsnitt, rundning, extra CSS)\n  assets/css/bootstrap.min.css, assets/js/bootstrap.bundle.min.js  Bootstrap 5.3 (MIT-licens)\n\nFormulär är bara designer: koppla dem till en formulärtjänst innan de används.\n` }
 };
+
+/* ---- v3 strings: typography, element style, SEO ---- */
+Object.assign(UI.en, {
+  styleH: "Style", sSize: "Size", sWeight: "Weight", sColor: "Colour", sCustomColor: "Own colour", sAlign: "Alignment", sTransform: "Letters", sLh: "Line height", sLs: "Letter spacing", sMt: "Space above", sMb: "Space below", sOpacity: "Opacity", sItalic: "Italic",
+  sBtn: "Button style", sBtnSize: "Button size", sWidth: "Width", sLazy: "Load lazily (faster pages)", advanced: "Advanced", elId: "Id (for #links)", elClass: "CSS classes", elStyle: "Inline style", elTitle: "Tooltip (title)", resetStyle: "↺ Reset style",
+  pageKeywords: "Keywords (comma separated)", pageRobots: "Search engines", ogImage: "Share image (Open Graph)", previewSeo: "Preview: search result & share card", siteSettings: "Site settings (all pages)", siteUrl: "Website address (for canonical & share links)", siteAuthor: "Author", siteLang: "Language of the site", themeColorMeta: "Colour the browser bar on phones (theme-color)",
+  robots: { "index,follow": "Show in search results", "noindex,follow": "Hide this page from search", "noindex,nofollow": "Hide and don't follow links" },
+  len: (t, d) => `Title ${t}/60 · description ${d}/160`, tooLong: "too long", tooShort: "short",
+  groupDefault: "Default", tags: { h1: "H1 – main heading", h2: "H2 – section heading", h3: "H3", h4: "H4", h5: "H5", h6: "H6", p: "Paragraph", lead: "Lead paragraph (bigger)", blockquote: "Quote", small: "Small text", div: "Plain block (div)" }
+});
+Object.assign(UI.sv, {
+  styleH: "Stil", sSize: "Storlek", sWeight: "Tjocklek", sColor: "Färg", sCustomColor: "Egen färg", sAlign: "Justering", sTransform: "Bokstäver", sLh: "Radavstånd", sLs: "Teckenavstånd", sMt: "Luft ovanför", sMb: "Luft under", sOpacity: "Genomskinlighet", sItalic: "Kursiv",
+  sBtn: "Knappstil", sBtnSize: "Knappstorlek", sWidth: "Bredd", sLazy: "Ladda senare (snabbare sidor)", advanced: "Avancerat", elId: "Id (för #länkar)", elClass: "CSS-klasser", elStyle: "Inline-stil", elTitle: "Verktygstips (title)", resetStyle: "↺ Återställ stil",
+  pageKeywords: "Nyckelord (kommaseparerade)", pageRobots: "Sökmotorer", ogImage: "Delningsbild (Open Graph)", previewSeo: "Förhandsvisning: sökresultat & delningskort", siteSettings: "Webbplatsinställningar (alla sidor)", siteUrl: "Webbadress (för canonical & delningslänkar)", siteAuthor: "Författare", siteLang: "Webbplatsens språk", themeColorMeta: "Färga webbläsarfältet på mobiler (theme-color)",
+  robots: { "index,follow": "Visa i sökresultat", "noindex,follow": "Dölj sidan från sökning", "noindex,nofollow": "Dölj och följ inte länkar" },
+  len: (t, d) => `Titel ${t}/60 · beskrivning ${d}/160`, tooLong: "för lång", tooShort: "kort",
+  groupDefault: "Standard", tags: { h1: "H1 – huvudrubrik", h2: "H2 – avsnittsrubrik", h3: "H3", h4: "H4", h5: "H5", h6: "H6", p: "Stycke", lead: "Ingress (större stycke)", blockquote: "Citat", small: "Liten text", div: "Vanligt block (div)" }
+});
+Object.assign(UI.en.issues, { titleLong: n => `Title is ${n} characters (aim for under 60)`, descLong: n => `Description is ${n} characters (aim for under 160)`, descShort: n => `Description is only ${n} characters` });
+Object.assign(UI.sv.issues, { titleLong: n => `Titeln har ${n} tecken (sikta på under 60)`, descLong: n => `Beskrivningen har ${n} tecken (sikta på under 160)`, descShort: n => `Beskrivningen har bara ${n} tecken` });
+// Bootstrap utility groups for the element style panel: [value (classes), english label, swedish label]
+const GROUPS = {
+  size: [["", "", ""], ["display-1", "Display 1", "Display 1"], ["display-3", "Display 3", "Display 3"], ["display-5", "Display 5", "Display 5"], ["fs-1", "Size 1 (largest)", "Storlek 1 (störst)"], ["fs-2", "Size 2", "Storlek 2"], ["fs-3", "Size 3", "Storlek 3"], ["fs-4", "Size 4", "Storlek 4"], ["fs-5", "Size 5", "Storlek 5"], ["fs-6", "Size 6 (smallest)", "Storlek 6 (minst)"], ["small", "Small", "Liten"]],
+  weight: [["", "", ""], ["fw-light", "Light", "Tunn"], ["fw-normal", "Normal", "Normal"], ["fw-medium", "Medium", "Medium"], ["fw-semibold", "Semibold", "Halvfet"], ["fw-bold", "Bold", "Fet"], ["fw-bolder", "Bolder", "Fetare"]],
+  color: [["", "", ""], ["text-body", "Body text", "Brödtext"], ["text-body-secondary", "Muted", "Dämpad"], ["text-primary", "Main colour", "Huvudfärg"], ["text-success", "Green", "Grön"], ["text-danger", "Red", "Röd"], ["text-warning", "Yellow", "Gul"], ["text-info", "Blue", "Blå"], ["text-white", "White", "Vit"], ["text-black", "Black", "Svart"]],
+  align: [["", "", ""], ["text-start", "Left", "Vänster"], ["text-center", "Centre", "Mitten"], ["text-end", "Right", "Höger"]],
+  transform: [["", "", ""], ["text-uppercase", "UPPERCASE", "VERSALER"], ["text-lowercase", "lowercase", "gemener"], ["text-capitalize", "Capitalize", "Stor Bokstav"]],
+  lh: [["", "", ""], ["lh-1", "Tight", "Tätt"], ["lh-sm", "Small", "Litet"], ["lh-base", "Normal", "Normalt"], ["lh-lg", "Large", "Stort"]],
+  mt: [["", "", ""], ...[0, 1, 2, 3, 4, 5].map(n => [`mt-${n}`, String(n), String(n)])],
+  mb: [["", "", ""], ...[0, 1, 2, 3, 4, 5].map(n => [`mb-${n}`, String(n), String(n)])],
+  opacity: [["", "", ""], ["opacity-75", "75 %", "75 %"], ["opacity-50", "50 %", "50 %"], ["opacity-25", "25 %", "25 %"]],
+  btn: [["", "", ""], ...["primary", "secondary", "success", "danger", "warning", "info", "light", "dark", "link"].flatMap(v => v === "link" ? [["btn-link", "Link", "Länk"]] : [[`btn-${v}`, v[0].toUpperCase() + v.slice(1), v], [`btn-outline-${v}`, `Outline ${v}`, `Kontur ${v}`]])],
+  btnSize: [["", "", ""], ["btn-sm", "Small", "Liten"], ["btn-lg", "Large", "Stor"]],
+  width: [["", "", ""], ["w-25", "25 %", "25 %"], ["w-50", "50 %", "50 %"], ["w-75", "75 %", "75 %"], ["w-100", "100 %", "100 %"]]
+};
+const GROUP_RE = { size: /^(fs-\d|display-\d|small)$/, weight: /^fw-/, color: /^text-(body|body-secondary|primary|success|danger|warning|info|white|black|secondary|muted)$/, align: /^text-(start|center|end)$/, transform: /^text-(uppercase|lowercase|capitalize)$/, lh: /^lh-/, mt: /^mt-\d$/, mb: /^mb-\d$/, opacity: /^opacity-\d+$/, btn: /^btn-(outline-)?(primary|secondary|success|danger|warning|info|light|dark|link)$/, btnSize: /^btn-(sm|lg)$/, width: /^w-(25|50|75|100)$/ };
+const LS = [["", "normal"], ["-0.02em", "-0.02em"], ["0.05em", "0.05em"], ["0.1em", "0.1em"], ["0.2em", "0.2em"]];
+const LANGS = { en: "English", sv: "Svenska", no: "Norsk", da: "Dansk", fi: "Suomi", de: "Deutsch", fr: "Français", es: "Español", it: "Italiano", nl: "Nederlands", pl: "Polski", pt: "Português", ar: "العربية", fa: "فارسی", tr: "Türkçe", zh: "中文", ja: "日本語" };
+const cleanStyle = v => String(v || "").replace(/[<>]/g, "").replace(/expression\s*\(|javascript:|@import|behavior\s*:/gi, "").replace(/url\s*\(\s*['"]?\s*(javascript|data:text)/gi, "url(").slice(0, 500);
+
 let lang = localStorage.getItem("se:lang") || ((navigator.language || "").toLowerCase().startsWith("sv") ? "sv" : "en");
 const t = k => UI[lang][k];
 const uid = () => Math.random().toString(36).slice(2, 9);
@@ -77,7 +117,8 @@ store.pageOf = store.pageOf || {};
 function migrate(s){
   if (!s.pages) { s.pages = [{ id: uid(), name: t("home"), slug: "index", title: "", desc: "", blocks: s.blocks || [] }]; delete s.blocks; }
   s.theme = Object.assign({ color: "#0d6efd", font: "system", head: "same", size: 16, radius: 8, btn: "", dark: false, smooth: true, css: "" }, s.theme);
-  s.fav = s.fav ?? "✨";
+  s.fav = s.fav ?? "✨"; s.url = s.url || ""; s.author = s.author || ""; s.lang = s.lang || lang; s.themeMeta = s.themeMeta ?? true;
+  s.pages.forEach(p => { p.keywords = p.keywords || ""; p.robots = p.robots || "index,follow"; p.og = p.og || ""; });
   s.pages.forEach(p => p.blocks.forEach(b => { b.opts = b.opts || {}; }));
   return s;
 }
@@ -180,19 +221,30 @@ function cleanHtml(html){
   tpl.content.querySelectorAll("[class='']").forEach(el => el.removeAttribute("class"));
   return tpl.innerHTML;
 }
+function pageUrl(s, p){ if (!/^https?:\/\//i.test(s.url || "")) return ""; const base = s.url.endsWith("/") ? s.url : s.url + "/"; return p.slug === "index" ? base : `${base}${p.slug}.html`; }
+function headMeta(s, p, title){
+  const m = [], url = pageUrl(s, p), add = (k, v, attr = "name") => v && m.push(`<meta ${attr}="${k}" content="${esc(v)}">`);
+  add("description", p.desc); add("keywords", p.keywords); add("author", s.author);
+  if (p.robots && p.robots !== "index,follow") add("robots", p.robots);
+  if (s.themeMeta) add("theme-color", s.theme.color);
+  if (url) m.push(`<link rel="canonical" href="${esc(url)}">`);
+  add("og:type", "website", "property"); add("og:title", title, "property"); add("og:description", p.desc, "property"); add("og:site_name", s.name, "property"); add("og:url", url, "property");
+  const og = /^https:\/\//i.test(p.og || "") ? p.og : ""; add("og:image", og, "property");
+  add("twitter:card", og ? "summary_large_image" : "summary");
+  return m.join("\n") + "\n";
+}
 const favHref = s => `data:image/svg+xml,${encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><text y=".9em" font-size="90">${s.fav || "✨"}</text></svg>`)}`;
 function pageHtml(s, p, { forEditor = false, base = "assets/" } = {}){
   const body = forEditor ? p.blocks.map(b => `<div class="se-block" data-block="${b.id}">${b.html}</div>`).join("\n") : p.blocks.map(b => cleanHtml(b.html)).join("\n");
   const title = p.title || (p.slug === "index" ? s.name : `${p.name} – ${s.name}`);
   const css = forEditor ? `<style id="se-theme">${themeCss(s.theme)}</style>` : `<link rel="stylesheet" href="${base}css/style.css">`;
   return `<!doctype html>
-<html lang="${lang}" data-bs-theme="${s.theme.dark ? "dark" : "light"}">
+<html lang="${esc(s.lang || lang)}" data-bs-theme="${s.theme.dark ? "dark" : "light"}">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${esc(title)}</title>
-${p.desc ? `<meta name="description" content="${esc(p.desc)}">\n<meta property="og:description" content="${esc(p.desc)}">\n` : ""}<meta property="og:title" content="${esc(title)}">
-<link rel="icon" href="${favHref(s)}">
+${headMeta(s, p, title)}<link rel="icon" href="${favHref(s)}">
 <link rel="stylesheet" href="${base}css/bootstrap.min.css">
 ${css}
 </head>
@@ -369,7 +421,10 @@ function showEdit(){
   $("#selbox").hidden = !el; if (!el) return;
   const tag = el.tagName, isA = tag === "A", isImg = tag === "IMG";
   $("#selType").textContent = `<${tag.toLowerCase()}>${el.className ? " ." + el.className.split(" ").filter(c => c && !c.startsWith("se-")).slice(0, 3).join(".") : ""}`;
-  $("#rtBar").hidden = isImg; $("#tagRow").hidden = !/^(H[1-6]|P)$/.test(tag); if (!$("#tagRow").hidden) $("#tagSel").value = /^H[1-4]$/.test(tag) ? tag.toLowerCase() : "p";
+  $("#rtBar").hidden = isImg;
+  $("#tagRow").hidden = !/^(H[1-6]|P|BLOCKQUOTE|SMALL|DIV)$/.test(tag) || el.closest(".btn,a") === el;
+  if (!$("#tagRow").hidden) { fillSelect($("#tagSel"), t("tags")); $("#tagSel").value = tag === "P" && el.classList.contains("lead") ? "lead" : tag.toLowerCase(); }
+  fillStyle(el);
   $("#linkRow").hidden = $("#blankRow").hidden = !isA; if (isA) { $("#linkUrl").value = el.getAttribute("href") || ""; $("#linkBlank").checked = el.getAttribute("target") === "_blank"; }
   $("#imgRow").hidden = $("#altRow").hidden = $("#imgShapeRow").hidden = !isImg;
   if (isImg) { $("#altText").value = el.getAttribute("alt") || ""; fillSelect($("#imgShape"), t("shapes")); $("#imgShape").value = el.classList.contains("shadow") ? "shadow" : ["rounded-0", "rounded-4", "rounded-circle"].find(c => el.classList.contains(c)) || ""; }
@@ -402,7 +457,9 @@ $$("#rtBar button").forEach(b => { b.addEventListener("mousedown", e => e.preven
 }); });
 $("#tagSel").addEventListener("change", e => {
   const el = sel.el; if (!el) return; snapshot();
-  const n = fd().createElement(e.target.value); [...el.attributes].forEach(a => a.name !== "contenteditable" && n.setAttribute(a.name, a.value)); n.innerHTML = el.innerHTML;
+  const v = e.target.value, n = fd().createElement(v === "lead" ? "p" : v); [...el.attributes].forEach(a => a.name !== "contenteditable" && n.setAttribute(a.name, a.value)); n.innerHTML = el.innerHTML;
+  if (v === "lead") n.classList.add("lead"); else n.classList.remove("lead");
+  if (v === "blockquote") n.classList.add("blockquote");
   el.replaceWith(n); sel.el = n; const w = n.closest(".se-block"); if (w) storeBlockHtml(w); showEdit();
 });
 $("#linkUrl").addEventListener("change", e => { if (!sel.el) return; const v = e.target.value.trim(); if (/^\s*(javascript|vbscript|data):/i.test(v)) return; snapshot(); sel.el.setAttribute("href", v || "#"); commitEl(); });
@@ -417,6 +474,41 @@ $("#imgFile").addEventListener("change", e => {
 });
 $("#elDup").addEventListener("click", () => { if (!sel.el) return; snapshot(); const c = sel.el.cloneNode(true); c.classList.remove("se-sel"); c.removeAttribute("contenteditable"); c.removeAttribute("id"); sel.el.after(c); commitEl(); });
 $("#elDel").addEventListener("click", () => { if (!sel.el) return; snapshot(); const w = sel.el.closest(".se-block"); sel.el.remove(); sel.el = null; if (w) storeBlockHtml(w); showEdit(); });
+
+/* ---------- element style panel ---------- */
+const isText = el => !["IMG", "IFRAME", "INPUT", "TEXTAREA", "SELECT"].includes(el.tagName);
+function fillStyle(el){
+  const btn = el.classList.contains("btn"), img = el.tagName === "IMG", txt = isText(el);
+  const show = { size: txt && !btn, weight: txt, color: txt && !btn, custom: txt && !btn, align: txt && !btn, transform: txt, lh: txt && !btn, ls: txt, mt: true, mb: true, opacity: true, italic: txt, btn, btnSize: btn, width: img || btn, lazy: img };
+  $$("#styleBox [data-g]").forEach(l => l.hidden = !show[l.dataset.g]);
+  $$("#styleBox select[data-group]").forEach(selEl => {
+    const g = selEl.dataset.group, opts = GROUPS[g]; selEl.innerHTML = "";
+    opts.forEach(([v, en, sv]) => { const o = document.createElement("option"); o.value = v; o.textContent = v ? (lang === "sv" ? sv : en) : t("groupDefault"); selEl.append(o); });
+    selEl.value = [...el.classList].find(c => GROUP_RE[g].test(c)) || "";
+    if (![...selEl.options].some(o => o.value === selEl.value)) selEl.value = "";
+  });
+  const ls = $("#elLs"); ls.innerHTML = ""; LS.forEach(([v, n]) => { const o = document.createElement("option"); o.value = v; o.textContent = v ? n : t("groupDefault"); ls.append(o); }); ls.value = el.style.letterSpacing || "";
+  $("#elItalic").checked = el.classList.contains("fst-italic"); $("#elLazy").checked = el.getAttribute("loading") === "lazy";
+  $("#elColor").value = /^#[0-9a-f]{6}$/i.test(toHex(el.style.color)) ? toHex(el.style.color) : "#000000";
+  $("#elId").value = el.id || ""; $("#elTitle").value = el.getAttribute("title") || "";
+  $("#elClass").value = [...el.classList].filter(c => !c.startsWith("se-")).join(" "); $("#elStyle").value = el.getAttribute("style") || "";
+}
+function toHex(c){ const m = String(c).match(/\d+/g); return m && m.length >= 3 ? "#" + m.slice(0, 3).map(x => (+x).toString(16).padStart(2, "0")).join("") : c; }
+function styleEdit(fn){ const el = sel.el; if (!el) return; snapshot(); fn(el); commitEl(); fillStyle(el); }
+$$("#styleBox select[data-group]").forEach(selEl => selEl.addEventListener("change", e => styleEdit(el => {
+  const g = selEl.dataset.group; [...el.classList].filter(c => GROUP_RE[g].test(c)).forEach(c => el.classList.remove(c));
+  if (g === "btn" && !e.target.value && !el.classList.contains("btn-link")) {} if (e.target.value) el.classList.add(e.target.value);
+})));
+$("#elLs").addEventListener("change", e => styleEdit(el => { el.style.letterSpacing = e.target.value; if (!el.getAttribute("style")) el.removeAttribute("style"); }));
+$("#elItalic").addEventListener("change", e => styleEdit(el => el.classList.toggle("fst-italic", e.target.checked)));
+$("#elLazy").addEventListener("change", e => styleEdit(el => e.target.checked ? el.setAttribute("loading", "lazy") : el.removeAttribute("loading")));
+$("#elColor").addEventListener("change", e => styleEdit(el => { [...el.classList].filter(c => GROUP_RE.color.test(c)).forEach(c => el.classList.remove(c)); el.style.color = e.target.value; }));
+$("#elColorClear").addEventListener("click", e => { e.preventDefault(); styleEdit(el => { el.style.color = ""; if (!el.getAttribute("style")) el.removeAttribute("style"); }); });
+$("#elId").addEventListener("change", e => styleEdit(el => { const v = slugify(e.target.value); v ? el.id = v : el.removeAttribute("id"); }));
+$("#elTitle").addEventListener("change", e => styleEdit(el => e.target.value.trim() ? el.setAttribute("title", e.target.value.trim()) : el.removeAttribute("title")));
+$("#elClass").addEventListener("change", e => styleEdit(el => { const v = e.target.value.replace(/[^\w\s:-]/g, " ").split(/\s+/).filter(Boolean); const keep = [...el.classList].filter(c => c.startsWith("se-")); el.setAttribute("class", [...v, ...keep].join(" ")); if (!el.getAttribute("class")) el.removeAttribute("class"); }));
+$("#elStyle").addEventListener("change", e => styleEdit(el => { const v = cleanStyle(e.target.value).trim(); v ? el.setAttribute("style", v) : el.removeAttribute("style"); }));
+$("#elReset").addEventListener("click", () => styleEdit(el => { Object.values(GROUP_RE).forEach(re => [...el.classList].filter(c => re.test(c) && !/^btn-/.test(c)).forEach(c => el.classList.remove(c))); el.classList.remove("fst-italic"); el.removeAttribute("style"); }));
 
 /* ================================================================== library + drag and drop */
 function renderLib(){
@@ -496,11 +588,33 @@ $("#addPage").addEventListener("click", () => {
   const p = { id: uid(), name: t("newPageName"), slug: "page", title: "", desc: "", blocks: [nav ? copy(nav) : null, makeBlock("hero"), foot ? copy(foot) : null].filter(Boolean) };
   s.pages.push(p); fixSlugs(s); store.pageOf[s.id] = p.id; sel = { block: null, el: null }; save(); render();
 });
-function fillPageForm(){ const p = page(), s = site(); $("#pName").value = p.name; $("#pSlug").value = p.slug; $("#pSlug").disabled = s.pages[0] === p; $("#pTitle").value = p.title; $("#pTitle").placeholder = p.slug === "index" ? s.name : `${p.name} – ${s.name}`; $("#pDesc").value = p.desc; $("#descCount").textContent = `${p.desc.length}/160`; $("#sFav").value = s.fav; }
+function seoPreview(){
+  const s = site(), p = page(), title = p.title || (p.slug === "index" ? s.name : `${p.name} – ${s.name}`), url = pageUrl(s, p) || `${slugify(s.name) || "site"}.example/${p.slug === "index" ? "" : p.slug + ".html"}`;
+  $("#serpUrl").textContent = url.replace(/^https?:\/\//, ""); $("#serpTitle").textContent = title.length > 60 ? title.slice(0, 58) + "…" : title;
+  $("#serpDesc").textContent = (p.desc || "").length > 160 ? p.desc.slice(0, 157) + "…" : (p.desc || "—");
+  const tl = title.length, dl = (p.desc || "").length;
+  $("#serpLen").textContent = t("len")(tl, dl) + (tl > 60 ? ` · ${t("tooLong")}` : "") + (dl > 160 ? ` · ${t("tooLong")}` : dl && dl < 50 ? ` · ${t("tooShort")}` : "");
+  $("#serpLen").classList.toggle("warn", tl > 60 || dl > 160);
+  $("#shHost").textContent = url.replace(/^https?:\/\//, "").split("/")[0]; $("#shTitle").textContent = title; $("#shDesc").textContent = p.desc || "";
+  const og = /^https:\/\//i.test(p.og || "") ? p.og : ""; $("#shImg").style.backgroundImage = og ? `url("${og.replace(/["\\]/g, "")}")` : ""; $("#shImg").textContent = og ? "" : s.fav || "✨";
+}
+function fillPageForm(){ const p = page(), s = site();
+  $("#pKeys").value = p.keywords; fillSelect($("#pRobots"), t("robots")); $("#pRobots").value = p.robots; $("#pOg").value = p.og;
+  $("#sUrl").value = s.url; $("#sAuthor").value = s.author; fillSelect($("#sLang"), LANGS); $("#sLang").value = s.lang; $("#sThemeColor").checked = !!s.themeMeta;
+  seoPreview();
+  $("#pName").value = p.name; $("#pSlug").value = p.slug; $("#pSlug").disabled = s.pages[0] === p; $("#pTitle").value = p.title; $("#pTitle").placeholder = p.slug === "index" ? s.name : `${p.name} – ${s.name}`; $("#pDesc").value = p.desc; $("#descCount").textContent = `${p.desc.length}/160`; $("#sFav").value = s.fav; }
 $("#pName").addEventListener("change", e => { snapshot(); page().name = e.target.value.trim() || t("newPageName"); save(); renderPages(); fillPageForm(); });
 $("#pSlug").addEventListener("change", e => { snapshot(); page().slug = slugify(e.target.value) || "page"; fixSlugs(site()); save(); renderPages(); fillPageForm(); });
 $("#pTitle").addEventListener("change", e => { snapshot(); page().title = e.target.value.trim(); save(); });
-$("#pDesc").addEventListener("input", e => { page().desc = e.target.value; $("#descCount").textContent = `${e.target.value.length}/160`; save(); });
+$("#pDesc").addEventListener("input", e => { page().desc = e.target.value; $("#descCount").textContent = `${e.target.value.length}/160`; save(); seoPreview(); });
+$("#pTitle").addEventListener("input", e => { page().title = e.target.value; seoPreview(); });
+$("#pKeys").addEventListener("change", e => { snapshot(); page().keywords = e.target.value.trim(); save(); });
+$("#pRobots").addEventListener("change", e => { snapshot(); page().robots = e.target.value; save(); });
+$("#pOg").addEventListener("change", e => { snapshot(); const v = e.target.value.trim(); page().og = /^https:\/\//i.test(v) ? v : ""; e.target.value = page().og; save(); seoPreview(); });
+$("#sUrl").addEventListener("change", e => { snapshot(); const v = e.target.value.trim(); site().url = /^https?:\/\//i.test(v) ? v : ""; e.target.value = site().url; save(); seoPreview(); });
+$("#sAuthor").addEventListener("change", e => { snapshot(); site().author = e.target.value.trim(); save(); });
+$("#sLang").addEventListener("change", e => { snapshot(); site().lang = e.target.value; save(); });
+$("#sThemeColor").addEventListener("change", e => { snapshot(); site().themeMeta = e.target.checked; save(); });
 $("#sFav").addEventListener("change", e => { snapshot(); site().fav = [...e.target.value.trim()].slice(0, 2).join("") || "✨"; save(); });
 
 /* ================================================================== templates gallery */
@@ -552,6 +666,8 @@ function runCheck(){
     const doc = new DOMParser().parseFromString(`<body>${p.blocks.map(b => `<div data-b="${b.id}">${b.html}</div>`).join("")}</body>`, "text/html");
     const push = (msg, el, sev = "warn") => out.push({ msg, page: p, block: el && el.closest("[data-b]") ? el.closest("[data-b]").dataset.b : null, sev });
     if (!p.desc) push(t("issues").desc, null, "info");
+    const ttl = p.title || (p.slug === "index" ? s.name : `${p.name} – ${s.name}`); if (ttl.length > 60) push(t("issues").titleLong(ttl.length), null, "info");
+    if (p.desc && p.desc.length > 160) push(t("issues").descLong(p.desc.length), null, "info"); if (p.desc && p.desc.length < 50) push(t("issues").descShort(p.desc.length), null, "info");
     const h1 = doc.querySelectorAll("h1, .display-1, .display-2, .display-3, .display-4, .display-5, .display-6").length, realH1 = doc.querySelectorAll("h1").length;
     if (!realH1) push(t("issues").h1none, null); if (realH1 > 1) push(t("issues").h1many(realH1), doc.querySelectorAll("h1")[1]);
     let last = 0; doc.querySelectorAll("h1,h2,h3,h4,h5,h6").forEach(h => { const n = +h.tagName[1]; if (last && n > last + 1) push(t("issues").skip(last, n), h, "info"); last = n; });
@@ -599,8 +715,11 @@ $("#importFile").addEventListener("change", async e => {
   try {
     const data = JSON.parse(await f.text()), s = data && data.format === "site-editor" && data.site;
     if (!s || !Array.isArray(s.pages) || !s.pages.length) throw 0;
-    const clean = migrate({ id: uid(), name: String(s.name || t("untitled")).slice(0, 60), theme: s.theme || {}, fav: s.fav, created: Date.now(),
-      pages: s.pages.slice(0, 50).map(p => ({ id: uid(), name: String(p.name || "Page").slice(0, 40), slug: String(p.slug || "page"), title: String(p.title || ""), desc: String(p.desc || ""),
+    const str = (v, n) => String(v || "").slice(0, n);
+    const clean = migrate({ id: uid(), name: str(s.name, 60) || t("untitled"), theme: s.theme || {}, fav: s.fav, created: Date.now(),
+      url: /^https?:\/\//i.test(s.url || "") ? str(s.url, 200) : "", author: str(s.author, 80), lang: LANGS[s.lang] ? s.lang : lang, themeMeta: s.themeMeta !== false,
+      pages: s.pages.slice(0, 50).map(p => ({ id: uid(), name: str(p.name, 40) || "Page", slug: String(p.slug || "page"), title: str(p.title, 120), desc: str(p.desc, 300),
+        keywords: str(p.keywords, 200), robots: ["index,follow", "noindex,follow", "noindex,nofollow"].includes(p.robots) ? p.robots : "index,follow", og: /^https:\/\//i.test(p.og || "") ? str(p.og, 300) : "",
         blocks: (p.blocks || []).filter(b => b && BLOCKS[b.type]).map(b => ({ id: uid(), type: b.type, html: sanitize(String(b.html || "")), opts: typeof b.opts === "object" && b.opts ? b.opts : {} })) })) });
     if (clean.theme.css) clean.theme.css = String(clean.theme.css);
     fixSlugs(clean); store.sites[clean.id] = clean; store.current = clean.id; store.pageOf[clean.id] = clean.pages[0].id; resetHist(); save(true); render(); status(t("imported")(clean.name));

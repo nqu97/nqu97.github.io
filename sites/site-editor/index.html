@@ -87,13 +87,41 @@
           <button data-cmd="bold" aria-label="Bold"><b>B</b></button><button data-cmd="italic" aria-label="Italic"><i>I</i></button><button data-cmd="underline" aria-label="Underline"><u>U</u></button><button data-cmd="strikeThrough" aria-label="Strike"><s>S</s></button>
           <button data-cmd="createLink" aria-label="Link">🔗</button><button data-cmd="removeFormat" aria-label="Clear">⌫</button>
         </div>
-        <label id="tagRow"><span data-i18n="textType"></span><select id="tagSel"><option value="h1">H1</option><option value="h2">H2</option><option value="h3">H3</option><option value="h4">H4</option><option value="p">P</option></select></label>
+        <label id="tagRow"><span data-i18n="textType"></span><select id="tagSel"></select></label>
         <label id="linkRow" hidden><span data-i18n="linkUrl"></span><input id="linkUrl" list="pageLinks" placeholder="https:// · page.html · #anchor"></label>
         <datalist id="pageLinks"></datalist>
         <label class="check" id="blankRow" hidden><input type="checkbox" id="linkBlank"> <span data-i18n="newTab"></span></label>
         <div class="row" id="imgRow" hidden><button id="imgBtn" data-i18n="replaceImg"></button><input type="file" id="imgFile" accept="image/*" hidden></div>
         <label id="altRow" hidden><span data-i18n="altText"></span><input id="altText"></label>
         <label id="imgShapeRow" hidden><span data-i18n="imgShape"></span><select id="imgShape"></select></label>
+        <details class="stylebox" id="styleBox" open>
+          <summary data-i18n="styleH"></summary>
+          <div class="grid2">
+            <label data-g="size"><span data-i18n="sSize"></span><select data-group="size"></select></label>
+            <label data-g="weight"><span data-i18n="sWeight"></span><select data-group="weight"></select></label>
+            <label data-g="color"><span data-i18n="sColor"></span><select data-group="color"></select></label>
+            <label data-g="custom"><span data-i18n="sCustomColor"></span><span class="colorpair"><input type="color" id="elColor"><button id="elColorClear" aria-label="Clear">✕</button></span></label>
+            <label data-g="align"><span data-i18n="sAlign"></span><select data-group="align"></select></label>
+            <label data-g="transform"><span data-i18n="sTransform"></span><select data-group="transform"></select></label>
+            <label data-g="lh"><span data-i18n="sLh"></span><select data-group="lh"></select></label>
+            <label data-g="ls"><span data-i18n="sLs"></span><select id="elLs"></select></label>
+            <label data-g="mt"><span data-i18n="sMt"></span><select data-group="mt"></select></label>
+            <label data-g="mb"><span data-i18n="sMb"></span><select data-group="mb"></select></label>
+            <label data-g="opacity"><span data-i18n="sOpacity"></span><select data-group="opacity"></select></label>
+            <label data-g="italic" class="check"><input type="checkbox" id="elItalic"> <span data-i18n="sItalic"></span></label>
+            <label data-g="btn"><span data-i18n="sBtn"></span><select data-group="btn"></select></label>
+            <label data-g="btnSize"><span data-i18n="sBtnSize"></span><select data-group="btnSize"></select></label>
+            <label data-g="width"><span data-i18n="sWidth"></span><select data-group="width"></select></label>
+            <label data-g="lazy" class="check"><input type="checkbox" id="elLazy"> <span data-i18n="sLazy"></span></label>
+          </div>
+          <details class="adv"><summary data-i18n="advanced"></summary>
+            <label><span data-i18n="elId"></span><input id="elId" maxlength="40"></label>
+            <label><span data-i18n="elClass"></span><input id="elClass" spellcheck="false"></label>
+            <label><span data-i18n="elStyle"></span><input id="elStyle" spellcheck="false" placeholder="letter-spacing: .05em"></label>
+            <label><span data-i18n="elTitle"></span><input id="elTitle"></label>
+          </details>
+          <div class="row"><button id="elReset" data-i18n="resetStyle"></button></div>
+        </details>
         <div class="row"><button id="elDup" data-i18n="dupElement"></button><button id="elDel" class="danger" data-i18n="delElement"></button></div>
       </div>
     </section>
@@ -107,8 +135,19 @@
       <label><span data-i18n="pageName"></span><input id="pName" maxlength="40"></label>
       <label><span data-i18n="pageFile"></span><input id="pSlug" maxlength="40" pattern="[a-z0-9-]+"></label>
       <label><span data-i18n="pageTitle"></span><input id="pTitle" maxlength="70"></label>
-      <label><span data-i18n="pageDesc"></span> <output id="descCount"></output><textarea id="pDesc" rows="3" maxlength="200"></textarea></label>
+      <label><span data-i18n="pageDesc"></span> <output id="descCount"></output><textarea id="pDesc" rows="3" maxlength="300"></textarea></label>
+      <label><span data-i18n="pageKeywords"></span><input id="pKeys" maxlength="200"></label>
+      <label><span data-i18n="pageRobots"></span><select id="pRobots"></select></label>
+      <label><span data-i18n="ogImage"></span><input id="pOg" type="url" placeholder="https://…/share.jpg"></label>
+      <h2 data-i18n="previewSeo"></h2>
+      <div class="serp" id="serp" aria-live="polite"><cite id="serpUrl"></cite><b id="serpTitle"></b><span id="serpDesc"></span><p class="len" id="serpLen"></p></div>
+      <div class="share" id="share"><div class="shimg" id="shImg"></div><div class="shtxt"><small id="shHost"></small><b id="shTitle"></b><span id="shDesc"></span></div></div>
+      <h2 data-i18n="siteSettings"></h2>
+      <label><span data-i18n="siteUrl"></span><input id="sUrl" type="url" placeholder="https://example.com/"></label>
+      <label><span data-i18n="siteAuthor"></span><input id="sAuthor" maxlength="80"></label>
+      <label><span data-i18n="siteLang"></span><select id="sLang"></select></label>
       <label><span data-i18n="favicon"></span><input id="sFav" maxlength="4"></label>
+      <label class="check"><input type="checkbox" id="sThemeColor"> <span data-i18n="themeColorMeta"></span></label>
     </section>
 
     <!-- templates -->
