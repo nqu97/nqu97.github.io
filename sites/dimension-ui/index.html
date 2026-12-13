@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dimension UI mockups</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <a class="back" href="../" data-i18n="back"></a>
+  <div class="lang" role="group" aria-label="Language"><button data-lang="en">EN</button><button data-lang="sv">SV</button></div>
+</header>
+<section class="hero">
+  <p class="eyebrow" data-i18n="eyebrow"></p>
+  <h1 data-i18n="title"></h1>
+  <p class="lead" data-i18n="lead"></p>
+  <nav class="jump" aria-label="Mockups">
+    <a href="#d0">0D</a><a href="#d1">1D</a><a href="#d2">2D</a><a href="#d3">3D</a><a href="#d4">4D</a><a href="#kit" data-i18n="kitShort"></a>
+  </nav>
+</section>
+
+<!-- 0D -->
+<section class="mock" id="d0">
+  <div class="copy"><span class="tag">0D</span><h2 data-i18n="d0h"></h2><p data-i18n="d0p"></p><ul class="notes"><li data-i18n="d0n1"></li><li data-i18n="d0n2"></li></ul></div>
+  <div class="device watch"><div class="screen s0">
+    <button class="dot0" id="dot0" data-i18n-aria="d0aria"></button>
+    <span class="s0label" id="s0label"></span>
+  </div></div>
+</section>
+
+<!-- 1D -->
+<section class="mock" id="d1">
+  <div class="copy"><span class="tag">1D</span><h2 data-i18n="d1h"></h2><p data-i18n="d1p"></p><ul class="notes"><li data-i18n="d1n1"></li><li data-i18n="d1n2"></li></ul></div>
+  <div class="device strip"><div class="screen s1">
+    <button class="s1btn" id="s1prev" aria-label="◀">◀</button>
+    <div class="line" id="line" role="listbox" tabindex="0" data-i18n-aria="d1aria"></div>
+    <button class="s1btn" id="s1next" aria-label="▶">▶</button>
+  </div><p class="caption" id="s1cap"></p></div>
+</section>
+
+<!-- 2D -->
+<section class="mock" id="d2">
+  <div class="copy"><span class="tag">2D</span><h2 data-i18n="d2h"></h2><p data-i18n="d2p"></p><ul class="notes"><li data-i18n="d2n1"></li><li data-i18n="d2n2"></li></ul></div>
+  <div class="device phone"><div class="screen s2">
+    <div class="appbar"><b data-i18n="appName"></b><span class="avatar">◎</span></div>
+    <p class="greet" data-i18n="greet"></p>
+    <div class="cards" id="cards"></div>
+    <div class="tabbar"><button class="on" data-i18n="tabHome"></button><button data-i18n="tabTrips"></button><button data-i18n="tabMe"></button></div>
+  </div></div>
+</section>
+
+<!-- 3D -->
+<section class="mock" id="d3">
+  <div class="copy"><span class="tag">3D</span><h2 data-i18n="d3h"></h2><p data-i18n="d3p"></p><ul class="notes"><li data-i18n="d3n1"></li><li data-i18n="d3n2"></li></ul></div>
+  <div class="device laptop"><div class="screen s3" id="s3">
+    <div class="stack" id="stack">
+      <div class="layer l1"><b data-i18n="l1"></b><span data-i18n="l1s"></span></div>
+      <div class="layer l2"><b data-i18n="l2"></b><span data-i18n="l2s"></span></div>
+      <div class="layer l3"><b data-i18n="l3"></b><span data-i18n="l3s"></span></div>
+    </div>
+    <label class="explode"><input type="checkbox" id="explode"> <span data-i18n="explode"></span></label>
+  </div></div>
+</section>
+
+<!-- 4D -->
+<section class="mock" id="d4">
+  <div class="copy"><span class="tag">4D</span><h2 data-i18n="d4h"></h2><p data-i18n="d4p"></p><ul class="notes"><li data-i18n="d4n1"></li><li data-i18n="d4n2"></li></ul></div>
+  <div class="device tablet"><div class="screen s4">
+    <div class="s4head"><b data-i18n="appName"></b><span class="wval" id="wval"></span></div>
+    <div class="slice" id="slice"></div>
+    <label class="wlabel"><span data-i18n="wSlider"></span><input id="w" type="range" min="0" max="100" value="35"></label>
+    <div class="timeline" id="timeline" aria-hidden="true"></div>
+  </div></div>
+</section>
+
+<!-- Kit -->
+<section class="kit" id="kit">
+  <h2 data-i18n="kit"></h2>
+  <p data-i18n="kitP"></p>
+  <div class="swatches" id="swatches"></div>
+  <div class="kitrow">
+    <button class="k-btn" data-i18n="kBtn"></button>
+    <button class="k-btn ghost" data-i18n="kGhost"></button>
+    <span class="k-chip">1D</span><span class="k-chip">2D</span><span class="k-chip">3D</span><span class="k-chip">4D</span>
+    <label class="k-switch"><input type="checkbox" checked><i></i></label>
+  </div>
+  <p class="fine" data-i18n="fine"></p>
+</section>
+<script src="script.js"></script>
+</body>
+</html>
