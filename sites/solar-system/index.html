@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+<title>Solar system 3D</title>
+<meta name="robots" content="noindex">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<canvas id="scene" aria-label="3D solar system"></canvas>
+<div id="labels" class="labels" aria-hidden="true"></div>
+
+<header class="top">
+  <a class="back" href="../" data-i18n="back"></a>
+  <h1 data-i18n="h1"></h1>
+  <div class="lang" role="group" aria-label="Language / Språk"><button data-lang="en">EN</button><button data-lang="sv">SV</button></div>
+</header>
+
+<section class="timebar" aria-label="Time">
+  <div class="date"><span id="date"></span><input type="date" id="dateInput" data-i18n-aria="pickDate"></div>
+  <div class="speeds" role="group" data-i18n-aria="speed">
+    <button data-speed="-365" title="−1 year/s">⏪</button>
+    <button data-speed="-30" title="−1 month/s">◀◀</button>
+    <button data-speed="0" title="Pause">⏸</button>
+    <button data-speed="1" title="1 day/s" class="on">▶</button>
+    <button data-speed="30" title="1 month/s">▶▶</button>
+    <button data-speed="365" title="1 year/s">⏩</button>
+  </div>
+  <span class="rate" id="rate"></span>
+  <button id="today" data-i18n="today"></button>
+</section>
+
+<aside class="panel" id="panel" hidden>
+  <button class="close" id="closePanel" aria-label="Close">✕</button>
+  <h2 id="pName"></h2>
+  <p class="type" id="pType"></p>
+  <dl id="pFacts"></dl>
+  <div class="live" id="pLive"></div>
+  <p class="fun" id="pFun"></p>
+</aside>
+
+<nav class="toggles" aria-label="Options">
+  <div class="planets" id="planetBtns"></div>
+  <label><input type="checkbox" id="tOrbits" checked> <span data-i18n="orbits"></span></label>
+  <label><input type="checkbox" id="tLabels" checked> <span data-i18n="labels"></span></label>
+  <label><input type="checkbox" id="tBelt" checked> <span data-i18n="belt"></span></label>
+  <label><input type="checkbox" id="tTrue"> <span data-i18n="trueScale"></span></label>
+</nav>
+<p class="hint" id="hint" data-i18n="hint"></p>
+<script src="i18n.js"></script>
+<script type="module" src="script.js"></script>
+</body>
+</html>
