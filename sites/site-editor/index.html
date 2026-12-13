@@ -5,8 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="dark light">
 <title>Site editor</title>
+<script>try{localStorage.getItem("_")}catch(e){try{var m={};Object.defineProperty(window,"localStorage",{configurable:true,value:{getItem:function(k){return k in m?m[k]:null},setItem:function(k,v){m[k]=String(v)},removeItem:function(k){delete m[k]}}})}catch(_){}}</script>
 <script>document.documentElement.dataset.theme = localStorage.getItem("se:ui") || (matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark");</script>
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css?v=20261213c">
 </head>
 <body>
 <header class="bar">
@@ -344,10 +345,10 @@
 <div class="ctx" id="ctx" role="menu" hidden></div>
 <dialog id="dlg"><form method="dialog"><p id="dlgText"></p><input id="dlgInput" maxlength="60"><div class="row end"><button value="cancel" data-i18n="cancel"></button><button value="ok" class="primary" id="dlgOk">OK</button></div></form></dialog>
 <dialog id="codeDlg" class="wide"><form method="dialog"><div class="dlghead"><h2 data-i18n="codeTitle"></h2><button value="close" aria-label="Close">✕</button></div><pre id="codeOut" tabindex="0"></pre><div class="row end"><button type="button" id="copyCode" data-i18n="copyCode"></button></div></form></dialog>
-<script src="blocks.js"></script>
-<script src="zip.js"></script>
-<script src="script.js"></script>
-<script src="pro.js"></script>
-<script src="ide.js"></script>
+<script src="blocks.js?v=20261213c"></script>
+<script src="zip.js?v=20261213c"></script>
+<script src="script.js?v=20261213c"></script>
+<script src="pro.js?v=20261213c"></script>
+<script src="ide.js?v=20261213c"></script>
 </body>
 </html>
