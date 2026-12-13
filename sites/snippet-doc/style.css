@@ -23,7 +23,7 @@ h3{font-size:14px;margin:0}
 .lib,.doc,.preview{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px}
 .lib{position:sticky;top:12px;max-height:calc(100vh - 24px);overflow:auto}
 .search input{width:100%;padding:.45em .7em;border:1px solid var(--line2);border-radius:9px;margin-bottom:8px}
-.cats{display:flex;flex-wrap:wrap;gap:4px}
+.cats{display:flex;flex-wrap:wrap;gap:4px;max-height:150px;overflow:auto;padding:2px}
 .cats button{font-size:12px;padding:.2em .6em;border-radius:99px}
 details{margin:8px 0}
 summary{cursor:pointer;font-weight:700;font-size:13px;padding:4px 2px}

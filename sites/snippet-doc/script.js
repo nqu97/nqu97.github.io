@@ -18,11 +18,14 @@ const BASICS = [
 // All snippets in one flat list: the 13 basics (bilingual, with example pages) plus the advanced categories from prompts-data.js.
 const SNIPS = [
   ...BASICS.map(s => ({ ...s, cat: "basics" })),
-  ...CATS.flatMap(c => c.items.map((it, i) => ({ id: `${c.id}-${i}`, cat: c.id, ico: c.ico, fn: it.fn,
+  ...CATS.flatMap(c => c.items.map((it, i) => ({ id: `${c.id}-${i}`, cat: c.id, ico: c.ico, fn: it.fn, full: !!it.full,
     en: [it.t, it.fn ? it.fn.en : c.en, []], sv: [it.t, it.fn ? it.fn.sv : c.sv, []] })))
 ];
 const GROUPS = [{ id: "basics", ico: "⭐", en: "Basics (with examples)", sv: "Grunder (med exempel)" }, ...CATS.map(c => ({ id: c.id, ico: c.ico, en: c.en, sv: c.sv }))];
-const SHORT = { basics: ["Basics", "Grunder"], software: ["Software", "Mjukvara"], ai: ["AI", "AI"], cad: ["3D & CAD", "3D & CAD"], ux: ["UI/UX", "UI/UX"], sec: ["Security", "Säkerhet"], research: ["Research", "Forskning"], viz: ["Visualization", "Visualisering"], docs: ["Documents", "Dokument"], biz: ["Business", "Affärer"], infra: ["Infrastructure", "Infrastruktur"], creative: ["Creative", "Kreativt"], universal: ["Universal", "Universellt"] };
+const SHORT = { basics: ["Basics", "Grunder"], software: ["Software", "Mjukvara"], ai: ["AI", "AI"], cad: ["3D & CAD", "3D & CAD"], ux: ["UI/UX", "UI/UX"], sec: ["Security", "Säkerhet"], research: ["Research", "Forskning"], viz: ["Visualization", "Visualisering"], docs: ["Documents", "Dokument"], biz: ["Business", "Affärer"], infra: ["Infrastructure", "Infrastruktur"], creative: ["Creative", "Kreativt"], universal: ["Universal", "Universellt"],
+  computing: ["Computing", "Datorsystem"], ai2: ["Advanced AI", "Avancerad AI"], robotics: ["Robotics", "Robotik"], print3d: ["3D printing", "3D-utskrift"], embedded: ["Electronics", "Elektronik"], sec2: ["Digital intel", "Digital underrättelse"],
+  science: ["Science", "Vetenskap"], space: ["Space", "Rymd"], worlds: ["Virtual worlds", "Virtuella världar"], math: ["Math", "Matematik"], knowledge: ["Knowledge", "Kunskap"], net: ["Networks", "Nätverk"],
+  hci: ["HCI", "Interaktion"], autobiz: ["Autonomous biz", "Autonoma företag"], invent: ["Invention", "Uppfinningar"], meta: ["Meta-engineering", "Meta-engineering"], combine: ["Combine fields", "Kombinera"] };
 const PIPE = { en: ["Idea", "Research", "Design", "Engineering", "Prototype", "Implementation", "Verification", "Optimization"], sv: ["Idé", "Research", "Design", "Konstruktion", "Prototyp", "Implementation", "Verifiering", "Optimering"] };
 const MASTER = idea => `Transform the following idea into a comprehensive, functional, and technically feasible solution:
 
@@ -39,15 +42,15 @@ Produce the appropriate artifacts, including diagrams, interfaces, documentation
 Clearly distinguish between conceptual designs, implemented functionality, and independently verified results.`;
 
 const UI = {
-  en: { back: "← All sites", title: "Snippet document writer", lead: "Pick snippets from 13 areas, fill in what each one is for and add details. Add the master prompt and a process to turn it into one complete brief for an AI, then copy or download it.",
-    library: "Snippets", search: "Search snippets", searchPh: "Search 167 snippets…", all: "All", favs: "★ Favourites", document: "Your document", random: "🎲 Random", master: "🧭 Master prompt", copy: "📋 Copy", download: "⬇ Download", clear: "🗑 Clear", docTitle: "Title", defTitle: "My ideas",
+  en: { back: "← All sites", title: "Snippet document writer", lead: (n, c) => `Pick from ${n} snippets in ${c} areas, fill in what each one is for and add details. Add the master prompt and a process to turn it into one complete brief for an AI, then copy or download it.`, contextPh: "optional context: for what or whom?",
+    library: "Snippets", search: "Search snippets", searchPh: n => `Search ${n} snippets…`, all: "All", favs: "★ Favourites", document: "Your document", random: "🎲 Random", master: "🧭 Master prompt", copy: "📋 Copy", download: "⬇ Download", clear: "🗑 Clear", docTitle: "Title", defTitle: "My ideas",
     empty: "Nothing here yet. Click a snippet on the left, or add the master prompt.", preview: "Preview", plain: "Plain text", format: "Format",
     topicPh: "what for? e.g.", topicPh2: "fill in…", notesPh: "Details, wishes, audience, style… (optional)", up: "Move up", down: "Move down", remove: "Remove", example: "example ↗", fav: "Favourite",
     ideaPh: "Describe your idea…", masterH: "Master prompt", pipeH: "Process", pipeP: "Steps to include in the document. Natural language is the interface between the idea and what gets built.", processLine: "Process", none: "No snippets match.",
     copied: "Copied to the clipboard.", copyFail: "Copy failed: use Download.", saved: "Downloaded.", cleared: "Cleared.", count: (b, w) => `${b} blocks · ${w} words`, blank: "…",
     theme: "Theme", light: "☀️ Light", dark: "🌙 Dark", keepEn: "Advanced prompts are kept in English, since they are meant to be sent to an AI." },
-  sv: { back: "← Alla sidor", title: "Dokument av snippets", lead: "Välj snippets från 13 områden, fyll i vad var och en gäller och lägg till detaljer. Lägg till masterprompten och en process för att göra allt till en komplett beskrivning för en AI, och kopiera eller ladda ner.",
-    library: "Snippets", search: "Sök snippets", searchPh: "Sök bland 167 snippets…", all: "Alla", favs: "★ Favoriter", document: "Ditt dokument", random: "🎲 Slumpa", master: "🧭 Masterprompt", copy: "📋 Kopiera", download: "⬇ Ladda ner", clear: "🗑 Rensa", docTitle: "Rubrik", defTitle: "Mina idéer",
+  sv: { back: "← Alla sidor", title: "Dokument av snippets", lead: (n, c) => `Välj bland ${n} snippets i ${c} områden, fyll i vad var och en gäller och lägg till detaljer. Lägg till masterprompten och en process för att göra allt till en komplett beskrivning för en AI, och kopiera eller ladda ner.`, contextPh: "valfritt sammanhang: för vad eller vem?",
+    library: "Snippets", search: "Sök snippets", searchPh: n => `Sök bland ${n} snippets…`, all: "Alla", favs: "★ Favoriter", document: "Ditt dokument", random: "🎲 Slumpa", master: "🧭 Masterprompt", copy: "📋 Kopiera", download: "⬇ Ladda ner", clear: "🗑 Rensa", docTitle: "Rubrik", defTitle: "Mina idéer",
     empty: "Inget här än. Klicka på en snippet till vänster, eller lägg till masterprompten.", preview: "Förhandsvisning", plain: "Vanlig text", format: "Format",
     topicPh: "vad gäller det? t.ex.", topicPh2: "fyll i…", notesPh: "Detaljer, önskemål, målgrupp, stil… (valfritt)", up: "Flytta upp", down: "Flytta ner", remove: "Ta bort", example: "exempel ↗", fav: "Favorit",
     ideaPh: "Beskriv din idé…", masterH: "Masterprompt", pipeH: "Process", pipeP: "Steg som tas med i dokumentet. Naturligt språk är gränssnittet mellan idén och det som byggs.", processLine: "Process", none: "Inga snippets matchar.",
@@ -55,7 +58,7 @@ const UI = {
     theme: "Tema", light: "☀️ Ljust", dark: "🌙 Mörkt", keepEn: "Avancerade prompter behålls på engelska, eftersom de är tänkta att skickas till en AI." }
 };
 let lang = localStorage.getItem("sd:lang") || ((navigator.language || "").toLowerCase().startsWith("sv") ? "sv" : "en");
-const t = k => UI[lang][k];
+const t = k => { const v = UI[lang][k]; return typeof v === "function" && /^(lead|searchPh)$/.test(k) ? v(SNIPS.length, GROUPS.length) : v; };
 let state = { title: "", blocks: [], fmt: "md", cat: "all", pipe: [], favs: [] };
 try { Object.assign(state, JSON.parse(localStorage.getItem("sd:state")) || {}); } catch (e) {}
 state.blocks = (state.blocks || []).filter(b => b.id === "master" || SNIPS.some(s => s.id === b.id));
@@ -63,7 +66,9 @@ state.pipe = Array.isArray(state.pipe) ? state.pipe.filter(i => i >= 0 && i < 8)
 state.favs = Array.isArray(state.favs) ? state.favs : [];
 const save = () => localStorage.setItem("sd:state", JSON.stringify(state));
 const snip = id => SNIPS.find(s => s.id === id);
-const line = b => { const s = snip(b.id)[lang][0], topic = b.topic.trim() || t("blank"); return `${s} ${topic}`; };
+const line = b => { const sn = snip(b.id), s = sn[lang][0], topic = b.topic.trim();
+  if (sn.full) return topic ? `${s.replace(/\.$/, "")} (${topic}).` : s;   // complete sentences: the field adds optional context
+  return `${s} ${topic || t("blank")}`; };
 
 /* ---------- theme ---------- */
 function setTheme(th){ document.documentElement.dataset.theme = th; localStorage.setItem("sd:theme", th); $("#theme").textContent = th === "dark" ? t("light") : t("dark"); $("#theme").setAttribute("aria-label", `${t("theme")}: ${th === "dark" ? t("dark") : t("light")}`); }
@@ -90,7 +95,7 @@ function renderLib(){
     items.forEach(s => {
       const li = document.createElement("li"), b = document.createElement("button"); b.className = "snip";
       b.innerHTML = `<i aria-hidden="true">${s.ico}</i><span><b></b><small></small></span>`;
-      b.querySelector("b").textContent = s[lang][0] + " …"; b.querySelector("small").textContent = s.fn ? s.fn[lang] : s[lang][1];
+      b.querySelector("b").textContent = s.full ? s[lang][0] : s[lang][0] + " …"; b.querySelector("small").textContent = s.fn ? s.fn[lang] : s[lang][1];
       b.addEventListener("click", () => add(s.id)); li.append(b);
       const st = document.createElement("button"); st.className = "star"; const on = state.favs.includes(s.id); st.textContent = on ? "★" : "☆"; st.setAttribute("aria-pressed", on); st.setAttribute("aria-label", `${t("fav")}: ${s[lang][0]}`);
       st.addEventListener("click", () => { const i = state.favs.indexOf(s.id); i < 0 ? state.favs.push(s.id) : state.favs.splice(i, 1); save(); renderLib(); }); li.append(st);
@@ -127,7 +132,7 @@ function renderDoc(focusLast){
       li.innerHTML = `<div class="row"><span aria-hidden="true">${s.ico}</span><span class="lead2"></span><input class="topic">${ctl}</div><div class="chips"></div><textarea rows="2"></textarea>`;
       li.querySelector(".lead2").textContent = s[lang][0];
       const inp = li.querySelector(".topic"), ta = li.querySelector("textarea");
-      inp.value = b.topic; inp.placeholder = s[lang][2].length ? `${t("topicPh")} ${s[lang][2][0]}` : t("topicPh2"); inp.setAttribute("aria-label", s[lang][0]);
+      inp.value = b.topic; inp.placeholder = s.full ? t("contextPh") : s[lang][2].length ? `${t("topicPh")} ${s[lang][2][0]}` : t("topicPh2"); inp.setAttribute("aria-label", s[lang][0]);
       ta.value = b.notes; ta.placeholder = t("notesPh"); ta.setAttribute("aria-label", t("notesPh"));
       inp.addEventListener("input", () => { b.topic = inp.value; save(); renderOut(); });
       ta.addEventListener("input", () => { b.notes = ta.value; save(); renderOut(); });
