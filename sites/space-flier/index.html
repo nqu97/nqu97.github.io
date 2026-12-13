@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Space flier</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top no-print">
+  <a class="back" href="../" data-i18n="back"></a>
+  <div class="tools">
+    <div class="seg" id="theme" role="group" data-i18n-aria="style"><button data-t="nebula" data-i18n="nebula"></button><button data-t="retro" data-i18n="retro"></button><button data-t="minimal" data-i18n="minimal"></button></div>
+    <button id="stars" data-i18n="newStars"></button>
+    <button id="edit" aria-pressed="false" data-i18n="edit"></button>
+    <button id="resetText" data-i18n="resetText"></button>
+    <button id="print" data-i18n="print"></button>
+    <div class="lang" role="group" aria-label="Language"><button data-lang="en">EN</button><button data-lang="sv">SV</button></div>
+  </div>
+</header>
+<p class="hint no-print" data-i18n="hint"></p>
+<div class="stage">
+  <article class="flier nebula" id="flier">
+    <canvas id="sky" aria-hidden="true"></canvas><img id="skyImg" alt="" aria-hidden="true">
+    <div class="planet" aria-hidden="true"><i class="ring"></i></div>
+    <div class="moon" aria-hidden="true"></div>
+    <div class="content">
+      <p class="kicker" data-k="kicker"></p>
+      <h1 data-k="title"></h1>
+      <p class="sub" data-k="sub"></p>
+      <ul class="facts">
+        <li><b data-k="f1h"></b><span data-k="f1"></span></li>
+        <li><b data-k="f2h"></b><span data-k="f2"></span></li>
+        <li><b data-k="f3h"></b><span data-k="f3"></span></li>
+      </ul>
+      <div class="when">
+        <div><small data-k="whenL"></small><strong data-k="when"></strong></div>
+        <div><small data-k="whereL"></small><strong data-k="where"></strong></div>
+        <div><small data-k="priceL"></small><strong data-k="price"></strong></div>
+      </div>
+      <p class="cta" data-k="cta"></p>
+      <p class="fine" data-k="fine"></p>
+    </div>
+  </article>
+</div>
+<script src="script.js"></script>
+</body>
+</html>

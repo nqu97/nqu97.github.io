@@ -330,5 +330,20 @@
     ],
     "status": "in progress",
     "created": "2026-12-13"
+  },
+  {
+    "slug": "space-flier",
+    "title": "Space flier",
+    "description": "A printable A4 flier for a (fictional) stargazing night: editable text, three styles, generated starfield, EN/SV",
+    "tags": [
+      "html",
+      "css",
+      "js",
+      "print",
+      "design",
+      "space"
+    ],
+    "status": "in progress",
+    "created": "2026-12-13"
   }
 ]
