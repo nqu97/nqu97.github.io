@@ -104,3 +104,16 @@ Object.assign(BLOCKS, {
 TEMPLATES.find(t => t.id === "startup").blocks = ["navbar", "hero", "logos", "features", "steps", "stats", "pricing", "testimonials", "faq", "newsletter", "footer"];
 TEMPLATES.find(t => t.id === "event").blocks = ["navbar", "hero", "video", "stats", "team", "faq", "cta", "footer"];
 TEMPLATES.splice(5, 0, { id: "product", ico: "🛍️", en: "Product launch", sv: "Produktlansering", theme: { color: "#111827", font: "system", radius: 18, dark: false }, blocks: ["navbar", "heroSplit", "carousel", "features", "quote", "pricing", "newsletter", "footer"] });
+
+/* ---------- more templates (v4) ---------- */
+TEMPLATES.splice(TEMPLATES.length - 1, 0,
+  { id: "agency", ico: "🏢", en: "Agency", sv: "Byrå", theme: { color: "#f97316", font: "system", radius: 4, dark: true }, blocks: ["navbar", "heroSplit", "logos", "features", "gallery", "testimonials", "team", "contact", "footer"] },
+  { id: "saas", ico: "☁️", en: "SaaS product", sv: "SaaS-produkt", theme: { color: "#2563eb", font: "system", radius: 14, dark: false }, blocks: ["navbar", "hero", "logos", "steps", "features", "pricing", "faq", "cta", "footer"] },
+  { id: "photo", ico: "📷", en: "Photography", sv: "Fotografi", theme: { color: "#a3a3a3", font: "serif", radius: 0, dark: true }, blocks: ["navbar", "carousel", "gallery", "quote", "contact", "footer"] },
+  { id: "fitness", ico: "🏋️", en: "Gym & fitness", sv: "Gym & träning", theme: { color: "#dc2626", font: "system", radius: 10, dark: true }, blocks: ["navbar", "hero", "stats", "features", "pricing", "testimonials", "cta", "footer"] },
+  { id: "nonprofit", ico: "🤝", en: "Non-profit", sv: "Ideell förening", theme: { color: "#059669", font: "humanist", radius: 16, dark: false }, blocks: ["navbar", "heroSplit", "stats", "about", "steps", "news", "newsletter", "footer"] },
+  { id: "course", ico: "🎓", en: "Online course", sv: "Onlinekurs", theme: { color: "#7c3aed", font: "system", radius: 18, dark: false }, blocks: ["navbar", "hero", "video", "steps", "features", "testimonials", "pricing", "faq", "footer"] },
+  { id: "realestate", ico: "🏡", en: "Real estate", sv: "Fastigheter", theme: { color: "#0f766e", font: "serif", radius: 8, dark: false }, blocks: ["navbar", "carousel", "features", "gallery", "team", "contact", "footer"] },
+  { id: "comingsoon", ico: "⏳", en: "Coming soon", sv: "Kommer snart", theme: { color: "#db2777", font: "system", radius: 24, dark: true }, blocks: ["hero", "newsletter", "footer"] },
+  { id: "resume", ico: "🪪", en: "Online CV", sv: "CV online", theme: { color: "#334155", font: "humanist", radius: 10, dark: false }, blocks: ["navbar", "heroSplit", "about", "steps", "news", "contact", "footer"] }
+);
