@@ -227,5 +227,20 @@
     ],
     "status": "in progress",
     "created": "2026-12-13"
+  },
+  {
+    "slug": "dimension-ui",
+    "title": "Dimension UI mockups",
+    "description": "UI mockups for an app in 0D–4D: what a screen could look like in each dimension, interactive, EN/SV",
+    "tags": [
+      "html",
+      "css",
+      "js",
+      "ui",
+      "design",
+      "mockup"
+    ],
+    "status": "in progress",
+    "created": "2026-12-13"
   }
 ]
