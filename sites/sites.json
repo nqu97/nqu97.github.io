@@ -212,5 +212,20 @@
     ],
     "status": "in progress",
     "created": "2026-12-13"
+  },
+  {
+    "slug": "dimension-jump",
+    "title": "Dimension jump",
+    "description": "Animated hops between dimensions: point, line, square, cube, tesseract and beyond, EN/SV",
+    "tags": [
+      "html",
+      "css",
+      "js",
+      "canvas",
+      "animation",
+      "math"
+    ],
+    "status": "in progress",
+    "created": "2026-12-13"
   }
 ]
