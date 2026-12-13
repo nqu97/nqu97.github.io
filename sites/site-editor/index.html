@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark light">
+<title>Site editor</title>
+<script>document.documentElement.dataset.theme = localStorage.getItem("se:ui") || (matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark");</script>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="bar">
+  <a class="back" href="../" data-i18n="back"></a>
+  <div class="proj">
+    <label class="sr" for="siteSel" data-i18n="site"></label>
+    <select id="siteSel"></select>
+    <button id="newSite" data-i18n="new"></button>
+    <button id="moreBtn" aria-haspopup="true" aria-expanded="false" data-i18n-aria="more">⋯</button>
+    <div class="menu" id="moreMenu" hidden role="menu">
+      <button role="menuitem" id="rename" data-i18n="rename"></button>
+      <button role="menuitem" id="dup" data-i18n="duplicate"></button>
+      <button role="menuitem" id="del" class="danger" data-i18n="delete"></button>
+    </div>
+  </div>
+  <div class="mid">
+    <button id="undo" data-i18n-aria="undo">↶</button><button id="redo" data-i18n-aria="redo">↷</button>
+    <div class="seg" role="group" data-i18n-aria="device"><button data-dev="desktop" aria-pressed="true" data-i18n-aria="desktop">🖥</button><button data-dev="tablet" data-i18n-aria="tablet">📱↔</button><button data-dev="mobile" data-i18n-aria="mobile">📱</button></div>
+  </div>
+  <div class="right">
+    <button id="preview" data-i18n="preview"></button>
+    <button id="export" class="primary" data-i18n="export"></button>
+    <button id="ui" data-i18n-aria="uiTheme"></button>
+    <div class="lang" role="group" aria-label="Language"><button data-lang="en">EN</button><button data-lang="sv">SV</button></div>
+  </div>
+</header>
+
+<div class="app">
+  <aside class="side">
+    <div class="tabs" role="tablist">
+      <button role="tab" data-tab="blocks" aria-selected="true" data-i18n="tBlocks"></button>
+      <button role="tab" data-tab="templates" data-i18n="tTemplates"></button>
+      <button role="tab" data-tab="theme" data-i18n="tTheme"></button>
+    </div>
+
+    <section class="pane" data-pane="blocks">
+      <p class="note" data-i18n="dragHint"></p>
+      <div class="lib" id="lib"></div>
+      <h2 data-i18n="structure"></h2>
+      <ol class="outline" id="outline"></ol>
+      <div class="selbox" id="selbox" hidden>
+        <h2 data-i18n="selected"></h2>
+        <p class="seltype" id="selType"></p>
+        <label id="linkRow" hidden><span data-i18n="linkUrl"></span><input id="linkUrl" type="url" placeholder="https://"></label>
+        <div class="row" id="imgRow" hidden><button id="imgBtn" data-i18n="replaceImg"></button><input type="file" id="imgFile" accept="image/*" hidden></div>
+        <label id="altRow" hidden><span data-i18n="altText"></span><input id="altText"></label>
+        <div class="row"><button id="elDel" class="danger" data-i18n="delElement"></button></div>
+      </div>
+    </section>
+
+    <section class="pane" data-pane="templates" hidden>
+      <p class="note" data-i18n="tplHint"></p>
+      <div class="tpls" id="tpls"></div>
+    </section>
+
+    <section class="pane" data-pane="theme" hidden>
+      <label><span data-i18n="siteName"></span><input id="tName" maxlength="60"></label>
+      <label class="color"><span data-i18n="mainColor"></span><input type="color" id="tColor"></label>
+      <div class="swatches" id="swatches"></div>
+      <label><span data-i18n="font"></span><select id="tFont"></select></label>
+      <label><span data-i18n="radius"></span> <output id="oRadius"></output><input type="range" id="tRadius" min="0" max="28"></label>
+      <label class="check"><input type="checkbox" id="tDark"> <span data-i18n="darkSite"></span></label>
+    </section>
+  </aside>
+
+  <main class="canvas" id="canvas">
+    <div class="frameWrap" id="frameWrap"><iframe id="frame" data-i18n-aria="canvasAria"></iframe></div>
+    <div class="drop" id="drop" hidden><i id="dropLine"></i></div>
+    <p class="status" id="status" aria-live="polite"></p>
+  </main>
+</div>
+
+<dialog id="dlg"><form method="dialog"><p id="dlgText"></p><input id="dlgInput" maxlength="60"><div class="row end"><button value="cancel" data-i18n="cancel"></button><button value="ok" class="primary" id="dlgOk">OK</button></div></form></dialog>
+<script src="blocks.js"></script>
+<script src="zip.js"></script>
+<script src="script.js"></script>
+</body>
+</html>

@@ -374,5 +374,20 @@
     ],
     "status": "in progress",
     "created": "2026-12-13"
+  },
+  {
+    "slug": "site-editor",
+    "title": "Site editor",
+    "description": "Design websites with Bootstrap by drag and drop: blocks, templates, themes, several sites, and download each site as a ZIP, EN/SV",
+    "tags": [
+      "html",
+      "css",
+      "js",
+      "bootstrap",
+      "tool",
+      "design"
+    ],
+    "status": "in progress",
+    "created": "2026-12-13"
   }
 ]
