@@ -10,25 +10,36 @@
 </head>
 <body>
 <header class="bar">
-  <a class="back" href="../" data-i18n="back"></a>
+  <a class="back" href="../"><span aria-hidden="true">←</span><span class="lbl" data-i18n="back"></span></a>
   <div class="proj">
     <label class="sr" for="siteSel" data-i18n="site"></label>
     <select id="siteSel"></select>
-    <button id="newSite" data-i18n="new"></button>
+    <label class="sr" for="pageSel" data-i18n="page"></label>
+    <select id="pageSel"></select>
     <button id="moreBtn" aria-haspopup="true" aria-expanded="false" data-i18n-aria="more">⋯</button>
     <div class="menu" id="moreMenu" hidden role="menu">
+      <button role="menuitem" id="newSite" data-i18n="newSite"></button>
       <button role="menuitem" id="rename" data-i18n="rename"></button>
       <button role="menuitem" id="dup" data-i18n="duplicate"></button>
+      <hr>
+      <button role="menuitem" id="backup" data-i18n="backup"></button>
+      <button role="menuitem" id="importBtn" data-i18n="import"></button>
+      <input type="file" id="importFile" accept="application/json,.json" hidden>
+      <hr>
       <button role="menuitem" id="del" class="danger" data-i18n="delete"></button>
     </div>
   </div>
   <div class="mid">
-    <button id="undo" data-i18n-aria="undo">↶</button><button id="redo" data-i18n-aria="redo">↷</button>
-    <div class="seg" role="group" data-i18n-aria="device"><button data-dev="desktop" aria-pressed="true" data-i18n-aria="desktop">🖥</button><button data-dev="tablet" data-i18n-aria="tablet">📱↔</button><button data-dev="mobile" data-i18n-aria="mobile">📱</button></div>
+    <button id="undo" data-i18n-aria="undo" data-tip="Ctrl+Z">↶</button><button id="redo" data-i18n-aria="redo" data-tip="Ctrl+Shift+Z">↷</button>
+    <div class="seg" role="group" data-i18n-aria="device"><button data-dev="desktop" aria-pressed="true" data-i18n-aria="desktop">🖥</button><button data-dev="tablet" data-i18n-aria="tablet">▭</button><button data-dev="mobile" data-i18n-aria="mobile">📱</button></div>
+    <label class="sr" for="zoom" data-i18n="zoom"></label>
+    <select id="zoom" class="zoomSel"><option value="fit">Fit</option><option value="0.5">50%</option><option value="0.75">75%</option><option value="1">100%</option></select>
   </div>
   <div class="right">
-    <button id="preview" data-i18n="preview"></button>
-    <button id="export" class="primary" data-i18n="export"></button>
+    <span class="saved" id="saved" aria-live="polite"></span>
+    <button id="code" data-i18n-aria="code"><span aria-hidden="true">&lt;/&gt;</span><span class="lbl" data-i18n="codeL"></span></button>
+    <button id="preview" data-i18n-aria="preview"><span aria-hidden="true">👁</span><span class="lbl" data-i18n="previewL"></span></button>
+    <button id="export" class="primary"><span aria-hidden="true">⬇</span><span class="lbl" data-i18n="export"></span></button>
     <button id="ui" data-i18n-aria="uiTheme"></button>
     <div class="lang" role="group" aria-label="Language"><button data-lang="en">EN</button><button data-lang="sv">SV</button></div>
   </div>
@@ -37,49 +48,112 @@
 <div class="app">
   <aside class="side">
     <div class="tabs" role="tablist">
-      <button role="tab" data-tab="blocks" aria-selected="true" data-i18n="tBlocks"></button>
-      <button role="tab" data-tab="templates" data-i18n="tTemplates"></button>
-      <button role="tab" data-tab="theme" data-i18n="tTheme"></button>
+      <button role="tab" data-tab="blocks" aria-selected="true"><span aria-hidden="true">🧱</span> <span data-i18n="tBlocks"></span></button>
+      <button role="tab" data-tab="edit"><span aria-hidden="true">🎛</span> <span data-i18n="tEdit"></span></button>
+      <button role="tab" data-tab="pages"><span aria-hidden="true">📄</span> <span data-i18n="tPages"></span></button>
+      <button role="tab" data-tab="templates"><span aria-hidden="true">🗂</span> <span data-i18n="tTemplates"></span></button>
+      <button role="tab" data-tab="theme"><span aria-hidden="true">🎨</span> <span data-i18n="tTheme"></span></button>
+      <button role="tab" data-tab="tools"><span aria-hidden="true">🛠</span> <span data-i18n="tTools"></span></button>
     </div>
 
+    <!-- blocks -->
     <section class="pane" data-pane="blocks">
+      <label class="search"><span class="sr" data-i18n="searchBlocks"></span><input id="libQ" type="search" data-i18n-ph="searchBlocks"></label>
       <p class="note" data-i18n="dragHint"></p>
       <div class="lib" id="lib"></div>
       <h2 data-i18n="structure"></h2>
       <ol class="outline" id="outline"></ol>
+    </section>
+
+    <!-- edit: block settings + selected element -->
+    <section class="pane" data-pane="edit" hidden>
+      <p class="note" id="editEmpty" data-i18n="editEmpty"></p>
+      <div id="blockBox" hidden>
+        <h2 id="blockTitle"></h2>
+        <label><span data-i18n="bg"></span><select id="oBg"></select></label>
+        <label><span data-i18n="pad"></span><select id="oPad"></select></label>
+        <label><span data-i18n="align"></span><select id="oAlign"></select></label>
+        <label><span data-i18n="show"></span><select id="oShow"></select></label>
+        <label><span data-i18n="anchor"></span><input id="oId" maxlength="40" pattern="[a-z0-9-]*" placeholder="features"></label>
+        <label id="videoRow" hidden><span data-i18n="videoUrl"></span><input id="oVideo" type="url" placeholder="https://www.youtube.com/watch?v=…"></label>
+        <label id="htmlRow" hidden><span data-i18n="customHtml"></span><textarea id="oHtml" rows="8" spellcheck="false"></textarea></label>
+        <p class="fine" id="htmlNote" hidden data-i18n="htmlNote"></p>
+        <div class="row"><button data-act="up" data-i18n="up"></button><button data-act="down" data-i18n="down"></button><button data-act="dup" data-i18n="dupBlock"></button><button data-act="del" class="danger" data-i18n="delBlock"></button></div>
+      </div>
       <div class="selbox" id="selbox" hidden>
         <h2 data-i18n="selected"></h2>
         <p class="seltype" id="selType"></p>
-        <label id="linkRow" hidden><span data-i18n="linkUrl"></span><input id="linkUrl" type="url" placeholder="https://"></label>
+        <div class="rt" id="rtBar" role="toolbar" data-i18n-aria="format">
+          <button data-cmd="bold" aria-label="Bold"><b>B</b></button><button data-cmd="italic" aria-label="Italic"><i>I</i></button><button data-cmd="underline" aria-label="Underline"><u>U</u></button><button data-cmd="strikeThrough" aria-label="Strike"><s>S</s></button>
+          <button data-cmd="createLink" aria-label="Link">🔗</button><button data-cmd="removeFormat" aria-label="Clear">⌫</button>
+        </div>
+        <label id="tagRow"><span data-i18n="textType"></span><select id="tagSel"><option value="h1">H1</option><option value="h2">H2</option><option value="h3">H3</option><option value="h4">H4</option><option value="p">P</option></select></label>
+        <label id="linkRow" hidden><span data-i18n="linkUrl"></span><input id="linkUrl" list="pageLinks" placeholder="https:// · page.html · #anchor"></label>
+        <datalist id="pageLinks"></datalist>
+        <label class="check" id="blankRow" hidden><input type="checkbox" id="linkBlank"> <span data-i18n="newTab"></span></label>
         <div class="row" id="imgRow" hidden><button id="imgBtn" data-i18n="replaceImg"></button><input type="file" id="imgFile" accept="image/*" hidden></div>
         <label id="altRow" hidden><span data-i18n="altText"></span><input id="altText"></label>
-        <div class="row"><button id="elDel" class="danger" data-i18n="delElement"></button></div>
+        <label id="imgShapeRow" hidden><span data-i18n="imgShape"></span><select id="imgShape"></select></label>
+        <div class="row"><button id="elDup" data-i18n="dupElement"></button><button id="elDel" class="danger" data-i18n="delElement"></button></div>
       </div>
     </section>
 
+    <!-- pages -->
+    <section class="pane" data-pane="pages" hidden>
+      <p class="note" data-i18n="pagesHint"></p>
+      <ol class="outline" id="pageList"></ol>
+      <div class="row"><button id="addPage" data-i18n="addPage"></button></div>
+      <h2 data-i18n="seo"></h2>
+      <label><span data-i18n="pageName"></span><input id="pName" maxlength="40"></label>
+      <label><span data-i18n="pageFile"></span><input id="pSlug" maxlength="40" pattern="[a-z0-9-]+"></label>
+      <label><span data-i18n="pageTitle"></span><input id="pTitle" maxlength="70"></label>
+      <label><span data-i18n="pageDesc"></span> <output id="descCount"></output><textarea id="pDesc" rows="3" maxlength="200"></textarea></label>
+      <label><span data-i18n="favicon"></span><input id="sFav" maxlength="4"></label>
+    </section>
+
+    <!-- templates -->
     <section class="pane" data-pane="templates" hidden>
       <p class="note" data-i18n="tplHint"></p>
       <div class="tpls" id="tpls"></div>
     </section>
 
+    <!-- theme -->
     <section class="pane" data-pane="theme" hidden>
       <label><span data-i18n="siteName"></span><input id="tName" maxlength="60"></label>
       <label class="color"><span data-i18n="mainColor"></span><input type="color" id="tColor"></label>
       <div class="swatches" id="swatches"></div>
       <label><span data-i18n="font"></span><select id="tFont"></select></label>
+      <label><span data-i18n="headFont"></span><select id="tHead"></select></label>
+      <label><span data-i18n="size"></span> <output id="oSize"></output><input type="range" id="tSize" min="14" max="19"></label>
       <label><span data-i18n="radius"></span> <output id="oRadius"></output><input type="range" id="tRadius" min="0" max="28"></label>
+      <label><span data-i18n="btnStyle"></span><select id="tBtn"></select></label>
       <label class="check"><input type="checkbox" id="tDark"> <span data-i18n="darkSite"></span></label>
+      <label class="check"><input type="checkbox" id="tSmooth"> <span data-i18n="smooth"></span></label>
+      <label><span data-i18n="customCss"></span><textarea id="tCss" rows="5" spellcheck="false" placeholder=".hero h1 { letter-spacing: -.02em; }"></textarea></label>
+    </section>
+
+    <!-- tools -->
+    <section class="pane" data-pane="tools" hidden>
+      <h2 data-i18n="checkH"></h2>
+      <p class="note" data-i18n="checkP"></p>
+      <div class="row"><button id="runCheck" class="primary" data-i18n="runCheck"></button></div>
+      <ol class="issues" id="issues"></ol>
+      <h2 data-i18n="statsH"></h2>
+      <dl class="stats" id="stats"></dl>
+      <h2 data-i18n="shortcuts"></h2>
+      <dl class="keys" id="keys"></dl>
     </section>
   </aside>
 
   <main class="canvas" id="canvas">
-    <div class="frameWrap" id="frameWrap"><iframe id="frame" data-i18n-aria="canvasAria"></iframe></div>
+    <div class="stageInner" id="stageInner"><div class="frameWrap" id="frameWrap"><iframe id="frame" data-i18n-aria="canvasAria"></iframe></div></div>
     <div class="drop" id="drop" hidden><i id="dropLine"></i></div>
     <p class="status" id="status" aria-live="polite"></p>
   </main>
 </div>
 
 <dialog id="dlg"><form method="dialog"><p id="dlgText"></p><input id="dlgInput" maxlength="60"><div class="row end"><button value="cancel" data-i18n="cancel"></button><button value="ok" class="primary" id="dlgOk">OK</button></div></form></dialog>
+<dialog id="codeDlg" class="wide"><form method="dialog"><div class="dlghead"><h2 data-i18n="codeTitle"></h2><button value="close" aria-label="Close">✕</button></div><pre id="codeOut" tabindex="0"></pre><div class="row end"><button type="button" id="copyCode" data-i18n="copyCode"></button></div></form></dialog>
 <script src="blocks.js"></script>
 <script src="zip.js"></script>
 <script src="script.js"></script>
