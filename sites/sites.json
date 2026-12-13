@@ -183,5 +183,19 @@
     ],
     "status": "in progress",
     "created": "2026-12-13"
+  },
+  {
+    "slug": "app-design",
+    "title": "Mobile ↔ web app design",
+    "description": "One app design, switch between phone, tablet and desktop to see how the layout adapts (EN/SV)",
+    "tags": [
+      "html",
+      "css",
+      "js",
+      "design",
+      "responsive"
+    ],
+    "status": "in progress",
+    "created": "2026-12-13"
   }
 ]

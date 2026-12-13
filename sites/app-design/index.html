@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mobile ↔ web app design</title>
+<meta name="robots" content="noindex">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <a class="back" href="../" data-i18n="back"></a>
+  <h1 data-i18n="h1"></h1>
+  <div class="lang" role="group" aria-label="Language / Språk"><button data-lang="en">EN</button><button data-lang="sv">SV</button></div>
+</header>
+
+<section class="toolbar" aria-label="Preview">
+  <div class="seg" role="group" data-i18n-aria="device">
+    <button data-device="phone" class="on">📱 <span data-i18n="phone"></span></button>
+    <button data-device="tablet">📟 <span data-i18n="tablet"></span></button>
+    <button data-device="desktop">🖥️ <span data-i18n="desktop"></span></button>
+  </div>
+  <button id="rotate" data-i18n="rotate"></button>
+  <div class="seg" role="group" data-i18n-aria="theme">
+    <button data-theme="light" class="on" data-i18n="light"></button><button data-theme="dark" data-i18n="dark"></button>
+  </div>
+  <label class="accent"><span data-i18n="accent"></span> <input type="color" id="accent" value="#6d5cff"></label>
+  <span class="size" id="size"></span>
+</section>
+
+<main class="stage" id="stage">
+  <div class="device phone" id="device">
+    <div class="chrome" aria-hidden="true"><i></i><i></i><i></i><span class="url">streak.app</span></div>
+    <div class="notch" aria-hidden="true"></div>
+    <div class="screen">
+      <div class="app" id="app" data-theme="light">
+        <nav class="nav" aria-label="App navigation">
+          <div class="brand">🔥 Streak</div>
+          <button data-tab="today" class="on"><span class="ic">☀️</span><span data-i18n="tToday"></span></button>
+          <button data-tab="stats"><span class="ic">📊</span><span data-i18n="tStats"></span></button>
+          <button data-tab="add"><span class="ic">➕</span><span data-i18n="tAdd"></span></button>
+          <button data-tab="profile"><span class="ic">👤</span><span data-i18n="tProfile"></span></button>
+        </nav>
+        <div class="content">
+          <!-- Today -->
+          <section class="view" data-view="today">
+            <header class="vhead"><div><p class="muted small" id="todayDate"></p><h2 data-i18n="hello"></h2></div><div class="ring" id="ring"><svg viewBox="0 0 44 44"><circle cx="22" cy="22" r="18" class="bg"/><circle cx="22" cy="22" r="18" class="fg" id="ringFg"/></svg><b id="ringTxt">0%</b></div></header>
+            <div class="grid">
+              <div class="card habits"><h3 data-i18n="todayHabits"></h3><ul id="habitList"></ul></div>
+              <div class="card side">
+                <h3 data-i18n="streakH"></h3><p class="streak"><b id="streakN">0</b> <span data-i18n="days"></span></p>
+                <h3 data-i18n="tipH"></h3><p class="muted small" id="tip"></p>
+              </div>
+            </div>
+          </section>
+          <!-- Stats -->
+          <section class="view" data-view="stats" hidden>
+            <header class="vhead"><h2 data-i18n="tStats"></h2></header>
+            <div class="grid">
+              <div class="card"><h3 data-i18n="week"></h3><div class="bars" id="bars" role="img"></div></div>
+              <div class="card"><h3 data-i18n="best"></h3><ul class="best" id="best"></ul></div>
+            </div>
+          </section>
+          <!-- Add -->
+          <section class="view" data-view="add" hidden>
+            <header class="vhead"><h2 data-i18n="newHabit"></h2></header>
+            <form class="card form" id="addForm">
+              <label><span data-i18n="name"></span><input id="hName" required maxlength="40" data-i18n-ph="namePh"></label>
+              <label><span data-i18n="icon"></span><div class="icons" id="icons"></div></label>
+              <label><span data-i18n="goal"></span><select id="hGoal"><option value="7" data-i18n="daily"></option><option value="5" data-i18n="weekdays"></option><option value="3" data-i18n="three"></option></select></label>
+              <button class="btn" type="submit" data-i18n="create"></button>
+            </form>
+          </section>
+          <!-- Profile -->
+          <section class="view" data-view="profile" hidden>
+            <header class="vhead"><h2 data-i18n="tProfile"></h2></header>
+            <div class="grid">
+              <div class="card profile"><div class="avatar">🙂</div><div><b data-i18n="you"></b><p class="muted small" id="since"></p></div></div>
+              <div class="card"><h3 data-i18n="settings"></h3>
+                <label class="switch"><span data-i18n="reminders"></span><input type="checkbox" checked></label>
+                <label class="switch"><span data-i18n="sounds"></span><input type="checkbox"></label>
+                <button class="btn ghost" id="resetData" data-i18n="reset"></button>
+              </div>
+            </div>
+          </section>
+        </div>
+      </div>
+    </div>
+  </div>
+</main>
+
+<section class="notes" aria-label="Design notes">
+  <h2 data-i18n="notesH"></h2>
+  <div class="note-grid" id="notes"></div>
+</section>
+<div class="toast" id="toast" role="status"></div>
+<script src="script.js"></script>
+</body>
+</html>
