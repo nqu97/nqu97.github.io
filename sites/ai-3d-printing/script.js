@@ -4,7 +4,7 @@ const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAl
 /* ------------------------------------------------------------------ text */
 const T = {
   en: {
-    back: "← All sites", navSim: "Simulator", navPipe: "Pipeline", navSlicer: "Slicer", navGen: "Generative design", navRisks: "Risks", light: "☀️ Light", dark: "🌙 Dark",
+    back: "← All sites", navSim: "Simulator", navPipe: "Pipeline", navSlicer: "Slicer", navGen: "Generative design", navRisks: "Risks", navBuild: "What you can build", navPrompts: "AI prompts", light: "☀️ Light", dark: "🌙 Dark",
     eyebrow: "3D printing × artificial intelligence", title: "What happens when 3D printers get an AI brain?",
     lead: "A 3D printer builds things layer by layer from a file. AI can help at every step: turning an idea into a model, finding a lighter shape, choosing settings, watching the print and checking the result. Try it below.",
     simH: "1. Print simulator with an AI camera", simP: "Start a print, then cause a failure. With AI monitoring on, a simulated camera model notices the problem and pauses the printer. Turn it off and see how much plastic and time are wasted. (A simulation: the detection timing is illustrative.)",
@@ -39,7 +39,26 @@ const T = {
     },
     genH: "4. Generative design: let the computer find the shape", genP: "A shelf bracket is fixed to the wall on the left and carries a load on the right. Drag the slider to let the optimiser remove material where it isn't needed.",
     genIter: "Optimise", genAria: "Bracket shape being optimised", genOut: (m) => `${m}% of the material`, genFine: "Illustration: material is kept along the paths the load travels to the wall. Real tools run a structural simulation (finite element analysis) in every step.",
-    riskH: "5. Risks and limits",
+    riskH: "7. Risks and limits",
+    buildH: "5. Powerful things people build with 3D printers", buildP: "From the desk at home to rockets. Green = possible on a normal desktop printer, purple = needs industrial machines (metal, concrete, medical resins). Each card says how AI makes it stronger.",
+    bAll: "All", bHome: "🏠 At home", bPro: "🏭 Industry", bAi: "🧠 AI makes the biggest difference", home: "Desktop printer", pro: "Industrial", withAiL: "With AI:",
+    prH: "6. Advanced AI prompts for building things", prP: "Pick a prompt, add your topic and copy it to an AI. With “make it printable” on, the prompt also asks for printable parts, materials, print settings and assembly. The prompts are in English because they work best that way with most AI tools.",
+    prSearch: "Search prompts", prSearchPh: "Search prompts…", prTopic: "Your topic", prTopicPh: "Your topic, e.g. \"a school garden\" or \"waters plants by itself\"", prPrint: "Make it 3D-printable", prAll: "All", prCopy: "📋 Copy", prCopied: "✓ Copied", prCount: (n, m) => `${n} of ${m} prompts`, prMore: "All 405 prompts, with a document builder:", prLink: "Snippet document writer →",
+    printReq: "Requirement: the result must be buildable with 3D printing (a desktop FDM printer where possible). List the printable parts, materials, print settings, non-printed parts and assembly steps, and say which claims are untested.",
+    builds: [
+      ["🦾", "Prosthetic hands", "Volunteer networks such as e-NABLE print low-cost prosthetic hands, mostly for children who quickly outgrow them.", "home", "fit the design to a phone scan or photos of the arm and adjust finger strength.", true],
+      ["🫀", "Surgery planning models", "Hospitals print a patient's own organ or bone from CT scans so surgeons can plan and practise before operating.", "pro", "automatically outline organs in the scan, which used to take hours by hand.", true],
+      ["🦷", "Hearing aids & dental aligners", "Most custom in-ear hearing aid shells, and the moulds for clear dental aligners, are 3D printed from a scan of each person.", "pro", "turn a scan into the right shape for each person in seconds.", true],
+      ["🚀", "Rocket engine parts", "Rocket companies print engine chambers and parts in metal alloys, with cooling channels that are impossible to machine.", "pro", "generative design packs cooling channels and removes weight.", true],
+      ["✈️", "Jet engine fuel nozzles", "GE's LEAP engine fuel nozzle tip is printed as one part instead of about 20 welded pieces, and it lasts longer.", "pro", "find shapes that combine parts and save weight while staying strong.", true],
+      ["🏠", "Houses", "Huge printers extrude concrete walls; several homes have been printed this way, much faster than building by hand.", "pro", "optimise layouts, wall shapes and material use for the local climate.", false],
+      ["🤖", "Robots & drones", "Frames, grippers, gears and whole robot arms can be printed at home and combined with motors and a microcontroller.", "home", "design light parts for the loads and write the control code.", true],
+      ["🔬", "Open lab equipment", "Projects like the OpenFlexure microscope let schools and labs print scientific instruments for a fraction of the price.", "home", "analyse the images the instrument takes, e.g. counting cells.", false],
+      ["🔧", "Spare parts & repairs", "Broken clips, knobs and brackets for things that are no longer sold can be measured and printed in an hour.", "home", "turn a photo and a few measurements into a model that fits.", true],
+      ["🏭", "Jigs, fixtures & tools", "Factories print holders and tools for their production lines in days instead of waiting weeks for machined ones.", "pro", "suggest the jig shape from the part's CAD model.", false],
+      ["🖨️", "Printers that print printers", "The RepRap project started the idea of a printer that can print many of its own parts, which helped make desktop printers cheap.", "home", "improve and test new printer designs in simulation first.", false],
+      ["👟", "Lattice structures", "Shoe midsoles, helmet liners and bike saddles use printed lattices that are soft in one place and firm in another.", "pro", "tune the lattice cell by cell for pressure and comfort.", true]
+    ],
     risks: [
       ["🫥", "Looks right, isn't", "AI-generated models can look perfect but have thin walls, hidden holes or weak spots. Always check and test."],
       ["🦺", "Safety-critical parts", "Brackets, helmets or car parts need real testing. A layer that bonds badly can break without warning."],
@@ -51,7 +70,7 @@ const T = {
     foot: "Simulations and estimates on this page are simplified for learning. Tools named as examples change quickly; check current capabilities."
   },
   sv: {
-    back: "← Alla sidor", navSim: "Simulator", navPipe: "Kedjan", navSlicer: "Slicer", navGen: "Generativ design", navRisks: "Risker", light: "☀️ Ljust", dark: "🌙 Mörkt",
+    back: "← Alla sidor", navSim: "Simulator", navPipe: "Kedjan", navSlicer: "Slicer", navGen: "Generativ design", navRisks: "Risker", navBuild: "Vad man kan bygga", navPrompts: "AI-prompter", light: "☀️ Ljust", dark: "🌙 Mörkt",
     eyebrow: "3D-utskrift × artificiell intelligens", title: "Vad händer när 3D-skrivare får en AI-hjärna?",
     lead: "En 3D-skrivare bygger saker lager för lager från en fil. AI kan hjälpa till i varje steg: göra en idé till en modell, hitta en lättare form, välja inställningar, övervaka utskriften och kontrollera resultatet. Testa nedan.",
     simH: "1. Utskriftssimulator med AI-kamera", simP: "Starta en utskrift och orsaka sedan ett fel. Med AI-övervakning på märker en simulerad kameramodell problemet och pausar skrivaren. Stäng av den och se hur mycket plast och tid som går till spillo. (En simulering: tiden till upptäckt är ett exempel.)",
@@ -86,7 +105,26 @@ const T = {
     },
     genH: "4. Generativ design: låt datorn hitta formen", genP: "En hyllkonsol sitter fast i väggen till vänster och bär en last till höger. Dra i reglaget så tar optimeraren bort material där det inte behövs.",
     genIter: "Optimera", genAria: "Konsolens form optimeras", genOut: (m) => `${m} % av materialet`, genFine: "Illustration: materialet behålls längs de vägar som lasten går till väggen. Riktiga verktyg kör en hållfasthetssimulering (finita elementmetoden) i varje steg.",
-    riskH: "5. Risker och begränsningar",
+    riskH: "7. Risker och begränsningar",
+    buildH: "5. Kraftfulla saker man bygger med 3D-skrivare", buildP: "Från skrivbordet hemma till raketer. Grönt = går på en vanlig hemmaskrivare, lila = kräver industrimaskiner (metall, betong, medicinska resiner). Varje kort berättar hur AI gör det ännu bättre.",
+    bAll: "Alla", bHome: "🏠 Hemma", bPro: "🏭 Industri", bAi: "🧠 AI gör störst skillnad", home: "Hemmaskrivare", pro: "Industri", withAiL: "Med AI:",
+    prH: "6. Avancerade AI-prompter för att bygga saker", prP: "Välj en prompt, lägg till ditt ämne och kopiera den till en AI. Med ”gör den utskrivbar” på ber prompten också om utskrivbara delar, material, inställningar och montering. Prompterna är på engelska eftersom de fungerar bäst så med de flesta AI-verktyg.",
+    prSearch: "Sök prompter", prSearchPh: "Sök prompter…", prTopic: "Ditt ämne", prTopicPh: "Ditt ämne på engelska, t.ex. \"a school garden\"", prPrint: "Gör den 3D-utskrivbar", prAll: "Alla", prCopy: "📋 Kopiera", prCopied: "✓ Kopierad", prCount: (n, m) => `${n} av ${m} prompter`, prMore: "Alla 405 prompter, med dokumentbyggare:", prLink: "Dokument av snippets →",
+    printReq: "Requirement: the result must be buildable with 3D printing (a desktop FDM printer where possible). List the printable parts, materials, print settings, non-printed parts and assembly steps, and say which claims are untested.",
+    builds: [
+      ["🦾", "Handproteser", "Volontärnätverk som e-NABLE skriver ut billiga handproteser, mest till barn som snabbt växer ur dem.", "home", "anpassa designen efter en mobilskanning eller bilder av armen och justera fingrarnas styrka.", true],
+      ["🫀", "Modeller för operationsplanering", "Sjukhus skriver ut patientens eget organ eller ben från en datortomografi så att kirurger kan planera och öva innan operationen.", "pro", "rita ut organen i bilderna automatiskt, något som förut tog timmar för hand.", true],
+      ["🦷", "Hörapparater & tandskenor", "De flesta skräddarsydda hörapparatskal som sitter i örat, och formarna till genomskinliga tandskenor, skrivs ut från en skanning av varje person.", "pro", "göra om en skanning till rätt form för varje person på några sekunder.", true],
+      ["🚀", "Raketmotordelar", "Raketföretag skriver ut motorkammare och delar i metallegeringar, med kylkanaler som är omöjliga att fräsa fram.", "pro", "generativ design packar kylkanaler och tar bort vikt.", true],
+      ["✈️", "Bränslemunstycken i jetmotorer", "Bränslemunstycket i GE:s LEAP-motor skrivs ut som en del i stället för ungefär 20 svetsade delar, och håller längre.", "pro", "hitta former som slår ihop delar och sparar vikt men är lika starka.", true],
+      ["🏠", "Hus", "Jättestora skrivare lägger ut betongväggar; flera hus har byggts så, mycket snabbare än för hand.", "pro", "optimera planlösning, väggformer och material för klimatet på platsen.", false],
+      ["🤖", "Robotar & drönare", "Ramar, gripdon, kugghjul och hela robotarmar kan skrivas ut hemma och kombineras med motorer och en mikrokontroller.", "home", "konstruera lätta delar för belastningen och skriva styrkoden.", true],
+      ["🔬", "Öppen labbutrustning", "Projekt som OpenFlexure-mikroskopet låter skolor och labb skriva ut vetenskapliga instrument för en bråkdel av priset.", "home", "analysera bilderna instrumentet tar, t.ex. räkna celler.", false],
+      ["🔧", "Reservdelar & lagning", "Trasiga klämmor, rattar och fästen till saker som inte säljs längre kan mätas upp och skrivas ut på en timme.", "home", "göra om ett foto och några mått till en modell som passar.", true],
+      ["🏭", "Fixturer & verktyg", "Fabriker skriver ut hållare och verktyg till produktionen på några dagar i stället för att vänta veckor på frästa.", "pro", "föreslå fixturens form utifrån delens CAD-modell.", false],
+      ["🖨️", "Skrivare som skriver ut skrivare", "RepRap-projektet startade idén om en skrivare som kan skriva ut många av sina egna delar, vilket hjälpte till att göra hemmaskrivare billiga.", "home", "förbättra och testa nya skrivardesigner i simulering först.", false],
+      ["👟", "Gitterstrukturer", "Skosulor, hjälmfoder och cykelsadlar använder utskrivna gitter som är mjuka på ett ställe och fasta på ett annat.", "pro", "ställa in gittret cell för cell efter tryck och komfort.", true]
+    ],
     risks: [
       ["🫥", "Ser rätt ut, är det inte", "AI-gjorda modeller kan se perfekta ut men ha tunna väggar, dolda hål eller svaga punkter. Kontrollera och testa alltid."],
       ["🦺", "Säkerhetskritiska delar", "Konsoler, hjälmar eller bildelar måste testas på riktigt. Ett lager som fäster dåligt kan gå sönder utan förvarning."],
@@ -334,7 +372,52 @@ function drawGen(){
 }
 $("#genIter").addEventListener("input", drawGen);
 
-/* ------------------------------------------------------------------ 5. risks + language */
+/* ------------------------------------------------------------------ 5. what you can build */
+let buildFilter = "all";
+function renderBuild(){
+  $$("#buildSeg button").forEach(b => b.setAttribute("aria-pressed", b.dataset.b === buildFilter));
+  const g = $("#buildgrid"); g.innerHTML = "";
+  t("builds").filter(([, , , lvl, , big]) => buildFilter === "all" || buildFilter === lvl || (buildFilter === "ai" && big)).forEach(([ico, h, p, lvl, ai]) => {
+    const d = document.createElement("article"); d.className = "bcard";
+    d.innerHTML = `<span class="ico" aria-hidden="true">${ico}</span><h3></h3><p class="d"></p><p class="ai"><b></b> <span></span></p><div class="meta"><span class="lvl-${lvl}"></span></div>`;
+    d.querySelector("h3").textContent = h; d.querySelector(".d").textContent = p; d.querySelector(".ai b").textContent = t("withAiL"); d.querySelector(".ai span").textContent = ai; d.querySelector(".meta span").textContent = t(lvl);
+    g.append(d);
+  });
+}
+$$("#buildSeg button").forEach(b => b.addEventListener("click", () => { buildFilter = b.dataset.b; renderBuild(); }));
+
+/* ------------------------------------------------------------------ 6. AI prompts (shared data from ../snippet-doc/prompts-data.js) */
+const PCATS = typeof CATS !== "undefined" ? CATS : [];
+const FEATURED = ["print3d", "combine", "meta", "robotics", "embedded", "cad", "invent", "ai2", "computing"];
+const orderedCats = [...FEATURED.map(id => PCATS.find(c => c.id === id)).filter(Boolean), ...PCATS.filter(c => !FEATURED.includes(c.id))];
+let prCat = "print3d";
+function promptText(it){
+  const topic = $("#prTopic").value.trim();
+  let s = it.full ? (topic ? `${it.t.replace(/\.$/, "")} (${topic}).` : it.t) : `${it.t} ${topic || "[your topic]"}`;
+  if (it.fn && it.fn.en.includes("+")) s += `\nCombine: ${it.fn.en}.`;
+  if ($("#prPrint").checked) s += `\n\n${t("printReq")}`;
+  return s;
+}
+function renderPrompts(){
+  const box = $("#prCats"); box.innerHTML = "";
+  const mk = (id, label) => { const b = document.createElement("button"); b.textContent = label; b.setAttribute("aria-pressed", prCat === id); b.addEventListener("click", () => { prCat = id; renderPrompts(); }); box.append(b); };
+  mk("all", t("prAll")); orderedCats.forEach(c => mk(c.id, `${c.ico} ${c[lang]}`));
+  const q = $("#prQ").value.trim().toLowerCase(), list = $("#prList"); list.innerHTML = "";
+  const total = PCATS.reduce((n, c) => n + c.items.length, 0); let n = 0;
+  orderedCats.filter(c => prCat === "all" || c.id === prCat).forEach(c => c.items.forEach(it => {
+    if (q && !(it.t + " " + c.en + " " + c.sv + " " + (it.fn ? it.fn.en : "")).toLowerCase().includes(q)) return;
+    n++; const li = document.createElement("li");
+    li.innerHTML = `<div class="txt"><b></b><small></small></div><button></button>`;
+    li.querySelector("b").textContent = it.full ? it.t : it.t + " …"; li.querySelector("small").textContent = `${c.ico} ${it.fn ? it.fn[lang] : c[lang]}`;
+    const btn = li.querySelector("button"); btn.textContent = t("prCopy"); btn.setAttribute("aria-label", `${t("prCopy")}: ${it.t}`);
+    btn.addEventListener("click", async () => { try { await navigator.clipboard.writeText(promptText(it)); btn.textContent = t("prCopied"); btn.classList.add("done"); setTimeout(() => { btn.textContent = t("prCopy"); btn.classList.remove("done"); }, 1600); } catch (e) {} });
+    list.append(li);
+  }));
+  $("#prCount").textContent = t("prCount")(n, total);
+}
+$("#prQ").addEventListener("input", renderPrompts);
+
+/* ------------------------------------------------------------------ 7. risks + language */
 function renderRisks(){ $("#riskgrid").innerHTML = ""; t("risks").forEach(([i, h, p]) => { const d = document.createElement("div"); d.className = "risk"; d.innerHTML = `<h3><span aria-hidden="true">${i}</span> </h3><p></p>`; d.querySelector("h3").append(h); d.querySelector("p").textContent = p; $("#riskgrid").append(d); }); }
 function fillSelect(sel, obj){ const v = sel.value; sel.innerHTML = ""; Object.entries(obj).forEach(([k, n]) => { const o = document.createElement("option"); o.value = k; o.textContent = n; sel.append(o); }); if (v) sel.value = v; }
 function applyLang(){
@@ -344,11 +427,11 @@ function applyLang(){
   $$("[data-lang]").forEach(b => b.setAttribute("aria-pressed", b.dataset.lang === lang));
   fillSelect($("#model"), t("models")); fillSelect($("#slObj"), t("objs")); fillSelect($("#slMat"), t("mats"));
   setTheme(document.documentElement.dataset.theme);
-  renderPipeline(); renderRisks(); slicer(); drawGen(); updateUi();
+  renderPipeline(); renderRisks(); renderBuild(); renderPrompts(); slicer(); drawGen(); updateUi();
   const pressed = $("[data-goal][aria-pressed=true]"); $("#why").textContent = pressed ? t("goalWhy")[pressed.dataset.goal] : "";
 }
 $$("[data-lang]").forEach(b => b.addEventListener("click", () => { lang = b.dataset.lang; localStorage.setItem("ap:lang", lang); applyLang(); }));
 $("#theme").addEventListener("click", drawGen);
 applyLang(); resetSim(); resize();
 if (renderer) requestAnimationFrame(loop);
-window.__ap = { sim, injectFault, slicer };
+window.__ap = { sim, injectFault, slicer, promptText };
