@@ -33,6 +33,7 @@
     <button id="undo" data-i18n-aria="undo" data-tip="Ctrl+Z">↶</button><button id="redo" data-i18n-aria="redo" data-tip="Ctrl+Shift+Z">↷</button>
     <div class="seg" role="group" data-i18n-aria="device"><button data-dev="desktop" aria-pressed="true" data-i18n-aria="desktop">🖥</button><button data-dev="tablet" data-i18n-aria="tablet">▭</button><button data-dev="mobile" data-i18n-aria="mobile">📱</button></div>
     <label class="sr" for="zoom" data-i18n="zoom"></label>
+    <button id="inspectBtn" aria-pressed="false" data-i18n-aria="inspectMode">🔍</button><button id="guidesBtn" aria-pressed="false" data-i18n-aria="guides">📐</button>
     <select id="zoom" class="zoomSel"><option value="fit">Fit</option><option value="0.5">50%</option><option value="0.75">75%</option><option value="1">100%</option></select>
   </div>
   <div class="right">
@@ -53,6 +54,7 @@
       <button role="tab" data-tab="pages"><span aria-hidden="true">📄</span> <span data-i18n="tPages"></span></button>
       <button role="tab" data-tab="templates"><span aria-hidden="true">🗂</span> <span data-i18n="tTemplates"></span></button>
       <button role="tab" data-tab="theme"><span aria-hidden="true">🎨</span> <span data-i18n="tTheme"></span></button>
+      <button role="tab" data-tab="layers"><span aria-hidden="true">🌳</span> <span data-i18n="tLayers"></span></button>
       <button role="tab" data-tab="tools"><span aria-hidden="true">🛠</span> <span data-i18n="tTools"></span></button>
     </div>
 
@@ -61,6 +63,9 @@
       <label class="search"><span class="sr" data-i18n="searchBlocks"></span><input id="libQ" type="search" data-i18n-ph="searchBlocks"></label>
       <p class="note" data-i18n="dragHint"></p>
       <div class="lib" id="lib"></div>
+      <h2 data-i18n="myComps"></h2>
+      <p class="note" id="compEmpty" data-i18n="compEmpty"></p>
+      <ul class="comps" id="comps"></ul>
       <h2 data-i18n="structure"></h2>
       <ol class="outline" id="outline"></ol>
     </section>
@@ -78,6 +83,8 @@
         <label id="videoRow" hidden><span data-i18n="videoUrl"></span><input id="oVideo" type="url" placeholder="https://www.youtube.com/watch?v=…"></label>
         <label id="htmlRow" hidden><span data-i18n="customHtml"></span><textarea id="oHtml" rows="8" spellcheck="false"></textarea></label>
         <p class="fine" id="htmlNote" hidden data-i18n="htmlNote"></p>
+        <div class="row compRow"><button id="saveComp" data-i18n="saveComp"></button><button id="makeGlobal" data-i18n="makeGlobal"></button><button id="unlinkComp" data-i18n="unlink" hidden></button><button id="allPages" data-i18n="allPages" hidden></button></div>
+        <p class="fine" id="globalNote" hidden data-i18n="globalNote"></p>
         <div class="row"><button data-act="up" data-i18n="up"></button><button data-act="down" data-i18n="down"></button><button data-act="dup" data-i18n="dupBlock"></button><button data-act="del" class="danger" data-i18n="delBlock"></button></div>
       </div>
       <div class="selbox" id="selbox" hidden>
@@ -94,6 +101,58 @@
         <div class="row" id="imgRow" hidden><button id="imgBtn" data-i18n="replaceImg"></button><input type="file" id="imgFile" accept="image/*" hidden></div>
         <label id="altRow" hidden><span data-i18n="altText"></span><input id="altText"></label>
         <label id="imgShapeRow" hidden><span data-i18n="imgShape"></span><select id="imgShape"></select></label>
+        <p class="multi" id="multiInfo" hidden></p>
+        <details class="stylebox" id="inspBox">
+          <summary data-i18n="inspector"></summary>
+          <p class="seltype" id="inspPath"></p>
+          <div id="attrs" class="attrs"></div>
+          <div class="row"><input id="attrName" placeholder="data-…" aria-label="name" spellcheck="false"><input id="attrVal" placeholder="value" aria-label="value" spellcheck="false"><button id="attrAdd">＋</button></div>
+        </details>
+        <details class="stylebox" id="boxBox" open>
+          <summary data-i18n="spacingEd"></summary>
+          <div class="boxmodel" aria-label="margin / padding">
+            <span class="bm-l" data-i18n="margin"></span>
+            <select class="bm t" data-group="mt" aria-label="margin-top"></select><select class="bm r" data-group="me" aria-label="margin-right"></select><select class="bm b" data-group="mb" aria-label="margin-bottom"></select><select class="bm l" data-group="ms" aria-label="margin-left"></select>
+            <div class="bm-pad"><span class="bm-l" data-i18n="padding"></span>
+              <select class="bm t" data-group="pt" aria-label="padding-top"></select><select class="bm r" data-group="pe" aria-label="padding-right"></select><select class="bm b" data-group="pb" aria-label="padding-bottom"></select><select class="bm l" data-group="ps" aria-label="padding-left"></select>
+              <div class="bm-core" id="bmCore">el</div>
+            </div>
+          </div>
+        </details>
+        <details class="stylebox" id="layoutBox">
+          <summary data-i18n="layoutH"></summary>
+          <div class="grid2">
+            <label><span data-i18n="display"></span><select data-group="display"></select></label>
+            <label><span data-i18n="fDir"></span><select data-group="fdir"></select></label>
+            <label><span data-i18n="fWrap"></span><select data-group="fwrap"></select></label>
+            <label><span data-i18n="fJustify"></span><select data-group="justify"></select></label>
+            <label><span data-i18n="fAlign"></span><select data-group="alignItems"></select></label>
+            <label><span data-i18n="fGap"></span><select data-group="gap"></select></label>
+          </div>
+          <h3 data-i18n="gridH"></h3>
+          <div class="grid2">
+            <label><span data-i18n="gCols"></span><select id="gCols"></select></label>
+            <label><span data-i18n="gGap"></span><select id="gGap"></select></label>
+            <label class="wide"><span data-i18n="gTpl"></span><input id="gTpl" placeholder="2fr 1fr 1fr" spellcheck="false"></label>
+            <label class="check wide"><input type="checkbox" id="gStack"> <span data-i18n="gStack"></span></label>
+          </div>
+          <div class="gridprev" id="gridPrev" aria-hidden="true"></div>
+        </details>
+        <details class="stylebox" id="cssBox">
+          <summary data-i18n="cssH"></summary>
+          <div class="grid2" id="cssFields"></div>
+        </details>
+        <details class="stylebox" id="animBox">
+          <summary data-i18n="animH"></summary>
+          <div class="grid2">
+            <label><span data-i18n="aEnter"></span><select id="aEnter"></select></label>
+            <label><span data-i18n="aHover"></span><select id="aHover"></select></label>
+            <label><span data-i18n="aDur"></span><select id="aDur"></select></label>
+            <label><span data-i18n="aDelay"></span><select id="aDelay"></select></label>
+          </div>
+          <div class="row"><button id="aPlay" data-i18n="aPlay"></button></div>
+          <p class="fine" data-i18n="animNote"></p>
+        </details>
         <details class="stylebox" id="styleBox" open>
           <summary data-i18n="styleH"></summary>
           <div class="grid2">
@@ -105,8 +164,6 @@
             <label data-g="transform"><span data-i18n="sTransform"></span><select data-group="transform"></select></label>
             <label data-g="lh"><span data-i18n="sLh"></span><select data-group="lh"></select></label>
             <label data-g="ls"><span data-i18n="sLs"></span><select id="elLs"></select></label>
-            <label data-g="mt"><span data-i18n="sMt"></span><select data-group="mt"></select></label>
-            <label data-g="mb"><span data-i18n="sMb"></span><select data-group="mb"></select></label>
             <label data-g="opacity"><span data-i18n="sOpacity"></span><select data-group="opacity"></select></label>
             <label data-g="italic" class="check"><input type="checkbox" id="elItalic"> <span data-i18n="sItalic"></span></label>
             <label data-g="btn"><span data-i18n="sBtn"></span><select data-group="btn"></select></label>
@@ -168,10 +225,24 @@
       <label><span data-i18n="btnStyle"></span><select id="tBtn"></select></label>
       <label class="check"><input type="checkbox" id="tDark"> <span data-i18n="darkSite"></span></label>
       <label class="check"><input type="checkbox" id="tSmooth"> <span data-i18n="smooth"></span></label>
+      <h2 data-i18n="varsH"></h2>
+      <div class="vars" id="colorVars"></div>
+      <label><span data-i18n="containerW"></span> <output id="oCont"></output><input type="range" id="tCont" min="900" max="1600" step="20"></label>
+      <label><span data-i18n="sectionGap"></span><select id="tSection"></select></label>
+      <h2 data-i18n="customVars"></h2>
+      <p class="fine" data-i18n="customVarsNote"></p>
+      <div id="customVars" class="cvars"></div>
+      <div class="row"><button id="addVar" data-i18n="addVar"></button></div>
       <label><span data-i18n="customCss"></span><textarea id="tCss" rows="5" spellcheck="false" placeholder=".hero h1 { letter-spacing: -.02em; }"></textarea></label>
     </section>
 
     <!-- tools -->
+    <section class="pane" data-pane="layers" hidden>
+      <p class="note" data-i18n="layersHint"></p>
+      <div class="row"><button id="lyWrap" data-i18n="wrapDiv"></button><button id="lyUnwrap" data-i18n="unwrap"></button><button id="lyParent" data-i18n="selParent"></button></div>
+      <div class="tree" id="tree" role="tree"></div>
+    </section>
+
     <section class="pane" data-pane="tools" hidden>
       <h2 data-i18n="checkH"></h2>
       <p class="note" data-i18n="checkP"></p>
@@ -191,10 +262,12 @@
   </main>
 </div>
 
+<div class="ctx" id="ctx" role="menu" hidden></div>
 <dialog id="dlg"><form method="dialog"><p id="dlgText"></p><input id="dlgInput" maxlength="60"><div class="row end"><button value="cancel" data-i18n="cancel"></button><button value="ok" class="primary" id="dlgOk">OK</button></div></form></dialog>
 <dialog id="codeDlg" class="wide"><form method="dialog"><div class="dlghead"><h2 data-i18n="codeTitle"></h2><button value="close" aria-label="Close">✕</button></div><pre id="codeOut" tabindex="0"></pre><div class="row end"><button type="button" id="copyCode" data-i18n="copyCode"></button></div></form></dialog>
 <script src="blocks.js"></script>
 <script src="zip.js"></script>
 <script src="script.js"></script>
+<script src="pro.js"></script>
 </body>
 </html>
