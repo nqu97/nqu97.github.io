@@ -345,5 +345,19 @@
     ],
     "status": "in progress",
     "created": "2026-12-13"
+  },
+  {
+    "slug": "snippet-doc",
+    "title": "Snippet document writer",
+    "description": "Build a document or prompt from ready-made snippets (Design a mobile app for…, Make a slide deck about…), fill in the blanks, copy or download, EN/SV",
+    "tags": [
+      "html",
+      "css",
+      "js",
+      "writing",
+      "tool"
+    ],
+    "status": "in progress",
+    "created": "2026-12-13"
   }
 ]
