@@ -170,5 +170,18 @@
     ],
     "status": "in progress",
     "created": "2026-12-12"
+  },
+  {
+    "slug": "solar-system",
+    "title": "Solar system 3D",
+    "description": "Interactive 3D solar system with real planet positions for any date, time controls and facts (EN/SV)",
+    "tags": [
+      "3d",
+      "three.js",
+      "space",
+      "science"
+    ],
+    "status": "in progress",
+    "created": "2026-12-13"
   }
 ]
