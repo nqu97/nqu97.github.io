@@ -286,5 +286,19 @@
     ],
     "status": "in progress",
     "created": "2026-12-13"
+  },
+  {
+    "slug": "html-email",
+    "title": "HTML email design",
+    "description": "An HTML email template (welcome, newsletter, notification) with table layout and inline styles: live preview on desktop/mobile, copy or download the HTML, EN/SV",
+    "tags": [
+      "html",
+      "css",
+      "js",
+      "email",
+      "design"
+    ],
+    "status": "in progress",
+    "created": "2026-12-13"
   }
 ]
