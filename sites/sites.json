@@ -359,5 +359,20 @@
     ],
     "status": "in progress",
     "created": "2026-12-13"
+  },
+  {
+    "slug": "ai-3d-printing",
+    "title": "AI + 3D printing",
+    "description": "What happens when 3D printers meet AI: a 3D print simulator with AI failure detection, a slicer estimator with an auto-tuner, and the whole idea-to-part pipeline explained, EN/SV",
+    "tags": [
+      "html",
+      "css",
+      "js",
+      "threejs",
+      "3d",
+      "ai"
+    ],
+    "status": "in progress",
+    "created": "2026-12-13"
   }
 ]
