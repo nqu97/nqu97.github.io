@@ -11,7 +11,7 @@
 <body>
 <header class="top">
   <a class="back" href="../" data-i18n="back"></a>
-  <nav class="toc" aria-label="Sections"><a href="#sim" data-i18n="navSim"></a><a href="#pipe" data-i18n="navPipe"></a><a href="#slicer" data-i18n="navSlicer"></a><a href="#gen" data-i18n="navGen"></a><a href="#risks" data-i18n="navRisks"></a></nav>
+  <nav class="toc" aria-label="Sections"><a href="#sim" data-i18n="navSim"></a><a href="#pipe" data-i18n="navPipe"></a><a href="#slicer" data-i18n="navSlicer"></a><a href="#gen" data-i18n="navGen"></a><a href="#build" data-i18n="navBuild"></a><a href="#prompts" data-i18n="navPrompts"></a><a href="#risks" data-i18n="navRisks"></a></nav>
   <div class="topr"><button id="theme"></button><div class="lang" role="group" aria-label="Language"><button data-lang="en">EN</button><button data-lang="sv">SV</button></div></div>
 </header>
 
@@ -95,12 +95,36 @@
   </section>
 
   <!-- 5. Risks -->
+  <!-- 5. What you can build -->
+  <section id="build">
+    <h2 data-i18n="buildH"></h2>
+    <p class="note" data-i18n="buildP"></p>
+    <div class="seg" id="buildSeg" role="group"><button data-b="all" data-i18n="bAll"></button><button data-b="home" data-i18n="bHome"></button><button data-b="pro" data-i18n="bPro"></button><button data-b="ai" data-i18n="bAi"></button></div>
+    <div class="buildgrid" id="buildgrid"></div>
+  </section>
+
+  <!-- 6. Advanced AI prompts -->
+  <section id="prompts" class="card">
+    <h2 data-i18n="prH"></h2>
+    <p class="note" data-i18n="prP"></p>
+    <div class="prtop">
+      <label class="prq"><span class="sr" data-i18n="prSearch"></span><input id="prQ" type="search" data-i18n-ph="prSearchPh"></label>
+      <label class="prq"><span class="sr" data-i18n="prTopic"></span><input id="prTopic" maxlength="120" data-i18n-ph="prTopicPh"></label>
+      <label class="sw"><input type="checkbox" id="prPrint" checked> <span data-i18n="prPrint"></span></label>
+    </div>
+    <div class="prcats" id="prCats" role="group"></div>
+    <p class="prcount" id="prCount" aria-live="polite"></p>
+    <ol class="prlist" id="prList"></ol>
+    <p class="fine"><span data-i18n="prMore"></span> <a href="../snippet-doc/" data-i18n="prLink"></a></p>
+  </section>
+
   <section id="risks">
     <h2 data-i18n="riskH"></h2>
     <div class="riskgrid" id="riskgrid"></div>
   </section>
 </main>
 <footer class="foot" data-i18n="foot"></footer>
+<script src="../snippet-doc/prompts-data.js"></script>
 <script type="module" src="script.js"></script>
 </body>
 </html>
