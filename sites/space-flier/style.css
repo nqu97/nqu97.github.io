@@ -1,0 +1,55 @@
+*{box-sizing:border-box}
+body{margin:0;background:#1a1c26;color:#e9ecf8;font:15px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}
+button{font:inherit;color:inherit;background:#ffffff14;border:1px solid #ffffff2e;border-radius:9px;padding:.4em .8em;cursor:pointer}
+button[aria-pressed=true]{background:#ffd166;color:#1a1300;border-color:#ffd166}
+:focus-visible{outline:2px solid #ffd166;outline-offset:2px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;padding:12px 20px}
+.back{color:#ffd166;text-decoration:none}
+.tools{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.seg,.lang{display:flex}.seg button,.lang button{border-radius:0}.seg button:first-child,.lang button:first-child{border-radius:9px 0 0 9px}.seg button:last-child,.lang button:last-child{border-radius:0 9px 9px 0}
+.hint{text-align:center;color:#a6abc4;font-size:13px;margin:0 16px 10px}
+.stage{display:flex;justify-content:center;padding:0 12px 40px}
+/* A4 proportions: 210 × 297 */
+.flier{--w:min(620px,calc(100vw - 24px));width:var(--w);aspect-ratio:210/297;position:relative;overflow:hidden;border-radius:6px;box-shadow:0 20px 60px #0008;container-type:inline-size;color:#fff}
+#sky,#skyImg{position:absolute;inset:0;width:100%;height:100%}
+#skyImg{display:none}
+.content{position:relative;z-index:2;height:100%;display:flex;flex-direction:column;padding:7cqw 7cqw 5cqw}
+.kicker{margin:0;font-size:2.6cqw;letter-spacing:.35em;text-transform:uppercase;font-weight:700}
+h1{margin:.15em 0 .1em;font-size:12.5cqw;line-height:.92;font-weight:900;letter-spacing:-.02em}
+.sub{margin:0;font-size:3.4cqw;max-width:62%;opacity:.92}
+.facts{list-style:none;padding:0;margin:auto 0 0;display:grid;gap:2cqw;max-width:60%}
+.facts li{display:flex;flex-direction:column;padding:2cqw 2.6cqw;border-radius:2cqw;background:#ffffff14;backdrop-filter:blur(3px);border:1px solid #ffffff26}
+.facts b{font-size:3cqw}.facts span{font-size:2.3cqw;opacity:.88}
+.when{display:grid;grid-template-columns:repeat(3,1fr);gap:2cqw;margin-top:4cqw;padding-top:3cqw;border-top:2px solid #ffffff40}
+.when small{display:block;font-size:2cqw;letter-spacing:.2em;text-transform:uppercase;opacity:.75}
+.when strong{font-size:3.2cqw}
+.cta{margin:3cqw 0 0;font-size:3.4cqw;font-weight:800}
+.fine{margin:1.5cqw 0 0;font-size:1.8cqw;opacity:.7}
+[contenteditable=true]{outline:1px dashed #ffffff80;outline-offset:2px;border-radius:3px;cursor:text}
+.planet{position:absolute;z-index:1;width:46cqw;aspect-ratio:1;border-radius:50%;right:-8cqw;top:26cqw;background:radial-gradient(circle at 30% 30%,#ffe3a3,#f08a4b 45%,#7a2f3a 80%,#2a0f24);box-shadow:inset -6cqw -4cqw 8cqw #0009,0 0 8cqw #f08a4b55}
+.ring{position:absolute;left:-28%;top:42%;width:156%;height:18%;border-radius:50%;border:1.4cqw solid #ffd9a0b0;transform:rotate(-16deg);box-shadow:0 0 2cqw #ffd9a066}
+.moon{position:absolute;z-index:1;width:9cqw;aspect-ratio:1;border-radius:50%;right:34cqw;top:20cqw;background:radial-gradient(circle at 35% 35%,#f4f4f4,#9a9fb0 70%,#4a4e5c)}
+/* themes */
+.nebula{background:radial-gradient(ellipse at 20% 85%,#ff4fa3aa,transparent 50%),radial-gradient(ellipse at 85% 20%,#5b6cff99,transparent 55%),linear-gradient(160deg,#0b0820,#1b0b3a 55%,#05030f)}
+.nebula .kicker{color:#ffd166}.nebula .cta{color:#ffd166}
+.retro{background:linear-gradient(180deg,#14002e 0%,#3b0a63 45%,#ff5e7e 78%,#ffb36b 100%)}
+.retro h1{font-family:"Trebuchet MS",system-ui,sans-serif;font-style:italic;color:#fff2c2;text-shadow:.6cqw .6cqw 0 #ff3f8e,1.2cqw 1.2cqw 0 #3a0a6b}
+.retro .kicker{color:#7df9ff}.retro .cta{color:#fff2c2}
+.retro .planet{background:radial-gradient(circle at 35% 30%,#7df9ff,#2b6cff 55%,#1a0e5c);box-shadow:inset -6cqw -4cqw 8cqw #0008,0 0 8cqw #7df9ff66}
+.retro .ring{border-color:#ff8fd0b0}
+.minimal{background:#06070c}
+.minimal h1{font-weight:300;letter-spacing:.02em}
+.minimal .kicker,.minimal .cta{color:#9fb4ff}
+.minimal .planet{background:radial-gradient(circle at 30% 30%,#ffffff,#c9cfe0 40%,#555b70 75%,#101320);width:38cqw;box-shadow:inset -6cqw -4cqw 8cqw #000b}
+.minimal .ring,.minimal .moon{display:none}
+.minimal .facts li{background:none;border:0;border-left:2px solid #9fb4ff;border-radius:0}
+@media print{
+  @page{size:A4;margin:0}
+  body{background:#fff}
+  .no-print{display:none!important}
+  .stage{padding:0}
+  .facts li{backdrop-filter:none!important}
+  /* Chrome prints canvas with an opaque white backing, so print an image copy of the stars instead */
+  #sky{display:none}#skyImg{display:block}
+  .flier{--w:210mm;width:210mm;height:297mm;border-radius:0;box-shadow:none;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}
