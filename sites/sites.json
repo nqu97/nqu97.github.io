@@ -197,5 +197,20 @@
     ],
     "status": "in progress",
     "created": "2026-12-13"
+  },
+  {
+    "slug": "space-deck",
+    "title": "Random space slide deck",
+    "description": "A slide deck of randomly generated space images (nebulae, galaxies, black holes…) with facts, EN/SV",
+    "tags": [
+      "html",
+      "css",
+      "js",
+      "canvas",
+      "space",
+      "slides"
+    ],
+    "status": "in progress",
+    "created": "2026-12-13"
   }
 ]
