@@ -30,6 +30,7 @@
     </div>
   </div>
   <div class="mid">
+    <div class="seg mode" role="group" data-i18n-aria="mode"><button data-mode="visual" aria-pressed="true"><span aria-hidden="true">🎨</span><span class="lbl" data-i18n="mVisual"></span></button><button data-mode="code" aria-pressed="false"><span aria-hidden="true">💻</span><span class="lbl" data-i18n="mCode"></span></button></div>
     <button id="undo" data-i18n-aria="undo" data-tip="Ctrl+Z">↶</button><button id="redo" data-i18n-aria="redo" data-tip="Ctrl+Shift+Z">↷</button>
     <div class="seg" role="group" data-i18n-aria="device"><button data-dev="desktop" aria-pressed="true" data-i18n-aria="desktop">🖥</button><button data-dev="tablet" data-i18n-aria="tablet">▭</button><button data-dev="mobile" data-i18n-aria="mobile">📱</button></div>
     <label class="sr" for="zoom" data-i18n="zoom"></label>
@@ -262,6 +263,84 @@
   </main>
 </div>
 
+
+<div class="ide" id="ide" hidden>
+  <aside class="iside">
+    <div class="tabs itabs" role="tablist">
+      <button role="tab" data-itab="files" aria-selected="true"><span aria-hidden="true">📁</span> <span data-i18n="iFiles"></span></button>
+      <button role="tab" data-itab="search"><span aria-hidden="true">🔎</span> <span data-i18n="iSearch"></span></button>
+      <button role="tab" data-itab="deps"><span aria-hidden="true">📦</span> <span data-i18n="iDeps"></span></button>
+      <button role="tab" data-itab="inject"><span aria-hidden="true">💉</span> <span data-i18n="iInject"></span></button>
+      <button role="tab" data-itab="diff"><span aria-hidden="true">±</span> <span data-i18n="iDiff"></span></button>
+      <button role="tab" data-itab="import"><span aria-hidden="true">📥</span> <span data-i18n="iImport"></span></button>
+    </div>
+    <section class="ipane" data-ipane="files">
+      <div class="row"><button id="fNew" data-i18n="fNew"></button><button id="fRename" data-i18n="fRename"></button><button id="fDelete" class="danger" data-i18n="fDelete"></button></div>
+      <div class="ftree" id="ftree" role="tree"></div>
+      <p class="fine" data-i18n="filesNote"></p>
+    </section>
+    <section class="ipane" data-ipane="search" hidden>
+      <label><span data-i18n="find"></span><input id="sFind" spellcheck="false"></label>
+      <label><span data-i18n="replaceWith"></span><input id="sRepl" spellcheck="false"></label>
+      <div class="row"><label class="check"><input type="checkbox" id="sCase"> Aa</label><label class="check"><input type="checkbox" id="sRegex"> .*</label><label class="check"><input type="checkbox" id="sWord"> \b</label></div>
+      <div class="row"><button id="sRun" class="primary" data-i18n="findAll"></button><button id="sReplAll" data-i18n="replaceAll"></button></div>
+      <p class="fine" id="sCount" aria-live="polite"></p>
+      <ol class="results" id="sResults"></ol>
+    </section>
+    <section class="ipane" data-ipane="deps" hidden>
+      <p class="note" data-i18n="depsNote"></p>
+      <div class="deps" id="depList"></div>
+      <h2 data-i18n="depsAdd"></h2>
+      <div class="presets" id="depPresets"></div>
+      <label><span data-i18n="depName"></span><input id="dName" spellcheck="false" placeholder="my-lib"></label>
+      <label><span data-i18n="depUrl"></span><input id="dUrl" type="url" spellcheck="false" placeholder="https://cdn.jsdelivr.net/npm/…"></label>
+      <div class="row"><button id="dAdd" data-i18n="depAddBtn"></button></div>
+    </section>
+    <section class="ipane" data-ipane="inject" hidden>
+      <p class="note" data-i18n="injNote"></p>
+      <label class="check"><input type="checkbox" id="injOn"> <span data-i18n="injEnable"></span></label>
+      <label><span>&lt;head&gt;</span><textarea id="injHead" rows="6" spellcheck="false" placeholder="&lt;meta name=&quot;…&quot;&gt;"></textarea></label>
+      <label><span data-i18n="injBody"></span><textarea id="injBody" rows="6" spellcheck="false"></textarea></label>
+      <ul class="injwarn" id="injWarn"></ul>
+    </section>
+    <section class="ipane" data-ipane="diff" hidden>
+      <p class="note" data-i18n="diffNote"></p>
+      <div class="row"><button id="vSave" class="primary" data-i18n="vSave"></button></div>
+      <label><span data-i18n="vCompare"></span><select id="vSel"></select></label>
+      <label><span data-i18n="vFile"></span><select id="vFile"></select></label>
+      <div class="row"><button id="vRestore" data-i18n="vRestore"></button><button id="vDel" class="danger" data-i18n="vDel"></button></div>
+      <p class="fine" id="vStat"></p>
+    </section>
+    <section class="ipane" data-ipane="import" hidden>
+      <p class="note" data-i18n="impNote"></p>
+      <div class="row"><button id="impFiles" class="primary" data-i18n="impFiles"></button><button id="impFolder" data-i18n="impFolder"></button></div>
+      <input type="file" id="impInput" multiple accept=".html,.htm,.css,.js,.zip,.png,.jpg,.jpeg,.gif,.svg,.webp,.txt,.md,.json" hidden>
+      <input type="file" id="impDir" webkitdirectory multiple hidden>
+      <label><span data-i18n="impPaste"></span><textarea id="impHtml" rows="6" spellcheck="false" placeholder="&lt;!doctype html&gt;…"></textarea></label>
+      <div class="row"><button id="impPasteBtn" data-i18n="impPasteBtn"></button></div>
+      <ol class="implog" id="impLog"></ol>
+    </section>
+  </aside>
+  <main class="iedit">
+    <div class="etabs" id="etabs" role="tablist"></div>
+    <div class="ebar"><span id="eFile" class="efile"></span><span class="spacer"></span><button id="eFormat" data-i18n="format2"></button><button id="eApply" class="primary" data-i18n="apply"></button></div>
+    <div class="code" id="codeArea">
+      <div class="gutter" id="gutter" aria-hidden="true"></div>
+      <div class="cwrap"><pre class="hl" aria-hidden="true"><code id="hl"></code></pre><textarea id="src" spellcheck="false" autocapitalize="off" autocomplete="off" data-i18n-aria="codeArea"></textarea><ul class="ac" id="ac" hidden role="listbox"></ul></div>
+    </div>
+    <div class="diffview" id="diffView" hidden></div>
+    <p class="estatus" id="eStatus" aria-live="polite"></p>
+  </main>
+  <section class="ipreview">
+    <div class="pbar"><b data-i18n="livePreview"></b><label class="check"><input type="checkbox" id="pAuto" checked> <span data-i18n="auto"></span></label><select id="pPage"></select><button id="pRun" data-i18n="run"></button></div>
+    <iframe id="pframe" sandbox="allow-scripts allow-modals allow-forms" data-i18n-aria="livePreview"></iframe>
+    <div class="console">
+      <div class="cbar"><b data-i18n="console"></b><span class="spacer"></span><select id="cLevel"><option value="all">all</option><option value="error">errors</option><option value="warn">warnings</option><option value="log">logs</option></select><button id="cClear" data-i18n="clear2"></button></div>
+      <ol class="clog" id="clog" aria-live="polite"></ol>
+      <form class="cin" id="cForm"><span aria-hidden="true">›</span><input id="cInput" spellcheck="false" autocomplete="off" data-i18n-aria="consoleInput" placeholder="document.title"></form>
+    </div>
+  </section>
+</div>
 <div class="ctx" id="ctx" role="menu" hidden></div>
 <dialog id="dlg"><form method="dialog"><p id="dlgText"></p><input id="dlgInput" maxlength="60"><div class="row end"><button value="cancel" data-i18n="cancel"></button><button value="ok" class="primary" id="dlgOk">OK</button></div></form></dialog>
 <dialog id="codeDlg" class="wide"><form method="dialog"><div class="dlghead"><h2 data-i18n="codeTitle"></h2><button value="close" aria-label="Close">✕</button></div><pre id="codeOut" tabindex="0"></pre><div class="row end"><button type="button" id="copyCode" data-i18n="copyCode"></button></div></form></dialog>
@@ -269,5 +348,6 @@
 <script src="zip.js"></script>
 <script src="script.js"></script>
 <script src="pro.js"></script>
+<script src="ide.js"></script>
 </body>
 </html>
