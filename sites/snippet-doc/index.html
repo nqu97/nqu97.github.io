@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Snippet document writer</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <a class="back" href="../" data-i18n="back"></a>
+  <h1 data-i18n="title"></h1>
+  <div class="lang" role="group" aria-label="Language"><button data-lang="en">EN</button><button data-lang="sv">SV</button></div>
+</header>
+<p class="lead" data-i18n="lead"></p>
+<div class="app">
+  <aside class="lib" aria-labelledby="libH">
+    <h2 id="libH" data-i18n="library"></h2>
+    <label class="search"><span class="sr" data-i18n="search"></span><input id="q" type="search" data-i18n-ph="searchPh"></label>
+    <ul id="snips" class="snips"></ul>
+  </aside>
+
+  <main class="doc" aria-labelledby="docH">
+    <div class="dochead">
+      <h2 id="docH" data-i18n="document"></h2>
+      <div class="tools">
+        <button id="random" data-i18n="random"></button>
+        <button id="copy" data-i18n="copy"></button>
+        <button id="download" data-i18n="download"></button>
+        <button id="clear" data-i18n="clear"></button>
+      </div>
+    </div>
+    <label class="titleIn"><span data-i18n="docTitle"></span><input id="docTitle" maxlength="80"></label>
+    <ol id="blocks" class="blocks"></ol>
+    <p id="empty" class="empty" data-i18n="empty"></p>
+    <p id="status" class="status" aria-live="polite"></p>
+  </main>
+
+  <aside class="preview" aria-labelledby="pvH">
+    <h2 id="pvH" data-i18n="preview"></h2>
+    <div class="seg" role="group" data-i18n-aria="format"><button data-f="md" aria-pressed="true">Markdown</button><button data-f="text" aria-pressed="false" data-i18n="plain"></button></div>
+    <pre id="out" tabindex="0"></pre>
+    <p class="count" id="count"></p>
+  </aside>
+</div>
+<script src="script.js"></script>
+</body>
+</html>
