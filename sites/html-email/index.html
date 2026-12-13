@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HTML email design</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <a class="back" href="../" data-i18n="back"></a>
+  <h1 data-i18n="title"></h1>
+  <div class="lang" role="group" aria-label="Language"><button data-lang="en">EN</button><button data-lang="sv">SV</button></div>
+</header>
+<div class="app">
+  <aside class="panel">
+    <h2 data-i18n="template"></h2>
+    <div class="seg" id="tpl"><button data-t="welcome" data-i18n="tWelcome"></button><button data-t="news" data-i18n="tNews"></button><button data-t="alert" data-i18n="tAlert"></button></div>
+    <h2 data-i18n="content"></h2>
+    <label><span data-i18n="to"></span><input id="to" type="email" autocomplete="off" placeholder="you@example.com"></label>
+    <p class="note" data-i18n="toNote"></p>
+    <label><span data-i18n="name"></span><input id="name" maxlength="40"></label>
+    <label><span data-i18n="brand"></span><input id="brand" maxlength="30"></label>
+    <label class="color"><span data-i18n="accent"></span><input id="accent" type="color" value="#4f46e5"></label>
+    <h2 data-i18n="preview"></h2>
+    <div class="seg" id="size"><button data-s="desk" data-i18n="desktop"></button><button data-s="mob" data-i18n="mobile"></button></div>
+    <label class="check"><input type="checkbox" id="dark"> <span data-i18n="darkPrev"></span></label>
+    <h2 data-i18n="export"></h2>
+    <div class="row"><button id="copy" data-i18n="copy"></button><button id="dl" data-i18n="download"></button></div>
+    <p class="note" id="status" aria-live="polite"></p>
+    <details><summary data-i18n="tipsH"></summary><ul id="tips"></ul></details>
+  </aside>
+  <main class="stage">
+    <div class="inbox" id="inbox">
+      <div class="hdr"><div><b id="hFrom"></b> <span id="hTo"></span></div><div id="hSubj" class="subj"></div><div id="hPre" class="pre"></div></div>
+      <iframe id="frame" title="Email preview"></iframe>
+    </div>
+  </main>
+</div>
+<script src="script.js"></script>
+</body>
+</html>
