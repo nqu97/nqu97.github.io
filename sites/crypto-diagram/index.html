@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cryptocurrency diagram</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <a class="back" href="../" data-i18n="back"></a>
+  <div class="lang" role="group" aria-label="Language"><button data-lang="en">EN</button><button data-lang="sv">SV</button></div>
+</header>
+<section class="hero">
+  <p class="eyebrow" data-i18n="eyebrow"></p>
+  <h1 data-i18n="title"></h1>
+  <p class="lead" data-i18n="lead"></p>
+</section>
+<main class="wrap">
+  <section class="diagram-card" aria-labelledby="dH">
+    <div class="dhead"><h2 id="dH" data-i18n="flowH"></h2>
+      <div class="ctl"><button id="prev" data-i18n="prev"></button><span id="stepN"></span><button id="next" data-i18n="next"></button><button id="play" aria-pressed="false" data-i18n="play"></button></div></div>
+    <svg id="dia" viewBox="0 0 1000 430" role="img" aria-labelledby="dTitle"><title id="dTitle"></title>
+      <defs>
+        <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#8a93b8"/></marker>
+        <marker id="arrOn" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#f7b731"/></marker>
+      </defs>
+      <g id="edges"></g><g id="nodes"></g><circle id="coin" r="11" fill="#f7b731" stroke="#fff" stroke-width="2" opacity="0"/>
+    </svg>
+    <div class="explain" aria-live="polite"><h3 id="exH"></h3><p id="exP"></p></div>
+  </section>
+
+  <section class="chain-card" aria-labelledby="cH">
+    <h2 id="cH" data-i18n="chainH"></h2>
+    <p class="note" data-i18n="chainP"></p>
+    <div class="chain" id="chain"></div>
+    <div class="row"><button id="mineAll" data-i18n="mineAll"></button><button id="resetChain" data-i18n="resetChain"></button><span id="chainStatus" aria-live="polite"></span></div>
+  </section>
+
+  <section class="compare" aria-labelledby="kH">
+    <h2 id="kH" data-i18n="compareH"></h2>
+    <div class="tblwrap"><table id="ctable"></table></div>
+    <p class="note" data-i18n="disclaimer"></p>
+  </section>
+
+  <section aria-labelledby="gH">
+    <h2 id="gH" data-i18n="glossH"></h2>
+    <dl class="gloss" id="gloss"></dl>
+  </section>
+</main>
+<script src="script.js"></script>
+</body>
+</html>
