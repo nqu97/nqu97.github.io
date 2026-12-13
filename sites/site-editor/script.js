@@ -300,9 +300,12 @@ img[data-img]{cursor:pointer}
 #se-tools button:hover,#se-tools button:focus-visible{background:#7c6cff}
 #se-tools span{color:#9aa6b8;padding:5px 6px;max-width:160px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .se-empty{padding:4rem 1rem;text-align:center;color:#888;font:15px system-ui,sans-serif;border:2px dashed #8884;margin:1rem;border-radius:12px}`;
+let bsCssText = null;
+fetch(vendorUrl + "bootstrap.min.css").then(r => r.ok ? r.text() : null).then(x => { if (x && x.length > 1000) { bsCssText = x; if (typeof site === "function" && site()) render(); } }).catch(() => {});
+function inlineBs(doc){ return bsCssText ? doc.replace(`<link rel="stylesheet" href="${vendorUrl}bootstrap.min.css">`, () => `<style id="se-bs">${bsCssText.replace(/<\/style/gi, "<\\/style")}</style>`) : doc; }
 function render(){
   const s = site(); if (!s) return; const p = page();
-  let doc = absPage(s, p, true).replace("</head>", `<style>${EDITOR_CSS}</style></head>`);
+  let doc = inlineBs(absPage(s, p, true)).replace("</head>", `<style>${EDITOR_CSS}</style></head>`);
   if (!p.blocks.length) doc = doc.replace("<body>", `<body><div class="se-empty">${esc(t("dragHint"))}</div>`);
   const y = frame.contentWindow ? frame.contentWindow.scrollY : 0;
   frame.onload = () => { wireFrame(); try { frame.contentWindow.scrollTo(0, y); } catch (e) {} };
