@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>AI + 3D printing</title>
+<script>document.documentElement.dataset.theme = localStorage.getItem("ap:theme") || (matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark");</script>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <a class="back" href="../" data-i18n="back"></a>
+  <nav class="toc" aria-label="Sections"><a href="#sim" data-i18n="navSim"></a><a href="#pipe" data-i18n="navPipe"></a><a href="#slicer" data-i18n="navSlicer"></a><a href="#gen" data-i18n="navGen"></a><a href="#risks" data-i18n="navRisks"></a></nav>
+  <div class="topr"><button id="theme"></button><div class="lang" role="group" aria-label="Language"><button data-lang="en">EN</button><button data-lang="sv">SV</button></div></div>
+</header>
+
+<section class="hero">
+  <p class="eyebrow" data-i18n="eyebrow"></p>
+  <h1 data-i18n="title"></h1>
+  <p class="lead" data-i18n="lead"></p>
+</section>
+
+<main class="wrap">
+  <!-- 1. Simulator -->
+  <section id="sim" class="card">
+    <h2 data-i18n="simH"></h2>
+    <p class="note" data-i18n="simP"></p>
+    <div class="simgrid">
+      <div class="viewport"><canvas id="c" role="img" data-i18n-aria="canvasAria"></canvas>
+        <div class="camtag" id="camtag" aria-hidden="true">● AI CAM</div>
+        <div class="alert" id="alert" role="alert" hidden></div>
+      </div>
+      <div class="side">
+        <div class="row"><button id="start" data-i18n="start"></button><button id="reset" data-i18n="reset"></button></div>
+        <label class="row sw"><input type="checkbox" id="ai" checked> <span data-i18n="aiOn"></span></label>
+        <label class="row"><span data-i18n="model"></span><select id="model"></select></label>
+        <label class="row"><span data-i18n="speed"></span><input id="speed" type="range" min="1" max="8" value="3"></label>
+        <p class="sub" data-i18n="faultH"></p>
+        <div class="faults"><button data-fault="spaghetti" data-i18n="fSpaghetti"></button><button data-fault="shift" data-i18n="fShift"></button><button data-fault="clog" data-i18n="fClog"></button></div>
+        <dl class="stats">
+          <div><dt data-i18n="sLayer"></dt><dd id="sLayer">0</dd></div>
+          <div><dt data-i18n="sTime"></dt><dd id="sTime">0</dd></div>
+          <div><dt data-i18n="sUsed"></dt><dd id="sUsed">0 g</dd></div>
+          <div><dt data-i18n="sWaste"></dt><dd id="sWaste">0 g</dd></div>
+        </dl>
+        <div class="conf"><span data-i18n="conf"></span><div class="bar"><i id="confBar"></i></div><b id="confVal">0%</b></div>
+        <ol class="log" id="log" aria-live="polite"></ol>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. Pipeline -->
+  <section id="pipe">
+    <h2 data-i18n="pipeH"></h2>
+    <p class="note" data-i18n="pipeP"></p>
+    <div class="legend"><span class="tag now" data-i18n="now"></span><span class="tag soon" data-i18n="soon"></span><span class="tag future" data-i18n="future"></span></div>
+    <ol class="pipeline" id="pipeline"></ol>
+  </section>
+
+  <!-- 3. Slicer -->
+  <section id="slicer" class="card">
+    <h2 data-i18n="slH"></h2>
+    <p class="note" data-i18n="slP"></p>
+    <div class="slgrid">
+      <div class="slctl">
+        <label><span data-i18n="slObj"></span><select id="slObj"></select></label>
+        <label><span data-i18n="slLayer"></span> <output id="oLayer"></output><input id="slLayer" type="range" min="0.08" max="0.32" step="0.04" value="0.2"></label>
+        <label><span data-i18n="slInfill"></span> <output id="oInfill"></output><input id="slInfill" type="range" min="0" max="100" step="5" value="15"></label>
+        <label><span data-i18n="slWalls"></span> <output id="oWalls"></output><input id="slWalls" type="range" min="1" max="6" step="1" value="2"></label>
+        <label><span data-i18n="slMat"></span><select id="slMat"></select></label>
+        <p class="sub" data-i18n="slGoal"></p>
+        <div class="goals"><button data-goal="fast" data-i18n="gFast"></button><button data-goal="strong" data-i18n="gStrong"></button><button data-goal="cheap" data-i18n="gCheap"></button><button data-goal="pretty" data-i18n="gPretty"></button></div>
+        <p class="why" id="why" aria-live="polite"></p>
+      </div>
+      <div class="slout">
+        <div class="big"><b id="rTime"></b><span data-i18n="rTime"></span></div>
+        <div class="big"><b id="rMass"></b><span data-i18n="rMass"></span></div>
+        <div class="big"><b id="rCost"></b><span data-i18n="rCost"></span></div>
+        <div class="big"><b id="rStr"></b><span data-i18n="rStr"></span></div>
+        <div class="meters"><div><span data-i18n="mStr"></span><div class="bar"><i id="mStr"></i></div></div><div><span data-i18n="mQual"></span><div class="bar"><i id="mQual"></i></div></div><div><span data-i18n="mSpeed"></span><div class="bar"><i id="mSpeed"></i></div></div></div>
+        <svg id="layers" viewBox="0 0 200 120" role="img" data-i18n-aria="layersAria"></svg>
+      </div>
+    </div>
+    <p class="fine" data-i18n="slFine"></p>
+  </section>
+
+  <!-- 4. Generative design -->
+  <section id="gen" class="card">
+    <h2 data-i18n="genH"></h2>
+    <p class="note" data-i18n="genP"></p>
+    <label class="row genctl"><span data-i18n="genIter"></span><input id="genIter" type="range" min="0" max="100" value="0"><output id="genOut"></output></label>
+    <canvas id="genCanvas" width="640" height="300" role="img" data-i18n-aria="genAria"></canvas>
+    <p class="fine" data-i18n="genFine"></p>
+  </section>
+
+  <!-- 5. Risks -->
+  <section id="risks">
+    <h2 data-i18n="riskH"></h2>
+    <div class="riskgrid" id="riskgrid"></div>
+  </section>
+</main>
+<footer class="foot" data-i18n="foot"></footer>
+<script type="module" src="script.js"></script>
+</body>
+</html>
