@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rainbow colour & type pairings</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <a class="back" href="../" data-i18n="back"></a>
+  <div class="lang" role="group" aria-label="Language"><button data-lang="en">EN</button><button data-lang="sv">SV</button></div>
+</header>
+<section class="hero">
+  <div class="rainbow" aria-hidden="true"></div>
+  <h1 data-i18n="title"></h1>
+  <p data-i18n="lead"></p>
+</section>
+<main class="wrap">
+  <section class="controls" aria-labelledby="cH">
+    <h2 id="cH" data-i18n="controls"></h2>
+    <label class="hue"><span data-i18n="hue"></span> <output id="hueOut"></output><input id="hue" type="range" min="0" max="359" value="0"></label>
+    <div class="bands" id="bands" role="group" data-i18n-aria="bandsAria"></div>
+    <div class="grid2">
+      <label><span data-i18n="harmony"></span><select id="harmony"></select></label>
+      <label><span data-i18n="mood"></span><select id="mood"></select></label>
+      <label><span data-i18n="font"></span><select id="font"></select></label>
+      <label><span data-i18n="bgMode"></span><select id="bg"></select></label>
+    </div>
+    <div class="row"><button id="shuffle" data-i18n="shuffle"></button><button id="copy" data-i18n="copy"></button><span id="status" aria-live="polite"></span></div>
+  </section>
+
+  <section aria-labelledby="pH">
+    <h2 id="pH" data-i18n="palette"></h2>
+    <div class="swatches" id="swatches"></div>
+  </section>
+
+  <section aria-labelledby="vH">
+    <h2 id="vH" data-i18n="preview"></h2>
+    <div class="previews">
+      <article class="pv card" id="pv1"></article>
+      <article class="pv poster" id="pv2"></article>
+      <article class="pv ui" id="pv3"></article>
+    </div>
+  </section>
+
+  <section aria-labelledby="xH">
+    <h2 id="xH" data-i18n="contrast"></h2>
+    <p class="note" data-i18n="contrastNote"></p>
+    <div class="tblwrap"><table id="ctable"></table></div>
+  </section>
+
+  <section aria-labelledby="sH">
+    <h2 id="sH" data-i18n="saved"></h2>
+    <p class="note" data-i18n="savedNote"></p>
+    <div class="row"><button id="save" data-i18n="save"></button></div>
+    <div class="savedList" id="savedList"></div>
+  </section>
+</main>
+<script src="script.js"></script>
+</body>
+</html>

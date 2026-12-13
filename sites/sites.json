@@ -300,5 +300,20 @@
     ],
     "status": "in progress",
     "created": "2026-12-13"
+  },
+  {
+    "slug": "rainbow-pairings",
+    "title": "Rainbow colour & type pairings",
+    "description": "Explore rainbow colour palettes with font pairings: contrast checks, live previews and copyable CSS, EN/SV",
+    "tags": [
+      "html",
+      "css",
+      "js",
+      "design",
+      "color",
+      "typography"
+    ],
+    "status": "in progress",
+    "created": "2026-12-13"
   }
 ]
