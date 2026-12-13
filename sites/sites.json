@@ -315,5 +315,20 @@
     ],
     "status": "in progress",
     "created": "2026-12-13"
+  },
+  {
+    "slug": "crypto-diagram",
+    "title": "Cryptocurrency diagram",
+    "description": "An interactive diagram of how a cryptocurrency transaction travels from wallet to blockchain, with a live hash-chain demo, EN/SV",
+    "tags": [
+      "html",
+      "css",
+      "js",
+      "svg",
+      "diagram",
+      "crypto"
+    ],
+    "status": "in progress",
+    "created": "2026-12-13"
   }
 ]
