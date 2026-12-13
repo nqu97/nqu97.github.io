@@ -242,5 +242,19 @@
     ],
     "status": "in progress",
     "created": "2026-12-13"
+  },
+  {
+    "slug": "it-cv",
+    "title": "IT résumé example",
+    "description": "An example CV for an IT / data role with a fictional person: printable, light/dark, EN/SV",
+    "tags": [
+      "html",
+      "css",
+      "js",
+      "print",
+      "cv"
+    ],
+    "status": "in progress",
+    "created": "2026-12-13"
   }
 ]
