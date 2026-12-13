@@ -118,3 +118,9 @@ button,input,select{font:inherit;color:inherit}
 .toast{position:fixed;left:50%;bottom:20px;transform:translate(-50%,80px);background:#151826;color:#fff;border-radius:10px;padding:8px 16px;transition:transform .3s;z-index:10}
 .toast.show{transform:translate(-50%,0)}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
+/* touch targets (shared responsive fix) */
+@media (pointer:coarse){
+  .back{display:inline-block;padding:.45em 0}
+  input[type=checkbox],input[type=radio]{width:20px;height:20px}
+}
+@media (pointer:coarse){.habit .del{opacity:.6;padding:8px 10px}}

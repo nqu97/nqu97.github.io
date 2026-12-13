@@ -52,3 +52,8 @@ th,td{padding:8px 10px;border-bottom:1px solid #ffffff14;text-align:left;vertica
 .gloss div{background:#151a31;border:1px solid #ffffff14;border-radius:12px;padding:10px 12px}
 .gloss dt{font-weight:700;color:#f7b731}.gloss dd{margin:.2em 0 0;color:#cdd2ea;font-size:14px}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
+/* touch targets (shared responsive fix) */
+@media (pointer:coarse){
+  .back{display:inline-block;padding:.45em 0}
+  input[type=checkbox],input[type=radio]{width:20px;height:20px}
+}

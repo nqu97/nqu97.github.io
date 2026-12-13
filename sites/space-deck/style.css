@@ -41,3 +41,13 @@ button{font:inherit;color:inherit;cursor:pointer}
 :fullscreen .slides{width:min(100vw,calc(100vh * 16 / 9));border-radius:0}
 @media (max-width:700px){.dots{display:none}.keys{display:none}.nav{width:36px;height:56px;font-size:1.5rem}.slide .txt{max-width:80%}}
 @media (prefers-reduced-motion:reduce){.slide{transition:none}.slide.enter .txt{animation:none}}
+/* responsive fixes */
+.seed{font-size:max(11px,.55rem)}
+.controls .back{padding:.5em .2em}
+@media (max-width:960px){.dots{display:none}}
+@media (max-height:500px){.controls{height:52px}.keys{display:none}}
+/* touch targets (shared responsive fix) */
+@media (pointer:coarse){
+  .back{display:inline-block;padding:.45em 0}
+  input[type=checkbox],input[type=radio]{width:20px;height:20px}
+}

@@ -36,3 +36,17 @@ button:focus-visible,input:focus-visible,a:focus-visible{outline:2px solid #9cf;
   .keys{display:none}
 }
 @media (prefers-reduced-motion:reduce){#flash.go{animation:none}}
+/* responsive fixes: short landscape screens */
+@media (max-height:520px) and (orientation:landscape){
+  .panel{top:50px;bottom:auto;width:min(270px,40vw);padding:8px 12px}
+  .panel p{display:none}
+  .big{font-size:30px}.panel h1{font-size:15px}
+  .stats{grid-template-columns:repeat(2,1fr);gap:4px}.stats div{padding:2px 6px}
+  .dock{padding:6px 10px 8px}.dims button{width:34px;height:34px;font-size:12px}.dims{margin-bottom:4px}
+  .keys{display:none}
+}
+/* touch targets (shared responsive fix) */
+@media (pointer:coarse){
+  .back{display:inline-block;padding:.45em 0}
+  input[type=checkbox],input[type=radio]{width:20px;height:20px}
+}

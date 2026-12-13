@@ -46,3 +46,8 @@ input:focus,select:focus,button:focus-visible{outline:2px solid var(--accent);ou
 kbd{border:1px solid var(--line);border-radius:4px;padding:0 5px;font-size:.75rem}
 @media (max-width:520px){.meta .prio{display:none}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+/* touch targets (shared responsive fix) */
+@media (pointer:coarse){
+  .back{display:inline-block;padding:.45em 0}
+  input[type=checkbox],input[type=radio]{width:20px;height:20px}
+}

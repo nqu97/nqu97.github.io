@@ -92,3 +92,8 @@ button:hover,.btn-like:hover{border-color:var(--accent)}
   .preview{overflow:visible;padding:0}
   .preview pre,.preview code{background:#f4f4f4;border-color:#ddd}
 }
+/* touch targets (shared responsive fix) */
+@media (pointer:coarse){
+  .back{display:inline-block;padding:.45em 0}
+  input[type=checkbox],input[type=radio]{width:20px;height:20px}
+}

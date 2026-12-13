@@ -44,3 +44,8 @@ button{font:inherit;color:inherit;background:var(--paper);border:1px solid var(-
   .side{-webkit-print-color-adjust:exact;print-color-adjust:exact}
   .job,.proj{break-inside:avoid}
 }
+/* touch targets (shared responsive fix) */
+@media (pointer:coarse){
+  .back{display:inline-block;padding:.45em 0}
+  input[type=checkbox],input[type=radio]{width:20px;height:20px}
+}

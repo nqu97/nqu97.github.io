@@ -50,3 +50,8 @@ th,td{padding:8px 10px;border-bottom:1px solid #eceef3;text-align:left}th{backgr
 .saved button{padding:.2em .6em;font-size:12px}
 @media (max-width:860px){.grid2{grid-template-columns:1fr 1fr}.swatches{grid-template-columns:repeat(3,1fr)}.previews{grid-template-columns:1fr}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
+/* touch targets (shared responsive fix) */
+@media (pointer:coarse){
+  .back{display:inline-block;padding:.45em 0}
+  input[type=checkbox],input[type=radio]{width:20px;height:20px}
+}

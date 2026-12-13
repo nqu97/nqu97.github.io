@@ -29,3 +29,8 @@ button[aria-pressed=true]{background:#2f6bff;color:#fff;border-color:#2f6bff}
   .panel{top:auto;bottom:0;right:0;left:0;width:auto;max-height:44%;border-radius:14px 14px 0 0}
   .hint{display:none}
 }
+/* touch targets (shared responsive fix) */
+@media (pointer:coarse){
+  .back{display:inline-block;padding:.45em 0}
+  input[type=checkbox],input[type=radio]{width:20px;height:20px}
+}
