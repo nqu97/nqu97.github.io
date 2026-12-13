@@ -30,4 +30,4 @@ data.append({"slug": slug, "title": title, "description": desc,
              "status": "in progress", "created": datetime.date.today().isoformat()})
 p.write_text(json.dumps(data, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
 PY
-echo "Created $dir — open sites/$slug/index.html, and it's listed at /sites/"
+echo "Created $dir — open sites/$slug/index.html. It shows up in the web on the home page and in the list at /sites/."
