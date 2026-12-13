@@ -2,7 +2,7 @@
 [data-theme=light]{--bg:#f3f5f9;--panel:#fff;--fg:#17202c;--mut:#5b6678;--line:#dbe1ea;--thread:#b6c1d2;--glow:#0e9f90;--acc:#e0621a;color-scheme:light}
 *{box-sizing:border-box}
 html,body{margin:0;height:100%}
-body{background:radial-gradient(ellipse at 50% 45%,color-mix(in srgb,var(--glow) 8%,var(--bg)),var(--bg) 60%);color:var(--fg);font:15px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif;display:flex;flex-direction:column;min-height:100vh}
+body{background:var(--bg);background:radial-gradient(ellipse at 50% 45%,color-mix(in srgb,var(--glow) 8%,var(--bg)),var(--bg) 60%);color:var(--fg);font:15px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif;display:flex;flex-direction:column;min-height:100vh}
 button,input{font:inherit;color:inherit}
 button{background:var(--panel);border:1px solid var(--line);border-radius:9px;padding:.4em .75em;cursor:pointer;min-height:36px}
 button:hover{border-color:var(--glow)}
