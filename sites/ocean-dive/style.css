@@ -155,3 +155,19 @@ body.shake .dive,body.shake .sub,body.shake #creatures{animation:quake .09s line
   .guide{left:10px;right:10px;width:auto;bottom:auto;top:58px;max-height:45vh}
   .risk-grid{grid-template-columns:minmax(0,1fr)}
 }
+/* responsive fixes */
+.lab-controls select{max-width:100%}
+.lab-controls label{min-width:0;max-width:100%}
+@media (max-width:380px){.lab-controls label{width:100%}.lab-controls select{flex:1;min-width:0}}
+@media (max-height:500px) and (orientation:landscape){
+  .hud{top:auto;bottom:8px;left:auto;right:8px;width:min(360px,48vw);padding:8px 10px}
+  .hud dl{grid-template-columns:repeat(4,1fr);gap:2px 8px}
+  .hud dt{font-size:.62rem}
+  .hud-depth{font-size:1.2rem;display:inline}.hud-zone{display:inline;margin:0 0 0 8px;font-size:.85rem}
+  .hud dd{font-size:.8rem}.hud-track{margin-top:6px}
+}
+/* touch targets (shared responsive fix) */
+@media (pointer:coarse){
+  .back{display:inline-block;padding:.45em 0}
+  input[type=checkbox],input[type=radio]{width:20px;height:20px}
+}

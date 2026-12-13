@@ -67,3 +67,9 @@ pre{white-space:pre-wrap;word-break:break-word;background:var(--pre);color:var(-
 .count{font-size:12px;color:var(--mut);margin:.5em 0 0}
 @media (max-width:1100px){.app{grid-template-columns:1fr 1fr}.preview{grid-column:1/-1;position:static}}
 @media (max-width:720px){.app{grid-template-columns:1fr}.lib{position:static;max-height:70vh}.top h1{display:none}}
+/* touch targets (shared responsive fix) */
+@media (pointer:coarse){
+  .back{display:inline-block;padding:.45em 0}
+  input[type=checkbox],input[type=radio]{width:20px;height:20px}
+}
+@media (pointer:coarse){.ex{padding:.5em .3em}.star{padding:.35em .45em}}

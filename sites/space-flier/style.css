@@ -53,3 +53,8 @@ h1{margin:.15em 0 .1em;font-size:12.5cqw;line-height:.92;font-weight:900;letter-
   #sky{display:none}#skyImg{display:block}
   .flier{--w:210mm;width:210mm;height:297mm;border-radius:0;box-shadow:none;-webkit-print-color-adjust:exact;print-color-adjust:exact}
 }
+/* touch targets (shared responsive fix) */
+@media (pointer:coarse){
+  .back{display:inline-block;padding:.45em 0}
+  input[type=checkbox],input[type=radio]{width:20px;height:20px}
+}

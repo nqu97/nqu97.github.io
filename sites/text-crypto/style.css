@@ -46,3 +46,8 @@ code{font-family:ui-monospace,Menlo,monospace;background:#0b0f15;border:1px soli
 .brute div{padding:3px 0;border-bottom:1px dashed var(--line);white-space:pre-wrap;word-break:break-word}
 .brute div.best{color:var(--accent);font-weight:700}
 @media (max-width:520px){.pw-row{flex-wrap:wrap}.pw-row input{flex-basis:100%}}
+/* touch targets (shared responsive fix) */
+@media (pointer:coarse){
+  .back{display:inline-block;padding:.45em 0}
+  input[type=checkbox],input[type=radio]{width:20px;height:20px}
+}

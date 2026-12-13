@@ -124,3 +124,8 @@ button,select,input{font:inherit;color:var(--text)}
 .crack .findings{margin-bottom:6px}
 .verdict[hidden]{display:none}
 @media (max-width:760px){.crack-grid{grid-template-columns:minmax(0,1fr)}}
+/* touch targets (shared responsive fix) */
+@media (pointer:coarse){
+  .back{display:inline-block;padding:.45em 0}
+  input[type=checkbox],input[type=radio]{width:20px;height:20px}
+}

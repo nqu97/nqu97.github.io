@@ -98,3 +98,8 @@ button{font:inherit;color:inherit;cursor:pointer}
 .fine{font-size:13px}
 @media (max-width:800px){.mock{grid-template-columns:1fr}.mock:nth-of-type(even) .copy{order:0}.phone{transform:scale(.92)}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+/* touch targets (shared responsive fix) */
+@media (pointer:coarse){
+  .back{display:inline-block;padding:.45em 0}
+  input[type=checkbox],input[type=radio]{width:20px;height:20px}
+}

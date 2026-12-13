@@ -48,3 +48,16 @@ button,input{font:inherit;color:inherit}
   .speeds button,.timebar>button{padding:5px 8px}
   .hint,.rate{display:none}
 }
+/* responsive fixes: short landscape screens */
+@media (max-height:520px) and (orientation:landscape){
+  .toggles{top:44px;max-width:190px;padding:6px;gap:3px;font-size:.75rem;max-height:calc(100vh - 110px);overflow:auto}
+  .planets button{padding:2px 6px}
+  .timebar{left:auto;right:8px;transform:none;bottom:6px;padding:4px 8px;gap:6px;max-width:calc(100vw - 220px)}
+  .hint,.rate{display:none}
+  .panel{top:44px;bottom:auto;max-height:calc(100vh - 110px)}
+}
+/* touch targets (shared responsive fix) */
+@media (pointer:coarse){
+  .back{display:inline-block;padding:.45em 0}
+  input[type=checkbox],input[type=radio]{width:20px;height:20px}
+}
