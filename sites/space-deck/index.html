@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Random space slide deck</title>
+<meta name="robots" content="noindex">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main class="deck" id="deck" aria-roledescription="slide deck">
+  <div class="slides" id="slides"></div>
+  <button class="nav prev" id="prev" data-i18n-aria="prev">‹</button>
+  <button class="nav next" id="next" data-i18n-aria="next">›</button>
+  <div class="progress" aria-hidden="true"><i id="bar"></i></div>
+</main>
+
+<nav class="controls" aria-label="Deck controls">
+  <a class="back" href="../" data-i18n="back"></a>
+  <span class="count" id="count"></span>
+  <div class="dots" id="dots" role="tablist"></div>
+  <button id="regen" data-i18n="regen"></button>
+  <button id="shuffle" data-i18n="shuffle"></button>
+  <button id="auto" aria-pressed="false" data-i18n="auto"></button>
+  <button id="full" data-i18n="full"></button>
+  <div class="lang" role="group" aria-label="Language / Språk"><button data-lang="en">EN</button><button data-lang="sv">SV</button></div>
+</nav>
+<p class="keys" data-i18n="keys"></p>
+<script src="script.js"></script>
+</body>
+</html>
