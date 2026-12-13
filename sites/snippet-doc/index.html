@@ -3,27 +3,35 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
 <title>Snippet document writer</title>
+<script>document.documentElement.dataset.theme = localStorage.getItem("sd:theme") || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");</script>
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
 <header class="top">
   <a class="back" href="../" data-i18n="back"></a>
   <h1 data-i18n="title"></h1>
-  <div class="lang" role="group" aria-label="Language"><button data-lang="en">EN</button><button data-lang="sv">SV</button></div>
+  <div class="topr">
+    <button id="theme"></button>
+    <div class="lang" role="group" aria-label="Language"><button data-lang="en">EN</button><button data-lang="sv">SV</button></div>
+  </div>
 </header>
 <p class="lead" data-i18n="lead"></p>
 <div class="app">
   <aside class="lib" aria-labelledby="libH">
     <h2 id="libH" data-i18n="library"></h2>
     <label class="search"><span class="sr" data-i18n="search"></span><input id="q" type="search" data-i18n-ph="searchPh"></label>
-    <ul id="snips" class="snips"></ul>
+    <div class="cats" id="cats" role="group"></div>
+    <p class="note" data-i18n="keepEn"></p>
+    <div id="snips"></div>
   </aside>
 
   <main class="doc" aria-labelledby="docH">
     <div class="dochead">
       <h2 id="docH" data-i18n="document"></h2>
       <div class="tools">
+        <button id="master" data-i18n="master"></button>
         <button id="random" data-i18n="random"></button>
         <button id="copy" data-i18n="copy"></button>
         <button id="download" data-i18n="download"></button>
@@ -31,6 +39,11 @@
       </div>
     </div>
     <label class="titleIn"><span data-i18n="docTitle"></span><input id="docTitle" maxlength="80"></label>
+    <section class="pipebox" aria-labelledby="pipeH">
+      <h3 id="pipeH" data-i18n="pipeH"></h3>
+      <p class="note" data-i18n="pipeP"></p>
+      <div class="pipe" id="pipe"></div>
+    </section>
     <ol id="blocks" class="blocks"></ol>
     <p id="empty" class="empty" data-i18n="empty"></p>
     <p id="status" class="status" aria-live="polite"></p>
@@ -43,6 +56,7 @@
     <p class="count" id="count"></p>
   </aside>
 </div>
+<script src="prompts-data.js"></script>
 <script src="script.js"></script>
 </body>
 </html>
