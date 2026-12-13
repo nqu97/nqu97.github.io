@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>3D car model</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<canvas id="c" role="img" aria-label="3D car model"></canvas>
+<header class="top">
+  <a class="back" href="../" data-i18n="back"></a>
+  <h1 data-i18n="title"></h1>
+  <div class="lang" role="group" aria-label="Language"><button data-lang="en">EN</button><button data-lang="sv">SV</button></div>
+</header>
+<aside class="panel">
+  <h2 data-i18n="paint"></h2>
+  <div class="swatches" id="swatches"></div>
+  <label class="row"><span data-i18n="custom"></span><input type="color" id="color" value="#d22b2b"></label>
+  <h2 data-i18n="finish"></h2>
+  <div class="seg" id="finish"><button data-f="gloss" data-i18n="gloss"></button><button data-f="metal" data-i18n="metal"></button><button data-f="matte" data-i18n="matte"></button></div>
+  <h2 data-i18n="actions"></h2>
+  <div class="toggles">
+    <button id="doors" aria-pressed="false" data-i18n="doors"></button>
+    <button id="lights" aria-pressed="false" data-i18n="lights"></button>
+    <button id="drive" aria-pressed="false" data-i18n="drive"></button>
+    <button id="explode" aria-pressed="false" data-i18n="explode"></button>
+    <button id="wire" aria-pressed="false" data-i18n="wire"></button>
+    <button id="spin" aria-pressed="true" data-i18n="spin"></button>
+    <button id="night" aria-pressed="false" data-i18n="night"></button>
+    <button id="reset" data-i18n="reset"></button>
+  </div>
+  <label class="row"><span data-i18n="steer"></span><input type="range" id="steer" min="-35" max="35" value="0"></label>
+  <p class="info" id="info" aria-live="polite"></p>
+</aside>
+<p class="hint" data-i18n="hint"></p>
+<p class="fallback" id="fallback" hidden data-i18n="nogl"></p>
+<script type="module" src="script.js"></script>
+</body>
+</html>

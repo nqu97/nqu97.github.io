@@ -1,0 +1,31 @@
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;overflow:hidden;background:#d9dee8;color:#1b2030;font:14px/1.45 system-ui,-apple-system,"Segoe UI",sans-serif}
+body.night{background:#070910;color:#e8ecf6}
+canvas{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none;cursor:grab}
+canvas:active{cursor:grabbing}
+button{font:inherit;color:inherit;background:#ffffffcc;border:1px solid #0002;border-radius:8px;padding:.4em .7em;cursor:pointer}
+.night button{background:#ffffff14;border-color:#fff3}
+button[aria-pressed=true]{background:#2f6bff;color:#fff;border-color:#2f6bff}
+:focus-visible{outline:2px solid #2f6bff;outline-offset:2px}
+.top{position:fixed;top:0;left:0;right:0;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 16px;z-index:2}
+.top h1{font-size:18px;margin:0}
+.back{color:#2f6bff;text-decoration:none}.night .back{color:#8fb0ff}
+.lang{display:flex}.lang button{border-radius:0}.lang button:first-child{border-radius:8px 0 0 8px}.lang button:last-child{border-radius:0 8px 8px 0}
+.panel{position:fixed;top:56px;right:14px;width:260px;max-height:calc(100% - 110px);overflow:auto;padding:12px 14px;border-radius:14px;background:#ffffffb8;backdrop-filter:blur(10px);border:1px solid #0001;z-index:2}
+.night .panel{background:#0f1320c8;border-color:#fff2}
+.panel h2{font-size:11px;text-transform:uppercase;letter-spacing:.12em;opacity:.65;margin:.9em 0 .4em}.panel h2:first-child{margin-top:0}
+.swatches{display:flex;flex-wrap:wrap;gap:6px}
+.swatches button{width:28px;height:28px;border-radius:50%;padding:0;border:2px solid #fff}
+.swatches button[aria-pressed=true]{outline:2px solid #2f6bff;outline-offset:2px}
+.row{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:.5em 0}
+.row input[type=range]{flex:1}
+.seg{display:flex}.seg button{flex:1;border-radius:0}.seg button:first-child{border-radius:8px 0 0 8px}.seg button:last-child{border-radius:0 8px 8px 0}
+.toggles{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.info{min-height:2.8em;font-size:13px;opacity:.85;margin:.6em 0 0}
+.hint{position:fixed;left:16px;bottom:10px;margin:0;font-size:12px;opacity:.7;z-index:2}
+.fallback{position:fixed;inset:40% 20px auto;text-align:center;font-size:16px}
+@media (max-width:700px){
+  .top h1{display:none}
+  .panel{top:auto;bottom:0;right:0;left:0;width:auto;max-height:44%;border-radius:14px 14px 0 0}
+  .hint{display:none}
+}
