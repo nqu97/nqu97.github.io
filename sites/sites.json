@@ -256,5 +256,20 @@
     ],
     "status": "in progress",
     "created": "2026-12-13"
+  },
+  {
+    "slug": "car-3d",
+    "title": "3D car model",
+    "description": "A 3D car built from code with three.js: orbit, paint, lights, doors, wheels and exploded view, EN/SV",
+    "tags": [
+      "html",
+      "css",
+      "js",
+      "threejs",
+      "3d",
+      "webgl"
+    ],
+    "status": "in progress",
+    "created": "2026-12-13"
   }
 ]
