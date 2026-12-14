@@ -400,5 +400,17 @@
     ],
     "status": "in progress",
     "created": "2026-12-14"
+  },
+  {
+    "slug": "devsec-hub",
+    "title": "DevSec Hub",
+    "description": "Full-stack style web app for developers and cybersecurity: mock REST API, vulnerability tracker, JWT/hash/encoding tools and a header checker.",
+    "tags": [
+      "app",
+      "security",
+      "dev"
+    ],
+    "status": "in progress",
+    "created": "2026-12-14"
   }
 ]
