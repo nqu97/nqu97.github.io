@@ -389,5 +389,16 @@
     ],
     "status": "in progress",
     "created": "2026-12-13"
+  },
+  {
+    "slug": "networkluki",
+    "title": "networkluki",
+    "description": "Hacker-style profile page: green on black.",
+    "tags": [
+      "profile",
+      "terminal"
+    ],
+    "status": "in progress",
+    "created": "2026-12-14"
   }
 ]
