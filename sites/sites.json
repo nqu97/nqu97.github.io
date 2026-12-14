@@ -424,5 +424,17 @@
     ],
     "status": "in progress",
     "created": "2026-12-14"
+  },
+  {
+    "slug": "net-control-plane",
+    "title": "Network Control Plane Admin",
+    "description": "Interactive admin dashboard for an example network control plane: topology, live traffic, devices, policies, alerts and audit log.",
+    "tags": [
+      "dashboard",
+      "network",
+      "admin"
+    ],
+    "status": "in progress",
+    "created": "2026-12-14"
   }
 ]
