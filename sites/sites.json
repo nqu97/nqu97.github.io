@@ -412,5 +412,17 @@
     ],
     "status": "in progress",
     "created": "2026-12-14"
+  },
+  {
+    "slug": "windows-history",
+    "title": "Windows History Desktop",
+    "description": "Desktop-style web app (works on any OS) that explores the DOS-based and NT-based Windows versions 1985–2009.",
+    "tags": [
+      "desktop",
+      "history",
+      "os"
+    ],
+    "status": "in progress",
+    "created": "2026-12-14"
   }
 ]
