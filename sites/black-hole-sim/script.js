@@ -1,9 +1,9 @@
 "use strict";
 const $ = s => document.querySelector(s);
 const T = {
- sv:{back:"← Alla sidor",title:"Svart hål mot solsystemet",tip:"Tips: klicka i rymden för att placera ett svart hål där. Scrolla/nyp för zoom.",target:"Mål",mass:"Massa (solmassor)",speed:"Hastighet in",drop:"🕳 Släpp svart hål",swap:"☀→🕳 Ersätt solen",pause:"⏸ Paus",play:"▶ Fortsätt",reset:"↺ Återställ",time:"Tidsfart",trails:"Banspår",events:"Händelser",factsH:"Vad skulle hända på riktigt?",all:"Hela solsystemet",appear:"Ett svart hål på {m} solmassor dyker upp nära {t}.",placed:"Ett svart hål på {m} solmassor placeras i rymden.",swapped:"Solen byts mot ett svart hål med samma massa – banorna fortsätter, men allt blir mörkt och kallt.",torn:"{b} slits sönder av tidvattenkrafter (spaghettifiering).",eaten:"Sista resterna av {b} försvinner bakom händelsehorisonten.",ejected:"{b} slungas ut ur solsystemet!",captured:"{b} fångas i omloppsbana runt det svarta hålet.",bodies:"Kroppar",parts:"Partiklar",bh:"Svart hål",yr:"år",
+ sv:{back:"← Alla sidor",title:"Svart hål mot solsystemet",tip:"Tips: klicka i rymden för att placera ett svart hål där. Scrolla/nyp för zoom.",target:"Mål",mass:"Massa (solmassor)",speed:"Hastighet in",drop:"🕳 Släpp svart hål",swap:"☀→🕳 Ersätt solen",pause:"⏸ Paus",play:"▶ Fortsätt",reset:"↺ Återställ",time:"Tidsfart",trails:"Banspår",objs:"Objekt",onlySun:"Bara solen",allObj:"Alla",scene:"Scen",solar:"Solsystemet",galaxy:"Hela galaxen",events:"Händelser",factsH:"Vad skulle hända på riktigt?",all:"Hela solsystemet",appear:"Ett svart hål på {m} solmassor dyker upp nära {t}.",placed:"Ett svart hål på {m} solmassor placeras i rymden.",swapped:"Solen byts mot ett svart hål med samma massa – banorna fortsätter, men allt blir mörkt och kallt.",torn:"{b} slits sönder av tidvattenkrafter (spaghettifiering).",eaten:"Sista resterna av {b} försvinner bakom händelsehorisonten.",ejected:"{b} slungas ut ur solsystemet!",captured:"{b} fångas i omloppsbana runt det svarta hålet.",bodies:"Kroppar",parts:"Partiklar",bh:"Svart hål",yr:"år",
   facts:["<b>Spaghettifiering:</b> skillnaden i dragning mellan nära och bortre sidan av en kropp sträcker ut den till en lång tråd innan den slukas.","<b>Ackretionsskiva:</b> gas som virvlar in hettas upp till miljontals grader och lyser i röntgen – svarta hål kan alltså vara bland de ljusaste objekten i universum.","<b>Ingen dammsugare:</b> ett svart hål med solens massa skulle ha en händelsehorisont på bara ~3 km. Ersätter man solen med det fortsätter planeterna i exakt samma banor – men utan solljus fryser jorden.","<b>Förbiflygning:</b> redan om ett stjärnstort svart hål passerade på några AU:s avstånd skulle banorna rubbas: planeter kan slungas ut, fångas eller kollidera.","<b>Tidsdilatation:</b> nära horisonten går tiden långsammare sett utifrån; ett fallande objekt verkar frysa och rödförskjutas bort.","<b>Simuleringen</b> är förenklad (skalade avstånd, massor och storlekar) för att visa förloppet tydligt."]},
- en:{back:"← All sites",title:"Black hole vs the Solar System",tip:"Tip: click in space to place a black hole there. Scroll/pinch to zoom.",target:"Target",mass:"Mass (solar masses)",speed:"Approach speed",drop:"🕳 Drop black hole",swap:"☀→🕳 Replace the Sun",pause:"⏸ Pause",play:"▶ Resume",reset:"↺ Reset",time:"Time speed",trails:"Trails",events:"Events",factsH:"What would really happen?",all:"Whole solar system",appear:"A {m} solar-mass black hole appears near {t}.",placed:"A {m} solar-mass black hole is placed in space.",swapped:"The Sun is replaced by a black hole of equal mass – orbits continue, but everything goes dark and cold.",torn:"{b} is torn apart by tidal forces (spaghettification).",eaten:"The last remains of {b} vanish behind the event horizon.",ejected:"{b} is flung out of the solar system!",captured:"{b} is captured into orbit around the black hole.",bodies:"Bodies",parts:"Particles",bh:"Black hole",yr:"yr",
+ en:{back:"← All sites",title:"Black hole vs the Solar System",tip:"Tip: click in space to place a black hole there. Scroll/pinch to zoom.",target:"Target",mass:"Mass (solar masses)",speed:"Approach speed",drop:"🕳 Drop black hole",swap:"☀→🕳 Replace the Sun",pause:"⏸ Pause",play:"▶ Resume",reset:"↺ Reset",time:"Time speed",trails:"Trails",objs:"Objects",onlySun:"Only the Sun",allObj:"All",scene:"Scene",solar:"Solar system",galaxy:"Whole galaxy",events:"Events",factsH:"What would really happen?",all:"Whole solar system",appear:"A {m} solar-mass black hole appears near {t}.",placed:"A {m} solar-mass black hole is placed in space.",swapped:"The Sun is replaced by a black hole of equal mass – orbits continue, but everything goes dark and cold.",torn:"{b} is torn apart by tidal forces (spaghettification).",eaten:"The last remains of {b} vanish behind the event horizon.",ejected:"{b} is flung out of the solar system!",captured:"{b} is captured into orbit around the black hole.",bodies:"Bodies",parts:"Particles",bh:"Black hole",yr:"yr",
   facts:["<b>Spaghettification:</b> the difference in pull between the near and far side of a body stretches it into a long thread before it is swallowed.","<b>Accretion disk:</b> gas spiralling in heats to millions of degrees and shines in X-rays – black holes can power some of the brightest objects in the universe.","<b>Not a vacuum cleaner:</b> a black hole with the Sun's mass would have an event horizon only ~3 km across. Swap it for the Sun and the planets keep the very same orbits – but without sunlight Earth freezes.","<b>Fly-by:</b> even a stellar black hole passing a few AU away would wreck the orbits: planets could be ejected, captured or collide.","<b>Time dilation:</b> near the horizon time runs slower as seen from far away; an infalling object appears to freeze and redshift out of view.","<b>The simulation</b> is simplified (scaled distances, masses and sizes) to show the process clearly."]}};
 const NAMES = { sv:{Sun:"Solen",Mercury:"Merkurius",Venus:"Venus",Earth:"Jorden",Moon:"Månen",Mars:"Mars",Jupiter:"Jupiter",Saturn:"Saturnus"}, en:{Sun:"the Sun",Mercury:"Mercury",Venus:"Venus",Earth:"Earth",Moon:"the Moon",Mars:"Mars",Jupiter:"Jupiter",Saturn:"Saturn"} };
 let lang = "sv"; try { lang = localStorage.getItem("bh-lang") || "sv"; } catch (e) {}
@@ -16,15 +16,22 @@ let bodies, parts, bh, paused = false, simT = 0, logN = 0;
 const cv = $("#cv"), cx = cv.getContext("2d"); let W = 0, H = 0, DPR = 1, zoom = 1;
 const stars = Array.from({ length: 260 }, () => [Math.random(), Math.random(), Math.random() * 1.3 + .2]);
 
+const ALL = ["Sun", "Mercury", "Venus", "Earth", "Moon", "Mars", "Jupiter", "Saturn"];
+const isOn = id => { const c = document.querySelector(`#objs input[value="${id}"]`); return !c || c.checked; };
 function reset(){
-  bodies = DEF.map(([id, r, m, rad, col], i) => { const a = i * 1.7, v = r ? Math.sqrt(G * MSUN / r) : 0; return { id, m, rad, col, x: Math.cos(a) * r, y: Math.sin(a) * r, vx: -Math.sin(a) * v, vy: Math.cos(a) * v, trail: [], alive: true }; });
-  const e = bodies.find(b => b.id === "Earth"), d = 11, v = Math.sqrt(G * e.m / d);
-  bodies.splice(4, 0, { id: "Moon", m: 0.4, rad: 2.5, col: "#cfd3dc", x: e.x + d, y: e.y, vx: e.vx, vy: e.vy + v, trail: [], alive: true });
+  bodies = DEF.filter(d => isOn(d[0])).map(([id, r, m, rad, col], i) => { const a = i * 1.7, v = r ? Math.sqrt(G * MSUN / r) : 0; return { id, m, rad, col, x: Math.cos(a) * r, y: Math.sin(a) * r, vx: -Math.sin(a) * v, vy: Math.cos(a) * v, trail: [], alive: true }; });
+  if (isOn("Moon")) { const e = bodies.find(b => b.id === "Earth") || { m: 0, x: 130, y: 0, vx: 0, vy: isOn("Sun") ? Math.sqrt(G * MSUN / 130) : 0 }, d = 11, v = e.m ? Math.sqrt(G * e.m / d) : 0;
+    bodies.splice(Math.max(0, bodies.findIndex(b => b.id === "Earth") + 1) || bodies.length, 0, { id: "Moon", m: 0.4, rad: 2.5, col: "#cfd3dc", x: e.x + d, y: e.y, vx: e.vx, vy: e.vy + v, trail: [], alive: true }); }
+  if (!isOn("Sun")) bodies.forEach(b => { if (b.id !== "Moon") { b.vx *= 0; b.vy *= 0; } });
+  fillTargets();
   parts = []; bh = null; simT = 0; $("#log").innerHTML = ""; logN = 0; flags = {};
   zoom = Math.min(W, H) / 900 || 1;
 }
 let flags = {};
-function log(msg){ const li = document.createElement("li"); li.innerHTML = `${msg} <small>${(simT / 60).toFixed(1)} ${t("yr")}</small>`; $("#log").prepend(li); }
+function timeLabel(){ return (simT / 60).toFixed(1) + " " + t("yr"); }
+function center(){ const s = bodies.find(b => b.id === "Sun" && b.alive); return s ? [s.x, s.y] : bh ? [bh.x, bh.y] : [0, 0]; }
+function fillTargets(){ const sel = $("#target"), v = sel.value || "Earth", ids = (bodies || []).map(b => b.id); sel.innerHTML = `<option value="all">${t("all")}</option>` + ALL.filter(id => ids.includes(id)).map(id => `<option value="${id}">${cap(nm(id))}</option>`).join(""); sel.value = ids.includes(v) ? v : ids.includes("Earth") ? "Earth" : "all"; }
+function log(msg){ const li = document.createElement("li"); li.innerHTML = `${msg} <small>${timeLabel()}</small>`; $("#log").prepend(li); }
 
 function rs(){ return bh ? 4 + Math.sqrt(bh.m / MSUN) * 2.2 : 0; }
 function spawnBH(x, y, vx, vy){ bh = { m: +$("#mass").value * MSUN, x, y, vx, vy, eaten: 0 }; }
@@ -78,7 +85,7 @@ function resize(){ const r = cv.getBoundingClientRect(); DPR = Math.min(2, devic
 function draw(){
   cx.setTransform(DPR, 0, 0, DPR, 0, 0); cx.fillStyle = "#000"; cx.fillRect(0, 0, W, H);
   for (const [sx, sy, s] of stars) { cx.fillStyle = `rgba(255,255,255,${s / 2})`; cx.fillRect(sx * W, sy * H, s, s); }
-  const sun = bodies.find(b => b.id === "Sun"), ox = W / 2 - (sun.alive ? sun.x : bh ? bh.x : 0) * zoom, oy = H / 2 - (sun.alive ? sun.y : bh ? bh.y : 0) * zoom;
+  const [ccx, ccy] = center(), ox = W / 2 - ccx * zoom, oy = H / 2 - ccy * zoom;
   const P = (x, y) => [ox + x * zoom, oy + y * zoom];
   if ($("#trails").checked) for (const b of bodies) { if (b.trail.length < 2) continue; cx.strokeStyle = b.col + "55"; cx.lineWidth = 1; cx.beginPath(); b.trail.forEach(([x, y], i) => { const [a, c] = P(x, y); i ? cx.lineTo(a, c) : cx.moveTo(a, c); }); cx.stroke(); }
   cx.globalCompositeOperation = "lighter";
@@ -108,24 +115,28 @@ function loop(now){
   if (!paused) { const n = 12, dt = .05 * +$("#ts").value * fr; for (let i = 0; i < n; i++) step(dt); if (++tc % 3 === 0) for (const b of bodies) if (b.alive) { b.trail.push([b.x, b.y]); if (b.trail.length > 160) b.trail.shift(); } }
   draw(); requestAnimationFrame(loop);
 }
-function toWorld(px, py){ const sun = bodies.find(b => b.id === "Sun"), cxw = sun.alive ? sun.x : bh ? bh.x : 0, cyw = sun.alive ? sun.y : bh ? bh.y : 0; return [(px - W / 2) / zoom + cxw, (py - H / 2) / zoom + cyw]; }
+function toWorld(px, py){ const [cxw, cyw] = center(); return [(px - W / 2) / zoom + cxw, (py - H / 2) / zoom + cyw]; }
 let pinch = null, downAt = null;
 cv.addEventListener("pointerdown", e => { downAt = [e.clientX, e.clientY]; });
-cv.addEventListener("pointerup", e => { if (!downAt || Math.hypot(e.clientX - downAt[0], e.clientY - downAt[1]) > 8 || pinch) { downAt = null; return; } downAt = null; const r = cv.getBoundingClientRect(), [x, y] = toWorld(e.clientX - r.left, e.clientY - r.top); spawnBH(x, y, 0, 0); log(t("placed", { m: (+$("#mass").value).toFixed(1) })); });
+cv.addEventListener("pointerup", e => { if (!downAt || Math.hypot(e.clientX - downAt[0], e.clientY - downAt[1]) > 8 || pinch) { downAt = null; return; } downAt = null; const r = cv.getBoundingClientRect(), [x, y] = toWorld(e.clientX - r.left, e.clientY - r.top); placeAt(x, y); });
+function placeAt(x, y){ spawnBH(x, y, 0, 0); log(t("placed", { m: (+$("#mass").value).toFixed(1) })); }
 cv.addEventListener("wheel", e => { e.preventDefault(); zoom = Math.max(.15, Math.min(6, zoom * (e.deltaY < 0 ? 1.12 : .89))); }, { passive: false });
 cv.addEventListener("touchmove", e => { if (e.touches.length === 2) { e.preventDefault(); const d = Math.hypot(e.touches[0].clientX - e.touches[1].clientX, e.touches[0].clientY - e.touches[1].clientY); if (pinch) zoom = Math.max(.15, Math.min(6, zoom * d / pinch)); pinch = d; } }, { passive: false });
 cv.addEventListener("touchend", e => { if (e.touches.length < 2) setTimeout(() => pinch = null, 50); });
 
 function syncO(){ $("#massO").textContent = (+$("#mass").value).toFixed(1) + " M☉"; $("#spdO").textContent = (+$("#spd").value).toFixed(1) + "×"; $("#tsO").textContent = (+$("#ts").value).toFixed(1) + "×"; }
 ["mass", "spd", "ts"].forEach(id => $("#" + id).oninput = syncO);
-$("#drop").onclick = drop; $("#swap").onclick = swapSun; $("#reset").onclick = () => { reset(); };
+$("#drop").onclick = () => drop(); $("#swap").onclick = () => swapSun(); $("#reset").onclick = () => reset();
+$("#objs").onchange = () => reset();
+$("#objs").onclick = e => { const b = e.target.closest("button"); if (!b) return; document.querySelectorAll("#objs input").forEach(c => c.checked = b.dataset.o === "all" || c.value === b.dataset.o); reset(); };
 $("#pause").onclick = () => { paused = !paused; $("#pause").textContent = t(paused ? "play" : "pause"); };
 function applyLang(){
   document.documentElement.lang = lang; document.title = t("title");
   document.querySelectorAll("[data-t]").forEach(e => e.textContent = t(e.dataset.t)); $("#pause").textContent = t(paused ? "play" : "pause");
-  const v = $("#target").value || "Earth"; $("#target").innerHTML = `<option value="all">${t("all")}</option>` + ["Sun", "Mercury", "Venus", "Earth", "Moon", "Mars", "Jupiter", "Saturn"].map(id => `<option value="${id}">${cap(nm(id))}</option>`).join(""); $("#target").value = v;
+  $("#objList").innerHTML = ALL.map(id => `<label class="chk"><input type="checkbox" value="${id}"${isOnPrev(id) ? " checked" : ""}> ${cap(nm(id))}</label>`).join(""); fillTargets();
   $("#facts").innerHTML = T[lang].facts.map(f => `<p>${f}</p>`).join(""); $("#lang").textContent = lang === "sv" ? "EN" : "SV"; syncO();
 }
 $("#lang").onclick = () => { lang = lang === "sv" ? "en" : "sv"; try { localStorage.setItem("bh-lang", lang); } catch (e) {} applyLang(); };
+function isOnPrev(id){ const c = document.querySelector(`#objs input[value="${id}"]`); return !c || c.checked; }
 addEventListener("resize", resize);
-resize(); reset(); applyLang(); requestAnimationFrame(loop);
+resize(); applyLang(); reset(); requestAnimationFrame(loop);

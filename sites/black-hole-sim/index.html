@@ -16,6 +16,10 @@
 <div class="wrap">
   <div class="stage"><canvas id="cv"></canvas><div class="hud" id="hud"></div><p class="tip" data-t="tip">Tips: klicka i rymden för att placera ett svart hål där. Scrolla/nyp för zoom.</p></div>
   <aside class="panel">
+    <label><span data-t="scene">Scen</span>
+      <select id="scene"><option value="solar" data-t="solar">Solsystemet</option><option value="galaxy" data-t="galaxy">Hela galaxen</option></select></label>
+    <fieldset id="objs"><legend data-t="objs">Objekt</legend><div id="objList" class="objs"></div>
+      <div class="qb"><button type="button" data-o="Sun" data-t="onlySun">Bara solen</button><button type="button" data-o="all" data-t="allObj">Alla</button></div></fieldset>
     <label><span data-t="target">Mål</span>
       <select id="target"></select></label>
     <label><span data-t="mass">Massa</span> <output id="massO"></output>
@@ -30,12 +34,13 @@
     </div>
     <label><span data-t="time">Tidsfart</span> <output id="tsO"></output>
       <input id="ts" type="range" min="0.2" max="4" step="0.1" value="1"></label>
-    <label class="chk"><input id="trails" type="checkbox" checked> <span data-t="trails">Banspår</span></label>
+    <label class="chk trl"><input id="trails" type="checkbox" checked> <span data-t="trails">Banspår</span></label>
     <h2 data-t="events">Händelser</h2>
     <ol id="log" class="log" reversed></ol>
     <details><summary data-t="factsH">Vad skulle hända på riktigt?</summary><div id="facts"></div></details>
   </aside>
 </div>
 <script src="script.js"></script>
+<script src="galaxy.js"></script>
 </body>
 </html>
