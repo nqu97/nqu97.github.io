@@ -436,5 +436,17 @@
     ],
     "status": "in progress",
     "created": "2026-12-14"
+  },
+  {
+    "slug": "black-hole-sim",
+    "title": "Black Hole vs Solar System",
+    "description": "Interactive simulation: a black hole appears and pulls in the Sun, Earth, the Moon or the whole solar system.",
+    "tags": [
+      "space",
+      "simulation",
+      "physics"
+    ],
+    "status": "in progress",
+    "created": "2026-12-15"
   }
 ]
