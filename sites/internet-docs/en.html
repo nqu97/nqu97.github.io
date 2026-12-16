@@ -1,0 +1,2877 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Network documentation – How the internet works</title>
+  <style>
+    :root {
+      --bg: #0d1117;
+      --surface: #161b22;
+      --surface2: #21262d;
+      --border: #30363d;
+      --accent: #58a6ff;
+      --accent2: #3fb950;
+      --warn: #d29922;
+      --danger: #f85149;
+      --text: #c9d1d9;
+      --text-muted: #8b949e;
+      --text-bright: #e6edf3;
+      --radius: 8px;
+    }
+    /* ── Light theme ── */
+    [data-theme="light"] {
+      --bg: #f6f8fa;
+      --surface: #ffffff;
+      --surface2: #eaeef2;
+      --border: #d0d7de;
+      --accent: #0969da;
+      --accent2: #1a7f37;
+      --warn: #9a6700;
+      --danger: #cf222e;
+      --text: #24292f;
+      --text-muted: #57606a;
+      --text-bright: #1f2328;
+    }
+    [data-theme="light"] .diagram {
+      background: #f0f3f6;
+      border-color: #c8d0da;
+      border-left-color: #6b8ab0;
+      color: #4a5568;
+    }
+    [data-theme="light"] .diagram .hl  { color: #0969da; }
+    [data-theme="light"] .diagram .hl2 { color: #1a7f37; }
+    [data-theme="light"] .diagram .hl3 { color: #9a6700; }
+    [data-theme="light"] code { color: #0550ae; background: #eaf0f8; border-color: #c8d0da; }
+    [data-theme="light"] #search-input { background: #f0f3f6; border-color: #8da3c0; color: #1f2328; }
+    [data-theme="light"] .copy-btn.copied { color: #ffffff; }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+      font-size: 15px;
+      line-height: 1.8;
+    }
+
+    /* ── Top bar ── */
+    .topbar {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      padding: 0 24px;
+      height: 52px;
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+    .topbar .brand {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--text-bright);
+      white-space: nowrap;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .topbar .brand span { color: var(--accent); }
+
+    /* Search */
+    .search-wrap {
+      flex: 1;
+      max-width: 680px;
+      position: relative;
+    }
+    .search-wrap svg {
+      position: absolute;
+      left: 11px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--accent);
+      pointer-events: none;
+      opacity: .7;
+    }
+    #search-input {
+      width: 100%;
+      background: #1a2030;
+      border: 1.5px solid #5570a0;
+      border-radius: var(--radius);
+      color: var(--text-bright);
+      padding: 10px 72px 10px 38px;
+      font-size: 14.5px;
+      outline: none;
+      transition: border-color .15s, box-shadow .15s;
+    }
+    #search-input:focus {
+      border-color: var(--accent);
+      background: #1f2840;
+      box-shadow: 0 0 0 3px rgba(88,166,255,.2), 0 0 12px rgba(88,166,255,.08);
+    }
+    #search-input::placeholder { color: #4e6070; }
+
+    #search-results {
+      display: none;
+      position: absolute;
+      top: calc(100% + 6px);
+      left: 0;
+      right: 0;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      z-index: 200;
+      max-height: 320px;
+      overflow-y: auto;
+      box-shadow: 0 8px 24px rgba(0,0,0,.4);
+    }
+    #search-results a {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 10px 14px;
+      text-decoration: none;
+      color: var(--text);
+      border-bottom: 1px solid var(--border);
+      font-size: 13.5px;
+      transition: background .1s;
+    }
+    #search-results a:last-child { border-bottom: none; }
+    #search-results a:hover { background: var(--surface2); }
+    #search-results .res-title { color: var(--text-bright); font-weight: 600; }
+    #search-results .res-cat { font-size: 11px; color: var(--text-muted); margin-top: 1px; }
+    #search-results .res-icon { font-size: 18px; flex-shrink: 0; margin-top: 1px; }
+    #search-no-result {
+      padding: 14px;
+      font-size: 13px;
+      color: var(--text-muted);
+      display: none;
+    }
+
+    /* ── Layout ── */
+    .layout {
+      display: grid;
+      grid-template-columns: 210px minmax(0, 1fr);
+      column-gap: 0;
+      min-height: calc(100vh - 52px);
+    }
+    /* 3-column: sidebar + content + TOC */
+    @media (min-width: 1380px) {
+      .layout { grid-template-columns: 210px minmax(0, 1fr) 260px; }
+      #toc-panel { display: flex !important; }
+    }
+    @media (min-width: 1700px) {
+      .layout { grid-template-columns: 220px minmax(0, 1fr) 280px; }
+    }
+
+    /* ── Sidebar ── */
+    nav {
+      width: 210px;
+      min-width: 210px;
+      background: var(--surface);
+      border-right: 1px solid var(--border);
+      padding: 16px 0 32px;
+      position: sticky;
+      top: 52px;
+      height: calc(100vh - 52px);
+      overflow-x: hidden;
+      overflow-y: auto;
+      scrollbar-width: thin;
+      scrollbar-color: #2a323c transparent;
+    }
+    nav::-webkit-scrollbar { width: 4px; }
+    nav::-webkit-scrollbar-track { background: transparent; }
+    nav::-webkit-scrollbar-thumb { background: #2a323c; border-radius: 2px; }
+
+    .cat-btn {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      width: 100%;
+      min-width: 0;
+      max-width: 100%;
+      box-sizing: border-box;
+      padding: 7px 14px;
+      background: none;
+      border: none;
+      cursor: pointer;
+      color: #627080;
+      font-size: 12.5px;
+      text-align: left;
+      border-left: 3px solid transparent;
+      overflow: hidden;
+      transition: color .15s, background .15s, border-color .15s;
+    }
+    .cat-btn span:not(.cat-icon) {
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      min-width: 0;
+    }
+    .cat-btn .cat-icon { font-size: 12px; opacity: .6; transition: opacity .15s; }
+    .cat-btn:hover {
+      color: #9aacbd;
+      background: rgba(255,255,255,.03);
+    }
+    .cat-btn:hover .cat-icon { opacity: .9; }
+    .cat-btn.active {
+      color: #93cdff;
+      border-left-color: var(--accent);
+      background: rgba(88,166,255,.11);
+      font-weight: 700;
+    }
+    .cat-btn.active .cat-icon { opacity: 1; }
+    .cat-btn.all-btn {
+      font-weight: 700;
+      font-size: 10.5px;
+      text-transform: uppercase;
+      letter-spacing: .1em;
+      color: #42505c;
+      margin-bottom: 2px;
+    }
+    .cat-btn.all-btn.active { color: #93cdff; }
+
+    .cat-divider {
+      height: 1px;
+      background: rgba(48,54,61,.6);
+      margin: 14px 0;
+    }
+
+    .cat-group { margin-bottom: 2px; min-width: 0; }
+    .cat-group-header {
+      font-size: 10px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: .12em;
+      color: #3a4550;
+      padding: 18px 14px 5px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      max-width: 100%;
+      box-sizing: border-box;
+    }
+
+    .nav-sub { overflow-x: hidden; }
+    .nav-sub li { min-width: 0; max-width: 100%; }
+    .nav-sub a {
+      display: block;
+      padding: 5px 14px 5px 24px;
+      color: #5a6e7e;
+      text-decoration: none;
+      font-size: 12px;
+      border-left: 2px solid transparent;
+      transition: color .12s, border-color .12s, background .12s;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      min-width: 0;
+      max-width: 100%;
+      box-sizing: border-box;
+    }
+    .nav-sub a:hover {
+      color: #8a9db0;
+      background: rgba(255,255,255,.025);
+    }
+    .nav-sub a.active {
+      color: #93cdff;
+      border-left-color: var(--accent);
+      background: rgba(88,166,255,.09);
+      font-weight: 600;
+    }
+
+    /* ── Main ── */
+    main {
+      padding: 28px 36px 64px 48px;
+      min-width: 0;
+    }
+
+    /* Sections */
+    section { margin-bottom: 80px; scroll-margin-top: 68px; }
+    section.hidden { display: none; }
+
+    h1 { font-size: 30px; color: var(--text-bright); margin-bottom: 8px; }
+    h2 {
+      font-size: 21px;
+      color: var(--text-bright);
+      margin-bottom: 20px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border);
+    }
+    h3 { font-size: 16px; color: var(--accent); margin: 28px 0 10px; }
+
+    p { margin-bottom: 16px; max-width: 86ch; line-height: 1.85; }
+
+    .lead {
+      font-size: 16px;
+      color: var(--text-muted);
+      margin-top: 4px;
+      margin-bottom: 32px;
+      border-left: 3px solid var(--accent);
+      padding: 4px 0 4px 16px;
+      max-width: 86ch;
+      line-height: 1.7;
+    }
+
+    /* Category breadcrumb (was banner) */
+    .cat-banner {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--surface2);
+      border: 1px solid var(--border);
+      border-radius: 99px;
+      padding: 3px 12px;
+      margin-bottom: 32px;
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+    .cat-banner .icon { font-size: 13px; line-height: 1; }
+    .cat-banner strong { color: var(--text); font-weight: 600; }
+
+    /* Cards */
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 500px));
+      gap: 14px;
+      margin: 24px 0 28px;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px 20px;
+      min-height: 100px;
+    }
+    .card .icon { font-size: 20px; margin-bottom: 8px; }
+    .card h4 { margin: 0 0 5px; font-size: 13.5px; color: var(--text-bright); }
+    .card p { font-size: 12.5px; color: var(--text-muted); margin: 0; max-width: none; }
+
+    /* Boxes */
+    .box {
+      border-radius: var(--radius);
+      padding: 12px 16px;
+      margin: 14px 0;
+      font-size: 13.5px;
+    }
+    .box.info { background: rgba(88,166,255,.08); border: 1px solid rgba(88,166,255,.3); }
+    .box.warn { background: rgba(210,153,34,.08); border: 1px solid rgba(210,153,34,.3); color: #e3b341; }
+    .box.danger { background: rgba(248,81,73,.08); border: 1px solid rgba(248,81,73,.3); color: #ff7b72; }
+    .box.success { background: rgba(63,185,80,.08); border: 1px solid rgba(63,185,80,.3); color: #7ee787; }
+    .box strong { display: block; margin-bottom: 3px; }
+
+    /* Diagram */
+    .diagram {
+      background: #07090d;
+      border: 1px solid #222b36;
+      border-left: 3px solid #3a5070;
+      border-radius: var(--radius);
+      padding: 28px 28px;
+      margin: 28px 0;
+      font-family: "SFMono-Regular", "Consolas", "Courier New", monospace;
+      font-size: 13px;
+      color: #8aa0b8;
+      overflow-x: auto;
+      white-space: pre;
+      line-height: 1.85;
+    }
+    .diagram .hl  { color: #93cdff; font-weight: 700; }
+    .diagram .hl2 { color: #6bdb7a; font-weight: 700; }
+    .diagram .hl3 { color: #f0c050; font-weight: 700; }
+
+    /* Tables */
+    table { width: 100%; border-collapse: collapse; margin: 14px 0; font-size: 13.5px; }
+    th {
+      background: var(--surface2);
+      color: var(--text-bright);
+      text-align: left;
+      padding: 9px 13px;
+      border: 1px solid var(--border);
+      font-size: 11.5px;
+      text-transform: uppercase;
+      letter-spacing: .06em;
+    }
+    td { padding: 8px 13px; border: 1px solid var(--border); vertical-align: top; }
+    tr:nth-child(even) td { background: rgba(255,255,255,.02); }
+
+    /* Pills */
+    .pill { display: inline-block; padding: 2px 10px; border-radius: 99px; font-size: 12px; font-weight: 600; }
+    .pill.never   { background: rgba(248,81,73,.15);  color: #ff7b72; border: 1px solid rgba(248,81,73,.3); }
+    .pill.always  { background: rgba(210,153,34,.15); color: #e3b341; border: 1px solid rgba(210,153,34,.3); }
+    .pill.default { background: rgba(63,185,80,.15);  color: #7ee787; border: 1px solid rgba(63,185,80,.3); }
+    .pill.friends { background: rgba(88,166,255,.15); color: #79c0ff; border: 1px solid rgba(88,166,255,.3); }
+
+    /* Settings list */
+    .settings-list { list-style: none; margin: 12px 0; }
+    .settings-list li {
+      display: flex; gap: 12px; align-items: flex-start;
+      padding: 11px 14px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      margin-bottom: 7px;
+    }
+    .settings-list .pill { flex-shrink: 0; margin-top: 2px; }
+    .settings-list .desc { font-size: 13.5px; }
+    .settings-list .desc strong { color: var(--text-bright); display: block; margin-bottom: 2px; }
+    .settings-list .desc span { color: var(--text-muted); font-size: 13px; }
+
+    /* Steps */
+    .step-list { list-style: none; counter-reset: steps; margin: 10px 0; }
+    .step-list li { counter-increment: steps; display: flex; gap: 12px; align-items: flex-start; margin-bottom: 10px; font-size: 13.5px; }
+    .step-list li::before {
+      content: counter(steps);
+      background: var(--accent); color: #0d1117;
+      width: 21px; height: 21px; border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 11px; font-weight: 700; flex-shrink: 0; margin-top: 2px;
+    }
+
+    code {
+      background: var(--surface2); border: 1px solid var(--border);
+      border-radius: 4px; padding: 1px 6px;
+      font-family: "Courier New", monospace; font-size: 13px; color: #79c0ff;
+    }
+
+    hr { border: none; border-top: 1px solid var(--border); margin: 28px 0; }
+
+    /* Search highlight */
+    mark { background: rgba(210,153,34,.25); color: var(--warn); border-radius: 2px; padding: 0 1px; }
+
+    /* ── Right TOC panel ── */
+    #toc-panel {
+      display: none;
+      flex-direction: column;
+      padding: 28px 12px 20px 18px;
+      position: sticky;
+      top: 52px;
+      height: calc(100vh - 52px);
+      overflow: hidden;          /* panel never scrolls — inner list does */
+      border-left: 1px solid var(--border);
+    }
+    .toc-heading {
+      font-size: 10px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: .12em;
+      color: #4a5a68;
+      margin-bottom: 10px;
+      flex-shrink: 0;
+    }
+    /* Scrollable list with bottom fade */
+    .toc-scroll {
+      flex: 1;
+      overflow-y: auto;
+      scrollbar-width: none;
+      -webkit-mask-image: linear-gradient(to bottom, black 70%, transparent 100%);
+      mask-image: linear-gradient(to bottom, black 70%, transparent 100%);
+      padding-bottom: 24px;
+    }
+    .toc-scroll::-webkit-scrollbar { display: none; }
+
+    #toc-list { list-style: none; }
+    #toc-list li { margin-bottom: 0; }
+    #toc-list a {
+      display: -webkit-box;
+      -webkit-box-orient: vertical;
+      -webkit-line-clamp: 2;
+      overflow: hidden;
+      padding: 3px 8px;
+      font-size: 11px;
+      line-height: 1.45;
+      color: #5a6e7e;
+      text-decoration: none;
+      border-left: 2px solid transparent;
+      border-radius: 0 3px 3px 0;
+      opacity: .72;
+      transition: color .12s, background .12s, border-color .12s, opacity .12s;
+      word-break: normal;
+    }
+    #toc-list a:hover {
+      color: #8faec4;
+      background: rgba(255,255,255,.02);
+      opacity: 1;
+    }
+    #toc-list a.toc-active {
+      color: #93cdff;
+      border-left-color: var(--accent);
+      background: rgba(88,166,255,.1);
+      font-weight: 700;
+      opacity: 1;
+    }
+    .toc-divider { height: 1px; background: rgba(48,54,61,.8); margin: 14px 0 12px; flex-shrink: 0; }
+    .toc-meta {
+      font-size: 11.5px;
+      color: #8aa0b0;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      flex-shrink: 0;
+      padding-top: 6px;
+    }
+    .toc-meta span { display: flex; align-items: center; gap: 6px; }
+
+    /* ── Keyboard shortcut badge in search ── */
+    .search-kbd {
+      position: absolute;
+      right: 10px;
+      top: 50%;
+      transform: translateY(-50%);
+      display: flex;
+      gap: 3px;
+      pointer-events: none;
+    }
+    .search-kbd kbd {
+      background: #1a2235;
+      border: 1px solid #2e3c4e;
+      border-radius: 4px;
+      font-size: 10px;
+      color: #4e6070;
+      padding: 1px 5px;
+      font-family: inherit;
+      line-height: 1.6;
+    }
+    #search-input:focus + .search-kbd,
+    #search-input:not(:placeholder-shown) + .search-kbd { opacity: 0; }
+
+    /* ── Hamburger button (hidden on desktop) ── */
+    .menu-toggle {
+      display: none;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      width: 36px;
+      height: 36px;
+      background: none;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      cursor: pointer;
+      padding: 0;
+    }
+    .menu-toggle .bar,
+    .menu-toggle .bar::before,
+    .menu-toggle .bar::after {
+      display: block;
+      width: 18px;
+      height: 2px;
+      background: var(--text-muted);
+      border-radius: 2px;
+      position: relative;
+      transition: transform .2s, opacity .2s, top .2s;
+    }
+    .menu-toggle .bar::before,
+    .menu-toggle .bar::after {
+      content: '';
+      position: absolute;
+      left: 0;
+    }
+    .menu-toggle .bar::before { top: -5px; }
+    .menu-toggle .bar::after  { top: 5px; }
+    .menu-toggle.open .bar    { background: transparent; }
+    .menu-toggle.open .bar::before { transform: rotate(45deg);  top: 0; }
+    .menu-toggle.open .bar::after  { transform: rotate(-45deg); top: 0; }
+
+    /* ── Nav overlay backdrop ── */
+    .nav-overlay {
+      display: none;
+      position: fixed;
+      inset: 52px 0 0; /* overridden to 96px on mobile via media query */
+      background: rgba(0,0,0,.55);
+      z-index: 150;
+      backdrop-filter: blur(2px);
+      -webkit-backdrop-filter: blur(2px);
+    }
+    .nav-overlay.open { display: block; }
+
+    /* ══════════ MOBILE ══════════ */
+    @media (max-width: 768px) {
+
+      /* ── 2-row topbar ── */
+      .topbar {
+        height: auto;
+        padding: 8px 12px 10px;
+        flex-wrap: wrap;
+        gap: 6px 10px;
+      }
+      /* Row 1: hamburger + brand */
+      .menu-toggle { order: 1; display: flex; }
+      .topbar .brand { order: 2; flex: 1; }
+      /* Row 2: search full width */
+      .search-wrap {
+        order: 3;
+        flex-basis: 100%;
+        max-width: 100%;
+      }
+      .search-kbd { display: none; }
+
+      /* Sidebar top must match 2-row header height (~96px) */
+      nav#sidebar {
+        display: block !important;
+        position: fixed;
+        top: 96px;
+        left: 0;
+        width: 256px;
+        height: calc(100vh - 96px);
+        z-index: 200;
+        transform: translateX(-100%);
+        transition: transform .26s cubic-bezier(.4,0,.2,1), box-shadow .26s;
+        box-shadow: none;
+      }
+      nav#sidebar.open {
+        transform: translateX(0);
+        box-shadow: 6px 0 28px rgba(0,0,0,.45);
+      }
+      .nav-overlay { inset: 96px 0 0; }
+
+      /* Layout: single column, no grid */
+      .layout { display: block; }
+
+      /* TOC: always hidden on mobile */
+      #toc-panel { display: none !important; }
+
+      /* Main content */
+      main { padding: 20px 16px 56px; }
+      section { margin-bottom: 52px; scroll-margin-top: 112px; }
+
+      /* Typography */
+      h2 { font-size: 19px; }
+      h3 { font-size: 15px; }
+      p, .lead { max-width: 100%; }
+
+      /* Cards: single column */
+      .card-grid { grid-template-columns: 1fr; }
+
+      /* Tables + diagrams + pre: safe overflow */
+      table  { display: block; overflow-x: auto; -webkit-overflow-scrolling: touch; }
+      .diagram, pre, code {
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+        max-width: 100%;
+      }
+      .diagram { font-size: 12px; padding: 16px 14px; }
+
+      /* Boxes */
+      .box { padding: 11px 14px; }
+
+      /* Step list */
+      .step-list li { font-size: 13px; }
+
+      /* Settings list */
+      .settings-list li { flex-direction: column; gap: 8px; }
+
+      /* ── Touch targets (min 44×44px) ── */
+      .menu-toggle        { width: 44px; height: 44px; }
+      #search-input       { padding: 12px 44px 12px 38px; font-size: 16px; } /* 16px prevents iOS zoom */
+      .cat-btn            { min-height: 44px; }
+      .nav-sub a          { padding-top: 10px; padding-bottom: 10px; }
+      .cat-banner         { padding: 6px 14px; }
+    }
+
+    /* ── Theme toggle button ── */
+    .theme-toggle {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 36px;
+      height: 36px;
+      flex-shrink: 0;
+      background: none;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      cursor: pointer;
+      color: var(--text-muted);
+      transition: color .15s, background .15s, border-color .15s;
+    }
+    .theme-toggle:hover { color: var(--text-bright); background: var(--surface2); }
+    .theme-toggle svg { display: block; pointer-events: none; }
+    .theme-toggle .icon-sun  { display: none; }
+    .theme-toggle .icon-moon { display: block; }
+    [data-theme="light"] .theme-toggle .icon-sun  { display: block; }
+    [data-theme="light"] .theme-toggle .icon-moon { display: none; }
+
+    /* ── Copy button ── */
+    .copy-wrapper { position: relative; }
+    .copy-btn {
+      position: absolute;
+      top: 8px;
+      right: 8px;
+      background: var(--surface2);
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+      border-radius: 4px;
+      padding: 4px 9px;
+      font-size: 11px;
+      font-family: inherit;
+      cursor: pointer;
+      opacity: 0;
+      transition: opacity .2s, background .2s, color .2s, border-color .2s;
+      z-index: 2;
+    }
+    .copy-wrapper:hover .copy-btn,
+    .copy-btn.copied { opacity: 1; }
+    .copy-btn:hover { background: var(--surface); color: var(--text-bright); }
+    .copy-btn.copied {
+      background: var(--accent2);
+      color: #0d1117;
+      border-color: var(--accent2);
+    }
+
+    /* ── Search result highlight ── */
+    .res-title mark {
+      background: rgba(88,166,255,.25);
+      color: var(--accent);
+      border-radius: 2px;
+      padding: 0 1px;
+      font-style: normal;
+    }
+    [data-theme="light"] .res-title mark { background: rgba(9,105,218,.15); color: #0969da; }
+
+    /* ── Keyboard focus ring ── */
+    :focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+      border-radius: 3px;
+    }
+    /* Suppress outline on mouse-click focus (only show for keyboard) */
+    #search-input:focus-visible { outline: none; } /* handled by box-shadow */
+
+    /* ══════════ SMALL PHONE ══════════ */
+    @media (max-width: 420px) {
+      .topbar .brand span { display: none; } /* hide "dokumentation", keep emoji + "Nätverks" */
+      h2 { font-size: 17px; }
+      main { padding: 16px 12px 48px; }
+    }
+    .back-hub{color:var(--text-muted);text-decoration:none;font-size:18px;padding:0 6px}
+    .back-hub:hover{color:inherit}
+    .lang-sw{display:flex;border:1px solid var(--border);border-radius:999px;overflow:hidden;flex-shrink:0}
+    .lang-sw a{padding:4px 10px;font-size:12px;font-weight:600;color:var(--text-muted);text-decoration:none}
+    .lang-sw a[aria-current]{background:var(--accent);color:#fff}
+    .lang-sw a:hover{color:var(--text)}
+  </style>
+  <script>try{if(localStorage.getItem("docs-lang")==="en"&&document.documentElement.lang==="sv")location.replace("en.html"+location.hash)}catch(e){}</script>
+</head>
+<body>
+
+<!-- ── Nav overlay backdrop ── -->
+<div class="nav-overlay" id="nav-overlay"></div>
+
+<!-- ── Top bar ── -->
+<div class="topbar">
+  <button class="menu-toggle" id="menu-toggle" aria-label="Open menu" aria-expanded="false">
+    <span class="bar"></span>
+  </button>
+  <a class="back-hub" href="../../" title="All sites">←</a>
+  <div class="brand">🌐 <span>Network</span> docs</div>
+
+  <div class="search-wrap">
+    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+      <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
+    </svg>
+    <input type="text" id="search-input" placeholder="Search the documentation..." autocomplete="off"
+           aria-label="Search the documentation" role="searchbox" />
+    <span class="search-kbd" id="search-kbd">
+      <kbd>Ctrl</kbd><kbd>K</kbd>
+    </span>
+    <div id="search-results" role="listbox" aria-label="Search results">
+      <div id="search-no-result">No results found.</div>
+    </div>
+  </div>
+
+  <div class="lang-sw" role="group" aria-label="Språk / Language">
+    <a href="index.html" hreflang="sv" data-l="sv">SV</a><a href="en.html" hreflang="en" data-l="en" aria-current="true">EN</a>
+  </div>
+  <!-- Theme toggle -->
+  <button class="theme-toggle" id="theme-toggle" aria-label="Toggle theme">
+    <!-- Moon icon (shown in dark mode) -->
+    <svg class="icon-moon" width="16" height="16" viewBox="0 0 24 24" fill="none"
+         stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+    </svg>
+    <!-- Sun icon (shown in light mode) -->
+    <svg class="icon-sun" width="16" height="16" viewBox="0 0 24 24" fill="none"
+         stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <circle cx="12" cy="12" r="5"/>
+      <line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/>
+      <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/>
+      <line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/>
+      <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>
+    </svg>
+  </button>
+</div>
+
+<div class="layout">
+
+  <!-- ── Sidebar ── -->
+  <nav id="sidebar">
+    <button class="cat-btn all-btn active" data-cat="alla">
+      <span class="cat-icon">📄</span> All sections
+    </button>
+    <div class="cat-divider"></div>
+
+        <div class="cat-group">
+      <button class="cat-btn " data-cat="grunderna">
+        <span class="cat-icon">🌐</span> Basics      </button>
+    </div>
+        <div class="cat-group">
+      <button class="cat-btn " data-cat="isp">
+        <span class="cat-icon">🏢</span> Internet providers      </button>
+    </div>
+        <div class="cat-group">
+      <button class="cat-btn " data-cat="natverktyper">
+        <span class="cat-icon">🔗</span> Network types      </button>
+    </div>
+        <div class="cat-group">
+      <button class="cat-btn " data-cat="p2p">
+        <span class="cat-icon">🔄</span> Peer-to-peer & IP privacy      </button>
+    </div>
+        <div class="cat-group">
+      <button class="cat-btn " data-cat="steam">
+        <span class="cat-icon">🎮</span> Steam & game networking      </button>
+    </div>
+        <div class="cat-group">
+      <button class="cat-btn " data-cat="referens">
+        <span class="cat-icon">📖</span> Reference      </button>
+    </div>
+        <div class="cat-group">
+      <button class="cat-btn " data-cat="cybersäkerhet">
+        <span class="cat-icon">🔒</span> Cybersecurity      </button>
+    </div>
+        <div class="cat-group">
+      <button class="cat-btn " data-cat="it-säkerhet">
+        <span class="cat-icon">🛡️</span> IT security & networks      </button>
+    </div>
+    
+    <div class="cat-divider"></div>
+    <!-- Deep links -->
+    <div class="cat-group-header">Quick navigation</div>
+    <nav class="nav-sub" id="quicknav">
+      <a href="#internet">What is the internet?</a>
+      <a href="#ip-adress">IP addresses</a>
+      <a href="#router">Router &amp; firewall</a>
+      <a href="#nat">NAT</a>
+      <a href="#dns">DNS</a>
+      <a href="#isp-intro">ISP – how providers work</a>
+      <a href="#isp-kontroll">What the ISP can control</a>
+      <a href="#isp-nat-cgnat">NAT, CGNAT &amp; bridge mode</a>
+      <a href="#isp-transit-peering">Transit &amp; peering</a>
+      <a href="#isp-tier1">Tier 1 &amp; backbone</a>
+      <a href="#isp-backbone">The internet backbone</a>
+      <a href="#isp-dns-root">DNS root keys</a>
+      <a href="#isp-centralisering">Is the internet a server?</a>
+      <a href="#isp-egen">Become your own ISP</a>
+      <a href="#topologier">Network topologies</a>
+      <a href="#protokoll">Protocols &amp; ports</a>
+      <a href="#p2p-intro">What is peer-to-peer?</a>
+      <a href="#p2p-public-ip">P2P via public IP</a>
+      <a href="#risker">Risks of sharing your IP</a>
+      <a href="#rele">Relay connections</a>
+      <a href="#skydda">Protect your IP</a>
+      <a href="#steam-ip">Does Steam share your IP?</a>
+      <a href="#steam-api">Steam Networking API</a>
+      <a href="#steam-installningar">Steam settings</a>
+      <a href="#steam-mal">Steam's goals</a>
+      <a href="#ordlista">Glossary</a>
+    </nav>
+  </nav>
+
+  <!-- ── Content ── -->
+  <main id="main-content">
+
+    <!-- Category banner -->
+    <div class="cat-banner" id="cat-banner">
+      <span class="icon">📄</span>
+      <div>Showing: <strong id="cat-label">All sections</strong></div>
+    </div>
+
+    <!-- ═══ BASICS ═══ -->
+
+    <section id="internet" data-cat="grunderna">
+      <h2>What is the internet?</h2>
+      <p class="lead">The internet is a global network of interconnected computers and devices that communicate using standardised protocols.</p>
+      <p>The internet is made up of millions of networks – home networks, company networks, university networks and data-centre networks – all connected through <strong>Internet Service Providers (ISPs)</strong>. Data is sent as <strong>packets</strong> – small blocks of data that are routed independently and reassembled at the receiver.</p>
+      <div class="card-grid">
+        <div class="card"><div class="icon">📦</div><h4>Packet switching</h4><p>Data is split into packets. Each packet takes its own path and is reassembled at the receiver.</p></div>
+        <div class="card"><div class="icon">🔗</div><h4>The TCP/IP model</h4><p>The fundamental protocol stack: IP handles addressing, TCP guarantees delivery.</p></div>
+        <div class="card"><div class="icon">🌐</div><h4>ISP hierarchy</h4><p>Tier 1 (global backbone), Tier 2 (regional) and Tier 3 (local providers).</p></div>
+        <div class="card"><div class="icon">🔄</div><h4>Routing</h4><p>Routers forward packets based on routing tables and find the most efficient path.</p></div>
+      </div>
+      <div class="diagram"><span class="hl">Your computer</span> ──── <span class="hl2">Home router</span> ──── <span class="hl3">ISP</span> ──── Internet ──── <span class="hl3">ISP</span> ──── <span class="hl2">Server router</span> ──── <span class="hl">Web server</span>
+
+Packets travel through several nodes and dynamically pick the best path based on
+network conditions (speed, load, availability).</div>
+    </section>
+
+    <section id="ip-adress" data-cat="grunderna">
+      <h2>IP addresses</h2>
+      <p>An IP address (<em>Internet Protocol address</em>) is a numeric label that identifies a device on a network. Two versions are in active use:</p>
+      <table>
+        <thead><tr><th>Property</th><th>IPv4</th><th>IPv6</th></tr></thead>
+        <tbody>
+          <tr><td>Format</td><td><code>192.168.1.1</code></td><td><code>2001:db8::1</code></td></tr>
+          <tr><td>Size</td><td>32 bits</td><td>128 bits</td></tr>
+          <tr><td>Number of addresses</td><td>~4.3 billion</td><td>~340 undecillion</td></tr>
+          <tr><td>Adoption</td><td>Dominant today</td><td>Growing adoption</td></tr>
+        </tbody>
+      </table>
+      <h3>Public vs. private IP address</h3>
+      <table>
+        <thead><tr><th>Type</th><th>Address range (IPv4)</th><th>Visibility</th><th>Assigned by</th></tr></thead>
+        <tbody>
+          <tr><td>Private</td><td><code>10.0.0.0/8</code><br><code>172.16.0.0/12</code><br><code>192.168.0.0/16</code></td><td>Inside the home network</td><td>Your router via DHCP</td></tr>
+          <tr><td>Public</td><td>All others</td><td>Visible on the internet</td><td>Your ISP</td></tr>
+        </tbody>
+      </table>
+      <div class="box info"><strong>Static vs. dynamic IP</strong>Most home users have a <em>dynamic</em> public IP that can change. A <em>static</em> IP stays the same – common for servers.</div>
+      <div class="diagram"><span class="hl">Internet</span>
+     │
+     │  Public IP: <span class="hl3">203.0.113.47</span>  (assigned by the ISP)
+     │
+<span class="hl2">[ Router / NAT ]</span>
+  ├── Computer: Private IP <span class="hl">192.168.1.10</span>
+  ├── Phone:    Private IP <span class="hl">192.168.1.11</span>
+  └── TV:       Private IP <span class="hl">192.168.1.12</span></div>
+    </section>
+
+    <section id="router" data-cat="grunderna">
+      <h2>Router &amp; firewall</h2>
+      <p>A <strong>router</strong> is a network device that forwards data packets between different networks. A home router does three things:</p>
+      <ol class="step-list">
+        <li><div><strong>Routing</strong> – Sends packets to the right destination, inside the home network or out to the internet.</div></li>
+        <li><div><strong>NAT</strong> – Lets every device in the home share a single public IP address.</div></li>
+        <li><div><strong>Firewall</strong> – Blocks unwanted incoming traffic and protects the devices.</div></li>
+      </ol>
+      <div class="box warn"><strong>Port forwarding</strong>If you open ports in your router they are exposed directly to the internet. Only open the ports you really need.</div>
+      <div class="card-grid">
+        <div class="card"><div class="icon">📡</div><h4>DHCP server</h4><p>Automatically assigns private IP addresses to devices on the home network.</p></div>
+        <div class="card"><div class="icon">🔒</div><h4>WPA3 encryption</h4><p>Encrypts wireless communication between the devices and the router.</p></div>
+        <div class="card"><div class="icon">📊</div><h4>QoS</h4><p>Prioritises some traffic (e.g. video calls) over other traffic.</p></div>
+        <div class="card"><div class="icon">🌐</div><h4>DNS forwarding</h4><p>Sends DNS queries on to the ISP's or your chosen DNS servers.</p></div>
+      </div>
+    </section>
+
+    <section id="nat" data-cat="grunderna">
+      <h2>NAT – Network Address Translation</h2>
+      <p>NAT (<em>Network Address Translation</em>) solves the shortage of IPv4 addresses by letting several devices share one public IP.</p>
+      <div class="diagram">Outgoing packet:
+  <span class="hl">192.168.1.10</span>:5500  →  router  →  <span class="hl3">203.0.113.47</span>:50001  →  <span class="hl2">93.184.216.34</span>:443
+
+The router keeps a <span class="hl2">NAT table</span>:
+  ┌──────────────────────┬─────────────────────────┬──────────────────────────┐
+  │ Internal address     │ External addr. (router) │ Destination              │
+  ├──────────────────────┼─────────────────────────┼──────────────────────────┤
+  │ 192.168.1.10 : 5500  │ 203.0.113.47 : 50001    │ 93.184.216.34 : 443      │
+  │ 192.168.1.11 : 8080  │ 203.0.113.47 : 50002    │ 142.250.74.46 : 443      │
+  └──────────────────────┴─────────────────────────┴──────────────────────────┘</div>
+      <h3>NAT types and their effect on games</h3>
+      <table>
+        <thead><tr><th>NAT type</th><th>Description</th><th>P2P compatibility</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Open (Type 1)</strong></td><td>No NAT or fully open.</td><td style="color:var(--accent2)">Excellent</td></tr>
+          <tr><td><strong>Moderate (Type 2)</strong></td><td>NAT with UPnP or manual port forwarding.</td><td style="color:var(--warn)">Good</td></tr>
+          <tr><td><strong>Strict (Type 3)</strong></td><td>Restrictive firewall, limited P2P.</td><td style="color:var(--danger)">Limited</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section id="dns" data-cat="grunderna">
+      <h2>DNS – the Domain Name System</h2>
+      <p>DNS (<em>Domain Name System</em>) works like the internet's phone book – it turns readable domain names like <code>example.com</code> into IP addresses that computers understand.</p>
+      <ol class="step-list">
+        <li><div>You type <code>example.com</code> in the browser.</div></li>
+        <li><div>The computer asks the <strong>recursive DNS resolver</strong> (often your ISP or 1.1.1.1).</div></li>
+        <li><div>The resolver asks the <strong>root name servers</strong> → <strong>TLD name servers</strong> → <strong>authoritative name servers</strong>.</div></li>
+        <li><div>The IP address is returned and <strong>cached</strong> for faster lookups later.</div></li>
+        <li><div>The browser connects to the server using the returned IP address.</div></li>
+      </ol>
+      <div class="box info"><strong>Popular public DNS servers</strong>Cloudflare: <code>1.1.1.1</code> &amp; <code>1.0.0.1</code> | Google: <code>8.8.8.8</code> &amp; <code>8.8.4.4</code> | Quad9: <code>9.9.9.9</code></div>
+    </section>
+
+    <!-- ═══ INTERNET SERVICE PROVIDERS ═══ -->
+
+    <section id="isp-intro" data-cat="isp">
+      <h2>How internet service providers work</h2>
+      <p class="lead">An ISP (Internet Service Provider) is the link between your home or business and the rest of the internet. It connects your network to the global network of networks.</p>
+      <div class="card-grid">
+        <div class="card"><div class="icon">📡</div><h4>Connects you physically</h4><p>Via fibre, cable, mobile networks (4G/5G), DSL or fixed radio links, depending on the available infrastructure.</p></div>
+        <div class="card"><div class="icon">🔢</div><h4>Provides network access</h4><p>Assigns an IP address, handles routing and provides DNS servers.</p></div>
+        <div class="card"><div class="icon">🌐</div><h4>Connects to other networks</h4><p>Buys, swaps or leases capacity from larger networks via transit and peering to reach the whole internet.</p></div>
+      </div>
+      <h3>Access types</h3>
+      <table>
+        <thead><tr><th>Type</th><th>Medium</th><th>Speed</th><th>Latency</th></tr></thead>
+        <tbody>
+          <tr><td>Fibre</td><td>Optical cable</td><td>100 Mbit/s–10 Gbit/s</td><td>Very low</td></tr>
+          <tr><td>Cable (DOCSIS)</td><td>Coaxial cable</td><td>50 Mbit/s–1 Gbit/s</td><td>Low</td></tr>
+          <tr><td>4G/5G</td><td>Radio waves</td><td>10 Mbit/s–1 Gbit/s</td><td>Low–medium</td></tr>
+          <tr><td>DSL</td><td>Telephone line</td><td>1–100 Mbit/s</td><td>Medium</td></tr>
+          <tr><td>Radio link/WISP</td><td>Radio waves (fixed)</td><td>10–300 Mbit/s</td><td>Varies</td></tr>
+        </tbody>
+      </table>
+      <div class="diagram"><span class="hl">Your device</span>
+  │
+  v
+<span class="hl2">Router (at home)</span>
+  │
+  v
+<span class="hl2">Modem / ONT / fibre box</span>
+  │
+  v
+<span class="hl3">ISP access network</span>
+  │
+  v
+<span class="hl3">ISP core network</span>
+  │
+  +─── peering ──→ CDN / content networks
+  │
+  +─── transit ──→ Larger backbone networks
+                        │
+                        v
+                  <span class="hl">Target server / service</span></div>
+      <div class="box info"><strong>The ISP doesn't always own the whole path</strong>Many ISPs lease infrastructure from city networks or other network owners and sell their service on top of it.</div>
+    </section>
+
+    <section id="isp-kontroll" data-cat="isp">
+      <h2>What the ISP can control</h2>
+      <p>There is an important difference between the ISP controlling <em>its service and its equipment</em> and controlling <em>your private router</em>.</p>
+      <h3>Three common scenarios</h3>
+      <div class="diagram"><strong>Scenario A – ISP-owned router/modem</strong>
+
+<span class="hl">Your device</span> → <span class="hl2">ISP router/modem</span> ←══ ISP remote control ══→ Internet
+                        │
+                        Can receive commands via TR-069, SNMP, OMCI, DHCP provisioning</div>
+      <div class="diagram"><strong>Scenario B – Your own router behind the ISP's ONT</strong>
+
+<span class="hl">Your device</span> → <span class="hl2">Your own router</span> → <span class="hl3">ISP ONT/fibre box</span> ←══ ISP remote control ══→ Internet
+                        ↑                      ↑
+                  Your control           ISP's control</div>
+      <div class="diagram"><strong>Scenario C – Your own router directly to the ISP</strong>
+
+<span class="hl">Your device</span> → <span class="hl2">Your router</span> → WAN link → <span class="hl3">ISP access network</span> ←══ ISP controls the service ══→ Internet
+                    ↑
+               Your control</div>
+      <h3>What the ISP can and cannot do</h3>
+      <table>
+        <thead><tr><th>Function</th><th>ISP router</th><th>Own router + ISP ONT</th></tr></thead>
+        <tbody>
+          <tr><td>Push new firmware</td><td>Yes</td><td>Only on the ONT</td></tr>
+          <tr><td>Restart the device</td><td>Yes</td><td>Only the ONT</td></tr>
+          <tr><td>Change WAN settings</td><td>Yes</td><td>Only ONT/provisioning</td></tr>
+          <tr><td>Change your Wi-Fi</td><td>Yes</td><td>No</td></tr>
+          <tr><td>Change your firewall</td><td>Yes</td><td>No</td></tr>
+          <tr><td>Read internal LAN devices</td><td>Partly</td><td>No</td></tr>
+          <tr><td>See your public IP</td><td>Yes</td><td>Yes</td></tr>
+          <tr><td>See whether the connection is active</td><td>Yes</td><td>Yes</td></tr>
+          <tr><td>Shut off the service</td><td>Yes</td><td>Yes</td></tr>
+        </tbody>
+      </table>
+      <div class="box info"><strong>TR-069 / CWMP</strong>The most common standard for remotely managing customer equipment (CPE). It lets the ISP handle configuration, firmware updates and diagnostics without sending a technician.</div>
+      <div class="box warn"><strong>What the ISP can see on your network</strong>They can normally see the destination IP, traffic volume and DNS queries if you use their DNS servers. Encrypted traffic (HTTPS, VPN) protects the content but not metadata such as destination IP and timing. Use DoH/DoT and a VPN to reduce visibility.</div>
+    </section>
+
+    <section id="isp-nat-cgnat" data-cat="isp">
+      <h2>NAT, bridge mode, CGNAT and port forwarding</h2>
+      <div class="card-grid">
+        <div class="card"><div class="icon">🔄</div><h4>NAT</h4><p>Network Address Translation – the router translates your private IP addresses into a single public IP. All home devices share one public address.</p></div>
+        <div class="card"><div class="icon">🌉</div><h4>Bridge mode</h4><p>The ISP box stops routing traffic and only acts as a link. Your own router takes over NAT, DHCP and the firewall.</p></div>
+        <div class="card"><div class="icon">🏭</div><h4>CGNAT</h4><p>Carrier-Grade NAT – the ISP runs an extra NAT layer. You share a public IPv4 with many other customers. Makes self-hosting and port forwarding harder.</p></div>
+        <div class="card"><div class="icon">🚪</div><h4>Port forwarding</h4><p>The router passes incoming traffic on a port on to an internal device. Requires a public IPv4 or working IPv6.</p></div>
+      </div>
+      <div class="diagram"><strong>ISP router mode (default)</strong>
+
+<span class="hl">Your server 192.168.1.10</span>
+  │
+  v
+<span class="hl2">ISP router</span>  NAT + DHCP + firewall + Wi-Fi
+  │
+  v
+<span class="hl3">ISP access network</span>
+  │
+  ├─── Public IPv4  →  <span class="hl">Internet</span>
+  └─── CGNAT        →  Shared public IP  →  <span class="hl">Internet</span></div>
+      <div class="diagram"><strong>Bridge mode + your own router</strong>
+
+<span class="hl">Your server 192.168.10.20</span>
+  │
+  v
+<span class="hl2">Your own router</span>  NAT + DHCP + firewall + VPN + port forwarding
+  │
+  v
+<span class="hl3">ISP ONT (bridge mode)</span>  – no NAT, no DHCP, plain link
+  │
+  v
+<span class="hl3">ISP access network</span>  →  <span class="hl">Internet</span></div>
+      <div class="diagram"><strong>Double NAT (a common problem)</strong>
+
+<span class="hl">Your server 192.168.1.10</span>
+  │
+  v
+<span class="hl2">Your router</span>  WAN: 192.168.0.2  (private!)
+  │
+  v
+<span class="hl3">ISP router</span>  WAN: public IP
+  │
+  v
+<span class="hl">Internet</span>
+
+Port forwarding has to be set up in both routers – messy and error-prone.</div>
+      <div class="diagram"><strong>CGNAT – why port forwarding doesn't work</strong>
+
+<span class="hl">Internet</span>
+  │
+  v
+<span class="hl3">ISP shared public IPv4</span>  (shared by many customers)
+  │
+  v
+<span class="hl3">ISP CGNAT router</span>  (the ISP's NAT layer)
+  │
+  v
+<span class="hl2">Your router</span>  WAN: private IP (e.g. 100.64.x.x)
+  │
+  v
+<span class="hl">Your server</span>
+
+The internet cannot reach your router directly – there is no hole in the ISP's NAT.</div>
+      <h3>Common reasons port forwarding doesn't work</h3>
+      <table>
+        <thead><tr><th>Cause</th><th>Fix</th></tr></thead>
+        <tbody>
+          <tr><td>CGNAT</td><td>Ask the ISP for a public IPv4, or use IPv6/VPN/reverse proxy</td></tr>
+          <tr><td>Double NAT</td><td>Enable bridge mode on the ISP box</td></tr>
+          <tr><td>Wrong device</td><td>Check that the port is opened in the right router</td></tr>
+          <tr><td>Internal IP changed</td><td>Set a static DHCP lease for the server</td></tr>
+          <tr><td>Service isn't listening</td><td>Verify the server program is running and bound to the right port</td></tr>
+          <tr><td>Local firewall blocks</td><td>Open the port in the server's firewall</td></tr>
+        </tbody>
+      </table>
+      <div class="box info"><strong>Recommended architecture for maximum control</strong>ISP ONT in bridge mode → your own router/firewall → your LAN. Then you control NAT, DHCP, port forwarding and firewall rules entirely, without going through the ISP's interface.</div>
+    </section>
+
+    <section id="isp-transit-peering" data-cat="isp">
+      <h2>Transit, peering and IXPs</h2>
+      <p>ISPs don't "create" the internet – they connect their network to other networks. This happens in two main ways.</p>
+      <div class="card-grid">
+        <div class="card"><div class="icon">💰</div><h4>IP transit</h4><p>The ISP pays a larger operator to carry its traffic on to the whole internet. A simple but more expensive model.</p></div>
+        <div class="card"><div class="icon">🤝</div><h4>Peering</h4><p>Two networks connect directly and exchange traffic without a third party carrying it. Lower cost and latency.</p></div>
+        <div class="card"><div class="icon">🏢</div><h4>IXP</h4><p>Internet Exchange Point – a physical meeting place where many networks connect to peer. Netnod is an example in Sweden.</p></div>
+      </div>
+      <div class="box warn"><strong>An IXP doesn't give full internet access</strong>An IXP like Netnod is a meeting place for peering – not an internet provider. You reach the networks present there, but not automatically the whole internet. Full reachability requires transit from a backbone operator.</div>
+      <div class="diagram"><span class="hl">Your computer / phone</span>
+  │
+  v
+<span class="hl2">Your ISP</span>
+  │
+  ┌─────────────────────────┐
+  │                         │
+  v                         v
+<span class="hl2">Netnod / other IXP</span>      <span class="hl3">Transit operator</span>
+  │  Direct peering          │  Arelion, Lumen, Cogent
+  │  with CDNs, content nets │  paid connectivity
+  │                         │
+  └──────────┬──────────────┘
+             │
+             v
+    <span class="hl3">Other networks on the internet</span>
+    CDN / cloud / other ISPs
+             │
+             v
+         <span class="hl">Target server</span></div>
+      <table>
+        <thead><tr><th>Model</th><th>What you get</th><th>Cost</th><th>Complexity</th></tr></thead>
+        <tbody>
+          <tr><td>IP transit</td><td>Full internet reachability</td><td>Paid per Mbit/s</td><td>Low</td></tr>
+          <tr><td>Peering (IXP)</td><td>Direct access to peering partners</td><td>Port fee + monthly fee</td><td>Medium</td></tr>
+          <tr><td>Settlement-free peering</td><td>Traffic with a specific partner without per-traffic charges</td><td>No traffic fee</td><td>Requires an agreement</td></tr>
+          <tr><td>CDN peering</td><td>Faster access to popular content</td><td>Often free</td><td>Low</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section id="isp-tier1" data-cat="isp">
+      <h2>Tier 1 networks and the backbone</h2>
+      <p>The internet hierarchy is usually split into three levels based on how a network reaches the rest of the internet.</p>
+      <div class="card-grid">
+        <div class="card"><div class="icon">🌍</div><h4>Tier 1</h4><p>Global backbone network that reaches the whole internet without buying transit. Reaches other networks via settlement-free peering. Examples: Arelion (AS1299), Lumen (AS3356), Cogent, GTT.</p></div>
+        <div class="card"><div class="icon">🏙️</div><h4>Tier 2</h4><p>Regional or national operator. Buys transit from Tier 1 and peers with other networks. Sells transit to Tier 3.</p></div>
+        <div class="card"><div class="icon">🏠</div><h4>Tier 3</h4><p>Local ISP that only buys transit. Connects end users and businesses to the internet.</p></div>
+      </div>
+      <div class="diagram"><strong>The whole hierarchy from you to the server</strong>
+
+<span class="hl">Your computer</span>  (192.168.1.x)
+  │
+  v
+<span class="hl2">Your router</span>  NAT → public IP
+  │
+  v
+<span class="hl2">Your ISP</span>  (Tier 3 / local access operator)
+  │
+  ├──→ Peering at an IXP → CDN / popular content
+  │
+  └──→ <span class="hl3">Transit operator</span>  (Tier 2)
+          │
+          └──→ <span class="hl3">Tier 1 backbone</span>  (e.g. Arelion AS1299)
+                  │
+                  ↔  Settlement-free peering with other Tier 1s
+                  │
+                  v
+            <span class="hl3">Tier 1 (another network)</span>  (e.g. Lumen AS3356)
+                  │
+                  v
+            <span class="hl2">ISP of the target server</span>
+                  │
+                  v
+              <span class="hl">Target server</span>  (e.g. google.com)</div>
+      <div class="box info"><strong>Where Tier 1 "gets the internet from"</strong>A Tier 1 network doesn't buy internet from anyone higher up. They are the top of the transit hierarchy and reach the rest of the internet through their own global backbone and mutual peering with other Tier 1 networks. So the internet arises from many large networks connecting to each other – there is no single "source".</div>
+      <table>
+        <thead><tr><th>Level</th><th>How they get internet access</th><th>Pays for transit?</th></tr></thead>
+        <tbody>
+          <tr><td>Tier 3 (local ISP)</td><td>Buys transit from Tier 2</td><td>Yes</td></tr>
+          <tr><td>Tier 2 (regional)</td><td>Buys transit from Tier 1 + peering</td><td>Yes (partly)</td></tr>
+          <tr><td>Tier 1 (global backbone)</td><td>Own backbone + settlement-free peering</td><td>No</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section id="isp-backbone" data-cat="isp">
+      <h2>The internet backbone</h2>
+      <p class="lead">The internet backbone is the core infrastructure of the global network – the largest and fastest networks linked together by fibre-optic cables of extremely high capacity. It acts as the "main road" for data traffic between countries and continents.</p>
+      <div class="card-grid">
+        <div class="card"><div class="icon">💡</div><h4>Fibre optics</h4><p>Transfers data at the speed of light and offers almost unlimited bandwidth. The foundation of all modern backbone infrastructure.</p></div>
+        <div class="card"><div class="icon">🔀</div><h4>Routers &amp; switches</h4><p>High-performance devices that inspect data packets and send them along the most efficient path using BGP.</p></div>
+        <div class="card"><div class="icon">🏗️</div><h4>Data centres</h4><p>Central facilities that store and process enormous amounts of data. Connected to the backbone via high-speed fibre.</p></div>
+        <div class="card"><div class="icon">🌊</div><h4>Undersea cables</h4><p>More than 99% of all intercontinental internet traffic travels through fibre-optic cables on the sea floor.</p></div>
+      </div>
+      <h3>How it works</h3>
+      <table>
+        <thead><tr><th>Property</th><th>Detail</th></tr></thead>
+        <tbody>
+          <tr><td>Ownership</td><td>Decentralised – no single organisation or government owns the whole backbone. Thousands of independent networks cooperate.</td></tr>
+          <tr><td>Tier 1 players</td><td>Top of the hierarchy: AT&amp;T, Verizon, Arelion, Lumen, Cogent and others. Exchange traffic at no cost via peering agreements.</td></tr>
+          <tr><td>Physical routes on land</td><td>Cables often follow railways, motorways or power-line corridors to connect major cities.</td></tr>
+          <tr><td>Junctions</td><td>PoPs (Points of Presence) and IXPs (Internet Exchange Points) – physical sites where networks meet and routers steer the traffic.</td></tr>
+          <tr><td>Routing protocol</td><td>BGP (Border Gateway Protocol) controls how traffic chooses paths between autonomous systems.</td></tr>
+        </tbody>
+      </table>
+      <div class="diagram"><strong>The physical layer of the backbone</strong>
+
+<span class="hl">City A</span> ─────── land fibre along a railway ──────── <span class="hl">City B</span>
+  │                                                   │
+  │ PoP / data centre                     PoP / data centre │
+  │                                                   │
+  └──────── undersea cable (99% of intercontinental traffic) ──────┘
+                                │
+                          <span class="hl2">IXP / peering node</span>
+                                │
+                     ┌──────────┴──────────┐
+                     │                     │
+               <span class="hl3">Tier 1 network A</span>     <span class="hl3">Tier 1 network B</span>
+               (e.g. Arelion)        (e.g. Lumen)
+                     │                     │
+              Regional ISP          Regional ISP
+                     │                     │
+                  End customer         End customer</div>
+      <div class="box info"><strong>Why the backbone is resilient</strong>The backbone is designed with redundancy. If a cable is damaged or a network goes down, traffic is automatically rerouted over alternative paths using BGP. It is exactly this design – distributed, with many parallel paths – that means local outages rarely affect the whole internet.</div>
+      <div class="box warn"><strong>Critical points still exist</strong>Despite the redundancy there are weak spots: major undersea cable corridors (e.g. near the Suez Canal), important IXP nodes and individual Tier 1 operators. Damage to these can cause noticeable disruption in regions, even though the internet as a whole keeps working.</div>
+      <h3>Undersea cables – the internet's invisible backbone</h3>
+      <p>Although we often think of the internet as wireless or satellite-based, <strong>over 99% of all intercontinental data traffic</strong> goes through fibre-optic cables on the sea floor.</p>
+      <div class="card-grid">
+        <div class="card"><div class="icon">🔬</div><h4>Construction</h4><p>A typical cable is no thicker than a garden hose but extremely advanced. Hair-thin glass fibres are surrounded by several layers of steel, plastic and sometimes copper to withstand the pressure and salt water at depth.</p></div>
+        <div class="card"><div class="icon">⚡</div><h4>Capacity</h4><p>Modern cables handle <strong>200+ Tbps</strong> (terabits per second) – thousands of times more than satellites. Data is carried by light pulses in the glass fibre.</p></div>
+        <div class="card"><div class="icon">⚠️</div><h4>Vulnerability</h4><p>Cables are damaged about <strong>200 times a year</strong>. The most common causes are anchors and fishing gear. Natural disasters and sabotage are rarer but real risks.</p></div>
+        <div class="card"><div class="icon">🏢</div><h4>Players today</h4><p>Historically the cables were owned by telecom companies. Today Google, Meta, Microsoft and Amazon invest heavily in their own cable systems to link their global data centres.</p></div>
+      </div>
+      <div class="diagram"><strong>How the cable is built (simplified)</strong>
+
+Outer layer:     Polyethylene sheath
+                 │
+                 ├── Steel armour (protection against mechanical damage)
+                 │
+                 ├── Aluminium barrier (waterproofing)
+                 │
+                 ├── Polycarbonate layer
+                 │
+                 ├── Copper tube (power for the repeaters)
+                 │
+                 └── <span class="hl">Glass fibre pairs</span> (data as light pulses)</div>
+      <h3>The tier hierarchy – how the internet is divided</h3>
+      <p>The internet is a "network of networks", and providers are split into three levels based on how they connect to each other.</p>
+      <table>
+        <thead><tr><th>Level</th><th>Role</th><th>How they get internet access</th><th>Examples</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Tier 1</strong></td><td>Backbone / global giants</td><td>Own global network + settlement-free peering with other Tier 1s. Pays no transit.</td><td>Arelion (formerly Telia Carrier), Lumen, AT&amp;T, Verizon, Cogent</td></tr>
+          <tr><td><strong>Tier 2</strong></td><td>Wholesalers / regional operators</td><td>Buy transit from Tier 1 and peer with other networks. Resell to Tier 3.</td><td>Regional and national operators</td></tr>
+          <tr><td><strong>Tier 3</strong></td><td>Retailers / local ISPs</td><td>Buy all capacity from Tier 2 or Tier 1.</td><td>Local and national consumer providers</td></tr>
+        </tbody>
+      </table>
+      <div class="diagram"><strong>A message's path from you to the recipient</strong>
+
+<span class="hl">You</span> (at home in Sweden)
+  │
+  v
+<span class="hl2">Your local ISP</span>  (Tier 3)
+  │
+  v
+<span class="hl2">Regional hub</span>  (Tier 2)
+  │
+  v
+<span class="hl3">Tier 1 cable</span>  (e.g. Arelion/AT&T – undersea cable)
+  │
+  v
+<span class="hl3">Tier 1 on another continent</span>
+  │
+  v
+<span class="hl2">Regional ISP</span>  (Tier 2 in the recipient's country)
+  │
+  v
+<span class="hl2">Local ISP</span>  (Tier 3)
+  │
+  v
+<span class="hl">The recipient</span></div>
+    </section>
+
+    <section id="isp-dns-root" data-cat="isp">
+      <h2>DNS root keys – the "internet kill switch" myth</h2>
+      <p class="lead">There are no keys that can "switch off the whole internet". What actually exists is a cryptographic security system for the integrity of the DNS root zone.</p>
+      <div class="box danger"><strong>A common myth</strong>"2–4 keys control the whole internet and can turn it off." ICANN's own answer is that this is "completely incorrect". These keys control one specific function – DNSSEC signing of the DNS root – and have nothing to do with IP routing, fibre cables, BGP or internet traffic in general.</div>
+      <h3>What actually exists – the Root Zone KSK</h3>
+      <div class="card-grid">
+        <div class="card"><div class="icon">🔑</div><h4>Root Zone KSK</h4><p>Key Signing Key – a cryptographic key that acts as the trust anchor for DNSSEC. Used to verify that DNS data from the root zone is genuine.</p></div>
+        <div class="card"><div class="icon">👥</div><h4>Trusted Community Representatives</h4><p>21 TCRs in three groups: Cryptographic Officers (East + West) and Recovery Key Share Holders. Spread around the world.</p></div>
+        <div class="card"><div class="icon">🏛️</div><h4>Key ceremony</h4><p>A formal ceremony about 4 times a year. Requires 3 of 7 COs, the right facility, the right roles and a full audit. Not a quick gesture.</p></div>
+      </div>
+      <h3>What the keys can – and cannot – affect</h3>
+      <table>
+        <thead><tr><th>Claim</th><th>Reality</th></tr></thead>
+        <tbody>
+          <tr><td>Can switch off IP routing</td><td>No</td></tr>
+          <tr><td>Can stop BGP</td><td>No</td></tr>
+          <tr><td>Can cut fibre cables</td><td>No</td></tr>
+          <tr><td>Can affect DNSSEC validation</td><td>Yes, but only if resolvers don't update their trust anchor</td></tr>
+          <tr><td>Can break DNS name lookups entirely</td><td>No – there are emergency procedures and local caches</td></tr>
+          <tr><td>Requires a formal ceremony to use</td><td>Yes</td></tr>
+        </tbody>
+      </table>
+      <div class="diagram"><strong>What the DNS root keys actually protect</strong>
+
+<span class="hl2">The DNSSEC chain</span>
+  Root Zone KSK
+    │  signs
+    v
+  Zone Signing Key (ZSK)
+    │  signs
+    v
+  DNS root zone records
+    │  verified by
+    v
+  Recursive DNS resolvers
+    │
+    v
+  <span class="hl">Your answer to "where is example.com?"</span>
+
+The rest of the internet – IP routing, BGP, fibre, data centres – keeps working
+regardless of whether DNSSEC signing works or not.</div>
+    </section>
+
+    <section id="isp-centralisering" data-cat="isp">
+      <h2>Is the internet a server?</h2>
+      <p class="lead">No. There is no "internet server" or "internet headquarters" that runs everything. The internet is a global, distributed system of interconnected networks.</p>
+      <div class="card-grid">
+        <div class="card"><div class="icon">🔀</div><h4>Routers &amp; backbone</h4><p>Traffic is carried by millions of routers, fibre cables and backbone networks. No single central system.</p></div>
+        <div class="card"><div class="icon">🏢</div><h4>ISPs</h4><p>Thousands of operators around the world connect their networks to each other. Nobody owns "the internet".</p></div>
+        <div class="card"><div class="icon">📖</div><h4>The DNS system</h4><p>The root servers are distributed globally via anycast – hundreds of instances in many countries behind 13 named identities.</p></div>
+        <div class="card"><div class="icon">🏗️</div><h4>Protocols</h4><p>TCP/IP, BGP, DNS and other open standards let every network communicate without central coordination.</p></div>
+      </div>
+      <div class="diagram"><strong>Myth vs reality</strong>
+
+Myth:    You → "The internet server" → Everything
+
+Reality:
+<span class="hl">You</span> → <span class="hl2">Your ISP</span> → <span class="hl3">Transit/peering</span> → <span class="hl3">Other networks</span> → <span class="hl">Target server</span>
+                ↕               ↕
+         <span class="hl2">IXP/peering</span>    <span class="hl3">CDN nodes</span>
+
+Internet = the sum of interconnected networks, not a place.</div>
+      <table>
+        <thead><tr><th>Claim</th><th>Actual situation</th></tr></thead>
+        <tbody>
+          <tr><td>The internet lives in one data centre</td><td>False – distributed globally</td></tr>
+          <tr><td>The internet is run by one server</td><td>False – millions of networks and servers</td></tr>
+          <tr><td>The DNS root is a single machine</td><td>False – hundreds of instances worldwide</td></tr>
+          <tr><td>Important parts are distributed</td><td>True</td></tr>
+          <tr><td>Some services (cloud, CDN) are centralised on top of the internet</td><td>True – but that is not the same thing as the internet itself</td></tr>
+        </tbody>
+      </table>
+      <div class="box info"><strong>Why the internet is robust</strong>Because the internet is distributed and built on open protocols, traffic can take alternative paths when something fails. BGP routing re-routes dynamically if a link disappears. It is exactly this decentralised design that makes the internet resilient.</div>
+    </section>
+
+    <section id="isp-egen" data-cat="isp">
+      <h2>Become your own internet provider</h2>
+      <p>It is possible to build your own network and in practice act as an ISP. You don't "create" the internet from scratch – you connect your network to the existing internet via transit and/or peering.</p>
+      <div class="card-grid">
+        <div class="card"><div class="icon">🏠</div><h4>Private own network</h4><p>Your own AS for your organisation or homelab. No public service – normally doesn't require registration with PTS, but does require RIPE NCC resources.</p></div>
+        <div class="card"><div class="icon">📡</div><h4>Small local ISP / WISP</h4><p>A local network with radio links or fibre to an area. Requires an ASN, IP resources, upstream transit and PTS registration if it is a public service.</p></div>
+        <div class="card"><div class="icon">🏢</div><h4>Full ISP</h4><p>Sells internet access to customers. Requires a legal setup, PTS registration, NOC operations, abuse handling, support and a business model.</p></div>
+      </div>
+      <h3>What you need technically</h3>
+      <table>
+        <thead><tr><th>Component</th><th>What it means</th><th>How you get it</th></tr></thead>
+        <tbody>
+          <tr><td>ASN</td><td>Autonomous System Number – identifies your network globally</td><td>RIPE NCC (directly or via a sponsoring LIR)</td></tr>
+          <tr><td>IP address space</td><td>IPv6 blocks and possibly IPv4</td><td>RIPE NCC membership or PI addresses</td></tr>
+          <tr><td>Physical transport</td><td>Fibre, radio link or leased capacity</td><td>Build, lease or buy</td></tr>
+          <tr><td>IP transit</td><td>Connection to the rest of the internet</td><td>Buy from a Tier 1/Tier 2 operator</td></tr>
+          <tr><td>BGP routing</td><td>Announce your IP prefixes</td><td>Configure edge routers towards your upstream</td></tr>
+          <tr><td>Peering (optional)</td><td>Direct links to other networks via an IXP</td><td>Apply to connect to e.g. Netnod</td></tr>
+        </tbody>
+      </table>
+      <div class="box warn"><strong>Sweden – PTS registration required</strong>Anyone wanting to offer public electronic communications networks or publicly available services in Sweden must register the business with PTS (the Swedish Post and Telecom Authority) <em>before</em> starting. Registered operators also pay fees. Private networks without a public service are normally exempt.</div>
+      <div class="box info"><strong>The IPv4 situation, 2024+</strong>RIPE NCC has run out of its free IPv4 pool. New networks can normally only request a single /24 via the waiting list. Plan with IPv6 as the primary protocol and handle IPv4 carefully – possibly via CGNAT if you will have many customers.</div>
+    </section>
+
+    <!-- ═══ NETWORK TYPES ═══ -->
+
+    <section id="topologier" data-cat="natverktyper">
+      <h2>Network topologies</h2>
+      <p>A network topology describes how devices are connected to each other – both physically and logically.</p>
+      <div class="card-grid">
+        <div class="card"><div class="icon">⭐</div><h4>Star topology</h4><p>All devices connect to a central switch/router. Most common in home networks.</p></div>
+        <div class="card"><div class="icon">🔗</div><h4>Bus topology</h4><p>All devices share a common medium. Historic – rarely used today.</p></div>
+        <div class="card"><div class="icon">🔄</div><h4>Ring topology</h4><p>Devices connected in a circle. Token Ring is the classic example.</p></div>
+        <div class="card"><div class="icon">🕸️</div><h4>Mesh topology</h4><p>Each node connects to several others. High redundancy – used in the internet and mesh Wi-Fi.</p></div>
+        <div class="card"><div class="icon">🌲</div><h4>Tree topology</h4><p>A hierarchical structure – combines bus and star. Common in company networks.</p></div>
+        <div class="card"><div class="icon">🔀</div><h4>Hybrid topology</h4><p>A combination of several topologies. Flexible and scalable.</p></div>
+      </div>
+    </section>
+
+    <section id="protokoll" data-cat="natverktyper">
+      <h2>Protocols &amp; ports</h2>
+      <table>
+        <thead><tr><th>Layer</th><th>Protocols (examples)</th><th>Function</th></tr></thead>
+        <tbody>
+          <tr><td>Application</td><td>HTTP, HTTPS, FTP, SMTP, DNS</td><td>Communication between applications</td></tr>
+          <tr><td>Transport</td><td>TCP, UDP</td><td>End-to-end communication &amp; error handling</td></tr>
+          <tr><td>Internet</td><td>IPv4, IPv6, ICMP</td><td>Addressing &amp; routing of packets</td></tr>
+          <tr><td>Network access</td><td>Ethernet, Wi-Fi (802.11), ARP</td><td>Physical &amp; link-level data transfer</td></tr>
+        </tbody>
+      </table>
+      <h3>TCP vs. UDP</h3>
+      <table>
+        <thead><tr><th>Property</th><th>TCP</th><th>UDP</th></tr></thead>
+        <tbody>
+          <tr><td>Reliability</td><td>Guaranteed delivery &amp; order</td><td>No guarantee – "best effort"</td></tr>
+          <tr><td>Speed</td><td>Slower (handshake &amp; ACK)</td><td>Faster (no overhead)</td></tr>
+          <tr><td>Used for</td><td>Web, email, file transfer</td><td>Games, video streaming, VoIP, DNS</td></tr>
+        </tbody>
+      </table>
+      <h3>Common ports</h3>
+      <table>
+        <thead><tr><th>Port</th><th>Protocol</th><th>Service</th></tr></thead>
+        <tbody>
+          <tr><td><code>80</code></td><td>TCP</td><td>HTTP</td></tr>
+          <tr><td><code>443</code></td><td>TCP</td><td>HTTPS</td></tr>
+          <tr><td><code>53</code></td><td>UDP/TCP</td><td>DNS</td></tr>
+          <tr><td><code>22</code></td><td>TCP</td><td>SSH</td></tr>
+          <tr><td><code>25</code></td><td>TCP</td><td>SMTP (email)</td></tr>
+          <tr><td><code>27015</code></td><td>TCP/UDP</td><td>Steam games (default)</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <hr />
+
+    <!-- ═══ P2P ═══ -->
+
+    <section id="p2p-intro" data-cat="p2p">
+      <h2>What are peer-to-peer networks?</h2>
+      <p class="lead">Peer-to-peer (P2P) means that messages are sent directly from one player to another, without a middleman.</p>
+      <p>This differs from networks with <strong>dedicated servers</strong>, where all players communicate with a game server instead of directly with each other.</p>
+      <div class="diagram">         <span class="hl">Dedicated server model</span>                      <span class="hl2">Peer-to-peer model</span>
+
+    Player A ──┐                                 Player A ────────── Player B
+               ├── Game server                        │                    │
+    Player B ──┤                                      └──── Player C ──────┘
+               │
+    Player C ──┘</div>
+      <div class="card-grid">
+        <div class="card"><div class="icon">⚡</div><h4>Pro: Low latency</h4><p>A direct connection often gives lower ping if the players are close to each other.</p></div>
+        <div class="card"><div class="icon">💰</div><h4>Pro: Lower cost</h4><p>The game maker doesn't need to run expensive dedicated servers.</p></div>
+        <div class="card"><div class="icon">🔓</div><h4>Con: IP is exposed</h4><p>Players see each other's public IP addresses, which makes DoS attacks possible.</p></div>
+        <div class="card"><div class="icon">📶</div><h4>Con: Network dependence</h4><p>The experience depends on the weakest player's connection.</p></div>
+      </div>
+    </section>
+
+    <section id="p2p-public-ip" data-cat="p2p">
+      <h2>Peer-to-peer connections via public IP address</h2>
+      <p>Most games that use peer-to-peer networking try to set up a direct connection between the players, which means the players share their public IP addresses with each other. The router acts as a firewall that only allows certain traffic. A process called <strong>NAT traversal</strong> is used to get through firewalls.</p>
+      <h3>How NAT traversal works</h3>
+      <ol class="step-list">
+        <li><div>Both players connect to a shared <strong>STUN server</strong> that tells each player which public IP and port they have.</div></li>
+        <li><div>The players exchange this information via a <strong>signalling server</strong>.</div></li>
+        <li><div>Both players send packets to each other's IP:port – this "punches holes" in each firewall (<em>hole punching</em>).</div></li>
+        <li><div>Once both firewalls are open, a <strong>direct P2P connection</strong> is established.</div></li>
+      </ol>
+      <div class="diagram">Player A                   STUN server              Player B
+    │                              │                        │
+    │── What is my public IP? ────▶│                        │
+    │◀─ 203.0.113.47:50001 ────────│                        │
+    │                              │◀── What is my IP? ─────│
+    │                              │─── 198.51.100.22:50002 ▶│
+    │◀───────── IP exchange via signalling server ──────────▶│
+    │── Packet ────────────────────────────────────────────▶│ (hole punch)
+    │◀─ Packet ──────────────────────────────────────────────│ (hole punch)
+    │◀══════════ Direct P2P connection established ═════════▶│</div>
+    </section>
+
+    <section id="risker" data-cat="p2p">
+      <h2>What are the risks of sharing your public IP address?</h2>
+      <div class="box danger"><strong>DoS/DDoS attacks</strong>If a malicious user gets hold of your public IP they can flood your internet connection with packets. Home connections can easily be overwhelmed by relatively small DoS attacks.</div>
+      <table>
+        <thead><tr><th>Threat</th><th>Description</th><th>Severity</th></tr></thead>
+        <tbody>
+          <tr><td>DoS attack</td><td>Floods your connection and knocks you offline.</td><td style="color:var(--danger)">High</td></tr>
+          <tr><td>Geolocation</td><td>The IP address gives an approximate geographic location.</td><td style="color:var(--warn)">Medium</td></tr>
+          <tr><td>Port scanning</td><td>Looks for open ports and vulnerable services.</td><td style="color:var(--warn)">Medium</td></tr>
+          <tr><td>ISP contact</td><td>Someone tries to link the IP to your identity via the ISP.</td><td style="color:var(--text-muted)">Low</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section id="rele" data-cat="p2p">
+      <h2>Peer-to-peer connections with relays</h2>
+      <p>NAT traversal doesn't always manage to set up a direct connection, depending on the firewall configuration. When that happens the players need help from a <strong>relay</strong>.</p>
+      <div class="diagram">Without a relay (direct P2P):
+  <span class="hl">Player A</span> ◄───────────────────────────── <span class="hl2">Player B</span>
+
+With a relay:
+  <span class="hl">Player A</span> ──▶ <span class="hl3">Relay server</span> ──▶ <span class="hl2">Player B</span>
+         ◀── Relay server ◀──
+  (the IP addresses don't need to be shared with the other side)</div>
+      <div class="box warn"><strong>Important to know</strong>If NAT traversal is attempted but fails, the IP addresses have already been shared before the relay is activated. The IP information is exposed anyway.</div>
+      <p>The advantage of relays is that your IP doesn't need to be shared with the other player. The drawback is that forwarding packets is an expensive service, so relays are often used as a last resort.</p>
+      <p>For a direct connection to be set up, both sides must share their IP address. If one or both choose not to share, the relay is needed.</p>
+    </section>
+
+    <section id="skydda" data-cat="p2p">
+      <h2>How do I stop games from sharing my IP address?</h2>
+      <div class="box success"><strong>Recommended solution: a VPN</strong>The only reliable way to stop games from sharing your IP address is to use a VPN. Your public IP address is then an address belonging to the VPN provider's computer. Your real IP stays private.</div>
+      <div class="diagram">Without a VPN:
+  Your computer ──▶ Router ──▶ <span class="hl3">Public IP: 203.0.113.47</span> ──▶ Game server / Player B
+                                (Visible to everyone)
+
+With a VPN:
+  Your computer ──▶ Router ──▶ <span class="hl2">VPN tunnel (encrypted)</span> ──▶ VPN server ──▶ <span class="hl3">VPN IP: 104.21.88.5</span> ──▶ Game server / Player B
+                                                                         (Your real IP is hidden)</div>
+      <table>
+        <thead><tr><th>Method</th><th>Effectiveness</th><th>Drawbacks</th></tr></thead>
+        <tbody>
+          <tr><td>VPN</td><td style="color:var(--accent2)">High – hides your IP completely</td><td>Cost, possibly higher latency</td></tr>
+          <tr><td>Relay setting in the game/Steam</td><td style="color:var(--accent2)">High – if the game supports it</td><td>Only works in games that support it</td></tr>
+          <tr><td>Strict NAT / firewall</td><td style="color:var(--warn)">Medium – makes P2P harder</td><td>Can break matchmaking</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <hr />
+
+    <!-- ═══ STEAM ═══ -->
+
+    <section id="steam-ip" data-cat="steam">
+      <h2>Does Steam share my IP address?</h2>
+      <div class="box success"><strong>Steam does not share your IP address with other players.</strong>When peer-to-peer is needed (e.g. for voice chat), the communication passes through a relay. However, Valve has no control over what games that use their own P2P systems do.</div>
+      <p>It is important to distinguish between:</p>
+      <ul style="padding-left:20px; margin:10px 0; display:flex; flex-direction:column; gap:6px;">
+        <li><strong>The Steam platform</strong> – never shares your IP with other players.</li>
+        <li><strong>Games running via Steam</strong> – may implement their own P2P systems and share your IP.</li>
+        <li><strong>Games using Steam's networking API</strong> – can be controlled via Steam settings.</li>
+      </ul>
+    </section>
+
+    <section id="steam-api" data-cat="steam">
+      <h2>Games that use Steam's networking API</h2>
+      <p>If a game uses Valve's newest networking APIs (<code>ISteamNetworkingSockets</code> and <code>ISteamNetworkingMessages</code>), the traffic can be sent via <strong>Steam Datagram Relay (SDR)</strong> – Valve's global backbone and relay network. With SDR you can decide when an app is allowed to share your IP address.</p>
+      <div class="box info"><strong>Find the setting in Steam:</strong>Steam → Settings → In Game → Steam Networking</div>
+    </section>
+
+    <section id="steam-installningar" data-cat="steam">
+      <h2>Steam networking settings</h2>
+      <p>In the Steam settings there is an option that controls when your IP address is shared:</p>
+      <ul class="settings-list">
+        <li>
+          <span class="pill never">Never</span>
+          <div class="desc">
+            <strong>Maximum privacy</strong>
+            <span>Your IP address is never shared with other players. All peer-to-peer traffic always goes through relays. May give slightly higher latency.</span>
+          </div>
+        </li>
+        <li>
+          <span class="pill always">Always</span>
+          <div class="desc">
+            <strong>Maximum attempts at a direct connection</strong>
+            <span>Always lets the app share your IP. If the other player also shares theirs, a direct connection can be set up. Otherwise a relay is used.</span>
+          </div>
+        </li>
+        <li>
+          <span class="pill default">Default</span>
+          <div class="desc">
+            <strong>Balanced – recommended for most people</strong>
+            <span>Your IP is only shared if needed to avoid very high ping. A good balance between privacy and performance.</span>
+          </div>
+        </li>
+        <li>
+          <span class="pill friends">Friends only</span>
+          <div class="desc">
+            <strong>Sharing limited to friends</strong>
+            <span>Your IP is only shared with users on your friends list. A good middle ground if you play with trusted friends but want protection from strangers.</span>
+          </div>
+        </li>
+      </ul>
+      <div class="box info"><strong>Valve's recommendation</strong><strong>Default</strong> is recommended for most people. If you have high ping you can try <strong>Always</strong>. Note that sharing your IP doesn't guarantee a direct connection – the other player must also share theirs and NAT traversal must succeed.</div>
+      <div class="box warn"><strong>The game can force relays</strong>A game can choose to force relays in competitive modes where DoS attacks are more likely.</div>
+    </section>
+
+    <section id="steam-mal" data-cat="steam">
+      <h2>Steam's goals for peer-to-peer networking</h2>
+      <p>Steam is trying to create conditions where <strong>nobody has to share their IP address to get a good connection</strong>. Until then, Valve tries to:</p>
+      <div class="card-grid">
+        <div class="card"><div class="icon">🔒</div><h4>Hide IP addresses</h4><p>For as many players as possible, via relays and the SDR network.</p></div>
+        <div class="card"><div class="icon">⚡</div><h4>Deliver a good network experience</h4><p>Balance privacy against performance through smart relay and direct-connection decisions.</p></div>
+        <div class="card"><div class="icon">🛡️</div><h4>Give players control</h4><p>The settings let every player decide their own level of privacy.</p></div>
+      </div>
+    </section>
+
+    <hr />
+
+    <!-- ═══ GLOSSARY ═══ -->
+
+    <section id="ordlista" data-cat="referens">
+      <h2>Glossary</h2>
+      <table>
+        <thead><tr><th>Term</th><th>Explanation</th></tr></thead>
+        <tbody>
+          <tr><td><strong>IP address</strong></td><td>Numeric identifier for a device on a network (e.g. <code>192.168.1.1</code>).</td></tr>
+          <tr><td><strong>Public IP</strong></td><td>The IP address visible on the internet – usually your router's address.</td></tr>
+          <tr><td><strong>Private IP</strong></td><td>The IP address inside your home network, only visible locally.</td></tr>
+          <tr><td><strong>NAT</strong></td><td>Network Address Translation – translates private IP addresses into a public one.</td></tr>
+          <tr><td><strong>NAT traversal</strong></td><td>Techniques for setting up direct connections despite firewalls/NAT.</td></tr>
+          <tr><td><strong>Hole punching</strong></td><td>A NAT traversal method where both sides open their firewalls at the same time.</td></tr>
+          <tr><td><strong>STUN</strong></td><td>Session Traversal Utilities for NAT – helps devices find out their public IP.</td></tr>
+          <tr><td><strong>TURN</strong></td><td>Traversal Using Relays around NAT – a relay protocol for when a direct connection fails.</td></tr>
+          <tr><td><strong>ICE</strong></td><td>Interactive Connectivity Establishment – combines STUN &amp; TURN for P2P.</td></tr>
+          <tr><td><strong>Relay</strong></td><td>A server that forwards traffic between parties that can't communicate directly.</td></tr>
+          <tr><td><strong>DoS attack</strong></td><td>Denial of Service – an overload attack that knocks your internet connection offline.</td></tr>
+          <tr><td><strong>DDoS</strong></td><td>Distributed DoS – DoS from many sources, harder to defend against.</td></tr>
+          <tr><td><strong>VPN</strong></td><td>Virtual Private Network – an encrypted tunnel that hides your real IP address.</td></tr>
+          <tr><td><strong>DNS</strong></td><td>Domain Name System – turns domain names into IP addresses.</td></tr>
+          <tr><td><strong>TCP</strong></td><td>Transmission Control Protocol – reliable, ordered data transfer.</td></tr>
+          <tr><td><strong>UDP</strong></td><td>User Datagram Protocol – fast but unreliable data transfer.</td></tr>
+          <tr><td><strong>ISP</strong></td><td>Internet Service Provider – your internet provider.</td></tr>
+          <tr><td><strong>SDR</strong></td><td>Steam Datagram Relay – Valve's global relay network for game traffic.</td></tr>
+          <tr><td><strong>Ping / Latency</strong></td><td>Time (ms) for a packet to travel there and back between two points.</td></tr>
+          <tr><td><strong>Firewall</strong></td><td>A system that filters network traffic based on rules.</td></tr>
+          <tr><td><strong>Port</strong></td><td>Numeric identifier (0–65535) for a specific service on a device.</td></tr>
+          <tr><td><strong>DHCP</strong></td><td>Dynamic Host Configuration Protocol – automatically assigns IP addresses on a network.</td></tr>
+          <tr><td><strong>Packet</strong></td><td>A small piece of data sent over the network and reassembled at the receiver.</td></tr>
+          <tr><td><strong>ISP hierarchy</strong></td><td>Tier 1 (global backbone), Tier 2 (regional), Tier 3 (local access operator).</td></tr>
+          <tr><td><strong>Transit</strong></td><td>One operator pays another to carry its traffic on to the whole internet.</td></tr>
+          <tr><td><strong>Peering</strong></td><td>Two networks exchange traffic directly without paying a third party for transport.</td></tr>
+          <tr><td><strong>IXP</strong></td><td>Internet Exchange Point – a physical meeting place where networks connect to peer (e.g. Netnod in Sweden).</td></tr>
+          <tr><td><strong>ASN</strong></td><td>Autonomous System Number – a unique number that identifies a network globally in BGP.</td></tr>
+          <tr><td><strong>BGP</strong></td><td>Border Gateway Protocol – the routing protocol that announces which IP prefixes a network is responsible for.</td></tr>
+          <tr><td><strong>Tier 1</strong></td><td>A global backbone network that reaches the whole internet via its own network and peering without buying transit.</td></tr>
+          <tr><td><strong>Backbone</strong></td><td>A high-capacity core network, often fibre on land and at sea, carrying large traffic volumes globally.</td></tr>
+          <tr><td><strong>ONT</strong></td><td>Optical Network Terminal – the fibre box/media converter at the customer that turns the optical signal into Ethernet.</td></tr>
+          <tr><td><strong>Bridge mode</strong></td><td>The ISP box stops routing and only acts as a link – your own router takes over NAT and DHCP.</td></tr>
+          <tr><td><strong>CGNAT</strong></td><td>Carrier-Grade NAT – the ISP runs an extra NAT layer and customers share a public IPv4. Makes port forwarding harder.</td></tr>
+          <tr><td><strong>TR-069</strong></td><td>A standard (CWMP) for remotely managing customer equipment (CPE) – firmware, configuration, diagnostics.</td></tr>
+          <tr><td><strong>DNSSEC</strong></td><td>DNS Security Extensions – cryptographic signatures that verify DNS answers are genuine.</td></tr>
+          <tr><td><strong>KSK</strong></td><td>Key Signing Key – the cryptographic key that signs the DNS root zone's DNSSEC trust anchor.</td></tr>
+          <tr><td><strong>CDN</strong></td><td>Content Delivery Network – a distributed network of servers that caches content close to users.</td></tr>
+          <tr><td><strong>RIPE NCC</strong></td><td>Regional Internet Registry for Europe/the Middle East/Central Asia – assigns IP addresses and ASNs.</td></tr>
+          <tr><td><strong>PTS</strong></td><td>Post- och telestyrelsen – the Swedish regulator for electronic communications.</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <!-- ═══ CYBERSECURITY ═══ -->
+
+    <section id="cyber-intro" data-cat="cybersäkerhet">
+      <h2>Cybersecurity – core concepts</h2>
+      <p class="lead">At an advanced level, cybersecurity is not just "protection against attacks" but the analysis and control of the security properties of digital systems, on the assumption that those systems are distributed, networked and exposed to deliberate adversaries.</p>
+      <p>The central object of cybersecurity is not just the computer but the whole <strong>socio-technical system</strong>: hardware, software, protocols, identities, users, operational processes, telemetry, incident routines and organisational decisions.</p>
+      <h3>Classic security goals</h3>
+      <div class="card-grid">
+        <div class="card"><div class="icon">🔐</div><h4>Confidentiality</h4><p>Information should only be available to those authorised.</p></div>
+        <div class="card"><div class="icon">✅</div><h4>Integrity</h4><p>Data and system state must not be changed without authorisation or unnoticed.</p></div>
+        <div class="card"><div class="icon">🟢</div><h4>Availability</h4><p>Services and information should be accessible when needed.</p></div>
+        <div class="card"><div class="icon">🪪</div><h4>Authenticity</h4><p>Actors, messages and systems should be verifiable as genuine.</p></div>
+        <div class="card"><div class="icon">📋</div><h4>Accountability</h4><p>Events should be traceable to a responsible identity or process.</p></div>
+      </div>
+      <h3>Five layers of analysis</h3>
+      <ul style="padding-left:20px; margin:10px 0; display:flex; flex-direction:column; gap:6px;">
+        <li>Threats and attacker motives</li>
+        <li>Networks and communication models</li>
+        <li>Exposed attack surfaces</li>
+        <li>Defence mechanisms</li>
+        <li>Detection, response and recovery</li>
+      </ul>
+      <div class="box info"><strong>Academic core</strong>Security is an <em>emergent property</em> of architecture, implementation, operations, monitoring and human behaviour – not a product category.</div>
+    </section>
+
+    <section id="cyber-crime" data-cat="cybersäkerhet">
+      <h2>2.1 Cyber Crime</h2>
+      <p class="lead">Cybercrime means criminal acts where digital systems are the target, the tool or the environment of the crime.</p>
+      <table>
+        <thead><tr><th>Type</th><th>Definition</th><th>Examples</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Cyber-dependent</strong></td><td>Crimes that cannot exist without computers and networks</td><td>Computer intrusion, malware distribution</td></tr>
+          <tr><td><strong>Cyber-enabled</strong></td><td>Traditional crimes scaled up through digital technology</td><td>Fraud, identity theft</td></tr>
+        </tbody>
+      </table>
+      <h3>The criminal ecosystem</h3>
+      <p>An attacker is rarely a lone individual but part of a network with specialised roles:</p>
+      <ul style="padding-left:20px; margin:10px 0; display:flex; flex-direction:column; gap:6px;">
+        <li>Developers of tools and malware</li>
+        <li>Initial access brokers – sell initial access</li>
+        <li>Operators who run campaigns</li>
+        <li>Sellers of stolen data</li>
+        <li>Negotiators in extortion</li>
+        <li>Infrastructure providers (hosting, bulletproof)</li>
+        <li>Money-laundering links</li>
+      </ul>
+      <div class="box warn"><strong>Technical core</strong>Cybercrime rarely consists of a single isolated exploit. It is almost always a multi-step process where a technical vulnerability, identity abuse, infrastructure and monetisation are tied together.</div>
+    </section>
+
+    <section id="cyber-money" data-cat="cybersäkerhet">
+      <h2>2.2 Money Making Threats</h2>
+      <p class="lead">Financially motivated threats focus on attacks whose goal is to extract monetary value from systems, identities, data or transaction flows.</p>
+      <h3>The attacker as a rational actor</h3>
+      <p>The attacker optimises:</p>
+      <ul style="padding-left:20px; margin:10px 0; display:flex; flex-direction:column; gap:6px;">
+        <li>Cost of intrusion</li>
+        <li>Probability of detection</li>
+        <li>Time to monetisation</li>
+        <li>Operational scalability</li>
+        <li>Reusability of infrastructure</li>
+      </ul>
+      <h3>Common forms of attack</h3>
+      <div class="card-grid">
+        <div class="card"><div class="icon">🔒</div><h4>Ransomware</h4><p>Double/triple extortion – encryption plus threatened publication of data.</p></div>
+        <div class="card"><div class="icon">📧</div><h4>Business Email Compromise</h4><p>Manipulation of payment flows via compromised or fake email.</p></div>
+        <div class="card"><div class="icon">🪪</div><h4>Credential Theft</h4><p>Theft and reuse of login credentials.</p></div>
+        <div class="card"><div class="icon">🏦</div><h4>Banking & Wallet Fraud</h4><p>Direct attacks on financial accounts and crypto wallets.</p></div>
+      </div>
+      <h3>Attack pipeline</h3>
+      <div class="diagram"><span class="hl">Reconnaissance</span> → <span class="hl2">Initial access</span> → <span class="hl">Foothold</span> → <span class="hl3">Value extraction</span> → <span class="hl2">Monetisation</span>
+
+Each step can be affected by specific control mechanisms.
+Economic incentives shape where in the chain the attacker invests the most.</div>
+      <div class="box info"><strong>Key point</strong>Financially motivated threats are often more operationally relevant than technically impressive attacks, because they target what organisations actually lose the most from: money, access and trust.</div>
+    </section>
+
+    <section id="cyber-darkweb" data-cat="cybersäkerhet">
+      <h2>2.3 Dark Web</h2>
+      <p class="lead">The dark web is a segment of the internet where services are published through infrastructures that deliberately hide the service's location, operator or network path.</p>
+      <table>
+        <thead><tr><th>Layer</th><th>Definition</th><th>Examples</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Surface web</strong></td><td>The indexable public web</td><td>google.com, wikipedia.org</td></tr>
+          <tr><td><strong>Deep web</strong></td><td>Content that is not indexed or is access-controlled</td><td>Intranets, databases, email</td></tr>
+          <tr><td><strong>Dark web</strong></td><td>Technically hidden services in overlay networks</td><td>Tor hidden services (.onion)</td></tr>
+        </tbody>
+      </table>
+      <h3>Defensive relevance</h3>
+      <div class="card-grid">
+        <div class="card"><div class="icon">🔍</div><h4>Data-leak monitoring</h4><p>Find out whether the organisation's data is circulating on marketplaces.</p></div>
+        <div class="card"><div class="icon">📡</div><h4>External threat intelligence</h4><p>Monitoring threat actors' activity and planned campaigns.</p></div>
+        <div class="card"><div class="icon">🪪</div><h4>Credential monitoring</h4><p>Watching for leaked credentials linked to the organisation.</p></div>
+        <div class="card"><div class="icon">🏷️</div><h4>Brand monitoring</h4><p>Brand abuse and false representations.</p></div>
+      </div>
+      <div class="box warn"><strong>Limitation</strong>The dark web does not give full insight into the threat landscape. The data is fragmentary, often noisy and heavily affected by access and operational security. It is a signal, not a complete model of reality.</div>
+    </section>
+
+    <section id="cyber-net-basics" data-cat="cybersäkerhet">
+      <h2>2.4 Networking Basics</h2>
+      <p class="lead">Networking basics are the theoretical foundation for how hosts, network segments and services communicate. Without understanding networks you can't reason correctly about exposure, segmentation or lateral movement.</p>
+      <div class="card-grid">
+        <div class="card"><div class="icon">🔢</div><h4>IP addressing</h4><p>Logical addressing of hosts via IPv4/IPv6, subnetting and CIDR.</p></div>
+        <div class="card"><div class="icon">📡</div><h4>Routing & switching</h4><p>How traffic is forwarded between network segments via routers and switches.</p></div>
+        <div class="card"><div class="icon">🔄</div><h4>NAT & DHCP</h4><p>Address translation and dynamic IP assignment in local networks.</p></div>
+        <div class="card"><div class="icon">📖</div><h4>DNS & ports</h4><p>Name resolution and service identification via port numbers.</p></div>
+      </div>
+      <div class="box warn"><strong>Security relevance</strong>Many security incidents are not caused by code bugs but by systems being connected in a way that makes unauthorised reachability possible. Network modelling is a fundamental analysis tool.</div>
+    </section>
+
+    <section id="cyber-net-layer" data-cat="cybersäkerhet">
+      <h2>2.5 Network Layer</h2>
+      <p class="lead">The network layer is responsible for logical addressing and forwarding between networks – in practice, IP-based communication.</p>
+      <h3>Central mechanisms</h3>
+      <ul style="padding-left:20px; margin:10px 0; display:flex; flex-direction:column; gap:6px;">
+        <li>IPv4/IPv6 and prefix notation</li>
+        <li>Subnets and netmasks</li>
+        <li>Routing tables and next-hop decisions</li>
+        <li>ICMP for diagnostics and error reporting</li>
+        <li>TTL/hop limit</li>
+        <li>Fragmentation and MTU-related effects</li>
+      </ul>
+      <div class="diagram">Question for exposure analysis:
+  "From <span class="hl">which sources</span>, via <span class="hl2">which paths</span>,
+   under <span class="hl3">which policies</span> and with which <span class="hl">return paths</span>?"
+
+→ Not just "is the port open?" but the whole network topology.</div>
+      <div class="box info"><strong>Security implication</strong>Authentication without proper network segmentation is often insufficient. A system can be logically protected but still strategically misplaced in the network.</div>
+    </section>
+
+    <section id="cyber-net-transport" data-cat="cybersäkerhet">
+      <h2>2.6 Network Transport</h2>
+      <p class="lead">The transport layer provides end-to-end communication between processes and is mainly realised through TCP and UDP.</p>
+      <table>
+        <thead><tr><th>Property</th><th>TCP</th><th>UDP</th></tr></thead>
+        <tbody>
+          <tr><td>Connection</td><td>Connection-oriented (three-way handshake)</td><td>Connectionless</td></tr>
+          <tr><td>Delivery guarantee</td><td>Yes – retransmission, sequence numbers</td><td>No</td></tr>
+          <tr><td>Ordering</td><td>Guaranteed</td><td>No guarantee</td></tr>
+          <tr><td>Overhead</td><td>Higher</td><td>Low</td></tr>
+          <tr><td>Latency</td><td>Higher</td><td>Lower</td></tr>
+          <tr><td>Used for</td><td>HTTP, SSH, databases</td><td>DNS, VoIP, video, gaming</td></tr>
+        </tbody>
+      </table>
+      <div class="box info"><strong>Security relevance</strong>The transport layer determines how services are identified by ports, how stateful firewalls make decisions, how sessions are built and how network telemetry is interpreted. It is a policy-carrying layer for both operations and security.</div>
+    </section>
+
+    <section id="cyber-firewalls" data-cat="cybersäkerhet">
+      <h2>2.7 Firewalls</h2>
+      <p class="lead">A firewall is a policy enforcement system that restricts traffic between different security domains according to defined rules.</p>
+      <table>
+        <thead><tr><th>Type</th><th>Function</th></tr></thead>
+        <tbody>
+          <tr><td>Stateless packet filter</td><td>Matches packets against simple rules (IP, port, protocol)</td></tr>
+          <tr><td>Stateful firewall</td><td>Tracks session state for correct return traffic</td></tr>
+          <tr><td>Host-based firewall</td><td>Runs on an individual host, controls local flows</td></tr>
+          <tr><td>Application-layer firewall</td><td>Inspects the content of HTTP, DNS and more</td></tr>
+          <tr><td>Cloud security groups</td><td>Network policy in cloud infrastructure</td></tr>
+          <tr><td>Microsegmentation</td><td>Distributed policy enforcement per workload</td></tr>
+        </tbody>
+      </table>
+      <div class="box warn"><strong>Limitations</strong>Firewalls don't stop stolen user identities, application-logic vulnerabilities in permitted traffic, insider threats, faulty authorisation or data leaks through legitimate channels.</div>
+      <div class="box info"><strong>Academic core</strong>The firewall is important but not the same as security. It is an architectural control mechanism, not a complete protection model.</div>
+    </section>
+
+    <section id="cyber-webapp" data-cat="cybersäkerhet">
+      <h2>2.8 Web Applications</h2>
+      <p class="lead">A web application is a distributed system where client, server, identity layer, business logic and data layer interact over HTTP(S).</p>
+      <h3>Architectural components</h3>
+      <div class="card-grid">
+        <div class="card"><div class="icon">🖥️</div><h4>Frontend & backend</h4><p>Client–server separation with a clear trust boundary at the API edge.</p></div>
+        <div class="card"><div class="icon">🪪</div><h4>Identity layer</h4><p>Session or token layer, identity providers (OAuth/OIDC), cookies.</p></div>
+        <div class="card"><div class="icon">🗄️</div><h4>Data layer</h4><p>Databases, caches, object storage – each with its own access controls.</p></div>
+        <div class="card"><div class="icon">🔁</div><h4>Reverse proxy & CDN</h4><p>TLS termination point, traffic filtering, load balancing.</p></div>
+      </div>
+      <div class="box info"><strong>Why web apps are central</strong>They are publicly exposed, handle users and data, implement business-critical logic and tie the internet together with internal systems.</div>
+    </section>
+
+    <section id="cyber-scanning" data-cat="cybersäkerhet">
+      <h2>2.9 Mapping &amp; Port Scanning</h2>
+      <p class="lead">Mapping and port scanning identify which systems, ports, services and exposed surfaces actually exist in an environment.</p>
+      <h3>Defensive questions mapping answers</h3>
+      <ul style="padding-left:20px; margin:10px 0; display:flex; flex-direction:column; gap:6px;">
+        <li>What actually exists in the environment?</li>
+        <li>What is reachable from outside and inside?</li>
+        <li>Which services are needlessly exposed?</li>
+        <li>Are there systems outside policy (shadow IT)?</li>
+        <li>Does the real exposure match the intended architecture?</li>
+      </ul>
+      <h3>What is analysed</h3>
+      <div class="card-grid">
+        <div class="card"><div class="icon">🟢</div><h4>Live hosts</h4><p>Which IP addresses respond – internal and external surface.</p></div>
+        <div class="card"><div class="icon">🔌</div><h4>Port status</h4><p>Open, closed and filtered ports per host.</p></div>
+        <div class="card"><div class="icon">🏷️</div><h4>Service banners</h4><p>Versions and product identification via banner grabbing.</p></div>
+        <div class="card"><div class="icon">🧩</div><h4>Segmentation gaps</h4><p>Reachability that shouldn't exist according to policy.</p></div>
+      </div>
+      <div class="box warn"><strong>Key point</strong>Security is impossible without asset visibility. Unknown assets are in practice uncontrolled risk objects.</div>
+    </section>
+
+    <section id="cyber-net-attacks" data-cat="cybersäkerhet">
+      <h2>2.10 Network Attacks</h2>
+      <p class="lead">Network attacks cover attacks on network communication, protocol semantics, addressing logic or the network's trust structure.</p>
+      <table>
+        <thead><tr><th>Attack</th><th>Description</th><th>Property broken</th></tr></thead>
+        <tbody>
+          <tr><td>Sniffing</td><td>Passive eavesdropping on unencrypted traffic</td><td>Confidentiality</td></tr>
+          <tr><td>Spoofing</td><td>Forging a source address or identity</td><td>Authenticity</td></tr>
+          <tr><td>Replay</td><td>Replaying legitimate communication</td><td>Authenticity, integrity</td></tr>
+          <tr><td>Session hijacking</td><td>Taking over an established session</td><td>Authenticity, confidentiality</td></tr>
+          <tr><td>Denial-of-service</td><td>Overwhelming resources</td><td>Availability</td></tr>
+          <tr><td>Lateral movement</td><td>Moving through flat networks with weak segmentation</td><td>Integrity, confidentiality</td></tr>
+        </tbody>
+      </table>
+      <div class="box info"><strong>The core</strong>Network attacks show that the transport path between two systems is part of the security model. Security cannot be reduced to the endpoints alone.</div>
+    </section>
+
+    <section id="cyber-webapp-attacks" data-cat="cybersäkerhet">
+      <h2>2.11 Web Application Attacks</h2>
+      <p class="lead">Exploitation of flaws in application logic, input handling, session control, authorisation and data processing in web systems.</p>
+      <h3>Common vulnerability categories</h3>
+      <ul style="padding-left:20px; margin:10px 0; display:flex; flex-direction:column; gap:6px;">
+        <li><strong>Injection</strong> – SQL, command, LDAP, template injection</li>
+        <li><strong>Client-trust flaws</strong> – XSS, CSRF, client-side validation bypass</li>
+        <li><strong>Access control failures</strong> – IDOR, missing function-level access control</li>
+        <li><strong>SSRF</strong> – server-side request forgery against internal services</li>
+        <li><strong>Business logic abuse</strong> – misuse of application flows</li>
+        <li><strong>Session and token problems</strong> – weak session management</li>
+        <li><strong>Deserialization</strong> – unsafe object decoding</li>
+      </ul>
+      <h3>System failure analysis</h3>
+      <p>Most web vulnerabilities trace back to one or more of these system failures:</p>
+      <div class="card-grid">
+        <div class="card"><div class="icon">⚠️</div><h4>Client trust</h4><p>The client is allowed to influence more of the system state than it should.</p></div>
+        <div class="card"><div class="icon">⚠️</div><h4>Inconsistent validation</h4><p>The server validates insufficiently or only on some code paths.</p></div>
+        <div class="card"><div class="icon">⚠️</div><h4>Missing authorisation</h4><p>Permissions are not checked on every relevant code path.</p></div>
+        <div class="card"><div class="icon">⚠️</div><h4>Unclear trust boundaries</h4><p>Data flows lack a clear model of what counts as trusted data.</p></div>
+      </div>
+      <div class="box warn"><strong>Key point</strong>Web attacks often depend less on spectacular exploits than on poor system specification and weak security architecture.</div>
+    </section>
+
+    <section id="cyber-wifi" data-cat="cybersäkerhet">
+      <h2>2.12 WiFi Attacks</h2>
+      <p class="lead">WiFi security deals with the security properties of wireless networks, where the communication medium is open and shared.</p>
+      <h3>Why wireless networks are especially sensitive</h3>
+      <p>Unlike wired networks, wireless networks don't require physical port access. This changes the threat model:</p>
+      <ul style="padding-left:20px; margin:10px 0; display:flex; flex-direction:column; gap:6px;">
+        <li>Extended access radius – the attacker doesn't need to be indoors</li>
+        <li>More exposure to passive eavesdropping</li>
+        <li>Dependence on authentication and association logic</li>
+        <li>Higher risk of fake or malicious access points (rogue AP, evil twin)</li>
+      </ul>
+      <h3>Safer WiFi design</h3>
+      <div class="card-grid">
+        <div class="card"><div class="icon">🔐</div><h4>Strong authentication</h4><p>WPA3/Enterprise with certificate-based identification.</p></div>
+        <div class="card"><div class="icon">🔒</div><h4>Client isolation</h4><p>Prevent direct communication between wireless clients.</p></div>
+        <div class="card"><div class="icon">🔗</div><h4>Network separation</h4><p>Separate the wireless network from the internal network via VLANs and policy.</p></div>
+        <div class="card"><div class="icon">📊</div><h4>Operational monitoring</h4><p>Detect rogue APs and anomalous association patterns.</p></div>
+      </div>
+    </section>
+
+    <section id="cyber-passwords" data-cat="cybersäkerhet">
+      <h2>2.13 Passwords</h2>
+      <p class="lead">Passwords are a knowledge-based authentication factor and a central element of identity and access management.</p>
+      <h3>Technical aspects</h3>
+      <table>
+        <thead><tr><th>Aspect</th><th>Description</th></tr></thead>
+        <tbody>
+          <tr><td>Entropy</td><td>The amount of randomness – determines resistance to brute force</td></tr>
+          <tr><td>Hashing</td><td>One-way transformation with salt (bcrypt, Argon2, scrypt)</td></tr>
+          <tr><td>Salt</td><td>Unique per password – prevents rainbow-table attacks</td></tr>
+          <tr><td>Credential stuffing</td><td>Reuse of leaked credentials from other services</td></tr>
+          <tr><td>Phishing susceptibility</td><td>Passwords can be tricked out of people regardless of cryptographic strength</td></tr>
+          <tr><td>MFA compensation</td><td>Multi-factor authentication compensates for password weaknesses</td></tr>
+        </tbody>
+      </table>
+      <div class="box warn"><strong>The core</strong>The biggest problem is rarely the mathematical strength of the password, but how the user reuses it, resets it or hands it over in a phishing attack.</div>
+      <div class="box info"><strong>An identity problem, not a text-string problem</strong>Password security must be analysed as one component of a complete identity system – including life cycle, reset flows, federation and SSO.</div>
+    </section>
+
+    <section id="cyber-pentest" data-cat="cybersäkerhet">
+      <h2>2.14 Penetration Testing &amp; Social Engineering</h2>
+      <p class="lead">Penetration testing is an authorised, controlled method for empirically verifying security flaws. Social engineering is the exploitation of human cognitive biases and organisational weaknesses.</p>
+      <h3>Penetration Testing</h3>
+      <div class="card-grid">
+        <div class="card"><div class="icon">🎯</div><h4>Scoping</h4><p>Clear boundaries for targets, methods and approved actions.</p></div>
+        <div class="card"><div class="icon">🔍</div><h4>Attack surface analysis</h4><p>Systematic identification of exposed components and entry vectors.</p></div>
+        <div class="card"><div class="icon">✅</div><h4>Risk verification</h4><p>Empirical proof that a vulnerability is exploitable in the specific environment.</p></div>
+        <div class="card"><div class="icon">📄</div><h4>Reporting</h4><p>Evidence-based documentation of consequences, priority and remediation needs.</p></div>
+      </div>
+      <div class="box warn"><strong>Key principle</strong>A penetration test can prove the presence of risk, but never its absence. No findings does not mean the system is secure.</div>
+      <h3>Social Engineering</h3>
+      <p>Cognitive mechanisms that are exploited:</p>
+      <ul style="padding-left:20px; margin:10px 0; display:flex; flex-direction:column; gap:6px;">
+        <li>Authority and signals of legitimacy</li>
+        <li>Time pressure and urgency</li>
+        <li>Fear and threatened consequences</li>
+        <li>Curiosity and expected rewards</li>
+        <li>Conformity and implicit trust</li>
+        <li>Weak identity verification in processes</li>
+      </ul>
+      <div class="box info"><strong>Defensive work</strong>Process design, training, redundant verification steps, separation of roles and reducing human single points of failure.</div>
+    </section>
+
+    <section id="cyber-secops" data-cat="cybersäkerhet">
+      <h2>2.15 Security Operations</h2>
+      <p class="lead">Security operations is the ongoing operational process of detecting, analysing, prioritising and handling security-relevant events in production.</p>
+      <h3>Central activities</h3>
+      <div class="card-grid">
+        <div class="card"><div class="icon">📥</div><h4>Log collection</h4><p>Telemetry architecture that gathers data from endpoints, networks and applications.</p></div>
+        <div class="card"><div class="icon">⚙️</div><h4>Detection engineering</h4><p>Building rules and correlations that tell attacks apart from normal operations.</p></div>
+        <div class="card"><div class="icon">🔎</div><h4>Alert triage</h4><p>Prioritising alerts and enriching them with context for the analyst.</p></div>
+        <div class="card"><div class="icon">🔍</div><h4>Threat hunting</h4><p>Proactively searching for signs of compromise without existing alerts.</p></div>
+      </div>
+      <h3>Key metrics</h3>
+      <table>
+        <thead><tr><th>Metric</th><th>Description</th></tr></thead>
+        <tbody>
+          <tr><td>MTTD</td><td>Mean Time to Detect – time from attack to detection</td></tr>
+          <tr><td>MTTR</td><td>Mean Time to Respond – time from detection to action</td></tr>
+          <tr><td>Alert fidelity</td><td>The share of alerts that represent real threats</td></tr>
+          <tr><td>Dwell time</td><td>How long the attacker stays in the environment undetected</td></tr>
+        </tbody>
+      </table>
+      <div class="box info"><strong>Academic view</strong>Security operations can be understood as a decision system under uncertainty. The problem is not a lack of data but a lack of relevant, correctly prioritised data.</div>
+    </section>
+
+    <section id="cyber-ir" data-cat="cybersäkerhet">
+      <h2>2.16 Incident Response</h2>
+      <p class="lead">Incident response is a formalised method for handling security incidents in a way that minimises damage, preserves analytical value and allows safe recovery.</p>
+      <h3>The classic life cycle</h3>
+      <ol class="step-list">
+        <li><div><strong>Preparation</strong> – Tools, runbooks, roles and communication paths in place before the incident.</div></li>
+        <li><div><strong>Identification</strong> – Confirm that an incident has happened and establish the initial scope.</div></li>
+        <li><div><strong>Containment</strong> – Limit the spread without destroying evidence.</div></li>
+        <li><div><strong>Eradication</strong> – Remove the attacker's foothold, tools and persistence mechanisms.</div></li>
+        <li><div><strong>Recovery</strong> – Restore systems to a verified safe state.</div></li>
+        <li><div><strong>Lessons learned</strong> – Analyse the root cause and improve controls.</div></li>
+      </ol>
+      <p>Incident handling differs from ordinary IT troubleshooting because it assumes an active adversary, possibly hidden persistence, potential evidence problems and a risk of repeated compromise.</p>
+      <div class="box danger"><strong>Critical point</strong>Fast recovery without proper root-cause analysis is not incident response – it is operational cosmetics. The same vulnerability is often reintroduced if the root cause isn't identified.</div>
+    </section>
+
+    <section id="cyber-model" data-cat="cybersäkerhet">
+      <h2>3. How it all fits together</h2>
+      <p class="lead">Cybersecurity can be understood as four interconnected domains. A weakness in one domain can cancel out strength in another.</p>
+      <div class="card-grid">
+        <div class="card"><div class="icon">🌐</div><h4>Infrastructure security</h4><p>Networking Basics, Network Layer, Transport, WiFi, Firewalls – reachability, policy and segmentation.</p></div>
+        <div class="card"><div class="icon">🪪</div><h4>Application & identity security</h4><p>Web Applications, Web App Attacks, Passwords – sessions, data flows and business logic.</p></div>
+        <div class="card"><div class="icon">🎭</div><h4>Threat actors & attack models</h4><p>Cyber Crime, Money Making Threats, Dark Web, Social Engineering – motives, ecosystem and operating model.</p></div>
+        <div class="card"><div class="icon">🔍</div><h4>Verification & operations</h4><p>Scanning, Pentest, Security Operations, Incident Response – exposure, detection and recovery.</p></div>
+      </div>
+      <h3>Mutual dependencies</h3>
+      <div class="diagram">Examples of how the domains interact:
+
+  <span class="hl">Strong password policy</span>  →  little help if the web app's permission model is wrong
+  <span class="hl2">Strong firewall</span>         →  little help if the identity is compromised via social engineering
+  <span class="hl3">Good detection rules</span>    →  little help if telemetry lacks coverage of critical systems
+  <span class="hl">Fast IR process</span>         →  little help without proper root-cause analysis</div>
+    </section>
+
+    <section id="cyber-example" data-cat="cybersäkerhet">
+      <h2>4. Practical Example – a public customer portal</h2>
+      <p class="lead">An organisation running a public customer portal has to handle all the security domains together.</p>
+      <ol class="step-list">
+        <li><div><strong>Network &amp; exposure level</strong> – DNS, routing, HTTPS. Networking Basics, Network Layer, Network Transport.</div></li>
+        <li><div><strong>Control level</strong> – Traffic passes a reverse proxy and firewall policy. Identities are handled through login and sessions. Firewalls, Passwords, Web Applications.</div></li>
+        <li><div><strong>Exposure analysis</strong> – What is actually visible externally and internally? Mapping &amp; Port Scanning.</div></li>
+        <li><div><strong>Threat model</strong> – The attacker can abuse network communication, exploit application logic, steal identities or deceive staff. Network Attacks, Web App Attacks, Social Engineering, Money Making Threats.</div></li>
+        <li><div><strong>Operations &amp; detection</strong> – Anomalies must show up in telemetry and logs. Security Operations.</div></li>
+        <li><div><strong>Incident handling</strong> – Contain, analyse, restore and learn. Incident Response.</div></li>
+        <li><div><strong>Strategic understanding</strong> – Analyse whether compromised data is circulating externally. Cyber Crime, Dark Web, Money Making Threats.</div></li>
+      </ol>
+      <div class="box info">This shows why the whole chain must be understood as one system, not as separate course headings.</div>
+    </section>
+
+    <section id="cyber-limits" data-cat="cybersäkerhet">
+      <h2>5. Risks &amp; limitations</h2>
+      <p class="lead">Understanding concepts is not the same as operational competence. Controls fail more often in implementation than in theory.</p>
+      <div class="card-grid">
+        <div class="card"><div class="icon">⚠️</div><h4>Theory ≠ operational competence</h4><p>You can understand the concepts and still lack the ability to read telemetry, interpret logs or judge blast radius.</p></div>
+        <div class="card"><div class="icon">⚠️</div><h4>Implementation vs. design</h4><p>A misplaced firewall rule, poor segmentation, inconsistent permission checks – controls fail more often in the details.</p></div>
+        <div class="card"><div class="icon">⚠️</div><h4>Absence ≠ security</h4><p>No findings in a pentest or dark-web search often just means visibility is incomplete.</p></div>
+        <div class="card"><div class="icon">⚠️</div><h4>Humans are not a side factor</h4><p>Technically well-built systems are compromised through process gaps, faulty delegation and reused identities.</p></div>
+        <div class="card"><div class="icon">⚠️</div><h4>Security is dynamic</h4><p>Well protected today can be vulnerable tomorrow through new integrations, exposed surfaces or changed user behaviour.</p></div>
+      </div>
+    </section>
+
+    <section id="cyber-table" data-cat="cybersäkerhet">
+      <h2>6. Strengths &amp; limitations by area</h2>
+      <table>
+        <thead><tr><th>Area</th><th>Technical value</th><th>Limitation</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Cyber Crime</strong></td><td>Gives the threat landscape, actor models and operational context</td><td>Attribution and full insight are often uncertain</td></tr>
+          <tr><td><strong>Money Making Threats</strong></td><td>Explains the attacker's incentives and most practical risks</td><td>Changes quickly with the market and technology</td></tr>
+          <tr><td><strong>Dark Web</strong></td><td>External signal of leaks, markets and threat activity</td><td>Data is fragmentary, noisy and incomplete</td></tr>
+          <tr><td><strong>Networking Basics</strong></td><td>Foundation for all understanding of reachability and traffic</td><td>Too abstract without practice and telemetry</td></tr>
+          <tr><td><strong>Network Layer</strong></td><td>Critical for segmentation, routing and exposure boundaries</td><td>Says little about application logic in itself</td></tr>
+          <tr><td><strong>Network Transport</strong></td><td>Explains the session model, ports and state</td><td>Limited without understanding of higher layers</td></tr>
+          <tr><td><strong>Firewalls</strong></td><td>Effective attack-surface reduction and policy control</td><td>Doesn't stop logic flaws or compromised identities</td></tr>
+          <tr><td><strong>Web Applications</strong></td><td>Most relevant for modern internet-exposed systems</td><td>High complexity and many trust boundaries</td></tr>
+          <tr><td><strong>Mapping &amp; Port Scanning</strong></td><td>Gives real visibility into exposure and assets</td><td>Visible exposure is not the same as the full risk picture</td></tr>
+          <tr><td><strong>Network Attacks</strong></td><td>Explains threats to communication paths and network trust</td><td>Requires good protocol knowledge for correct analysis</td></tr>
+          <tr><td><strong>Web App Attacks</strong></td><td>Central to understanding modern intrusion vectors</td><td>Requires deep knowledge of code, design and system flows</td></tr>
+          <tr><td><strong>WiFi Security</strong></td><td>Important for realistic local threat models</td><td>Often underestimated in centralised cloud setups</td></tr>
+          <tr><td><strong>Passwords</strong></td><td>Basis for identity and access in many systems</td><td>Weak against phishing and human error without MFA</td></tr>
+          <tr><td><strong>Penetration Testing</strong></td><td>Empirical verification of real risk</td><td>Can never prove total security</td></tr>
+          <tr><td><strong>Social Engineering</strong></td><td>Captures the human attack surface and organisational weakness</td><td>Hard to neutralise with technology alone</td></tr>
+          <tr><td><strong>Security Operations</strong></td><td>Enables continuous detection and prioritisation</td><td>High noise, resource demands and analyst fatigue</td></tr>
+          <tr><td><strong>Incident Response</strong></td><td>Limits damage and enables safe recovery</td><td>Requires preparation, visibility and a mature process</td></tr>
+        </tbody>
+      </table>
+      <div class="box success"><strong>Conclusion</strong>A system is not secure because it has certain security products, but because its architecture, implementation, identity model, network design, operational telemetry and recovery capability work together without critical breaches of trust.</div>
+    </section>
+
+    <!-- ═══ IT SECURITY & NETWORKS ═══ -->
+
+    <section id="itsec-intro" data-cat="it-säkerhet">
+      <h2>1. What is IT security?</h2>
+      <p class="lead">IT security is the discipline of protecting information systems, communication, identities, data and technical resources against unauthorised access, manipulation, disruption, misuse, espionage and sabotage.</p>
+      <h3>The CIA triad</h3>
+      <div class="card-grid">
+        <div class="card"><div class="icon">🔐</div><h4>Confidentiality</h4><p>Information should only be readable by those authorised.</p></div>
+        <div class="card"><div class="icon">✅</div><h4>Integrity</h4><p>Information must not be changed unnoticed or without authorisation.</p></div>
+        <div class="card"><div class="icon">🟢</div><h4>Availability</h4><p>Systems and data should be accessible when needed.</p></div>
+      </div>
+      <h3>Extended security goals</h3>
+      <ul style="padding-left:20px; margin:10px 0; display:flex; flex-direction:column; gap:6px;">
+        <li><strong>Authenticity</strong> – that an identity or source really is what it claims to be</li>
+        <li><strong>Non-repudiation</strong> – that an action cannot be denied afterwards</li>
+        <li><strong>Traceability / accountability</strong> – that you can see who did what</li>
+        <li><strong>Resilience</strong> – the system's ability to withstand attacks and keep working</li>
+      </ul>
+      <h3>What is a network?</h3>
+      <p>Networks are the infrastructure that lets systems communicate – not just "the internet" or "Wi-Fi", but the whole system of protocols and mechanisms that lets a process on one computer talk to a process on another. This means that almost all modern IT security is in practice <strong>network security + system security + identity security</strong>.</p>
+    </section>
+
+    <section id="itsec-threat-model" data-cat="it-säkerhet">
+      <h2>2.1 Threat Model</h2>
+      <p class="lead">In academic and professional security you don't start with tools – you start with a threat model. Security without a threat model often becomes technology without direction.</p>
+      <table>
+        <thead><tr><th>Question</th><th>What is analysed</th></tr></thead>
+        <tbody>
+          <tr><td><strong>What are we protecting?</strong></td><td>Data, systems, identities, access to services, business processes</td></tr>
+          <tr><td><strong>Against whom?</strong></td><td>Opportunistic attackers, botnets, insiders, state actors, criminal groups, competitors</td></tr>
+          <tr><td><strong>How can the system be attacked?</strong></td><td>Network intrusion, vulnerable services, misconfigurations, phishing, credential theft, supply chain, logical design flaws</td></tr>
+          <tr><td><strong>What damage is realistic?</strong></td><td>Data leaks, downtime, ransomware, data manipulation, privilege escalation, loss of trust</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section id="itsec-defense-depth" data-cat="it-säkerhet">
+      <h2>2.2 Defense in Depth</h2>
+      <p class="lead">Modern security is built on defence in depth – you don't rely on a single protection but use several layers. If one layer fails, the others should still reduce the damage.</p>
+      <div class="card-grid">
+        <div class="card"><div class="icon">🏢</div><h4>Physical security</h4><p>Protecting hardware and premises.</p></div>
+        <div class="card"><div class="icon">💻</div><h4>OS security</h4><p>Patching, hardening, endpoint protection.</p></div>
+        <div class="card"><div class="icon">🌐</div><h4>Network segmentation</h4><p>Isolating sensitive parts of the environment.</p></div>
+        <div class="card"><div class="icon">🧱</div><h4>Firewalls</h4><p>Policy control at the network level.</p></div>
+        <div class="card"><div class="icon">🪪</div><h4>Authentication & authorisation</h4><p>Who may log in and what they may do.</p></div>
+        <div class="card"><div class="icon">📋</div><h4>Logging & monitoring</h4><p>Visibility into what is actually happening.</p></div>
+        <div class="card"><div class="icon">🔐</div><h4>Encryption</h4><p>Protecting data at rest and in transit.</p></div>
+        <div class="card"><div class="icon">💾</div><h4>Backup & recovery</h4><p>The ability to recover without giving in to extortion.</p></div>
+      </div>
+      <div class="box info"><strong>Example</strong>Even if a password is stolen, MFA, network restrictions, device trust, session controls and log detection can still stop the attacker.</div>
+    </section>
+
+    <section id="itsec-aaa" data-cat="it-säkerhet">
+      <h2>2.3 Authentication, Authorisation &amp; Accounting</h2>
+      <p class="lead">Three central concepts that are often confused. Many systems are weak not at authentication but at overly broad authorisation.</p>
+      <table>
+        <thead><tr><th>Concept</th><th>Question</th><th>Examples</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Authentication</strong></td><td>Who are you?</td><td>Password, SSH key, certificate, TOTP, FIDO2/WebAuthn, biometrics</td></tr>
+          <tr><td><strong>Authorisation</strong></td><td>What are you allowed to do?</td><td>Read a file, open a port, start a service, access a database, use an admin panel</td></tr>
+          <tr><td><strong>Accounting / audit</strong></td><td>What did you do?</td><td>Logs, session tracking, audit trails, SIEM data</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section id="itsec-least-priv" data-cat="it-säkerhet">
+      <h2>2.4 Least Privilege &amp; Trust Boundaries</h2>
+      <p class="lead">Two central design principles for limiting the damage of a compromise.</p>
+      <div class="card-grid">
+        <div class="card"><div class="icon">🔑</div><h4>Least privilege</h4><p>Every user, process or service should have exactly the rights it needs – nothing more.</p></div>
+        <div class="card"><div class="icon">🚧</div><h4>Trust boundary</h4><p>A boundary where the level of trust changes. Security design is about identifying these boundaries and controlling what may cross them.</p></div>
+      </div>
+      <h3>Examples of trust boundaries</h3>
+      <ul style="padding-left:20px; margin:10px 0; display:flex; flex-direction:column; gap:6px;">
+        <li>Between the internet and an internal server</li>
+        <li>Between client and API</li>
+        <li>Between container and host</li>
+        <li>Between user and admin function</li>
+        <li>Between different network segments</li>
+      </ul>
+    </section>
+
+    <section id="itsec-crypto" data-cat="it-säkerhet">
+      <h2>2.5 Encryption</h2>
+      <p class="lead">Practical systems often use both kinds of encryption: asymmetric cryptography to establish a secure session, and symmetric cryptography for the data traffic itself.</p>
+      <table>
+        <thead><tr><th>Type</th><th>Key</th><th>Example</th><th>Advantage</th><th>Drawback</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Symmetric</strong></td><td>The same key for encryption and decryption</td><td>AES</td><td>Fast</td><td>Key distribution is hard</td></tr>
+          <tr><td><strong>Asymmetric</strong></td><td>A public key encrypts, a private key decrypts</td><td>RSA, ECC</td><td>Enables secure key exchange and signatures</td><td>Computationally heavier</td></tr>
+        </tbody>
+      </table>
+      <div class="diagram">Setting up a TLS session:
+
+  <span class="hl">Asymmetric crypto</span>  →  negotiates a session key
+  <span class="hl2">Symmetric crypto</span>   →  encrypts all data traffic in the session
+
+The combination gives both secure key handling and performance.</div>
+    </section>
+
+    <section id="itsec-integrity" data-cat="it-säkerhet">
+      <h2>2.6 Integrity &amp; Digital Signatures</h2>
+      <p class="lead">Encrypted data is not automatically protected against tampering. Integrity protection requires separate mechanisms.</p>
+      <table>
+        <thead><tr><th>Mechanism</th><th>Function</th><th>Used for</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Hash function</strong></td><td>Turns data into a fixed-length value; a small change gives a big difference in the output</td><td>Password storage, file verification</td></tr>
+          <tr><td><strong>HMAC</strong></td><td>A hash function with a shared secret key – proves sender and integrity</td><td>API authentication, token validation</td></tr>
+          <tr><td><strong>Digital signature</strong></td><td>Proves that data comes from a certain private key and hasn't been changed</td><td>TLS, code signing, package verification, document authenticity</td></tr>
+          <tr><td><strong>Certificate chain</strong></td><td>Chained trust from a root CA to the end certificate</td><td>PKI, TLS, code signing</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section id="itsec-risk" data-cat="it-säkerhet">
+      <h2>2.7 Security as a probability problem</h2>
+      <p class="lead">A common misunderstanding is that a system can be "100% secure". Security is not the absence of risk – it is the management of risk.</p>
+      <div class="card-grid">
+        <div class="card"><div class="icon">💰</div><h4>Cost of attack</h4><p>How much time, money and skill does it take to succeed?</p></div>
+        <div class="card"><div class="icon">📡</div><h4>Exposure</h4><p>How much surface is reachable and visible to attackers?</p></div>
+        <div class="card"><div class="icon">🔓</div><h4>Vulnerability</h4><p>Are there known or unknown flaws to exploit?</p></div>
+        <div class="card"><div class="icon">🔍</div><h4>Detection capability</h4><p>How quickly can an attack be identified?</p></div>
+        <div class="card"><div class="icon">🔄</div><h4>Recovery capability</h4><p>How quickly can normal operation be restored?</p></div>
+        <div class="card"><div class="icon">🎯</div><h4>Attacker's incentive</h4><p>Is this target valuable enough to justify the attack?</p></div>
+      </div>
+    </section>
+
+    <section id="itsec-osi" data-cat="it-säkerhet">
+      <h2>2.8 The OSI and TCP/IP models</h2>
+      <p class="lead">Networks are studied in layers. Each layer solves a well-defined problem, and security flaws can appear in every layer.</p>
+      <table>
+        <thead><tr><th>Layer</th><th>Protocols</th><th>Problem solved</th><th>Security examples</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Link</strong></td><td>Ethernet, Wi-Fi</td><td>Local transfer within the same network</td><td>ARP spoofing, rogue AP</td></tr>
+          <tr><td><strong>Internet</strong></td><td>IP, ICMP</td><td>Addressing between networks</td><td>IP spoofing, route hijack</td></tr>
+          <tr><td><strong>Transport</strong></td><td>TCP, UDP</td><td>Transport between processes</td><td>SYN flood, session hijacking</td></tr>
+          <tr><td><strong>Application</strong></td><td>HTTP, DNS, SMTP, SSH</td><td>The semantics of the service</td><td>SQL injection, auth bypass, DNS poisoning</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section id="itsec-ip-routing" data-cat="it-säkerhet">
+      <h2>2.9 IP, Routing &amp; Network Logic</h2>
+      <p class="lead">A router doesn't send packets "intelligently" in a human sense – it follows tables and protocols.</p>
+      <div class="card-grid">
+        <div class="card"><div class="icon">🔢</div><h4>IP address</h4><p>A logical address identifying a network interface – IPv4 (32 bits) or IPv6 (128 bits).</p></div>
+        <div class="card"><div class="icon">🗺️</div><h4>Internal routing</h4><p>OSPF, IS-IS, RIP – routing protocols within an autonomous system.</p></div>
+        <div class="card"><div class="icon">🌍</div><h4>BGP</h4><p>Border Gateway Protocol – routing between autonomous systems on the internet.</p></div>
+      </div>
+      <div class="box info"><strong>Key insight</strong>The internet is not a single network but a network of networks. BGP is the glue that holds them together.</div>
+    </section>
+
+    <section id="itsec-bgp" data-cat="it-säkerhet">
+      <h2>2.10 BGP and why it is security-critical</h2>
+      <p class="lead">BGP relies largely on trust between network operators. That makes the system powerful but also open to abuse.</p>
+      <table>
+        <thead><tr><th>Problem</th><th>Consequence</th></tr></thead>
+        <tbody>
+          <tr><td>Route hijacking</td><td>Traffic is redirected to the wrong destination</td></tr>
+          <tr><td>Route leaks</td><td>Accidental announcement of the wrong prefixes to the wrong neighbours</td></tr>
+          <tr><td>Wrongly announced prefixes</td><td>Networks announce IP blocks they don't own</td></tr>
+          <tr><td>Traffic diversion</td><td>Passive eavesdropping via deliberate misrouting</td></tr>
+          <tr><td>Loss of reachability</td><td>Parts of the internet become unreachable</td></tr>
+        </tbody>
+      </table>
+      <div class="box warn"><strong>Key point</strong>Network security is not just local firewalls but also global routing trust. BGP security (RPKI, route filtering) is a specialist field of its own.</div>
+    </section>
+
+    <section id="itsec-tcp" data-cat="it-säkerhet">
+      <h2>2.11 TCP and its security implications</h2>
+      <p class="lead">TCP is a stateful transport protocol. Many protections depend on understanding session state.</p>
+      <ul style="padding-left:20px; margin:10px 0; display:flex; flex-direction:column; gap:6px;">
+        <li><strong>Stateful firewalls</strong> track TCP connections and only allow return traffic for established sessions</li>
+        <li><strong>SYN flood</strong> abuses the build-up of half-open connections to consume resources</li>
+        <li><strong>Reset injection</strong> can disrupt active sessions with forged RST packets</li>
+        <li><strong>Sequence prediction</strong> was historically an attack surface before random sequence numbers were introduced</li>
+      </ul>
+      <div class="box info">TCP's properties – ordered delivery, retransmission, flow control, session logic – are a prerequisite for understanding how firewalls, IDSs and session protection actually work.</div>
+    </section>
+
+    <section id="itsec-udp" data-cat="it-säkerhet">
+      <h2>2.12 UDP and its security implications</h2>
+      <p class="lead">UDP is simpler and stateless. That brings performance benefits but creates specific security risks.</p>
+      <table>
+        <thead><tr><th>Property</th><th>Advantage</th><th>Risk</th></tr></thead>
+        <tbody>
+          <tr><td>Stateless</td><td>Low overhead, fast for DNS, VoIP, streaming, games</td><td>Spoofing is easier – no handshake to verify</td></tr>
+          <tr><td>No retransmission</td><td>Left to the application</td><td>Harder session control</td></tr>
+          <tr><td>Amplification</td><td>–</td><td>Protocols can answer with much larger packets than the request → DDoS amplification</td></tr>
+        </tbody>
+      </table>
+      <div class="box warn">UDP is often used in DDoS amplification, especially via DNS, NTP and SSDP, where the response can be many times larger than the request.</div>
+    </section>
+
+    <section id="itsec-dns" data-cat="it-säkerhet">
+      <h2>2.13 DNS – the internet's phone book and an attack surface</h2>
+      <p class="lead">DNS translates domain names into IP addresses. DNS is an excellent example of availability and authenticity being just as important as confidentiality.</p>
+      <div class="card-grid">
+        <div class="card"><div class="icon">☠️</div><h4>DNS spoofing</h4><p>Fake answers are sent to a resolver to redirect traffic.</p></div>
+        <div class="card"><div class="icon">☠️</div><h4>Cache poisoning</h4><p>Incorrect answers are cached and spread further.</p></div>
+        <div class="card"><div class="icon">☠️</div><h4>DNS tunnelling</h4><p>Data is exfiltrated or command channels are built inside the DNS flow.</p></div>
+        <div class="card"><div class="icon">☠️</div><h4>Domain hijacking</h4><p>Control of the domain is taken via a compromised registrar account.</p></div>
+      </div>
+      <h3>Protection</h3>
+      <ul style="padding-left:20px; margin:10px 0; display:flex; flex-direction:column; gap:6px;">
+        <li><strong>DNSSEC</strong> – cryptographic signing of DNS data</li>
+        <li><strong>DoT/DoH</strong> – transport protection for DNS queries (DNS over TLS/HTTPS)</li>
+        <li>Strict access control to name servers and registrar accounts</li>
+        <li>Logging and detection of anomalous lookups</li>
+      </ul>
+    </section>
+
+    <section id="itsec-nat-seg" data-cat="it-säkerhet">
+      <h2>2.14 NAT, Segmentation &amp; Internal Network Control</h2>
+      <p class="lead">Segmentation reduces lateral movement. If an attacker compromises one machine, that should not mean free movement everywhere.</p>
+      <div class="box warn"><strong>Important</strong>NAT is not the same thing as security. It may happen to reduce direct exposure, but gives no protection against attacks that pass through legitimate channels.</div>
+      <h3>Segmentation in practice</h3>
+      <table>
+        <thead><tr><th>Segment</th><th>Function</th></tr></thead>
+        <tbody>
+          <tr><td>Client network</td><td>End-user devices – limited access to server systems</td></tr>
+          <tr><td>Server network</td><td>Application and database servers with controlled incoming traffic</td></tr>
+          <tr><td>Admin network</td><td>Privileged access – tightly restricted to specific sources</td></tr>
+          <tr><td>DMZ</td><td>Publicly exposed services separated from the internal environment</td></tr>
+          <tr><td>IoT network</td><td>Devices with weaker security isolated from business-critical systems</td></tr>
+          <tr><td>Guest network</td><td>External access with no view of internal resources</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section id="itsec-firewall" data-cat="it-säkerhet">
+      <h2>2.15 Firewalls – more than blocking ports</h2>
+      <p class="lead">A firewall can work at several levels. A good rule is narrow, documented and tied to a real function.</p>
+      <table>
+        <thead><tr><th>Type</th><th>Level</th></tr></thead>
+        <tbody>
+          <tr><td>Packet filtering</td><td>Matches on IP/port/protocol</td></tr>
+          <tr><td>Stateful inspection</td><td>Tracks session state</td></tr>
+          <tr><td>Proxy-based filtering</td><td>Terminates and inspects the session</td></tr>
+          <tr><td>Layer 7 filtering</td><td>Inspects application content</td></tr>
+          <tr><td>Identity-aware policy</td><td>Ties rules to user identity</td></tr>
+        </tbody>
+      </table>
+      <div class="box info"><strong>A modern firewall rule answers:</strong> Who, from where, to what, when, over which protocol and under which conditions?</div>
+    </section>
+
+    <section id="itsec-ids-ips" data-cat="it-säkerhet">
+      <h2>2.16 IDS, IPS &amp; Network Monitoring</h2>
+      <p class="lead">Monitoring should not only find known signatures but also anomalous behaviour patterns and lateral movement.</p>
+      <div class="card-grid">
+        <div class="card"><div class="icon">👁️</div><h4>IDS</h4><p>Intrusion Detection System – identifies suspicious traffic but doesn't act automatically.</p></div>
+        <div class="card"><div class="icon">🛑</div><h4>IPS</h4><p>Intrusion Prevention System – can block or alter traffic in real time.</p></div>
+        <div class="card"><div class="icon">📊</div><h4>NDR</h4><p>Network Detection and Response – advanced behavioural analysis of network flows.</p></div>
+      </div>
+      <h3>What you should be able to detect</h3>
+      <ul style="padding-left:20px; margin:10px 0; display:flex; flex-direction:column; gap:6px;">
+        <li>Traffic patterns that deviate from the baseline</li>
+        <li>Unusual protocol flows</li>
+        <li>Irregular beaconing patterns (C2 communication)</li>
+        <li>Lateral movement within a segmented network</li>
+        <li>Unusual data exfiltration – volume, destination, time</li>
+      </ul>
+    </section>
+
+    <section id="itsec-relation" data-cat="it-säkerhet">
+      <h2>3. How IT security and networks fit together</h2>
+      <p class="lead">You can't really understand modern IT security without networks. The network is both the transport medium for attacks and the sensor field for defence.</p>
+      <div class="diagram">Identity theft  →  credentials used against VPN / SSH / RDP / API
+  <span class="hl3">network problem</span>
+
+Vulnerable application  →  public web server exposes HTTP, API, sessions
+  <span class="hl3">network entry point</span>
+
+Poor segmentation  →  compromised client reaches file servers, databases, DC
+  <span class="hl3">internal spread</span>
+
+TLS  →  protects network traffic from eavesdropping and tampering in transit
+  <span class="hl2">network protection</span></div>
+      <h3>Logging correlates several layers</h3>
+      <p>An incident analysis often needs:</p>
+      <ul style="padding-left:20px; margin:10px 0; display:flex; flex-direction:column; gap:6px;">
+        <li>Firewall logs</li>
+        <li>DNS logs</li>
+        <li>Authentication logs</li>
+        <li>Application logs</li>
+        <li>System logs</li>
+        <li>Proxy logs</li>
+      </ul>
+    </section>
+
+    <section id="itsec-example" data-cat="it-säkerhet">
+      <h2>4. A practical technical example – https://example.com</h2>
+      <p class="lead">A single web request in practice involves networks, cryptography, identity, system design, application security and operational security.</p>
+      <ol class="step-list">
+        <li><div><strong>Local network connection</strong> – Ethernet/Wi-Fi to the local network.<br><em>Risks: rogue access point, ARP spoofing, local eavesdropping, compromised gateway.</em></div></li>
+        <li><div><strong>DNS lookup</strong> – The client asks a resolver for the domain's IP.<br><em>Risks: manipulated resolver, DNS spoofing, bad cache, hijacked domain.</em></div></li>
+        <li><div><strong>Routing</strong> – The packets pass local routers, the ISP and autonomous systems.<br><em>Risks: route hijack, misrouting, traffic inspection, MITM attempts.</em></div></li>
+        <li><div><strong>TCP session established</strong> – Three-way handshake: SYN → SYN-ACK → ACK.<br><em>Risks: SYN flood, forged source addresses, session abuse.</em></div></li>
+        <li><div><strong>TLS handshake</strong> – The certificate is verified and cryptographic parameters negotiated.<br><em>Risks: invalid certificate, weak configuration, compromised CA, downgrade attempts.</em></div></li>
+        <li><div><strong>HTTP request</strong> – Application data is sent through the encrypted channel.<br><em>Risks: auth bypass, injection, session hijacking, CSRF/XSS.</em></div></li>
+        <li><div><strong>Server processing</strong> – The application fetches data from the backend.<br><em>Risks: SQL injection, SSRF, privilege escalation, weak access control.</em></div></li>
+        <li><div><strong>Logging &amp; detection</strong> – Firewall, proxy, application and OS log events.<br><em>Protection: rate limiting, WAF, SIEM correlation, anomaly detection, incident response.</em></div></li>
+      </ol>
+    </section>
+
+    <section id="itsec-principles" data-cat="it-säkerhet">
+      <h2>5. Key security principles in modern networks</h2>
+      <p class="lead">Three principles that are reshaping how modern environments are designed and governed.</p>
+      <h3>Zero Trust</h3>
+      <p>Basic assumption: <strong>no network segment, device or identity should automatically be considered trusted.</strong> This is a direct reaction against the older model "everything inside the firewall is safe".</p>
+      <div class="card-grid">
+        <div class="card"><div class="icon">✅</div><h4>Verify explicitly</h4><p>Authenticate and authorise every request based on the available context.</p></div>
+        <div class="card"><div class="icon">🔑</div><h4>Least privilege</h4><p>Limit access in time and scope.</p></div>
+        <div class="card"><div class="icon">⚠️</div><h4>Assume breach</h4><p>Design as if the attacker is already inside.</p></div>
+        <div class="card"><div class="icon">📊</div><h4>Check continuously</h4><p>Monitor behaviour and question the session throughout its lifetime.</p></div>
+      </div>
+      <h3>Segmentation and microsegmentation</h3>
+      <table>
+        <thead><tr><th>Type</th><th>Granularity</th><th>Effect</th><th>Cost</th></tr></thead>
+        <tbody>
+          <tr><td>Traditional segmentation</td><td>Larger network zones</td><td>Limited lateral movement, clearer security zones</td><td>Requires planning and more rules</td></tr>
+          <tr><td>Microsegmentation</td><td>Per workload or service</td><td>Very limited lateral movement, better incident containment</td><td>High complexity, harder to operate</td></tr>
+        </tbody>
+      </table>
+      <h3>Observability and forensics</h3>
+      <p>A secure network without visibility is a weak network. You need to be able to answer: what communicated with what, when, on which ports, with which identity, which patterns deviated, and did data leave the environment?</p>
+    </section>
+
+    <section id="itsec-limits" data-cat="it-säkerhet">
+      <h2>6. Risks &amp; limitations</h2>
+      <div class="card-grid">
+        <div class="card"><div class="icon">⚠️</div><h4>Technology doesn't solve everything</h4><p>Many incidents start with phishing, misconfiguration, weak processes, missing patches or a poor permission model.</p></div>
+        <div class="card"><div class="icon">⚠️</div><h4>Complexity is a risk</h4><p>More security systems mean more policy errors, integration errors, false positives and operational problems.</p></div>
+        <div class="card"><div class="icon">⚠️</div><h4>Encryption doesn't protect against everything</h4><p>TLS protects traffic in transit, but not against a compromised endpoint, a stolen session or faulty application logic.</p></div>
+        <div class="card"><div class="icon">⚠️</div><h4>Internal traffic is not automatically safe</h4><p>Older environments often assume internal networks are trusted. That is a weak assumption.</p></div>
+        <div class="card"><div class="icon">⚠️</div><h4>Detection is never perfect</h4><p>No IDS or SIEM catches everything. That is why prevention + detection + response + recovery are needed as one system.</p></div>
+      </div>
+    </section>
+
+    <section id="itsec-table" data-cat="it-säkerhet">
+      <h2>7. Pros &amp; Cons – Network Architecture</h2>
+      <table>
+        <thead><tr><th>Model</th><th>Advantages</th><th>Disadvantages</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Flat network</strong></td><td>Easy to build, low administrative threshold, quick troubleshooting at first</td><td>Extremely weak against lateral movement, poor isolation, larger blast radius</td></tr>
+          <tr><td><strong>Segmented network</strong></td><td>Better control, reduced spread, clearer security zones</td><td>Requires planning, more rules, risk of misconfiguration</td></tr>
+          <tr><td><strong>Zero Trust / strong identity governance</strong></td><td>Higher security level, better verification, minimal implicit trust</td><td>High complexity, higher operating cost, requires a mature identity system and logging</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section id="itsec-summary" data-cat="it-säkerhet">
+      <h2>8. Summary</h2>
+      <p class="lead">IT security and networks are inseparably linked. The network is the operational environment where security is either upheld or broken.</p>
+      <div class="card-grid">
+        <div class="card"><div class="icon">🛡️</div><h4>IT security</h4><p>The study and application of methods for protecting information, identities, systems and services. An interdisciplinary field: cryptography, operating systems, networks, human factors, risk analysis, forensics and secure architecture.</p></div>
+        <div class="card"><div class="icon">🌐</div><h4>Networks</h4><p>The protocols, structures and mechanisms that make digital communication possible. Addressing, routing, segmentation, transport, name resolution and policy control – the carrier of legitimate traffic and the main path for many attacks.</p></div>
+      </div>
+      <div class="box success"><strong>The connection</strong>IT security must be understood as a system of controls over identity, communication, code, data flows and trust between components – not as a collection of separate products or tools.</div>
+    </section>
+
+  </main>
+
+  <!-- ── Right TOC panel ── -->
+  <aside id="toc-panel">
+    <div class="toc-heading">On this page</div>
+    <div class="toc-scroll">
+      <ul id="toc-list"></ul>
+    </div>
+    <div class="toc-divider"></div>
+    <div class="toc-meta">
+      <span>2026-12-16</span>
+      <span><span id="read-time">–</span> min read</span>
+      <span><span id="toc-count">–</span> sections</span>
+    </div>
+  </aside>
+
+</div>
+
+<script>
+// ── Search index ──
+const searchIndex = [
+  { id: 'internet',           title: 'Vad är internet?',                     cat: 'Grunderna',              icon: '🌐', keywords: 'internet paket routing isp tcp/ip globalt nätverk' },
+  { id: 'ip-adress',          title: 'IP-adresser',                          cat: 'Grunderna',              icon: '🔢', keywords: 'ip adress ipv4 ipv6 offentlig privat statisk dynamisk dhcp 192.168' },
+  { id: 'router',             title: 'Router & brandvägg',                   cat: 'Grunderna',              icon: '📡', keywords: 'router brandvägg nat portvidarebefordran dhcp wpa3 qos' },
+  { id: 'nat',                title: 'NAT – Nätverksadressöversättning',     cat: 'Grunderna',              icon: '🔄', keywords: 'nat nätverksadressöversättning typ1 typ2 typ3 öppen strikt måttlig' },
+  { id: 'dns',                title: 'DNS – Domännamnsystemet',              cat: 'Grunderna',              icon: '📖', keywords: 'dns domännamn resolver namnserver 1.1.1.1 8.8.8.8 cloudflare google' },
+  { id: 'topologier',         title: 'Nätverkstopologier',                   cat: 'Nätverkstyper',          icon: '🕸️', keywords: 'topologi stjärna bus ring mesh träd hybrid' },
+  { id: 'protokoll',          title: 'Protokoll & portar',                   cat: 'Nätverkstyper',          icon: '🔗', keywords: 'protokoll tcp udp http https smtp ftp port 80 443 22 53' },
+  { id: 'p2p-intro',          title: 'Vad är peer-to-peer-nätverk?',         cat: 'P2P & IP-sekretess',     icon: '🔄', keywords: 'peer to peer p2p direktanslutning dedikerad server latens' },
+  { id: 'p2p-public-ip',      title: 'P2P via offentlig IP-adress',          cat: 'P2P & IP-sekretess',     icon: '🔓', keywords: 'nat traversal hole punching stun signaleringsserver p2p direkt' },
+  { id: 'risker',             title: 'Risker med IP-delning',                cat: 'P2P & IP-sekretess',     icon: '⚠️', keywords: 'dos ddos attack risk ip delning geolokalisering port skanning' },
+  { id: 'rele',               title: 'Reläanslutningar',                     cat: 'P2P & IP-sekretess',     icon: '🔀', keywords: 'relä turn relay indirekt nat traversal misslyckades' },
+  { id: 'skydda',             title: 'Skydda din IP-adress',                 cat: 'P2P & IP-sekretess',     icon: '🛡️', keywords: 'vpn skydda ip privat dölja förhindra vpn leverantör' },
+  { id: 'steam-ip',           title: 'Delar Steam din IP?',                  cat: 'Steam & spelnätverk',    icon: '🎮', keywords: 'steam ip dela valve relä röstchatt plattform' },
+  { id: 'steam-api',          title: 'Steam Networking API',                 cat: 'Steam & spelnätverk',    icon: '⚙️', keywords: 'steam api isteamnetworkingsockets sdr datagram relay backbone' },
+  { id: 'steam-installningar',title: 'Steam nätverksinställningar',          cat: 'Steam & spelnätverk',    icon: '⚙️', keywords: 'steam inställningar aldrig alltid standard vänner ip-delning' },
+  { id: 'steam-mal',          title: 'Steams mål för P2P',                   cat: 'Steam & spelnätverk',    icon: '🎯', keywords: 'steam mål p2p sekretess prestanda relä direktanslutning' },
+  { id: 'isp-intro',          title: 'Hur ISP:er fungerar',                  cat: 'Internetleverantörer',   icon: '🏢', keywords: 'isp internetleverantör fiber kabel mobilnät dsl accessnät ont modem flöde anslutning' },
+  { id: 'isp-kontroll',       title: 'Vad ISP:n kan styra',                  cat: 'Internetleverantörer',   icon: '⚙️', keywords: 'isp fjärrstyrning tr-069 ont bridge mode router kontroll firmware brandvägg cgnat insyns' },
+  { id: 'isp-nat-cgnat',      title: 'NAT, CGNAT & bridge mode',             cat: 'Internetleverantörer',   icon: '🔄', keywords: 'nat cgnat bridge mode port forwarding dubbel nat 100.64 privat ip felsökning publik ipv4' },
+  { id: 'isp-transit-peering',title: 'Transit & peering',                    cat: 'Internetleverantörer',   icon: '🤝', keywords: 'transit peering ixp netnod settlement-free internetknutpunkt upstream backbone kostnad' },
+  { id: 'isp-tier1',          title: 'Tier 1-nät & backbone',                cat: 'Internetleverantörer',   icon: '🌍', keywords: 'tier1 tier2 tier3 backbone arelion lumen cogent as1299 as3356 hierarki global kedja' },
+  { id: 'isp-backbone',       title: 'Internet-backbonet',                  cat: 'Internetleverantörer',   icon: '🌊', keywords: 'backbone stamnät fiberoptik undervattenskabel pop ixp bgp datacenter redundans tier1 tier2 tier3 at&t verizon arelion lumen cogent google meta microsoft amazon interkontinental 200tbps ankare sabotage glasfiber' },
+  { id: 'isp-dns-root',       title: 'DNS-rootnycklar',                      cat: 'Internetleverantörer',   icon: '🔑', keywords: 'dns root ksk dnssec key signing key tcr trusted community representatives kill switch myt icann iana' },
+  { id: 'isp-centralisering', title: 'Är internet en server?',               cat: 'Internetleverantörer',   icon: '🌐', keywords: 'internet server centraliserad distribuerad anycast datacenter inte en server robust' },
+  { id: 'isp-egen',           title: 'Bli din egen ISP',                     cat: 'Internetleverantörer',   icon: '🚀', keywords: 'egen isp starta wisp asn ripe ncc bgp pts anmälan ipv6 ipv4 lir sponsring transit peering sverige' },
+  { id: 'ordlista',           title: 'Ordlista',                             cat: 'Referens',               icon: '📖', keywords: 'ordlista definitioner termer begrepp förklaring' },
+  { id: 'cyber-intro',        title: 'Cybersäkerhet – grundkoncept',         cat: 'Cybersäkerhet',           icon: '🔒', keywords: 'cybersäkerhet konfidentialitet integritet tillgänglighet autenticitet spårbarhet cia socio-tekniskt system säkerhetsmål' },
+  { id: 'cyber-crime',        title: 'Cyber Crime',                          cat: 'Cybersäkerhet',           icon: '🦹', keywords: 'cyberbrott cyber crime intrång malware initial access broker botnet monetisering forensik attribution ekosystem' },
+  { id: 'cyber-money',        title: 'Money Making Threats',                 cat: 'Cybersäkerhet',           icon: '💰', keywords: 'ransomware utpressning bec business email compromise credential theft banking fraud pengar ekonomiska hot pipeline' },
+  { id: 'cyber-darkweb',      title: 'Dark Web',                             cat: 'Cybersäkerhet',           icon: '🕶️', keywords: 'dark web tor darknet overlay anonymitet läckage credential monitoring brand threat intelligence marknadsplats' },
+  { id: 'cyber-net-basics',   title: 'Networking Basics',                    cat: 'Cybersäkerhet',           icon: '🌐', keywords: 'nätverk ip subnetting routing switching nat dhcp dns portar protokoll reachability segmentering' },
+  { id: 'cyber-net-layer',    title: 'Network Layer',                        cat: 'Cybersäkerhet',           icon: '🔗', keywords: 'nätverkslager ip ipv4 ipv6 routingtabell next hop icmp ttl fragmentering subnät prefix segmentering' },
+  { id: 'cyber-net-transport','title': 'Network Transport',                  cat: 'Cybersäkerhet',           icon: '📡', keywords: 'transportlager tcp udp three-way handshake session port state brandvägg stateful flow control' },
+  { id: 'cyber-firewalls',    title: 'Firewalls',                            cat: 'Cybersäkerhet',           icon: '🧱', keywords: 'brandvägg firewall stateless stateful application layer microsegmentation cloud security group policy attackyta' },
+  { id: 'cyber-webapp',       title: 'Web Applications',                     cat: 'Cybersäkerhet',           icon: '🖥️', keywords: 'webbapplikation http https api session token cookies cors csrf oauth identitet backend frontend trust boundary' },
+  { id: 'cyber-scanning',     title: 'Mapping & Port Scanning',              cat: 'Cybersäkerhet',           icon: '🗺️', keywords: 'portskanning kartläggning nmap asset discovery attack surface management shadow it exponering nmap synlighet' },
+  { id: 'cyber-net-attacks',  title: 'Network Attacks',                      cat: 'Cybersäkerhet',           icon: '⚔️', keywords: 'nätverksattacker sniffing spoofing replay session hijacking dos ddos lateral movement segmentering' },
+  { id: 'cyber-webapp-attacks','title': 'Web Application Attacks',           cat: 'Cybersäkerhet',           icon: '💉', keywords: 'sql injection xss csrf ssrf idor business logic access control deserialization owasp webbsårbarheter' },
+  { id: 'cyber-wifi',         title: 'WiFi Attacks',                         cat: 'Cybersäkerhet',           icon: '📶', keywords: 'wifi wpa3 trådlöst rogue ap evil twin autentisering klientisolering nätverksseparation vlan' },
+  { id: 'cyber-passwords',    title: 'Passwords',                            cat: 'Cybersäkerhet',           icon: '🔑', keywords: 'lösenord password hashing bcrypt argon2 salt credential stuffing phishing mfa entropi identitet' },
+  { id: 'cyber-pentest',      title: 'Penetration Testing & Social Engineering', cat: 'Cybersäkerhet',      icon: '🎯', keywords: 'penetrationstest pentest social engineering phishing scoping attack surface verifiering rapport' },
+  { id: 'cyber-secops',       title: 'Security Operations',                  cat: 'Cybersäkerhet',           icon: '📊', keywords: 'soc security operations loggning telemetri detection engineering alert triage threat hunting mttd mttr dwell time' },
+  { id: 'cyber-ir',           title: 'Incident Response',                    cat: 'Cybersäkerhet',           icon: '🚨', keywords: 'incidenthantering incident response containment eradication recovery lessons learned root cause persistence' },
+  { id: 'cyber-model',        title: 'Hur allt hänger ihop',                 cat: 'Cybersäkerhet',           icon: '🧩', keywords: 'systemmodell domäner infrastruktur identitet hotaktörer operationer beroenden integration' },
+  { id: 'cyber-example',      title: 'Practical Example – Kundportal',       cat: 'Cybersäkerhet',           icon: '🏗️', keywords: 'praktiskt exempel kundportal pipeline steg hotmodell dns https sessioner telemetri incident' },
+  { id: 'cyber-limits',       title: 'Risker & begränsningar',               cat: 'Cybersäkerhet',           icon: '⚠️', keywords: 'begränsningar operativ kompetens implementation frånvaro fynd dynamisk säkerhet mänskligt beteende' },
+  { id: 'cyber-table',        title: 'Styrkor & begränsningar per delområde', cat: 'Cybersäkerhet',          icon: '📋', keywords: 'jämförelse styrkor svagheter delområde summering slutsats tillitsbrott arkitektur' },
+  { id: 'itsec-intro',        title: 'Vad är it-säkerhet?',                  cat: 'It-säkerhet & Nätverk',  icon: '🛡️', keywords: 'it-säkerhet cia konfidentialitet integritet tillgänglighet autenticitet icke-förnekbarhet spårbarhet resiliens nätverk' },
+  { id: 'itsec-threat-model', title: 'Threat Model',                          cat: 'It-säkerhet & Nätverk',  icon: '🎯', keywords: 'hotmodell threat model vad skyddar mot vem hur skada angripare botnät insider statlig aktör' },
+  { id: 'itsec-defense-depth','title': 'Defense in Depth',                   cat: 'It-säkerhet & Nätverk',  icon: '🧅', keywords: 'defense in depth skyddslager djupförsvar mfa patch härdning brandvägg kryptering backup' },
+  { id: 'itsec-aaa',          title: 'Autentisering, Auktorisation & Accounting', cat: 'It-säkerhet & Nätverk', icon: '🪪', keywords: 'autentisering auktorisation accounting aaa identitet behörighet logg revisionskedja siem fido2 webauthn' },
+  { id: 'itsec-least-priv',   title: 'Minsta privilegium & Trust Boundaries', cat: 'It-säkerhet & Nätverk',  icon: '🔑', keywords: 'least privilege minsta privilegium trust boundary gräns tillit container api admin segment' },
+  { id: 'itsec-crypto',       title: 'Kryptering',                            cat: 'It-säkerhet & Nätverk',  icon: '🔐', keywords: 'kryptering symmetrisk asymmetrisk aes rsa ecc tls nyckeldistribution publik privat nyckel session' },
+  { id: 'itsec-integrity',    title: 'Integritet & Digitala Signaturer',      cat: 'It-säkerhet & Nätverk',  icon: '✅', keywords: 'integritet hashfunktion hmac digital signatur certifikat pki sha256 kodsignering tls manipulering' },
+  { id: 'itsec-risk',         title: 'Säkerhet som sannolikhetsproblem',      cat: 'It-säkerhet & Nätverk',  icon: '📊', keywords: 'risk sannolikhet attackkostnad exponering sårbarhet detektion återställning incitament riskhantering' },
+  { id: 'itsec-osi',          title: 'OSI och TCP/IP-modellen',               cat: 'It-säkerhet & Nätverk',  icon: '🔗', keywords: 'osi tcpip lager länk internet transport applikation ethernet ip tcp udp http dns' },
+  { id: 'itsec-ip-routing',   title: 'IP, Routing & Nätverkslogik',           cat: 'It-säkerhet & Nätverk',  icon: '🗺️', keywords: 'ip routing routingtabell ospf rip bgp autonomt system paket adressering ipv4 ipv6' },
+  { id: 'itsec-bgp',          title: 'BGP och säkerhet',                      cat: 'It-säkerhet & Nätverk',  icon: '🌍', keywords: 'bgp border gateway protocol route hijacking route leak prefix rpki tillit nätoperatör internet' },
+  { id: 'itsec-tcp',          title: 'TCP och säkerhetsimplikationer',        cat: 'It-säkerhet & Nätverk',  icon: '📡', keywords: 'tcp session handshake syn flood stateful brandvägg reset injection sequence number tillståndsfullt' },
+  { id: 'itsec-udp',          title: 'UDP och säkerhetsimplikationer',        cat: 'It-säkerhet & Nätverk',  icon: '📡', keywords: 'udp stateless spoofing amplification ddos dns ntp ssdp overhead latens realtid' },
+  { id: 'itsec-dns',          title: 'DNS – Telefonkatalog och attackyta',    cat: 'It-säkerhet & Nätverk',  icon: '📖', keywords: 'dns domännamn resolver spoofing cache poisoning tunneling dnssec dot doh domänkapning' },
+  { id: 'itsec-nat-seg',      title: 'NAT, Segmentering & Intern kontroll',   cat: 'It-säkerhet & Nätverk',  icon: '🔄', keywords: 'nat segmentering dmz vlan klientnät servernät adminnät iot gästnät lateral rörelse' },
+  { id: 'itsec-firewall',     title: 'Brandväggar – mer än att blockera portar', cat: 'It-säkerhet & Nätverk', icon: '🧱', keywords: 'brandvägg firewall packet filter stateful proxy layer7 identity-aware policy regel port protokoll' },
+  { id: 'itsec-ids-ips',      title: 'IDS, IPS & Nätverksövervakning',       cat: 'It-säkerhet & Nätverk',  icon: '👁️', keywords: 'ids ips ndr intrusion detection prevention nätverksövervakning beaconing lateral rörelse exfiltration' },
+  { id: 'itsec-relation',     title: 'Hur it-säkerhet och nätverk hänger ihop', cat: 'It-säkerhet & Nätverk', icon: '🔗', keywords: 'samband nätverk säkerhet credential vpn ssh segmentering tls loggning korrelation incident' },
+  { id: 'itsec-example',      title: 'Praktiskt exempel – https://example.com', cat: 'It-säkerhet & Nätverk', icon: '🏗️', keywords: 'exempel webbförfrågan dns routing tcp tls http server loggning arp spoofing injection' },
+  { id: 'itsec-principles',   title: 'Viktiga säkerhetsprinciper',            cat: 'It-säkerhet & Nätverk',  icon: '⭐', keywords: 'zero trust segmentering microsegmentation observability forensik verifiering minsta behörighet anta intrång' },
+  { id: 'itsec-limits',       title: 'Risker & begränsningar',                cat: 'It-säkerhet & Nätverk',  icon: '⚠️', keywords: 'begränsningar phishing felkonfiguration komplexitet kryptering intern trafik detektion prevention recovery' },
+  { id: 'itsec-table',        title: 'Pros & Cons – Nätverksarkitektur',      cat: 'It-säkerhet & Nätverk',  icon: '📋', keywords: 'platt nätverk segmenterat zero trust arkitektur jämförelse fördelar nackdelar' },
+  { id: 'itsec-summary',      title: 'Sammanfattning',                        cat: 'It-säkerhet & Nätverk',  icon: '📄', keywords: 'sammanfattning it-säkerhet nätverk kryptografi riskanalys forensik arkitektur kontroller identitet' },
+];
+
+// ── Category map for data-cat matching ──
+// English: take titles from the translated headings and add the section text to the keywords
+(function(){
+  const CAT_EN = {'Grunderna':'Basics','Internetleverantörer':'Internet providers','Nätverkstyper':'Network types','P2P & IP-sekretess':'P2P & IP privacy','Steam & spelnätverk':'Steam & game networking','Referens':'Reference','Cybersäkerhet':'Cybersecurity','It-säkerhet & Nätverk':'IT security & networks'};
+  searchIndex.forEach(e => {
+    const s = document.getElementById(e.id);
+    if (s) { const h = s.querySelector('h2'); if (h) e.title = h.textContent.replace(/^\d+(\.\d+)?\.?\s+/, ''); e.keywords += ' ' + s.textContent.toLowerCase().replace(/\s+/g, ' ').slice(0, 600); }
+    e.cat = CAT_EN[e.cat] || e.cat;
+  });
+})();
+const catMap = {
+  grunderna:    ['internet','ip-adress','router','nat','dns'],
+  isp:          ['isp-intro','isp-kontroll','isp-nat-cgnat','isp-transit-peering','isp-tier1','isp-backbone','isp-dns-root','isp-centralisering','isp-egen'],
+  natverktyper: ['topologier','protokoll'],
+  p2p:          ['p2p-intro','p2p-public-ip','risker','rele','skydda'],
+  steam:        ['steam-ip','steam-api','steam-installningar','steam-mal'],
+  referens:     ['ordlista'],
+  'cybersäkerhet': ['cyber-intro','cyber-crime','cyber-money','cyber-darkweb','cyber-net-basics','cyber-net-layer','cyber-net-transport','cyber-firewalls','cyber-webapp','cyber-scanning','cyber-net-attacks','cyber-webapp-attacks','cyber-wifi','cyber-passwords','cyber-pentest','cyber-secops','cyber-ir','cyber-model','cyber-example','cyber-limits','cyber-table'],
+  'it-säkerhet':  ['itsec-intro','itsec-threat-model','itsec-defense-depth','itsec-aaa','itsec-least-priv','itsec-crypto','itsec-integrity','itsec-risk','itsec-osi','itsec-ip-routing','itsec-bgp','itsec-tcp','itsec-udp','itsec-dns','itsec-nat-seg','itsec-firewall','itsec-ids-ips','itsec-relation','itsec-example','itsec-principles','itsec-limits','itsec-table','itsec-summary'],
+};
+
+const catLabels = {
+  alla:         '📄 All sections',
+  grunderna:    '🌐 Basics',
+  isp:          '🏢 Internet providers',
+  natverktyper: '🔗 Network types',
+  p2p:          '🔄 Peer-to-peer & IP privacy',
+  steam:        '🎮 Steam & game networking',
+  referens:     '📖 Reference',
+  'cybersäkerhet': '🔒 Cybersecurity',
+  'it-säkerhet':   '🛡️ IT security & networks',
+};
+
+// ── State ──
+let activeCat = 'alla';
+
+// ── Category filtering ──
+function setCat(cat) {
+  activeCat = cat;
+
+  // Update URL without reload
+  const url = new URL(window.location);
+  if (cat === 'alla') url.searchParams.delete('cat');
+  else url.searchParams.set('cat', cat);
+  history.replaceState({}, '', url);
+
+  // Update buttons
+  document.querySelectorAll('.cat-btn').forEach(b => {
+    b.classList.toggle('active', b.dataset.cat === cat);
+  });
+
+  // Show/hide sections
+  const sections = document.querySelectorAll('section[data-cat]');
+  const allowed = cat === 'alla' ? null : (catMap[cat] || []);
+  sections.forEach(s => {
+    if (!allowed || allowed.includes(s.id)) {
+      s.classList.remove('hidden');
+    } else {
+      s.classList.add('hidden');
+    }
+  });
+
+  // Update banner
+  document.getElementById('cat-label').textContent = catLabels[cat] || cat;
+
+  // Clear search
+  document.getElementById('search-input').value = '';
+  document.getElementById('search-results').style.display = 'none';
+
+  // Rebuild right-panel TOC after DOM settles
+  setTimeout(buildToc, 0);
+}
+
+document.querySelectorAll('.cat-btn').forEach(btn => {
+  btn.addEventListener('click', () => setCat(btn.dataset.cat));
+});
+
+// Apply initial cat
+setCat(activeCat);
+
+// ── Search ──
+const searchInput  = document.getElementById('search-input');
+const searchBox    = document.getElementById('search-results');
+const noResult     = document.getElementById('search-no-result');
+
+function doSearch(q) {
+  q = q.trim().toLowerCase();
+  if (!q) { searchBox.style.display = 'none'; return; }
+
+  const results = searchIndex.filter(item =>
+    item.title.toLowerCase().includes(q) ||
+    item.keywords.toLowerCase().includes(q) ||
+    item.cat.toLowerCase().includes(q)
+  );
+
+  // Clear previous results (keep no-result div)
+  Array.from(searchBox.children).forEach(c => {
+    if (c.id !== 'search-no-result') c.remove();
+  });
+
+  if (!results.length) {
+    noResult.style.display = 'block';
+  } else {
+    noResult.style.display = 'none';
+    results.forEach(item => {
+      const a = document.createElement('a');
+      a.href = '#' + item.id;
+      // Highlight the matching substring in the title
+      const escaped = q.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+      const highlighted = item.title.replace(new RegExp(`(${escaped})`, 'gi'),
+        '<mark>$1</mark>');
+      a.innerHTML = `
+        <span class="res-icon">${item.icon}</span>
+        <div>
+          <div class="res-title">${highlighted}</div>
+          <div class="res-cat">${item.cat}</div>
+        </div>`;
+      a.addEventListener('click', () => {
+        searchBox.style.display = 'none';
+        searchInput.value = '';
+        // Show the section's category
+        const ownerCat = Object.entries(catMap).find(([k, ids]) => ids.includes(item.id));
+        if (ownerCat) setCat(ownerCat[0]);
+        else setCat('alla');
+        setTimeout(() => {
+          const el = document.getElementById(item.id);
+          if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }, 50);
+      });
+      searchBox.insertBefore(a, noResult);
+    });
+  }
+
+  searchBox.style.display = 'block';
+}
+
+searchInput.addEventListener('input', e => doSearch(e.target.value));
+searchInput.addEventListener('keydown', e => {
+  if (e.key === 'Escape') { searchBox.style.display = 'none'; searchInput.value = ''; }
+});
+document.addEventListener('click', e => {
+  if (!searchInput.contains(e.target) && !searchBox.contains(e.target)) {
+    searchBox.style.display = 'none';
+  }
+});
+
+// ── Active nav on scroll ──
+const navLinks = document.querySelectorAll('.nav-sub a');
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      navLinks.forEach(l => l.classList.remove('active'));
+      const a = document.querySelector(`.nav-sub a[href="#${entry.target.id}"]`);
+      if (a) a.classList.add('active');
+    }
+  });
+}, { rootMargin: '-20% 0px -70% 0px' });
+
+document.querySelectorAll('section[id]').forEach(s => observer.observe(s));
+
+// ── Keyboard shortcut: Ctrl+K or / focuses search ──
+const kbdBadge = document.getElementById('search-kbd');
+document.addEventListener('keydown', e => {
+  const tag = document.activeElement.tagName;
+  if (tag === 'INPUT' || tag === 'TEXTAREA') return;
+  if ((e.ctrlKey || e.metaKey) && e.key === 'k') {
+    e.preventDefault();
+    searchInput.focus();
+    searchInput.select();
+  } else if (e.key === '/') {
+    e.preventDefault();
+    searchInput.focus();
+    searchInput.select();
+  }
+});
+searchInput.addEventListener('focus', () => { if (kbdBadge) kbdBadge.style.opacity = '0'; });
+searchInput.addEventListener('blur',  () => {
+  if (kbdBadge && !searchInput.value) kbdBadge.style.opacity = '1';
+});
+
+// ── Build right-panel TOC ──
+function buildToc() {
+  const tocList  = document.getElementById('toc-list');
+  const readSpan = document.getElementById('read-time');
+  const cntSpan  = document.getElementById('toc-count');
+  if (!tocList) return;
+
+  const visible = Array.from(document.querySelectorAll('section[id]:not(.hidden)'));
+  tocList.innerHTML = '';
+
+  visible.forEach(sec => {
+    const h2 = sec.querySelector('h2');
+    if (!h2) return;
+    const li = document.createElement('li');
+    const a  = document.createElement('a');
+    a.href        = '#' + sec.id;
+    a.textContent = h2.textContent;
+    a.dataset.id  = sec.id;
+    a.addEventListener('click', e => {
+      e.preventDefault();
+      sec.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+    li.appendChild(a);
+    tocList.appendChild(li);
+  });
+
+  if (cntSpan) cntSpan.textContent = visible.length;
+
+  // Estimate reading time from visible text
+  const words = document.getElementById('main-content').innerText.split(/\s+/).length;
+  if (readSpan) readSpan.textContent = Math.max(1, Math.round(words / 200));
+}
+
+// ── TOC scroll-sync ──
+const tocObs = new IntersectionObserver(entries => {
+  entries.forEach(entry => {
+    const a = document.querySelector(`#toc-list a[data-id="${entry.target.id}"]`);
+    if (!a) return;
+    if (entry.isIntersecting) {
+      document.querySelectorAll('#toc-list a').forEach(x => x.classList.remove('toc-active'));
+      a.classList.add('toc-active');
+    }
+  });
+}, { rootMargin: '-15% 0px -75% 0px' });
+
+document.querySelectorAll('section[id]').forEach(s => tocObs.observe(s));
+
+buildToc();
+
+// ── Light / Dark theme toggle ──
+const themeToggle = document.getElementById('theme-toggle');
+let savedTheme = 'dark'; try { savedTheme = localStorage.getItem('docs-theme') || 'dark'; } catch (e) {}
+document.documentElement.setAttribute('data-theme', savedTheme);
+
+themeToggle.addEventListener('click', () => {
+  const next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+  document.documentElement.setAttribute('data-theme', next);
+  try { localStorage.setItem('docs-theme', next); } catch (e) {}
+});
+
+// ── Copy buttons for .diagram blocks ──
+function addCopyButtons() {
+  document.querySelectorAll('.diagram').forEach(block => {
+    const wrapper = document.createElement('div');
+    wrapper.className = 'copy-wrapper';
+    block.parentNode.insertBefore(wrapper, block);
+    wrapper.appendChild(block);
+
+    const btn = document.createElement('button');
+    btn.className   = 'copy-btn';
+    btn.textContent = 'Copy';
+    btn.setAttribute('aria-label', 'Copy to clipboard');
+    wrapper.appendChild(btn);
+
+    btn.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(block.innerText);
+        btn.textContent = 'Copied ✓';
+        btn.classList.add('copied');
+        setTimeout(() => { btn.textContent = 'Copy'; btn.classList.remove('copied'); }, 2000);
+      } catch {
+        btn.textContent = 'Failed';
+        setTimeout(() => { btn.textContent = 'Copy'; }, 2000);
+      }
+    });
+  });
+}
+addCopyButtons();
+
+// ── Mobile drawer ──
+const menuToggle  = document.getElementById('menu-toggle');
+const navOverlay  = document.getElementById('nav-overlay');
+const sidebarEl   = document.getElementById('sidebar');
+
+function openDrawer() {
+  sidebarEl.classList.add('open');
+  navOverlay.classList.add('open');
+  menuToggle.classList.add('open');
+  menuToggle.setAttribute('aria-expanded', 'true');
+  document.body.style.overflow = 'hidden';
+}
+function closeDrawer() {
+  sidebarEl.classList.remove('open');
+  navOverlay.classList.remove('open');
+  menuToggle.classList.remove('open');
+  menuToggle.setAttribute('aria-expanded', 'false');
+  document.body.style.overflow = '';
+}
+
+menuToggle.addEventListener('click', () => {
+  sidebarEl.classList.contains('open') ? closeDrawer() : openDrawer();
+});
+navOverlay.addEventListener('click', closeDrawer);
+
+// Close drawer when a nav link is tapped on mobile
+document.querySelectorAll('#sidebar a, #sidebar .cat-btn').forEach(el => {
+  el.addEventListener('click', () => {
+    if (window.innerWidth <= 768) closeDrawer();
+  });
+});
+
+// Close on resize to desktop
+window.addEventListener('resize', () => {
+  if (window.innerWidth > 768) closeDrawer();
+});
+
+// ── Language switch: remember the choice and keep the current section ──
+document.querySelectorAll('.lang-sw a').forEach(a => a.addEventListener('click', e => {
+  e.preventDefault();
+  try { localStorage.setItem('docs-lang', a.dataset.l); } catch (err) {}
+  location.href = a.getAttribute('href') + location.hash;
+}));
+</script>
+
+</body>
+</html>
