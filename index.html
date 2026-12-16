@@ -9,7 +9,10 @@
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%230d1117'/><g stroke='%2338d6c4' stroke-width='4' fill='none'><circle cx='50' cy='50' r='12'/><circle cx='50' cy='50' r='26'/><circle cx='50' cy='50' r='40'/><path d='M50 6v88M6 50h88M19 19l62 62M81 19 19 81'/></g></svg>">
 <script>try{localStorage.getItem("_")}catch(e){try{var m={};Object.defineProperty(window,"localStorage",{configurable:true,value:{getItem:function(k){return k in m?m[k]:null},setItem:function(k,v){m[k]=String(v)},removeItem:function(k){delete m[k]}}})}catch(_){}}</script>
 <script>document.documentElement.dataset.theme = localStorage.getItem("hub:theme") || (matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark");</script>
-<link rel="stylesheet" href="hub/web.css?v=20261213c">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#070b14">
+<link rel="apple-touch-icon" href="hub/icons/icon-192.png">
+<link rel="stylesheet" href="hub/web.css?v=20261216">
 </head>
 <body>
 <header class="top">
@@ -33,6 +36,7 @@
   </div>
   <aside class="card" id="card" hidden aria-live="polite">
     <button class="close" id="close" data-i18n-aria="close">✕</button>
+    <img class="thumb" id="cThumb" alt="" hidden>
     <p class="group" id="cGroup"></p>
     <h2 id="cTitle"></h2>
     <p id="cDesc"></p>
@@ -50,6 +54,6 @@
   <a href="sites/" data-i18n="grid"></a> ·
   <a href="https://github.com/nqu97/nqu97.github.io" rel="noopener" data-i18n="source"></a>
 </footer>
-<script src="hub/web.js?v=20261213c"></script>
+<script src="hub/web.js?v=20261216"></script>
 </body>
 </html>

@@ -8,6 +8,7 @@
 <script>try{localStorage.getItem("_")}catch(e){try{var m={};Object.defineProperty(window,"localStorage",{configurable:true,value:{getItem:function(k){return k in m?m[k]:null},setItem:function(k,v){m[k]=String(v)},removeItem:function(k){delete m[k]}}})}catch(_){}}</script>
 <script>document.documentElement.dataset.theme = localStorage.getItem("se:ui") || (matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark");</script>
 <link rel="stylesheet" href="style.css?v=20261213d">
+<link rel="manifest" href="../../manifest.webmanifest">
 </head>
 <body>
 <header class="bar">
@@ -350,5 +351,6 @@
 <script src="script.js?v=20261213d"></script>
 <script src="pro.js?v=20261213d"></script>
 <script src="ide.js?v=20261213d"></script>
+<script src="../_kit/nav.js" defer></script>
 </body>
 </html>

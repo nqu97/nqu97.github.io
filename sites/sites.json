@@ -628,5 +628,138 @@
     ],
     "status": "in progress",
     "created": "2026-12-16"
+  },
+  {
+    "slug": "password-lab",
+    "title": "Password lab",
+    "description": "Password strength, crack-time estimates and how hashing with salt works – all computed locally",
+    "tags": [
+      "security",
+      "crypto",
+      "sv-en"
+    ],
+    "status": "in progress",
+    "created": "2026-12-16"
+  },
+  {
+    "slug": "crypto-visualizer",
+    "title": "Crypto visualizer",
+    "description": "Step-by-step Caesar, Vigenère, XOR, AES and toy RSA",
+    "tags": [
+      "security",
+      "crypto",
+      "sv-en"
+    ],
+    "status": "in progress",
+    "created": "2026-12-16"
+  },
+  {
+    "slug": "dns-explorer",
+    "title": "DNS explorer",
+    "description": "Animated DNS resolution plus real lookups over DNS-over-HTTPS",
+    "tags": [
+      "network",
+      "dns",
+      "api",
+      "sv-en"
+    ],
+    "status": "in progress",
+    "created": "2026-12-16"
+  },
+  {
+    "slug": "subnet-trainer",
+    "title": "Subnet trainer",
+    "description": "CIDR/subnet quiz with levels, score and a calculator",
+    "tags": [
+      "network",
+      "quiz",
+      "sv-en"
+    ],
+    "status": "in progress",
+    "created": "2026-12-16"
+  },
+  {
+    "slug": "earthquake-map",
+    "title": "Earthquake map",
+    "description": "Live earthquakes from USGS on a 3D globe and list",
+    "tags": [
+      "science",
+      "api",
+      "3d",
+      "sv-en"
+    ],
+    "status": "in progress",
+    "created": "2026-12-16"
+  },
+  {
+    "slug": "space-launches",
+    "title": "Space launches",
+    "description": "Countdown to upcoming rocket launches (Launch Library 2)",
+    "tags": [
+      "space",
+      "api",
+      "sv-en"
+    ],
+    "status": "in progress",
+    "created": "2026-12-16"
+  },
+  {
+    "slug": "aurora-forecast",
+    "title": "Aurora forecast",
+    "description": "Northern lights Kp index and forecast from NOAA for Swedish cities",
+    "tags": [
+      "science",
+      "api",
+      "sv-en"
+    ],
+    "status": "in progress",
+    "created": "2026-12-16"
+  },
+  {
+    "slug": "sorting-visualizer",
+    "title": "Sorting visualizer",
+    "description": "Animated sorting algorithms with sound and step-through code",
+    "tags": [
+      "algorithms",
+      "canvas",
+      "sv-en"
+    ],
+    "status": "in progress",
+    "created": "2026-12-16"
+  },
+  {
+    "slug": "typing-race",
+    "title": "Typing race",
+    "description": "Typing practice with WPM and accuracy, IT/security texts in SV/EN",
+    "tags": [
+      "game",
+      "sv-en"
+    ],
+    "status": "in progress",
+    "created": "2026-12-16"
+  },
+  {
+    "slug": "retro-arcade",
+    "title": "Retro arcade",
+    "description": "Two small original games – snake variant and asteroid shooter – with highscores",
+    "tags": [
+      "game",
+      "canvas",
+      "sv-en"
+    ],
+    "status": "in progress",
+    "created": "2026-12-16"
+  },
+  {
+    "slug": "logic-gates",
+    "title": "Logic gates",
+    "description": "Drag-and-drop logic circuit builder with live simulation",
+    "tags": [
+      "electronics",
+      "sim",
+      "sv-en"
+    ],
+    "status": "in progress",
+    "created": "2026-12-16"
   }
 ]

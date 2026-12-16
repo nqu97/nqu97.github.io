@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Retroarkaden</title>
+<meta name="description" content="Two small original arcade games with highscores.">
+<link rel="manifest" href="../../manifest.webmanifest">
+<meta name="theme-color" content="#070b14">
+<link rel="stylesheet" href="../_kit/kit.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="k-top"><a class="k-back" href="../../" data-t="back">← Alla sidor</a><span class="k-title" data-t="h">Retroarkaden</span><div class="k-langs" role="group" aria-label="Språk / Language"><button type="button" data-l="sv">SV</button><button type="button" data-l="en">EN</button></div></header>
+<main class="k-main">
+  <section class="card ctl row"><div class="row" id="games" role="group"></div><span class="hs" id="hs"></span></section>
+  <section class="card stage">
+    <div class="wrap"><canvas id="cv" width="640" height="480" data-ta="h"></canvas><div class="ov" id="ov"></div></div>
+    <div class="pad" id="pad"></div>
+    <p class="muted small" id="keys"></p>
+  </section>
+  <section class="card"><h2 data-t="topH">Topplista</h2><ol class="top" id="top"></ol></section>
+</main>
+<script src="../_kit/kit.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
