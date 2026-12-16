@@ -59,6 +59,22 @@
     <p class="muted small" id="fxNote"></p>
   </section>
 
+  <section class="card wide crypto">
+    <div class="news-head">
+      <h2 data-t="cryptoH">Kryptovalutor</h2>
+      <span class="muted" id="cUpdated"></span>
+      <select id="cCur" aria-label="Valuta"><option>SEK</option><option>USD</option><option>EUR</option></select>
+    </div>
+    <div class="tw"><table class="ctab"><thead><tr><th>#</th><th data-t="cName">Namn</th><th class="r" data-t="cPrice">Pris</th><th class="r">24 h</th><th class="r">7 d</th><th class="r hide-s" data-t="cCap">Börsvärde</th><th class="hide-s" data-t="c7">7 dagar</th></tr></thead><tbody id="cBody"></tbody></table></div>
+    <p class="muted small" data-t="cryptoNote">Data: CoinGecko, uppdateras varannan minut. Kryptovalutor är mycket volatila – detta är ingen finansiell rådgivning.</p>
+  </section>
+
+  <section class="card wide stocks">
+    <h2 data-t="stocksH">Aktiekurser och index</h2>
+    <div class="tv" id="tv"></div>
+    <p class="muted small" data-t="stocksNote">Kurswidget från TradingView (laddas från deras servrar). Kurser kan vara fördröjda beroende på börs.</p>
+  </section>
+
   <section class="card wide">
     <h2 data-t="worldH">Världsklockor</h2>
     <div class="zones" id="zones"></div>
