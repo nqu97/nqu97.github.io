@@ -809,5 +809,53 @@
     ],
     "status": "in progress",
     "created": "2026-12-16"
+  },
+  {
+    "slug": "planet-weather",
+    "title": "Mars weather",
+    "description": "Weather on Mars from NASA's Curiosity rover, compared with Stockholm",
+    "tags": [
+      "space",
+      "api",
+      "sv-en"
+    ],
+    "status": "in progress",
+    "created": "2026-12-16"
+  },
+  {
+    "slug": "tide-and-moon",
+    "title": "Sun and moon",
+    "description": "Moon phases, sunrise, sunset, day length over the year and spring/neap tides for any city",
+    "tags": [
+      "space",
+      "science",
+      "sv-en"
+    ],
+    "status": "in progress",
+    "created": "2026-12-16"
+  },
+  {
+    "slug": "game-of-life",
+    "title": "Game of Life",
+    "description": "Cellular automata: Conway's Game of Life, other rules and Langton's ant, with patterns",
+    "tags": [
+      "science",
+      "sim",
+      "sv-en"
+    ],
+    "status": "in progress",
+    "created": "2026-12-16"
+  },
+  {
+    "slug": "pendulum-chaos",
+    "title": "Pendulum chaos",
+    "description": "Double pendulums and chaos theory – tiny differences, completely different futures",
+    "tags": [
+      "science",
+      "sim",
+      "sv-en"
+    ],
+    "status": "in progress",
+    "created": "2026-12-16"
   }
 ]
