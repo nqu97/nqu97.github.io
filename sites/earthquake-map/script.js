@@ -3,17 +3,17 @@ const D = {
   sv:{title:"Jordskalv just nu",h:"Jordskalv just nu",back:"← Alla sidor",period:"Period",pH:"Senaste timmen",pD:"Senaste dygnet",pW:"Senaste veckan",pM:"Senaste månaden",minMag:"Magnitud",sig:"Betydande",reload:"↻ Uppdatera",depth:"Djup:",drag:"dra för att snurra, scrolla för zoom",globeA:"Jordglob med jordskalv",sort:"Sortera:",sTime:"Senaste",sMag:"Störst",aboutH:"Om magnitud",
     about:"Magnitudskalan är logaritmisk: varje helt steg betyder ungefär 32 gånger mer frigjord energi. Under 2,5 märks sällan, 4–5 kan kännas tydligt, 6+ kan orsaka skador och 7+ räknas som stora jordskalv. Röda punkter är grunda skalv, som oftast känns mest.",
     count:"skalv",max:"största",strong:"≥ 5,0",loading:"Hämtar …",updated:"Uppdaterad {t}",err:"Kunde inte hämta data från USGS. Försök igen om en stund.",none:"Inga skalv i urvalet.",
-    mag:"Magnitud",dep:"Djup",when:"Tid",where:"Plats",tsu:"Tsunamivarning",felt:"Kändes av",people:"{n} rapporter",more:"Mer hos USGS →",ago:"{n} sedan",min:"min",h:"h",d:"d",yes:"Ja"},
+    mag:"Magnitud",dep:"Djup",when:"Tid",where:"Plats",tsu:"Tsunamivarning",felt:"Kändes av",people:"{n} rapporter",more:"Mer hos USGS →",ago:"{n} sedan",min:"min",hr:"h",d:"d",yes:"Ja"},
   en:{title:"Earthquakes now",h:"Earthquakes now",back:"← All sites",period:"Period",pH:"Past hour",pD:"Past day",pW:"Past week",pM:"Past month",minMag:"Magnitude",sig:"Significant",reload:"↻ Refresh",depth:"Depth:",drag:"drag to spin, scroll to zoom",globeA:"Globe with earthquakes",sort:"Sort:",sTime:"Latest",sMag:"Largest",aboutH:"About magnitude",
     about:"The magnitude scale is logarithmic: each whole step means about 32 times more energy released. Below 2.5 is rarely felt, 4–5 can be clearly felt, 6+ can cause damage and 7+ counts as a major earthquake. Red dots are shallow quakes, which are usually felt the most.",
     count:"quakes",max:"largest",strong:"≥ 5.0",loading:"Loading …",updated:"Updated {t}",err:"Could not load data from USGS. Try again in a moment.",none:"No quakes in this selection.",
-    mag:"Magnitude",dep:"Depth",when:"Time",where:"Place",tsu:"Tsunami warning",felt:"Felt",people:"{n} reports",more:"More at USGS →",ago:"{n} ago",min:"min",h:"h",d:"d",yes:"Yes"}
+    mag:"Magnitude",dep:"Depth",when:"Time",where:"Place",tsu:"Tsunami warning",felt:"Felt",people:"{n} reports",more:"More at USGS →",ago:"{n} ago",min:"min",hr:"h",d:"d",yes:"Yes"}
 };
 const t = (k, v) => KIT.t(k, v);
 let quakes = [], sel = null, sortBy = "time", fetchedAt = 0;
 const depthCol = d => d < 70 ? "#ff5b6b" : d < 300 ? "#ffb35a" : "#5ab0ff";
 const magCol = m => m >= 6 ? "#ff5b6b" : m >= 4.5 ? "#ff9a4d" : m >= 2.5 ? "#ffd84d" : "#9be38f";
-function ago(ms){ const m = (Date.now() - ms) / 6e4; return t("ago", { n: m < 60 ? Math.max(1, Math.round(m)) + " " + t("min") : m < 2880 ? Math.round(m / 60) + " " + t("h") : Math.round(m / 1440) + " " + t("d") }); }
+function ago(ms){ const m = (Date.now() - ms) / 6e4; return t("ago", { n: m < 60 ? Math.max(1, Math.round(m)) + " " + t("min") : m < 2880 ? Math.round(m / 60) + " " + t("hr") : Math.round(m / 1440) + " " + t("d") }); }
 const fmt = (n, d = 1) => (+n).toLocaleString(KIT.lang, { minimumFractionDigits:d, maximumFractionDigits:d });
 
 async function load(){

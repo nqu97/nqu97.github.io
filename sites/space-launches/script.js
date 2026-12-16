@@ -1,11 +1,11 @@
 const $ = s => document.querySelector(s), E = KIT.esc;
 const D = {
   sv:{title:"Raketuppskjutningar",h:"Raketuppskjutningar",back:"← Alla sidor",loading:"Hämtar uppskjutningar …",search:"Sök raket, uppdrag, plats …",showPast:"Visa senaste genomförda",src:"Data: The Space Devs – Launch Library 2 (gratis-API, uppdateras högst var 30:e minut). Tider visas i din lokala tid.",
-    next:"Nästa uppskjutning",d:"dagar",h:"tim",m:"min",s:"sek",allProv:"Alla bolag/organisationer",cached:"Sparad data från {t}",err:"Kunde inte hämta data (API:t tillåter bara ett visst antal anrop per timme). Försök igen senare.",none:"Inga träffar.",
+    next:"Nästa uppskjutning",d:"dagar",hr:"tim",m:"min",s:"sek",allProv:"Alla bolag/organisationer",cached:"Sparad data från {t}",err:"Kunde inte hämta data (API:t tillåter bara ett visst antal anrop per timme). Försök igen senare.",none:"Inga träffar.",
     watch:"▶ Webbsändning",info:"Mer info",map:"Karta",launched:"Uppskjuten för {x}",in:"om {x}",window:"Fönster {a}–{b}",prob:"{p} % chans för bra väder",
     stat:{Go:"Klar för start",TBD:"Datum ej bekräftat",TBC:"Ska bekräftas",Success:"Lyckad",Failure:"Misslyckad","Partial Failure":"Delvis misslyckad","In Flight":"I luften",Hold:"Paus"}},
   en:{title:"Rocket launches",h:"Rocket launches",back:"← All sites",loading:"Loading launches …",search:"Search rocket, mission, place …",showPast:"Show recent launches",src:"Data: The Space Devs – Launch Library 2 (free API, refreshed at most every 30 minutes). Times are shown in your local time.",
-    next:"Next launch",d:"days",h:"hrs",m:"min",s:"sec",allProv:"All providers",cached:"Saved data from {t}",err:"Could not load data (the API only allows a limited number of calls per hour). Try again later.",none:"No matches.",
+    next:"Next launch",d:"days",hr:"hrs",m:"min",s:"sec",allProv:"All providers",cached:"Saved data from {t}",err:"Could not load data (the API only allows a limited number of calls per hour). Try again later.",none:"No matches.",
     watch:"▶ Webcast",info:"More info",map:"Map",launched:"Launched {x} ago",in:"in {x}",window:"Window {a}–{b}",prob:"{p}% chance of good weather",
     stat:{Go:"Go for launch",TBD:"Date not confirmed",TBC:"To be confirmed",Success:"Success",Failure:"Failure","Partial Failure":"Partial failure","In Flight":"In flight",Hold:"Hold"}}
 };
@@ -23,7 +23,7 @@ async function load(force){
   } catch (e) { if (c) { ({ up, past } = c); cachedAt = c.at; } else { $("#hero").innerHTML = `<p class="bad">${E(t("err"))}</p>`; return; } }
   render();
 }
-function dur(ms){ ms = Math.abs(ms); const d = Math.floor(ms / 864e5), h = Math.floor(ms / 36e5) % 24, m = Math.floor(ms / 6e4) % 60; return d ? `${d} ${t("d")} ${h} ${t("h")}` : h ? `${h} ${t("h")} ${m} ${t("m")}` : `${m} ${t("m")}`; }
+function dur(ms){ ms = Math.abs(ms); const d = Math.floor(ms / 864e5), h = Math.floor(ms / 36e5) % 24, m = Math.floor(ms / 6e4) % 60; return d ? `${d} ${t("d")} ${h} ${t("hr")}` : h ? `${h} ${t("hr")} ${m} ${t("m")}` : `${m} ${t("m")}`; }
 const stCls = s => ({ Go:"go", TBD:"tbd", TBC:"tbd", Success:"ok", Failure:"fail", "Partial Failure":"fail" }[s] || "");
 const when = d => new Date(d).toLocaleString(KIT.lang, { weekday:"short", day:"numeric", month:"short", hour:"2-digit", minute:"2-digit" });
 function render(){
@@ -45,7 +45,7 @@ let heroNet = null;
 function tick(){
   const el = $("#cd"); if (!el || !heroNet) return;
   let ms = heroNet - Date.now(); const sign = ms < 0 ? "T+" : "T−"; ms = Math.abs(ms);
-  const parts = [[Math.floor(ms / 864e5), "d"], [Math.floor(ms / 36e5) % 24, "h"], [Math.floor(ms / 6e4) % 60, "m"], [Math.floor(ms / 1e3) % 60, "s"]];
+  const parts = [[Math.floor(ms / 864e5), "d"], [Math.floor(ms / 36e5) % 24, "hr"], [Math.floor(ms / 6e4) % 60, "m"], [Math.floor(ms / 1e3) % 60, "s"]];
   el.innerHTML = `<div><b>${sign}</b><span>&nbsp;</span></div>` + parts.map(([n, k]) => `<div><b>${String(n).padStart(2, "0")}</b><span>${E(t(k))}</span></div>`).join("");
 }
 setInterval(tick, 1000);
