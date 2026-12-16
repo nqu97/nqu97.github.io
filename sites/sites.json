@@ -893,5 +893,41 @@
     ],
     "status": "in progress",
     "created": "2026-12-16"
+  },
+  {
+    "slug": "pomodoro-focus",
+    "title": "Focus timer",
+    "description": "Pomodoro focus timer with task list, statistics and sounds",
+    "tags": [
+      "tool",
+      "productivity",
+      "sv-en"
+    ],
+    "status": "in progress",
+    "created": "2026-12-16"
+  },
+  {
+    "slug": "budget-planner",
+    "title": "Budget planner",
+    "description": "Simple household budget with charts and CSV export – data stays in your browser",
+    "tags": [
+      "tool",
+      "finance",
+      "sv-en"
+    ],
+    "status": "in progress",
+    "created": "2026-12-16"
+  },
+  {
+    "slug": "habit-tracker",
+    "title": "Habit tracker",
+    "description": "Track habits with a GitHub-style calendar, streaks and stats",
+    "tags": [
+      "tool",
+      "productivity",
+      "sv-en"
+    ],
+    "status": "in progress",
+    "created": "2026-12-16"
   }
 ]
