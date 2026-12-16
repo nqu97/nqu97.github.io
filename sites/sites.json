@@ -761,5 +761,53 @@
     ],
     "status": "in progress",
     "created": "2026-12-16"
+  },
+  {
+    "slug": "http-inspector",
+    "title": "HTTP inspector",
+    "description": "Step through an HTTP request: headers, status codes, cookies, CORS and security headers explained",
+    "tags": [
+      "security",
+      "network",
+      "sv-en"
+    ],
+    "status": "in progress",
+    "created": "2026-12-16"
+  },
+  {
+    "slug": "firewall-game",
+    "title": "Firewall game",
+    "description": "Write firewall rules to let good traffic through and stop attacks",
+    "tags": [
+      "security",
+      "game",
+      "sv-en"
+    ],
+    "status": "in progress",
+    "created": "2026-12-16"
+  },
+  {
+    "slug": "jwt-decoder",
+    "title": "JWT decoder",
+    "description": "Decode and explain JWTs locally, with warnings for weak tokens",
+    "tags": [
+      "security",
+      "tool",
+      "sv-en"
+    ],
+    "status": "in progress",
+    "created": "2026-12-16"
+  },
+  {
+    "slug": "osint-checklist",
+    "title": "OSINT checklist",
+    "description": "Interactive checklist to protect your digital footprint, with score and saved progress",
+    "tags": [
+      "security",
+      "privacy",
+      "sv-en"
+    ],
+    "status": "in progress",
+    "created": "2026-12-16"
   }
 ]
