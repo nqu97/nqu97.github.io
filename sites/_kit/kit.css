@@ -1,6 +1,6 @@
 /* Shared base for the "12 ideas" sites: dark theme, header, cards, buttons, SV/EN switch. */
 *{box-sizing:border-box}
-:root{--bg:#070b14;--pn:#0f1624;--pn2:#162136;--ln:#1f2b40;--tx:#e8edf7;--mu:#8c99b3;--ac:#5ab0ff;--ac2:#ffb35a;--ok:#46e0a0;--bad:#ff7a85;--r:14px}
+:root{--bg:#070b14;--pn:#0f1624;--pn2:#162136;--ln:#1f2b40;--tx:#e8edf7;--mu:#8c99b3;--ac:#5ab0ff;--ac2:#ffb35a;--ok:#46e0a0;--bad:#ff7a85;--r:14px;--well:#0b1220}
 html{-webkit-text-size-adjust:100%}
 body{margin:0;background:radial-gradient(1000px 500px at 0% -10%,#16264a,transparent),var(--bg);color:var(--tx);font:15px/1.55 system-ui,-apple-system,Segoe UI,sans-serif;min-height:100vh}
 a{color:var(--ac)}
@@ -19,7 +19,7 @@ button,.btn{background:var(--pn2);border:1px solid var(--ln);border-radius:9px;p
 button:hover,button:focus-visible,.btn:hover{border-color:var(--ac)}
 button.primary{background:var(--ac);color:#001224;border-color:var(--ac);font-weight:700}
 button:disabled{opacity:.45;cursor:not-allowed}
-input,select,textarea{background:#0b1220;border:1px solid var(--ln);border-radius:9px;padding:.45rem .65rem;min-width:0}
+input,select,textarea{background:var(--well);border:1px solid var(--ln);border-radius:9px;padding:.45rem .65rem;min-width:0}
 input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid var(--ac);outline-offset:1px}
 .row{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center}
 .grid2{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
@@ -27,14 +27,18 @@ input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px soli
 .tag{display:inline-block;background:var(--pn2);border:1px solid var(--ln);border-radius:99px;padding:.1rem .6rem;font-size:12px}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 @media(max-width:760px){.grid2{grid-template-columns:1fr}.k-main{padding:.7rem}}
-@media(max-width:520px){.k-top .k-back{display:none}}
+@media(max-width:520px){.k-top{gap:.55rem;padding:.5rem .7rem}.k-top .k-back{font-size:0;display:grid;place-items:center;flex:none;width:36px;height:36px;border:1px solid var(--ln);border-radius:10px;color:var(--tx)}.k-top .k-back::before{content:"←";font-size:18px;line-height:1}}
 @media(pointer:coarse){button,select,.btn,.k-langs button{min-height:40px}input{min-height:40px}}
 .grid2>*{min-width:0}
 [hidden]{display:none!important}
 /* light theme (toggle in the header, stored in localStorage "kit-theme") */
-html[data-theme=light]{--bg:#f3f6fb;--pn:#ffffff;--pn2:#eef2f8;--ln:#d6deea;--tx:#15203a;--mu:#5a6781;--ac:#1d6fd6;--ac2:#b85f00;--ok:#13875a;--bad:#c42c3d;color-scheme:light}
+html[data-theme=light]{--bg:#f3f6fb;--pn:#ffffff;--pn2:#eef2f8;--ln:#d6deea;--tx:#15203a;--mu:#5a6781;--ac:#1d6fd6;--ac2:#b85f00;--ok:#13875a;--bad:#c42c3d;--well:#e9eef6;color-scheme:light}
 html[data-theme=light] body{background:radial-gradient(1000px 500px at 0% -10%,#dfe9fb,transparent),var(--bg)}
 html[data-theme=light] .k-top{background:#ffffffd9}
 html[data-theme=light] input,html[data-theme=light] select,html[data-theme=light] textarea{background:#fff}
 html[data-theme=light] button.primary{color:#fff}html[data-theme=light] .k-langs button[aria-pressed=true]{color:#fff}
 .k-theme{background:none;border:1px solid var(--ln);border-radius:99px;padding:.25rem .6rem;font-size:14px;flex-shrink:0;min-height:0}
+/* areas that stay dark in light mode (game screens, space scenes): add class="k-dark" */
+html[data-theme=light] .k-dark{--bg:#070b14;--pn:#0f1624;--pn2:#162136;--ln:#1f2b40;--tx:#e8edf7;--mu:#8c99b3;--ac:#5ab0ff;--ac2:#ffb35a;--ok:#46e0a0;--bad:#ff7a85;--well:#0b1220;color:var(--tx);color-scheme:dark}
+html[data-theme=light] .k-dark :is(input,select,textarea){background:var(--well);color:var(--tx)}
+html[data-theme=light] .k-dark button.primary{color:#001224}

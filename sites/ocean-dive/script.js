@@ -9,7 +9,7 @@ const fmt = n => Math.round(n).toLocaleString("en-US").replace(/,/g, " ");
 
 /* ---------- language ---------- */
 // saved choice first, otherwise Swedish for Swedish browsers, otherwise English
-let lang = localStorage.getItem("ocean:lang") || ((navigator.language || "").toLowerCase().startsWith("sv") ? "sv" : "en");
+let lang = (localStorage.getItem("kit-lang") || localStorage.getItem("ocean:lang")) || ((navigator.language || "").toLowerCase().startsWith("sv") ? "sv" : "en");
 const t = (k, ...a) => { const v = STR[lang][k]; return typeof v === "function" ? v(...a) : v; };
 const vName = v => v[lang][0], vNote = v => v[lang][1];
 
@@ -39,7 +39,7 @@ function applyLanguage(){
   lastGuide = null; lastState = "";
   update(); updateLab();
 }
-$$("[data-lang]").forEach(b => b.addEventListener("click", () => { lang = b.dataset.lang; localStorage.setItem("ocean:lang", lang); applyLanguage(); }));
+$$("[data-lang]").forEach(b => b.addEventListener("click", () => { lang = b.dataset.lang; localStorage.setItem("ocean:lang", lang); localStorage.setItem("kit-lang", lang); applyLanguage(); }));
 
 /* ---------- markers on the dive track ---------- */
 let ms = [];

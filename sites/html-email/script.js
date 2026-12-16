@@ -30,7 +30,7 @@ const MAIL = {
       list: [["💻", "Enhet", "Chrome på Windows"], ["📍", "Ungefärlig plats", "Stockholm, Sverige"], ["🕒", "Tid", "Idag, 14:32"]], cta: "Granska aktivitet", after: "Om det var du behöver du inte göra något. Om inte, byt lösenord direkt." }),
     footer: (b) => `© ${new Date().getFullYear()} ${b} · Exempelmejl, ingen riktig tjänst`, unsub: "Avsluta prenumeration", prefs: "Mejlinställningar", view: "Visa i webbläsaren" }
 };
-let lang = localStorage.getItem("mail:lang") || ((navigator.language || "").toLowerCase().startsWith("sv") ? "sv" : "en");
+let lang = (localStorage.getItem("kit-lang") || localStorage.getItem("mail:lang")) || ((navigator.language || "").toLowerCase().startsWith("sv") ? "sv" : "en");
 const st = { tpl: "welcome", size: "desk", dark: false };
 const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 const val = (id, d) => ($(id).value.trim() || d);
@@ -107,6 +107,6 @@ function applyLang(){
   $("#tips").innerHTML = ""; UI[lang].tips.forEach(x => { const li = document.createElement("li"); li.textContent = x; $("#tips").append(li); });
   $("#status").textContent = ""; render();
 }
-$$("[data-lang]").forEach(b => b.addEventListener("click", () => { lang = b.dataset.lang; localStorage.setItem("mail:lang", lang); applyLang(); }));
+$$("[data-lang]").forEach(b => b.addEventListener("click", () => { lang = b.dataset.lang; localStorage.setItem("mail:lang", lang); localStorage.setItem("kit-lang", lang); applyLang(); }));
 $("#brand").placeholder = "Nova"; $("#name").placeholder = "Sam";
 applyLang();

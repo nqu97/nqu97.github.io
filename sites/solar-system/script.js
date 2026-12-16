@@ -1,7 +1,7 @@
 import * as THREE from "../_kit/vendor/three.module.min.js";
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
 const { STR, BODIES } = window.I18N;
-let lang = localStorage.getItem("solar:lang") || ((navigator.language || "").toLowerCase().startsWith("sv") ? "sv" : "en");
+let lang = (localStorage.getItem("kit-lang") || localStorage.getItem("solar:lang")) || ((navigator.language || "").toLowerCase().startsWith("sv") ? "sv" : "en");
 const t = (k, ...a) => { const v = STR[lang][k]; return typeof v === "function" ? v(...a) : v; };
 const fmt = (n, d = 0) => n.toLocaleString(lang === "sv" ? "sv-SE" : "en-US", { maximumFractionDigits: d, minimumFractionDigits: d });
 
@@ -212,7 +212,7 @@ function applyLang(){
   $$("#planetBtns button").forEach(b => b.textContent = BODIES[b.dataset.p][lang]);
   setSpeed(speed); if (!$("#panel").hidden) showPanel(focus);
 }
-$$("[data-lang]").forEach(b => b.addEventListener("click", () => { lang = b.dataset.lang; localStorage.setItem("solar:lang", lang); applyLang(); }));
+$$("[data-lang]").forEach(b => b.addEventListener("click", () => { lang = b.dataset.lang; localStorage.setItem("solar:lang", lang); localStorage.setItem("kit-lang", lang); applyLang(); }));
 
 /* ---------- loop ---------- */
 function resize(){ renderer.setSize(innerWidth, innerHeight, false); camera.aspect = innerWidth / innerHeight; camera.updateProjectionMatrix(); }

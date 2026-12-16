@@ -4,7 +4,7 @@ const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">"
 const T = {
  sv:{back:"← Alla sidor",live:"Live",tOv:"Översikt",tDev:"Enheter",tPol:"Policyer",tAlr:"Larm",tAud:"Granskningslogg",topo:"Topologi",topoHint:"Klicka på en nod för detaljer.",traffic:"Trafik (Gbit/s)",in:"In",out:"Ut",search:"Sök…",all:"Alla",name:"Namn",role:"Roll",ver:"Version",add:"Lägg till",action:"Åtgärd",hits:"Träffar",push:"Skicka konfiguration till alla enheter",ackAll:"Kvittera alla",devices:"Enheter",upK:"Uppe",thr:"Genomströmning",lat:"Latens p95",alarms:"Aktiva larm",healthy:"Frisk",warn:"Varning",del:"Ta bort",maint:"Underhåll",restart:"Starta om",ack:"Kvittera",pushing:"Skickar…",pushed:"Klar: {n} enheter uppdaterade, {f} misslyckades",badCidr:"Ogiltig adress: använd IP, CIDR eller any",badPort:"Ogiltig port (1–65535 eller intervall)",dup:"Regeln finns redan",close:"Stäng",links:"Länkar",up:"uppe",down:"nere"},
  en:{back:"← All sites",live:"Live",tOv:"Overview",tDev:"Devices",tPol:"Policies",tAlr:"Alerts",tAud:"Audit log",topo:"Topology",topoHint:"Click a node for details.",traffic:"Traffic (Gbit/s)",in:"In",out:"Out",search:"Search…",all:"All",name:"Name",role:"Role",ver:"Version",add:"Add",action:"Action",hits:"Hits",push:"Push config to all devices",ackAll:"Acknowledge all",devices:"Devices",upK:"Up",thr:"Throughput",lat:"Latency p95",alarms:"Active alerts",healthy:"Healthy",warn:"Warning",del:"Delete",maint:"Maintenance",restart:"Restart",ack:"Ack",pushing:"Pushing…",pushed:"Done: {n} devices updated, {f} failed",badCidr:"Invalid address: use IP, CIDR or any",badPort:"Invalid port (1–65535 or range)",dup:"Rule already exists",close:"Close",links:"Links",up:"up",down:"down"}};
-let lang = "sv"; try { lang = localStorage.getItem("ncp-lang") || "sv"; } catch (e) {}
+let lang = "sv"; try { lang = (localStorage.getItem("kit-lang") || localStorage.getItem("ncp-lang")) || "sv"; } catch (e) {}
 const t = k => T[lang][k];
 
 const D = [
@@ -94,5 +94,5 @@ function tick(){
 function renderAll(fromTick){ renderTopo(); renderChart(); renderKpis(); renderDevices(); if (!fromTick || $("[data-view=pol]").classList.contains("on")) renderPol(); }
 $("#tabs").onclick = e => { const b = e.target.closest("button"); if (!b) return; $$("#tabs button").forEach(x => x.classList.toggle("on", x === b)); $$(".view").forEach(v => v.classList.toggle("on", v.dataset.view === b.dataset.v)); renderAll(); };
 function applyLang(){ document.documentElement.lang = lang; $$("[data-t]").forEach(e => e.textContent = t(e.dataset.t)); $$("[data-tp]").forEach(e => e.placeholder = t(e.dataset.tp)); $("#lang").textContent = lang === "sv" ? "EN" : "SV"; renderAll(); renderAlerts(); if (sel) showNode(sel); }
-$("#lang").onclick = () => { lang = lang === "sv" ? "en" : "sv"; try { localStorage.setItem("ncp-lang", lang); } catch (e) {} applyLang(); };
+$("#lang").onclick = () => { lang = lang === "sv" ? "en" : "sv"; try { localStorage.setItem("ncp-lang", lang); localStorage.setItem("kit-lang", lang); } catch (e) {} applyLang(); };
 log("session start"); alert_("info", "control plane online · 11 devices"); applyLang(); setInterval(tick, 1000);

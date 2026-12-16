@@ -22,7 +22,7 @@ const STR = {
     fine: "Det här är designmockups: inget här är en riktig produkt.",
     dests: [["🪐","Ringvärld","1D · 3 min"],["🌌","Djupfält","2D · 12 min"],["🧊","Kubstaden","3D · 6 min"],["🌀","Tesserakt","4D · ? min"],["🌋","Glöd","2D · 20 min"],["🌊","Tidvatten","3D · 9 min"]] }
 };
-let lang = localStorage.getItem("dui:lang") || ((navigator.language || "").toLowerCase().startsWith("sv") ? "sv" : "en");
+let lang = (localStorage.getItem("kit-lang") || localStorage.getItem("dui:lang")) || ((navigator.language || "").toLowerCase().startsWith("sv") ? "sv" : "en");
 const t = k => STR[lang][k];
 
 /* 0D */
@@ -68,5 +68,5 @@ function applyLang(){
   $$("[data-lang]").forEach(b => b.setAttribute("aria-pressed", b.dataset.lang === lang));
   render0(); render1(); render2(); render4();
 }
-$$("[data-lang]").forEach(b => b.addEventListener("click", () => { lang = b.dataset.lang; localStorage.setItem("dui:lang", lang); applyLang(); }));
+$$("[data-lang]").forEach(b => b.addEventListener("click", () => { lang = b.dataset.lang; localStorage.setItem("dui:lang", lang); localStorage.setItem("kit-lang", lang); applyLang(); }));
 applyLang();

@@ -1,14 +1,14 @@
 const $ = s => document.querySelector(s), E = KIT.esc;
 const CITIES = [["Stockholm",59.33,18.07],["Göteborg",57.71,11.97],["Malmö",55.6,13.0],["Kiruna",67.86,20.23],["London",51.51,-0.13],["New York",40.71,-74.01],["Dubai",25.2,55.27],["Tokyo",35.68,139.69],["Sydney",-33.87,151.21],["Antarktis (Vostok)",-78.46,106.84]];
 const D = {
-  sv:{title:"Väder på Mars",h:"Väder på Mars",back:"← Alla sidor",loading:"Hämtar data från NASA …",chartH:"Temperatur de senaste soler (marsdygn)",nowH:"Mars just nu",cmpH:"Mars och jorden",aboutH:"Om datan",
+  sv:{title:"Väder på Mars",h:"Väder på Mars",back:"← Alla sidor",loading:"Hämtar data från NASA …",chartH:"Temperatur de senaste soler (marsdygn)",nowH:"Mars just nu",cmpH:"Mars och jorden",aboutH:"Om datan",credit:"Data: NASA/JPL-Caltech, Centro de Astrobiología (CAB) · Jordens väder: Open-Meteo",
     about:"Mätningarna kommer från instrumentet REMS på NASA:s rover Curiosity, som står i Gale-kratern nära Mars ekvator. Datan publiceras med några veckors eller månaders fördröjning. En sol är ett marsdygn: 24 timmar och 39 minuter.",
     sol:"Sol {n}",measured:"Mätt {d}",hi:"Max",lo:"Min",press:"Lufttryck",ground:"Marktemperatur",sky:"Himlen",uv:"UV-strålning",sunrise:"Soluppgång",sunset:"Solnedgång",season:"Årstid",ls:"Solens longitud (Ls)",msd:"Dagens sol (beräknad)",
     seasons:["Vår","Sommar","Höst","Vinter"],hemi:"norra halvklotet",legend:"Stapeln går från dygnets lägsta till högsta temperatur. Streckad linje = 0 °C.",
     nowE:"Nu",feels:"Vind {w} m/s",err:"Kunde inte hämta data från NASA. Försök igen senare.",wErr:"Kunde inte hämta jordens väder.",
     rows:[["Medeltemperatur","−63 °C","+15 °C"],["Lufttryck","~0,6 % av jordens (≈6 hPa)","1013 hPa"],["Atmosfär","95 % koldioxid","78 % kväve, 21 % syre"],["Gravitation","3,7 m/s² (38 %)","9,8 m/s²"],["Dygn","24 h 39 min","24 h"],["År","687 dagar","365 dagar"],["Avstånd till solen","228 milj. km","150 milj. km"],["Månar","2 (Phobos, Deimos)","1"]],cols:["","Mars","Jorden"],
     sky_:{Sunny:"Soligt",Cloudy:"Molnigt"},uv_:{Low:"Låg",Moderate:"Måttlig",High:"Hög","Very_High":"Mycket hög"},pstr:{Higher:"högre än normalt",Lower:"lägre än normalt"}},
-  en:{title:"Weather on Mars",h:"Weather on Mars",back:"← All sites",loading:"Loading data from NASA …",chartH:"Temperature over the last sols (Mars days)",nowH:"Mars right now",cmpH:"Mars and Earth",aboutH:"About the data",
+  en:{title:"Weather on Mars",h:"Weather on Mars",back:"← All sites",loading:"Loading data from NASA …",chartH:"Temperature over the last sols (Mars days)",nowH:"Mars right now",cmpH:"Mars and Earth",aboutH:"About the data",credit:"Data: NASA/JPL-Caltech, Centro de Astrobiología (CAB) · Earth weather: Open-Meteo",
     about:"The measurements come from the REMS instrument on NASA's Curiosity rover in Gale crater near the Martian equator. Data is published with a delay of weeks or months. A sol is a Mars day: 24 hours and 39 minutes.",
     sol:"Sol {n}",measured:"Measured {d}",hi:"High",lo:"Low",press:"Pressure",ground:"Ground temperature",sky:"Sky",uv:"UV radiation",sunrise:"Sunrise",sunset:"Sunset",season:"Season",ls:"Solar longitude (Ls)",msd:"Today's sol (computed)",
     seasons:["Spring","Summer","Autumn","Winter"],hemi:"northern hemisphere",legend:"Each bar spans the day's lowest to highest temperature. Dashed line = 0 °C.",

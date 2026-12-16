@@ -259,8 +259,10 @@ function tick(){
 }
 addEventListener("resize", () => { camera.aspect = innerWidth / innerHeight; camera.updateProjectionMatrix(); renderer.setSize(innerWidth, innerHeight); });
 
-$("#loadMsg").textContent = isTouch ? L("Touch controls enabled.") : L("Click Enter to capture the mouse.");
 $("#start").textContent = L("Enter");
-KIT.i18n(window.I18N, () => { const s = $("#start"); if (s) s.textContent = L(s.dataset.resumed ? "Resume" : "Enter"); });
+KIT.i18n(window.I18N, () => {
+  const s = $("#start"); if (s) s.textContent = L(s.dataset.resumed ? "Resume" : "Enter");
+  const m = $("#loadMsg"); if (m) m.textContent = isTouch ? L("Touch controls enabled.") : L("Click Enter to capture the mouse.");
+});
 window.__world = { player, cubes, colliders, get score(){ return score; } }; // handy for debugging in the console
 tick();

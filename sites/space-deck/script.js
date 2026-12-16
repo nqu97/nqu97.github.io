@@ -23,7 +23,7 @@ const SCENES = {
   deepfield: { en: ["A deep field", "The Hubble Ultra Deep Field shows about 10 000 galaxies in a patch of sky roughly a tenth as wide as the full Moon."], sv: ["Ett djupfält", "Hubbles Ultra Deep Field visar ungefär 10 000 galaxer i en bit av himlen ungefär en tiondel så bred som fullmånen."] },
   sunrise: { en: ["Sunrise on another world", "More than 5 000 planets have been found around other stars since the first around a Sun-like star in 1995."], sv: ["Soluppgång på en annan värld", "Över 5 000 planeter har hittats runt andra stjärnor sedan den första runt en solliknande stjärna 1995."] }
 };
-let lang = localStorage.getItem("deck:lang") || ((navigator.language || "").toLowerCase().startsWith("sv") ? "sv" : "en");
+let lang = (localStorage.getItem("kit-lang") || localStorage.getItem("deck:lang")) || ((navigator.language || "").toLowerCase().startsWith("sv") ? "sv" : "en");
 const t = k => STR[lang][k];
 
 /* ---------- random helpers ---------- */
@@ -213,7 +213,7 @@ function applyLang(){
   if (autoTimer) $("#auto").textContent = t("autoOn");
   document.title = t("title"); fillText();
 }
-$$("[data-lang]").forEach(b => b.addEventListener("click", () => { lang = b.dataset.lang; localStorage.setItem("deck:lang", lang); applyLang(); }));
+$$("[data-lang]").forEach(b => b.addEventListener("click", () => { lang = b.dataset.lang; localStorage.setItem("deck:lang", lang); localStorage.setItem("kit-lang", lang); applyLang(); }));
 seeds.title = newSeed(); seeds.end = newSeed();
 build(); applyLang();
 window.__deck = { go, get cur(){ return cur; }, total, regen, shuffle };

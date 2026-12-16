@@ -38,7 +38,7 @@ const FONTS = {
 };
 const BANDS = [0, 30, 55, 130, 215, 250, 285];
 const MOODS = { vivid: [88, 52], pastel: [75, 78], deep: [70, 32], muted: [30, 50] };
-let lang = localStorage.getItem("rp:lang") || ((navigator.language || "").toLowerCase().startsWith("sv") ? "sv" : "en");
+let lang = (localStorage.getItem("kit-lang") || localStorage.getItem("rp:lang")) || ((navigator.language || "").toLowerCase().startsWith("sv") ? "sv" : "en");
 const t = k => UI[lang][k];
 const st = { hue: 0, harmony: "rainbow", mood: "vivid", font: "classic", bg: "light" };
 
@@ -122,7 +122,7 @@ function applyLang(){
   fillSelect("#font", Object.fromEntries(Object.entries(FONTS).map(([k, v]) => [k, v.n[lang]])), "font");
   $("#status").textContent = ""; render(); renderSaved();
 }
-$$("[data-lang]").forEach(b => b.addEventListener("click", () => { lang = b.dataset.lang; localStorage.setItem("rp:lang", lang); applyLang(); }));
+$$("[data-lang]").forEach(b => b.addEventListener("click", () => { lang = b.dataset.lang; localStorage.setItem("rp:lang", lang); localStorage.setItem("kit-lang", lang); applyLang(); }));
 try { Object.assign(st, JSON.parse(localStorage.getItem("rp:state")) || {}); } catch (e) {}
 if (!FONTS[st.font]) st.font = "classic";
 applyLang();

@@ -49,7 +49,7 @@ const T = {
     disclaimer: "Endast för lärande. Sidan är inte finansiell rådgivning, och demokedjan är en förenklad modell.",
     glossH: "Ordlista", gloss: [["Blockkedja", "En delad lista med block där varje block pekar på det före med en hash."], ["Privat nyckel", "Hemligt tal som låter dig spendera. Den som har den styr pengarna."], ["Adress", "Publik identitet gjord av din publika nyckel; säker att dela."], ["Hash", "Ett fingeravtryck av data. En liten ändring ger en helt annan hash."], ["Mempool", "Väntande transaktioner som ska in i ett block."], ["Proof of work", "Säkerhet genom att lägga datorkraft på att hitta giltiga blockhashar."], ["Proof of stake", "Säkerhet genom att låsa mynt som en insats som kan förloras vid fusk."], ["Seedfras", "12 eller 24 ord som är backup för dina nycklar. Dela dem aldrig."]] }
 };
-let lang = localStorage.getItem("cd:lang") || ((navigator.language || "").toLowerCase().startsWith("sv") ? "sv" : "en");
+let lang = (localStorage.getItem("kit-lang") || localStorage.getItem("cd:lang")) || ((navigator.language || "").toLowerCase().startsWith("sv") ? "sv" : "en");
 const t = k => T[lang][k];
 const el = (n, a = {}, p) => { const e = document.createElementNS(NS, n); for (const k in a) e.setAttribute(k, a[k]); p && p.append(e); return e; };
 const W = 184, H = 96;
@@ -149,7 +149,7 @@ function applyLang(){
     if (blocks.every((b, i) => b.data === other[i])) resetChain(); else buildChainUI();
   }
 }
-$$("[data-lang]").forEach(b => b.addEventListener("click", () => { lang = b.dataset.lang; localStorage.setItem("cd:lang", lang); applyLang(); }));
+$$("[data-lang]").forEach(b => b.addEventListener("click", () => { lang = b.dataset.lang; localStorage.setItem("cd:lang", lang); localStorage.setItem("kit-lang", lang); applyLang(); }));
 addEventListener("keydown", e => { if (e.target.closest("input,textarea")) return; if (e.key === "ArrowRight") go(step + 1); if (e.key === "ArrowLeft") go(step - 1); });
 applyLang(); resetChain();
 window.__cd = { get blocks(){ return blocks; }, go };

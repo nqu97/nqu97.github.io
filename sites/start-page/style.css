@@ -24,3 +24,4 @@ body.th-light{background:var(--bg)}body.th-light input,body.th-light select,body
 .wx .d{display:flex;gap:.6rem;flex-wrap:wrap;font-size:13px;color:var(--mu)}
 .sp>*{min-width:0}.search input{min-width:0;width:100%}
 @media(max-width:520px){.search{flex-wrap:wrap}.search select{flex:1}.search input{flex-basis:100%;order:-1}#theme{max-width:96px}}
+.k-theme{display:none}

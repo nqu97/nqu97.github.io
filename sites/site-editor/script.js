@@ -92,7 +92,7 @@ const LS = [["", "normal"], ["-0.02em", "-0.02em"], ["0.05em", "0.05em"], ["0.1e
 const LANGS = { en: "English", sv: "Svenska", no: "Norsk", da: "Dansk", fi: "Suomi", de: "Deutsch", fr: "Français", es: "Español", it: "Italiano", nl: "Nederlands", pl: "Polski", pt: "Português", ar: "العربية", fa: "فارسی", tr: "Türkçe", zh: "中文", ja: "日本語" };
 const cleanStyle = v => String(v || "").replace(/[<>]/g, "").replace(/expression\s*\(|javascript:|@import|behavior\s*:/gi, "").replace(/url\s*\(\s*['"]?\s*(javascript|data:text)/gi, "url(").slice(0, 500);
 
-let lang = localStorage.getItem("se:lang") || ((navigator.language || "").toLowerCase().startsWith("sv") ? "sv" : "en");
+let lang = (localStorage.getItem("kit-lang") || localStorage.getItem("se:lang")) || ((navigator.language || "").toLowerCase().startsWith("sv") ? "sv" : "en");
 const t = k => UI[lang][k];
 const uid = () => Math.random().toString(36).slice(2, 9);
 const blockName = type => BLOCKS[type] ? `${BLOCKS[type].ico} ${BLOCKS[type][lang]}` : type;
@@ -760,7 +760,7 @@ function applyLang(){
   setUi(document.documentElement.dataset.theme);
   renderLib(); if (!$("[data-pane=templates]").hidden) renderTemplates(); renderStats(); render();
 }
-$$("[data-lang]").forEach(b => b.addEventListener("click", () => { lang = b.dataset.lang; localStorage.setItem("se:lang", lang); applyLang(); }));
+$$("[data-lang]").forEach(b => b.addEventListener("click", () => { lang = b.dataset.lang; localStorage.setItem("se:lang", lang); localStorage.setItem("kit-lang", lang); applyLang(); }));
 
 if (!store.current || !site()) { store.sites = {}; newSite("startup"); save(true); }
 updateUndo(); applyLang();

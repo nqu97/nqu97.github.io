@@ -4,7 +4,7 @@ const { STR, CONTENT, CRACK } = window.I18N;
 const fmt = (n, d = 0) => n.toLocaleString("en-US", { maximumFractionDigits: d, minimumFractionDigits: d }).replace(/,/g, " ");
 
 /* ---------- language ---------- */
-let lang = localStorage.getItem("titan:lang") || ((navigator.language || "").toLowerCase().startsWith("sv") ? "sv" : "en");
+let lang = (localStorage.getItem("kit-lang") || localStorage.getItem("titan:lang")) || ((navigator.language || "").toLowerCase().startsWith("sv") ? "sv" : "en");
 const t = (k, ...a) => { const v = STR[lang][k]; return typeof v === "function" ? v(...a) : v; };
 function applyLang(){
   document.documentElement.lang = lang; document.title = t("title");
@@ -17,7 +17,7 @@ function applyLang(){
   $("#crackText").innerHTML = CRACK[lang]; // static text shipped with the page
   updateDepth(); updateLab(); updateCrackCalc(); if (!sim.running) renderLog();
 }
-$$("[data-lang]").forEach(b => b.addEventListener("click", () => { lang = b.dataset.lang; localStorage.setItem("titan:lang", lang); applyLang(); }));
+$$("[data-lang]").forEach(b => b.addEventListener("click", () => { lang = b.dataset.lang; localStorage.setItem("titan:lang", lang); localStorage.setItem("kit-lang", lang); applyLang(); }));
 
 /* ---------- renderer ---------- */
 const stage = $("#stage"), canvas = $("#scene");

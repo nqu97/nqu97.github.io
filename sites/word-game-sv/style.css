@@ -1,7 +1,7 @@
 .k-main{max-width:560px}
 .game{display:flex;flex-direction:column;align-items:center;gap:.8rem}.bar{width:100%}.grow{flex:1}.bar button{font-size:13px;padding:.35rem .6rem}
 .board{display:grid;grid-template-rows:repeat(6,1fr);gap:6px}.rowg{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
-.tile{width:min(15vw,58px);height:min(15vw,58px);border:2px solid #2a3a58;border-radius:8px;display:grid;place-items:center;font-size:clamp(1.3rem,6vw,1.9rem);font-weight:800;text-transform:uppercase;background:#0b1220;transition:transform .15s}
+.tile{width:min(15vw,58px);height:min(15vw,58px);border:2px solid #2a3a58;border-radius:8px;display:grid;place-items:center;font-size:clamp(1.3rem,6vw,1.9rem);font-weight:800;text-transform:uppercase;background:var(--well);transition:transform .15s}
 .tile.f{border-color:#5d6f94;transform:scale(1.04)}
 .tile.g{background:#2fa36b;border-color:#2fa36b}.tile.y{background:#c99a2e;border-color:#c99a2e}.tile.x{background:#2a3347;border-color:#2a3347}
 .tile.flip{animation:fl .45s ease both}@keyframes fl{0%{transform:rotateX(0)}50%{transform:rotateX(90deg)}100%{transform:rotateX(0)}}

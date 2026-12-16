@@ -16,7 +16,7 @@ const TEXT = {
     whenL: "När", when: "Fre 12 mars, 20:00", whereL: "Var", where: "Kullparken", priceL: "Pris", price: "Gratis",
     cta: "Ta med varma kläder. Bara vid klar himmel: kolla vädret!", fine: "Exempelflyer för ett påhittat evenemang." }
 };
-let lang = localStorage.getItem("fl:lang") || ((navigator.language || "").toLowerCase().startsWith("sv") ? "sv" : "en");
+let lang = (localStorage.getItem("kit-lang") || localStorage.getItem("fl:lang")) || ((navigator.language || "").toLowerCase().startsWith("sv") ? "sv" : "en");
 let theme = localStorage.getItem("fl:theme") || "nebula", editing = false, seed = Math.random() * 1e9 | 0;
 const saved = () => { try { return JSON.parse(localStorage.getItem("fl:text:" + lang)) || {}; } catch (e) { return {}; } };
 
@@ -65,5 +65,5 @@ function applyLang(){
   $$("[data-lang]").forEach(b => b.setAttribute("aria-pressed", b.dataset.lang === lang));
   fill(); setEdit(editing);
 }
-$$("[data-lang]").forEach(b => b.addEventListener("click", () => { lang = b.dataset.lang; localStorage.setItem("fl:lang", lang); applyLang(); }));
+$$("[data-lang]").forEach(b => b.addEventListener("click", () => { lang = b.dataset.lang; localStorage.setItem("fl:lang", lang); localStorage.setItem("kit-lang", lang); applyLang(); }));
 setTheme(["nebula", "retro", "minimal"].includes(theme) ? theme : "nebula"); applyLang();

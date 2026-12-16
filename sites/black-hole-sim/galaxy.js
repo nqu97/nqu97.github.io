@@ -87,6 +87,6 @@ timeLabel = function(){ return on() ? (simT * 0.8).toFixed(0) + " " + g("myr") :
 syncO = function(){ S.syncO(); if (on()) $("#massO").textContent = (+$("#mass").value).toFixed(1) + " ×10⁶ M☉"; };
 ["mass", "spd", "ts"].forEach(id => $("#" + id).oninput = () => syncO());
 applyLang = function(){ S.applyLang(); if (on()) { fillGTargets(); $("#facts").innerHTML = GT[lang].facts.map(f => `<p>${f}</p>`).join(""); } syncO(); };
-$("#lang").onclick = () => { lang = lang === "sv" ? "en" : "sv"; try { localStorage.setItem("bh-lang", lang); } catch (e) {} applyLang(); };
+$("#lang").onclick = () => { lang = lang === "sv" ? "en" : "sv"; try { localStorage.setItem("bh-lang", lang); localStorage.setItem("kit-lang", lang); } catch (e) {} applyLang(); };
 $("#scene").onchange = e => { scene = e.target.value; document.body.classList.toggle("gal", on()); if (on()) $("#mass").value = 4; reset(); applyLang(); };
 })();

@@ -32,7 +32,7 @@ const STR = {
       ["Riktig data, sparad lokalt", "Vanorna och historiken bakom statistiken sparas i localStorage, så demon kommer ihåg vad du bockar av."]
     ] }
 };
-let lang = localStorage.getItem("appdesign:lang") || ((navigator.language || "").toLowerCase().startsWith("sv") ? "sv" : "en");
+let lang = (localStorage.getItem("kit-lang") || localStorage.getItem("appdesign:lang")) || ((navigator.language || "").toLowerCase().startsWith("sv") ? "sv" : "en");
 const t = (k, ...a) => { const v = STR[lang][k]; return typeof v === "function" ? v(...a) : v; };
 
 /* ---------- device preview ---------- */
@@ -141,7 +141,7 @@ function applyLang(){
   $("#notes").innerHTML = t("notes").map(([h, p]) => `<div class="note"><b>${h}</b><p>${p}</p></div>`).join(""); // static, trusted text
   render();
 }
-$$("[data-lang]").forEach(b => b.addEventListener("click", () => { lang = b.dataset.lang; localStorage.setItem("appdesign:lang", lang); applyLang(); }));
+$$("[data-lang]").forEach(b => b.addEventListener("click", () => { lang = b.dataset.lang; localStorage.setItem("appdesign:lang", lang); localStorage.setItem("kit-lang", lang); applyLang(); }));
 
 /* start */
 app.dataset.theme = data.theme || "light"; $$("button[data-theme]").forEach(x => x.classList.toggle("on", x.dataset.theme === app.dataset.theme));

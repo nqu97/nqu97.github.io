@@ -19,7 +19,7 @@ function setMode(m){ mode = m; total = left = (m === "focus" ? C.f : m === "shor
 function fmt(s){ s = Math.max(0, Math.ceil(s)); return String(Math.floor(s / 60)).padStart(2, "0") + ":" + String(s % 60).padStart(2, "0"); }
 function ui(){
   $("#modes").innerHTML = Object.entries(t("m")).map(([k, v]) => `<button type="button" data-m="${k}" aria-pressed="${k === mode}">${E(v)}</button>`).join("");
-  $("#timerC").className = "card timer " + mode; $("#prog").style.setProperty("--c", COL[mode]);
+  $("#timerC").className = "card timer k-dark " + mode; $("#prog").style.setProperty("--c", COL[mode]);
   draw(); $("#start").textContent = run ? t("pause") : t("start");
   const cur = tasks.find(x => x.id === curId); $("#curTask").textContent = cur ? cur.n : "";
   $("#round").textContent = t("round", { n:count + 1, d:(log[today()] || 0) });

@@ -12,7 +12,7 @@
 .modes button[aria-pressed=true],.info button[aria-pressed=true]{background:var(--ac);color:#001224;border-color:var(--ac);font-weight:700}
 .modes button{font-size:13px;padding:.35rem .6rem}
 .checks{gap:.2rem .9rem}.checks label{font-size:13px}
-.info{background:#0b1220;border:1px solid var(--ln);border-radius:10px;padding:.7rem;display:grid;gap:.5rem}
+.info{background:var(--well);border:1px solid var(--ln);border-radius:10px;padding:.7rem;display:grid;gap:.5rem}
 .info h3{margin:0;font-size:1rem;display:flex;align-items:center;gap:.5rem}.info h3 i{width:12px;height:12px;border-radius:50%;display:inline-block}
 .info dl{display:grid;grid-template-columns:auto 1fr;gap:.15rem .7rem;margin:0;font-size:13px}.info dt{color:var(--mu)}.info dd{margin:0;font-variant-numeric:tabular-nums}
 .info label{font-size:13px}

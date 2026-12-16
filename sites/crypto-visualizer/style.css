@@ -8,7 +8,7 @@ section.card+section.card{margin-top:1rem}
 .cols{display:flex;flex-wrap:wrap;gap:4px;font-family:ui-monospace,monospace}
 .ch{display:grid;text-align:center;background:var(--pn2);border-radius:7px;padding:4px 6px;min-width:34px;font-size:13px;gap:1px}
 .ch b{font-size:1.05rem}.ch .k{color:var(--mu);font-size:11px}.ch .o{color:var(--ac2);font-weight:700;font-size:1.05rem}
-.result{margin-top:1rem;background:#0b1220;border-radius:9px;padding:.7rem;font-family:ui-monospace,monospace;word-break:break-all}
+.result{margin-top:1rem;background:var(--well);border-radius:9px;padding:.7rem;font-family:ui-monospace,monospace;word-break:break-all}
 .bits{font-family:ui-monospace,monospace;font-size:12.5px;overflow-x:auto}.bits table{border-collapse:collapse}.bits td{padding:2px 8px;white-space:nowrap}.bits tr.x td{color:var(--ac2)}.bits tr.sep td{border-top:1px solid var(--mu)}
 .steps{display:grid;gap:.4rem}.steps div{background:var(--pn2);border-radius:9px;padding:.5rem .7rem}
 .steps code{color:var(--ac2)}
