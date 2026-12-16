@@ -1124,5 +1124,17 @@
     ],
     "status": "in progress",
     "created": "2026-12-16"
+  },
+  {
+    "slug": "clauder",
+    "title": "Clauder",
+    "description": "A search engine built in JavaScript: searches Wikipedia, open sources and these sites, with instant answers, suggestions and shortcuts. Own project, no tracking.",
+    "tags": [
+      "tools",
+      "search",
+      "api"
+    ],
+    "status": "in progress",
+    "created": "2026-12-16"
   }
 ]

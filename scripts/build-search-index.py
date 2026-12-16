@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build sites/search-index.json: visible text of every site (HTML + UI strings in its scripts) for the hub's full-text search.
+"""Build sites/search-index.json: the <title> and visible text of every site (HTML + UI strings in its scripts) for the hub's full-text search.
 Run after adding or changing sites:  python3 scripts/build-search-index.py"""
 import json, re, html, pathlib
 root = pathlib.Path(__file__).resolve().parent.parent / "sites"
@@ -28,6 +28,8 @@ for site in sites:
     for f in sorted(d.glob("*.js")):
         if f.stat().st_size < 400_000 and f.name not in ("elements.js", "exo.js", "countries.js"): parts.extend(strings_of(f))
     words = re.sub(r"\s+", " ", " ".join(parts)).strip()
-    index.append({ "slug": site["slug"], "text": words[:12000] })
+    m = re.search(r"(?is)<title>(.*?)</title>", (d / "index.html").read_text(encoding="utf-8", errors="ignore")) if (d / "index.html").exists() else None
+    title = re.sub(r"\s+", " ", html.unescape(m.group(1))).strip() if m else site["title"]
+    index.append({ "slug": site["slug"], "title": title, "text": words[:12000] })
 (root / "search-index.json").write_text(json.dumps(index, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
 print(len(index), "sites,", (root / "search-index.json").stat().st_size // 1024, "kB")
