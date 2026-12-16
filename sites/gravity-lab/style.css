@@ -23,3 +23,10 @@
 .calc div{background:var(--pn2);border-radius:10px;padding:.6rem .7rem}.calc span{display:block;font-size:12px;color:var(--mu)}.calc b{font-size:1.15rem;font-variant-numeric:tabular-nums}
 .calc .big{grid-column:1/-1;background:linear-gradient(135deg,#16264a,#0f1624)}.calc .big b{font-size:1.6rem}
 .tw{overflow-x:auto}.tbl{width:100%;border-collapse:collapse;font-size:13.5px;font-variant-numeric:tabular-nums}.tbl th,.tbl td{padding:.4rem .5rem;border-bottom:1px solid var(--ln);text-align:right;white-space:nowrap}.tbl th:first-child,.tbl td:first-child{text-align:left}.tbl th{color:var(--mu);font-weight:500}.tbl td i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:.4rem}
+.advC{grid-column:1/-1}
+.advGrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr) minmax(0,1fr);gap:1.2rem}
+.advGrid h3{margin:0 0 .5rem;font-size:.95rem}
+.advCtl{display:grid;gap:.6rem;align-content:start}.advCtl label{display:grid;gap:4px;font-size:13px;color:var(--mu)}.advCtl label.row{display:flex;color:var(--tx)}
+#ecv{width:100%;height:120px;display:block;background:#0b1220;border-radius:10px;margin-bottom:.5rem}
+.orb dl{display:grid;grid-template-columns:auto 1fr;gap:.3rem .8rem;margin:0;font-size:13.5px}.orb dt{color:var(--mu)}.orb dd{margin:0;font-variant-numeric:tabular-nums}
+@media(max-width:960px){.advGrid{grid-template-columns:1fr}}
