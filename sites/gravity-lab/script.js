@@ -1,63 +1,211 @@
 "use strict";
-const $ = s => document.querySelector(s), t = KIT.t;
+const $ = s => document.querySelector(s), t = (k, v) => KIT.t(k, v), E = KIT.esc;
+/* real data: key: [sv, en, colour, mean distance to Sun (km), diameter (km), mass (Earths), period (days), surface gravity (m/s²), moons] */
+const REAL = {
+  sun:["Solen","The Sun","#ffd36e",0,1392700,333000,null,274,null],
+  mercury:["Merkurius","Mercury","#b5a89a",57.9e6,4879,.055,88,3.7,0],
+  venus:["Venus","Venus","#e8c77a",108.2e6,12104,.815,224.7,8.9,0],
+  earth:["Jorden","Earth","#4f9dff",149.6e6,12742,1,365.25,9.8,1],
+  moon:["Månen","The Moon","#cfd3dc",149.6e6,3474,.0123,27.3,1.62,0],
+  mars:["Mars","Mars","#ff7a55",227.9e6,6779,.107,687,3.7,2],
+  jupiter:["Jupiter","Jupiter","#e0b386",778.5e6,139820,317.8,4333,24.8,95],
+  saturn:["Saturnus","Saturn","#f0d9a0",1432e6,116460,95.2,10759,10.4,146],
+  uranus:["Uranus","Uranus","#9be7f0",2867e6,50724,14.5,30687,8.9,28],
+  neptune:["Neptunus","Neptune","#5b7cff",4515e6,49244,17.1,60190,11.2,16],
+  pluto:["Pluto","Pluto","#d8c3b0",5906e6,2377,.0022,90560,.62,5]
+};
+const MOON_KM = 384400, MOON_MIN = 363300, MOON_MAX = 405500, LIGHT = 299792.458;
 const T = {
- sv:{title:"Gravitationslabbet",back:"← Alla sidor",h:"Gravitationslabbet",hint:"Dra i rymden för att skjuta iväg en planet – längre drag ger högre fart.",preset:"Scenario",type:"Du skapar",speed:"Tidsfart",clear:"Töm",reset:"Starta om",trails:"Banspår",vec:"Visa hastighetspilar",pause:"⏸ Paus",play:"▶ Kör",
-  p_solar:"Sol + planeter",p_binary:"Dubbelstjärna",p_eight:"Åttan (tre kroppar)",p_chaos:"Kaos",p_empty:"Tomt",ty_planet:"Planet",ty_moon:"Måne (liten)",ty_star:"Stjärna (tung)",ty_bh:"Svart hål",
+ sv:{title:"Gravitationslabbet",back:"← Alla sidor",h:"Gravitationslabbet",preset:"Scenario",type:"Du skapar",mode:"Klick i rymden",speed:"Tidsfart",clear:"Töm",reset:"Starta om",trails:"Banspår",labels:"Namn",vec:"Hastighetspilar",pause:"⏸ Paus",play:"▶ Kör",fit:"Visa allt",belt:"☄️ Asteroidbälte",cometB:"🌠 Komet",
+  m_orbit:"🪐 I omloppsbana",m_launch:"🚀 Skjut iväg",m_still:"📍 Placera stilla",m_select:"👆 Välj",
+  h_orbit:"Klicka för att lägga en kropp i cirkelbana runt det som drar starkast. Klicka på en kropp för att välja den.",h_launch:"Dra i rymden för att skjuta iväg – längre drag ger högre fart.",h_still:"Klicka för att placera en kropp utan fart – den faller mot det närmaste tunga objektet.",h_select:"Klicka på en kropp för att se fakta. Dra för att flytta vyn. Scrolla eller nyp för att zooma.",
+  p_solar:"Vårt solsystem",p_inner:"Inre planeterna",p_earthmoon:"Jorden och månen",p_simple:"Sol + planeter (enkelt)",p_binary:"Dubbelstjärna",p_trojan:"Jupiters trojaner",p_bh:"Svart hål möter solsystemet",p_eight:"Åttan (tre kroppar)",p_chaos:"Kaos",p_empty:"Tomt",
+  g_real:"Solsystemet",g_gen:"Allmänt",ty_planet:"Planet (liten)",ty_giant:"Gasjätte",ty_moon:"Måne",ty_asteroid:"Asteroid",ty_comet:"Komet",ty_star:"Stjärna (som solen)",ty_red:"Röd dvärg",ty_blue:"Blå jätte",ty_wd:"Vit dvärg",ty_ns:"Neutronstjärna",ty_bh:"Svart hål",
   bodies:"Kroppar",merged:"Kollisioner",time:"Tid",lost:"Försvunna",
-  help:"<b>Så funkar det</b><ul><li>Alla kroppar drar i varandra (Newtons gravitationslag).</li><li>Rätt fart vinkelrätt mot solen ger en cirkelbana – för lite och planeten faller in, för mycket och den flyger iväg.</li><li>Kroppar som krockar slås ihop.</li></ul>"},
- en:{title:"Gravity Lab",back:"← All sites",h:"Gravity Lab",hint:"Drag in space to launch a planet – a longer drag gives more speed.",preset:"Scenario",type:"You create",speed:"Time speed",clear:"Clear",reset:"Restart",trails:"Trails",vec:"Show velocity arrows",pause:"⏸ Pause",play:"▶ Run",
-  p_solar:"Sun + planets",p_binary:"Binary star",p_eight:"Figure eight (three bodies)",p_chaos:"Chaos",p_empty:"Empty",ty_planet:"Planet",ty_moon:"Moon (small)",ty_star:"Star (heavy)",ty_bh:"Black hole",
+  iMass:"Massa",iSpeed:"Fart",iDist:"Avstånd till {n}",iReal:"I verkligheten",iDiam:"Diameter",iRealDist:"Avstånd till solen",iPeriod:"Ett varv runt solen",iGrav:"Gravitation",iMoons:"Månar",iMassE:"{n} × jordens massa",follow:"🎯 Följ",del:"🗑 Ta bort",massL:"Ändra massa",units:"enheter",days:"dagar",years:"år",
+  calcH:"Verkliga avstånd – kalkylator",calcNote:"Avstånd mellan planeter ändras hela tiden eftersom de går runt solen. ”Närmast” och ”längst bort” räknas med medelavstånd till solen (cirkelbanor). I simuleringen ovan är avstånden kraftigt förminskade så att allt får plats.",tableH:"Fakta om solsystemet",
+  w_min:"När de är närmast",w_avg:"I genomsnitt",w_max:"När de är längst bort",
+  c_km:"Avstånd",c_au:"Astronomiska enheter (AE)",c_light:"Ljuset tar",c_walk:"Gå (5 km/h)",c_car:"Bil (100 km/h)",c_plane:"Flygplan (900 km/h)",c_apollo:"Apollo-raket (39 000 km/h)",c_probe:"Parker Solar Probe (690 000 km/h)",c_earths:"Varv runt jorden",c_lined:"Jordklot på rad",c_same:"Välj två olika himlakroppar.",
+  th:["Himlakropp","Avstånd till solen","Diameter","Massa (jorden = 1)","Varv runt solen","Gravitation","Månar","Ljuset från solen"],
+  u_s:"s",u_min:"min",u_h:"h",u_d:"dagar",u_y:"år",mkm:"milj. km",bkm:"mdr km",
+  help:"<b>Så funkar det</b><ul><li>Alla kroppar drar i varandra (Newtons gravitationslag).</li><li>Rätt fart vinkelrätt mot solen ger en cirkelbana – för lite och planeten faller in, för mycket och den flyger iväg.</li><li>Kroppar som krockar slås ihop. Svarta hål slukar allt.</li><li>Massor och avstånd i simuleringen är förminskade – se kalkylatorn för riktiga värden.</li></ul>"},
+ en:{title:"Gravity Lab",back:"← All sites",h:"Gravity Lab",preset:"Scenario",type:"You create",mode:"Click in space",speed:"Time speed",clear:"Clear",reset:"Restart",trails:"Trails",labels:"Names",vec:"Velocity arrows",pause:"⏸ Pause",play:"▶ Run",fit:"Show all",belt:"☄️ Asteroid belt",cometB:"🌠 Comet",
+  m_orbit:"🪐 In orbit",m_launch:"🚀 Launch",m_still:"📍 Place still",m_select:"👆 Select",
+  h_orbit:"Click to put a body in a circular orbit around whatever pulls hardest. Click a body to select it.",h_launch:"Drag in space to launch – a longer drag gives more speed.",h_still:"Click to place a body with no speed – it falls towards the nearest heavy object.",h_select:"Click a body to see facts. Drag to move the view. Scroll or pinch to zoom.",
+  p_solar:"Our solar system",p_inner:"Inner planets",p_earthmoon:"Earth and the Moon",p_simple:"Sun + planets (simple)",p_binary:"Binary star",p_trojan:"Jupiter's trojans",p_bh:"Black hole meets the solar system",p_eight:"Figure eight (three bodies)",p_chaos:"Chaos",p_empty:"Empty",
+  g_real:"Solar system",g_gen:"General",ty_planet:"Planet (small)",ty_giant:"Gas giant",ty_moon:"Moon",ty_asteroid:"Asteroid",ty_comet:"Comet",ty_star:"Star (like the Sun)",ty_red:"Red dwarf",ty_blue:"Blue giant",ty_wd:"White dwarf",ty_ns:"Neutron star",ty_bh:"Black hole",
   bodies:"Bodies",merged:"Collisions",time:"Time",lost:"Lost",
-  help:"<b>How it works</b><ul><li>Every body pulls on every other (Newton's law of gravity).</li><li>The right speed at right angles to the sun gives a circular orbit – too little and the planet falls in, too much and it flies away.</li><li>Bodies that collide merge.</li></ul>"}};
-const TYPES = { planet: [4, 6, null], moon: [0.4, 3, "#cfd3dc"], star: [900, 14, "#ffd36e"], bh: [4000, 9, "#000"] };
+  iMass:"Mass",iSpeed:"Speed",iDist:"Distance to {n}",iReal:"In reality",iDiam:"Diameter",iRealDist:"Distance to the Sun",iPeriod:"One orbit of the Sun",iGrav:"Gravity",iMoons:"Moons",iMassE:"{n} × Earth's mass",follow:"🎯 Follow",del:"🗑 Delete",massL:"Change mass",units:"units",days:"days",years:"years",
+  calcH:"Real distances – calculator",calcNote:"Distances between planets change all the time because they orbit the Sun. “Closest” and “farthest” use mean distances to the Sun (circular orbits). In the simulation above distances are heavily scaled down so everything fits.",tableH:"Solar system facts",
+  w_min:"When closest",w_avg:"On average",w_max:"When farthest",
+  c_km:"Distance",c_au:"Astronomical units (AU)",c_light:"Light takes",c_walk:"Walking (5 km/h)",c_car:"Car (100 km/h)",c_plane:"Airliner (900 km/h)",c_apollo:"Apollo rocket (39,000 km/h)",c_probe:"Parker Solar Probe (690,000 km/h)",c_earths:"Trips around Earth",c_lined:"Earths in a row",c_same:"Pick two different bodies.",
+  th:["Body","Distance to Sun","Diameter","Mass (Earth = 1)","Orbit of the Sun","Gravity","Moons","Sunlight takes"],
+  u_s:"s",u_min:"min",u_h:"h",u_d:"days",u_y:"years",mkm:"million km",bkm:"billion km",
+  help:"<b>How it works</b><ul><li>Every body pulls on every other (Newton's law of gravity).</li><li>The right speed at right angles to the sun gives a circular orbit – too little and the planet falls in, too much and it flies away.</li><li>Bodies that collide merge. Black holes swallow everything.</li><li>Masses and distances in the simulation are scaled down – see the calculator for real values.</li></ul>"}};
+/* generic types: [mass, radius, colour, kind] kind: star|planet|bh|small */
+const TYPES = { planet:[3,5,null,"planet"], giant:[12,10,"#e0b386","planet"], moon:[.15,2.5,"#cfd3dc","planet"], asteroid:[.002,1.4,"#9a8f84","small"], comet:[.002,2,"#bfefff","comet"],
+  star:[900,16,"#ffd36e","star"], red:[300,9,"#ff6a4d","star"], blue:[3000,24,"#9fc4ff","star"], wd:[600,4,"#f4f7ff","star"], ns:[1300,3,"#c4b5ff","star"], bh:[5000,9,"#000","bh"] };
+const REALT = { sun:[900,16,"star"], mercury:[.06,2.5], venus:[.8,4.2], earth:[4,3.6], moon:[.012,1.2], mars:[.1,3.2], jupiter:[9,11], saturn:[3,9.5], uranus:[.5,6.5], neptune:[.6,6.4], pluto:[.003,1.4] };
 const COLS = ["#5ab0ff", "#46e0a0", "#ff7a85", "#b06bff", "#ffb35a", "#7cf2ff", "#ff9ad5"];
-let B = [], paused = false, merged = 0, lost = 0, simT = 0, launch = null, view = { s: 1 };
+const SOFT = 4;
+let B = [], paused = false, merged = 0, lost = 0, simT = 0, launch = null, sel = null, follow = false, mode = KIT.store.get("gl-mode", "orbit");
+const view = { s:1, z:1, cx:0, cy:0 };
 const cv = $("#cv"), c = cv.getContext("2d"); let W = 0, H = 0;
-function size(){ const r = cv.getBoundingClientRect(), d = Math.min(2, devicePixelRatio || 1); W = r.width; H = r.height; cv.width = W * d; cv.height = H * d; c.setTransform(d, 0, 0, d, 0, 0); view.s = Math.min(W, H) / 700; }
-function body(x, y, vx, vy, type, col){ const [m, r, cl] = TYPES[type]; B.push({ x, y, vx, vy, m, r, type, col: col || cl || COLS[B.length % COLS.length], tr: [] }); }
-function preset(k){ B = []; merged = 0; lost = 0; simT = 0;
-  if (k === "solar") { body(0, 0, 0, 0, "star"); [[90, 4], [140, 6], [200, 5], [270, 8], [340, 4]].forEach(([r, m], i) => { const v = Math.sqrt(900 / r); body(r, 0, 0, v * (i % 2 ? 1 : 1), "planet"); B[B.length - 1].m = m; B[B.length - 1].r = 3 + m * .6; }); const e = B[3]; body(e.x + 16, 0, 0, e.vy + Math.sqrt(e.m / 16), "moon"); }
-  if (k === "binary") { const v = Math.sqrt(900 / (4 * 70)); body(-70, 0, 0, -v, "star", "#ffd36e"); body(70, 0, 0, v, "star", "#ff9a5a"); [260, 320].forEach(r => body(r, 0, 0, Math.sqrt(1800 / r), "planet")); }
-  if (k === "eight") { const s = 120, vs = Math.sqrt(300 / s); [[-0.97000436, 0.24308753, 0.4662036850, 0.4323657300], [0.97000436, -0.24308753, 0.4662036850, 0.4323657300], [0, 0, -0.93240737, -0.86473146]].forEach(([x, y, vx, vy], i) => { B.push({ x: x * s, y: y * s, vx: vx * vs, vy: vy * vs, m: 300, r: 8, type: "star", col: ["#5ab0ff", "#ff7a85", "#ffd36e"][i], tr: [] }); }); }
-  if (k === "chaos") { for (let i = 0; i < 4; i++) { const a = Math.random() * 6.28, r = 60 + Math.random() * 140; B.push({ x: Math.cos(a) * r, y: Math.sin(a) * r, vx: (Math.random() - .5) * 1.4, vy: (Math.random() - .5) * 1.4, m: 250 + Math.random() * 300, r: 8, type: "star", col: COLS[i], tr: [] }); } for (let i = 0; i < 8; i++) body((Math.random() - .5) * 500, (Math.random() - .5) * 400, (Math.random() - .5), (Math.random() - .5), "planet"); }
+const nm = k => REAL[k] ? REAL[k][KIT.lang === "en" ? 1 : 0] : null;
+function size(){ const r = cv.getBoundingClientRect(), d = Math.min(2, devicePixelRatio || 1); W = r.width; H = r.height; cv.width = W * d; cv.height = H * d; c.setTransform(d, 0, 0, d, 0, 0); view.s = Math.min(W, H) / 700 * view.z; }
+function add(o){ const b = Object.assign({ vx:0, vy:0, tr:[] }, o); if (!b.col) b.col = COLS[B.length % COLS.length]; B.push(b); return b; }
+function body(x, y, vx, vy, type, col){ const [m, r, cl, kind] = TYPES[type]; return add({ x, y, vx, vy, m, r, type, kind, col:col || cl }); }
+function realBody(k, x, y, vx, vy){ const [m, r, kind] = REALT[k]; return add({ x, y, vx, vy, m, r, kind:kind || "planet", type:k, real:k, col:REAL[k][2], ring:k === "saturn" }); }
+const vcirc = (M, d) => Math.sqrt(M * d * d / Math.pow(d * d + SOFT, 1.5));
+function orbitAround(c0, d, ang, k, type){ const v = vcirc(c0.m, d), x = c0.x + Math.cos(ang) * d, y = c0.y + Math.sin(ang) * d, vx = c0.vx - Math.sin(ang) * v, vy = c0.vy + Math.cos(ang) * v; return k ? realBody(k, x, y, vx, vy) : body(x, y, vx, vy, type); }
+function belt(center, r0, r1, n){ center = center || B.find(b => b.kind === "star" || b.kind === "bh") || body(0, 0, 0, 0, "star"); for (let i = 0; i < n; i++) { const d = r0 + Math.random() * (r1 - r0), a = Math.random() * 6.283; const b = orbitAround(center, d, a, null, "asteroid"); b.col = ["#9a8f84", "#b3a597", "#7d736b"][i % 3]; } }
+function comet(center){ center = center || B.find(b => b.kind === "star" || b.kind === "bh") || body(0, 0, 0, 0, "star"); const d = 380 / view.z * .9, a = Math.random() * 6.283, v = vcirc(center.m, d) * .35; const b = body(center.x + Math.cos(a) * d, center.y + Math.sin(a) * d, center.vx - Math.sin(a) * v, center.vy + Math.cos(a) * v, "comet"); return b; }
+function preset(k){
+  B = []; merged = 0; lost = 0; simT = 0; sel = null; follow = false; view.cx = view.cy = 0; view.z = 1;
+  if (k === "solar") { const s = realBody("sun", 0, 0, 0, 0); [["mercury", 34], ["venus", 52], ["earth", 78], ["mars", 108], ["jupiter", 175], ["saturn", 235], ["uranus", 290], ["neptune", 335]].forEach(([p, d], i) => { const b = orbitAround(s, d, i * 2.1, p); if (p === "earth") orbitAround(b, 4.5, 0, "moon"); }); belt(s, 130, 148, 70); const pl = orbitAround(s, 360, 4, "pluto"); pl.vx *= .93; pl.vy *= .93; }
+  if (k === "inner") { view.z = 2.6; const s = realBody("sun", 0, 0, 0, 0); [["mercury", 34], ["venus", 52], ["earth", 78], ["mars", 108]].forEach(([p, d], i) => { const b = orbitAround(s, d, i * 1.7, p); if (p === "earth") orbitAround(b, 4.5, 0, "moon"); }); belt(s, 130, 142, 40); }
+  if (k === "earthmoon") { view.z = 6; const e = realBody("earth", 0, 0, 0, 0); e.m = 60; e.r = 10; const m = orbitAround(e, 45, 0, "moon"); m.r = 3; m.m = .7; e.vy = -m.vy * m.m / e.m; }
+  if (k === "simple") { const s = body(0, 0, 0, 0, "star"); [[90, 4], [140, 6], [200, 5], [270, 8], [340, 4]].forEach(([r, m], i) => { const b = orbitAround(s, r, i, null, "planet"); b.m = m; b.r = 3 + m * .6; }); }
+  if (k === "binary") { const v = Math.sqrt(900 / (4 * 70)); body(-70, 0, 0, -v, "star", "#ffd36e"); body(70, 0, 0, v, "red", "#ff9a5a").m = 900; [260, 320].forEach(r => body(r, 0, 0, Math.sqrt(1800 / r), "planet")); }
+  if (k === "trojan") { const s = realBody("sun", 0, 0, 0, 0), d = 220, j = orbitAround(s, d, 0, "jupiter"); for (let i = 0; i < 50; i++) { const off = (Math.random() < .5 ? 1 : -1) * Math.PI / 3 + (Math.random() - .5) * .35, dd = d + (Math.random() - .5) * 18; const b = orbitAround(s, dd, off, null, "asteroid"); b.col = off > 0 ? "#46e0a0" : "#ff9ad5"; } }
+  if (k === "bh") { preset("solar"); body(-900, -300, 2.2, .7, "bh"); return; }
+  if (k === "eight") { const s = 120, vs = Math.sqrt(300 / s); [[-0.97000436, 0.24308753, 0.4662036850, 0.4323657300], [0.97000436, -0.24308753, 0.4662036850, 0.4323657300], [0, 0, -0.93240737, -0.86473146]].forEach(([x, y, vx, vy], i) => add({ x:x * s, y:y * s, vx:vx * vs, vy:vy * vs, m:300, r:8, type:"star", kind:"star", col:["#5ab0ff", "#ff7a85", "#ffd36e"][i] })); }
+  if (k === "chaos") { for (let i = 0; i < 4; i++) { const a = Math.random() * 6.28, r = 60 + Math.random() * 140; add({ x:Math.cos(a) * r, y:Math.sin(a) * r, vx:(Math.random() - .5) * 1.4, vy:(Math.random() - .5) * 1.4, m:250 + Math.random() * 300, r:8, type:"star", kind:"star", col:COLS[i] }); } for (let i = 0; i < 8; i++) body((Math.random() - .5) * 500, (Math.random() - .5) * 400, (Math.random() - .5), (Math.random() - .5), "planet"); }
+  size(); info();
 }
 function step(dt){
   simT += dt; const n = B.length, ax = new Float64Array(n), ay = new Float64Array(n);
-  for (let i = 0; i < n; i++) for (let j = i + 1; j < n; j++) { const a = B[i], b = B[j], dx = b.x - a.x, dy = b.y - a.y, r2 = dx * dx + dy * dy + 9, inv = 1 / (r2 * Math.sqrt(r2)); ax[i] += dx * b.m * inv; ay[i] += dy * b.m * inv; ax[j] -= dx * a.m * inv; ay[j] -= dy * a.m * inv; }
-  B.forEach((b, i) => { b.vx += ax[i] * dt; b.vy += ay[i] * dt; b.x += b.vx * dt; b.y += b.vy * dt; });
-  for (let i = 0; i < B.length; i++) for (let j = i + 1; j < B.length; j++) { const a = B[i], b = B[j]; if (Math.hypot(a.x - b.x, a.y - b.y) < (a.r + b.r) * .7) { const M = a.m + b.m, big = a.m >= b.m ? a : b; a.vx = (a.vx * a.m + b.vx * b.m) / M; a.vy = (a.vy * a.m + b.vy * b.m) / M; a.x = (a.x * a.m + b.x * b.m) / M; a.y = (a.y * a.m + b.y * b.m) / M; a.r = Math.min(30, Math.cbrt(a.r ** 3 + b.r ** 3)); a.col = big.col; a.type = big.type; a.m = M; B.splice(j, 1); j--; merged++; } }
-  const far = 4000; const before = B.length; B = B.filter(b => Math.abs(b.x) < far && Math.abs(b.y) < far); lost += before - B.length;
+  for (let i = 0; i < n; i++) { const a = B[i]; for (let j = i + 1; j < n; j++) { const b = B[j]; if (a.m < .01 && b.m < .01) continue; const dx = b.x - a.x, dy = b.y - a.y, r2 = dx * dx + dy * dy + SOFT, inv = 1 / (r2 * Math.sqrt(r2)); ax[i] += dx * b.m * inv; ay[i] += dy * b.m * inv; ax[j] -= dx * a.m * inv; ay[j] -= dy * a.m * inv; } }
+  for (let i = 0; i < n; i++) { const b = B[i]; b.vx += ax[i] * dt; b.vy += ay[i] * dt; b.x += b.vx * dt; b.y += b.vy * dt; }
+  for (let i = 0; i < B.length; i++) for (let j = i + 1; j < B.length; j++) { const a = B[i], b = B[j], lim = a.kind === "bh" || b.kind === "bh" ? Math.max(a.r, b.r) * 1.3 : (a.r + b.r) * .7; const dx = a.x - b.x, dy = a.y - b.y; if (dx * dx + dy * dy < lim * lim) {
+      const M = a.m + b.m, big = a.m >= b.m ? a : b, small = big === a ? b : a;
+      a.vx = (a.vx * a.m + b.vx * b.m) / M; a.vy = (a.vy * a.m + b.vy * b.m) / M; a.x = (a.x * a.m + b.x * b.m) / M; a.y = (a.y * a.m + b.y * b.m) / M;
+      a.r = big.kind === "bh" ? big.r + small.m / 2000 : big.kind === "star" ? big.r : Math.min(30, Math.cbrt(a.r ** 3 + b.r ** 3));
+      for (const k of ["col", "type", "kind", "real", "ring"]) a[k] = big[k];
+      if (small.kind !== "small" && big.kind !== "small") flash.push({ x:a.x, y:a.y, t:1 });
+      a.m = M; if (sel === b) sel = a; B.splice(j, 1); j--; merged++; } }
+  const before = B.length; B = B.filter(b => Math.abs(b.x) < 6000 && Math.abs(b.y) < 6000 || b === sel); lost += before - B.length;
 }
-function toScreen(x, y){ return [W / 2 + x * view.s, H / 2 + y * view.s]; }
-function toWorld(px, py){ return [(px - W / 2) / view.s, (py - H / 2) / view.s]; }
-const stars = Array.from({ length: 160 }, () => [Math.random(), Math.random(), Math.random()]);
+let flash = [];
+const toScreen = (x, y) => [W / 2 + (x - view.cx) * view.s, H / 2 + (y - view.cy) * view.s];
+const toWorld = (px, py) => [(px - W / 2) / view.s + view.cx, (py - H / 2) / view.s + view.cy];
+const stars = Array.from({ length:200 }, () => [Math.random(), Math.random(), Math.random()]);
 let frameN = 0;
 function draw(){
-  if (!paused) { const sub = 8, dt = .12 * +$("#sp").value; for (let i = 0; i < sub; i++) step(dt / sub * 2); if (++frameN % 2 === 0) B.forEach(b => { b.tr.push([b.x, b.y]); if (b.tr.length > 220) b.tr.shift(); }); }
+  if (!paused) { const sp = +$("#sp").value, sub = Math.ceil(8 * Math.max(1, sp)), dt = .24 * sp; for (let i = 0; i < sub; i++) step(dt / sub); if (++frameN % 2 === 0) B.forEach(b => { if (b.kind === "small") return; b.tr.push([b.x, b.y]); if (b.tr.length > 240) b.tr.shift(); }); } else frameN++;
+  if (follow && sel && B.includes(sel)) { view.cx += (sel.x - view.cx) * .2; view.cy += (sel.y - view.cy) * .2; }
   c.fillStyle = "#03060d"; c.fillRect(0, 0, W, H); stars.forEach(([a, b, s]) => { c.fillStyle = `rgba(255,255,255,${s * .5})`; c.fillRect(a * W, b * H, 1, 1); });
-  if ($("#trails").checked) B.forEach(b => { if (b.tr.length < 2) return; c.strokeStyle = (b.col === "#000" ? "#b06bff" : b.col) + "66"; c.lineWidth = 1.2; c.beginPath(); b.tr.forEach((p, i) => { const [x, y] = toScreen(p[0], p[1]); i ? c.lineTo(x, y) : c.moveTo(x, y); }); c.stroke(); });
-  B.forEach(b => { const [x, y] = toScreen(b.x, b.y), r = Math.max(2, b.r * view.s);
-    if (b.type === "star") { const g = c.createRadialGradient(x, y, 0, x, y, r * 3); g.addColorStop(0, b.col); g.addColorStop(1, "#0000"); c.fillStyle = g; c.beginPath(); c.arc(x, y, r * 3, 0, 7); c.fill(); }
-    if (b.type === "bh") { c.strokeStyle = "#ffb35a"; c.lineWidth = 2; c.beginPath(); c.arc(x, y, r * 1.6, 0, 7); c.stroke(); }
+  if ($("#trails").checked) B.forEach(b => { if (b.tr.length < 2) return; c.strokeStyle = (b.col === "#000" ? "#b06bff" : b.col) + "55"; c.lineWidth = 1.2; c.beginPath(); b.tr.forEach((p, i) => { const [x, y] = toScreen(p[0], p[1]); i ? c.lineTo(x, y) : c.moveTo(x, y); }); c.stroke(); });
+  const lbl = $("#labels").checked;
+  B.forEach(b => { const [x, y] = toScreen(b.x, b.y), r = Math.max(b.kind === "small" ? 1 : 2, b.r * view.s);
+    if (x < -60 || y < -60 || x > W + 60 || y > H + 60) return;
+    if (b.kind === "star") { const g = c.createRadialGradient(x, y, 0, x, y, r * 3); g.addColorStop(0, b.col); g.addColorStop(1, "#0000"); c.fillStyle = g; c.beginPath(); c.arc(x, y, r * 3, 0, 7); c.fill(); }
+    if (b.kind === "bh") { const g = c.createRadialGradient(x, y, r, x, y, r * 2.4); g.addColorStop(0, "#ffb35a"); g.addColorStop(.4, "#ff6a4d55"); g.addColorStop(1, "#0000"); c.fillStyle = g; c.beginPath(); c.arc(x, y, r * 2.4, 0, 7); c.fill(); }
+    if (b.kind === "comet") { const sun = B.find(s => s.kind === "star") || { x:0, y:0 }, a = Math.atan2(b.y - sun.y, b.x - sun.x), L = Math.max(10, 900 / Math.max(30, Math.hypot(b.x - sun.x, b.y - sun.y))) * view.s * 4; const g = c.createLinearGradient(x, y, x + Math.cos(a) * L, y + Math.sin(a) * L); g.addColorStop(0, "#bfefffcc"); g.addColorStop(1, "#bfeff000"); c.strokeStyle = g; c.lineWidth = r * 1.6; c.beginPath(); c.moveTo(x, y); c.lineTo(x + Math.cos(a) * L, y + Math.sin(a) * L); c.stroke(); }
+    if (b.ring) { c.strokeStyle = "#e8d5a8aa"; c.lineWidth = Math.max(1, r * .35); c.beginPath(); c.ellipse(x, y, r * 2.1, r * .7, -.35, 0, 7); c.stroke(); }
     c.fillStyle = b.col; c.beginPath(); c.arc(x, y, r, 0, 7); c.fill();
-    if ($("#vec").checked) { c.strokeStyle = "#ffffffaa"; c.lineWidth = 1; c.beginPath(); c.moveTo(x, y); c.lineTo(x + b.vx * 18 * view.s, y + b.vy * 18 * view.s); c.stroke(); } });
-  if (launch) { c.strokeStyle = "#46e0a0"; c.setLineDash([5, 4]); c.lineWidth = 2; c.beginPath(); c.moveTo(launch.x0, launch.y0); c.lineTo(launch.x1, launch.y1); c.stroke(); c.setLineDash([]); const r = Math.max(3, TYPES[$("#type").value][1] * view.s); c.fillStyle = "#46e0a0"; c.beginPath(); c.arc(launch.x0, launch.y0, r, 0, 7); c.fill(); }
-  if (frameN % 10 === 0) stats();
+    if (b === sel) { c.strokeStyle = "#fff"; c.lineWidth = 1.5; c.setLineDash([3, 3]); c.beginPath(); c.arc(x, y, r + 6, 0, 7); c.stroke(); c.setLineDash([]); }
+    if (lbl && b.real && (b.real !== "moon" || view.s > 1.6)) { c.fillStyle = "#c9d4ea"; c.font = "12px system-ui"; c.fillText(nm(b.real), x + r + 4, y - r - 2); }
+    if ($("#vec").checked && b.kind !== "small") { c.strokeStyle = "#ffffffaa"; c.lineWidth = 1; c.beginPath(); c.moveTo(x, y); c.lineTo(x + (b.vx - (sel && follow ? sel.vx : 0)) * 18 * view.s, y + (b.vy - (sel && follow ? sel.vy : 0)) * 18 * view.s); c.stroke(); } });
+  flash = flash.filter(f => (f.t -= .03) > 0); flash.forEach(f => { const [x, y] = toScreen(f.x, f.y); c.strokeStyle = `rgba(255,200,120,${f.t})`; c.lineWidth = 2; c.beginPath(); c.arc(x, y, (1 - f.t) * 40 + 4, 0, 7); c.stroke(); });
+  if (launch && launch.kind === "launch") { c.strokeStyle = "#46e0a0"; c.setLineDash([5, 4]); c.lineWidth = 2; c.beginPath(); c.moveTo(launch.x0, launch.y0); c.lineTo(launch.x1, launch.y1); c.stroke(); c.setLineDash([]); const r = Math.max(3, TYPES[$("#type").value] ? TYPES[$("#type").value][1] * view.s : 4); c.fillStyle = "#46e0a0"; c.beginPath(); c.arc(launch.x0, launch.y0, r, 0, 7); c.fill(); }
+  if (frameN % 10 === 0) { stats(); if (sel) info(); }
   requestAnimationFrame(draw);
 }
 function stats(){ $("#stats").innerHTML = [[t("bodies"), B.length], [t("merged"), merged], [t("lost"), lost], [t("time"), Math.round(simT)]].map(([k, v]) => `<div>${k}<b>${v}</b></div>`).join(""); }
+const nf = (n, d = 0) => (+n).toLocaleString(KIT.lang, { maximumFractionDigits:d, minimumFractionDigits:0 });
+function dominant(x, y, skip){ let best = null, bf = 0; for (const b of B) { if (b === skip) continue; const d2 = (b.x - x) ** 2 + (b.y - y) ** 2 + SOFT, f = b.m / d2; if (f > bf) { bf = f; best = b; } } return best; }
+function info(){
+  const el = $("#info");
+  if (!sel || !B.includes(sel)) { sel = null; el.hidden = true; return; }
+  const b = sel, dom = dominant(b.x, b.y, b), name = b.real ? nm(b.real) : t("ty_" + (TYPES[b.type] ? b.type : "planet"));
+  const rows = [[t("iMass"), `${nf(b.m, b.m < 1 ? 3 : 1)} ${t("units")}`], [t("iSpeed"), nf(Math.hypot(b.vx - (dom ? dom.vx : 0), b.vy - (dom ? dom.vy : 0)), 2)]];
+  if (dom) rows.push([t("iDist", { n:dom.real ? nm(dom.real) : t("ty_" + (TYPES[dom.type] ? dom.type : "star")) }), nf(Math.hypot(b.x - dom.x, b.y - dom.y))]);
+  let real = "";
+  if (b.real) { const R = REAL[b.real]; const rr = [[t("iDiam"), nf(R[4]) + " km"], [t("iMass").replace(/$/, ""), t("iMassE", { n:nf(R[5], R[5] < 1 ? 4 : 1) })]];
+    if (b.real === "moon") rr.push([t("iDist", { n:nm("earth") }), nf(MOON_KM) + " km"]); else if (R[3]) rr.push([t("iRealDist"), nf(R[3] / 1e6, 1) + " " + t("mkm")]);
+    if (R[6]) rr.push([t("iPeriod"), R[6] > 800 ? nf(R[6] / 365.25, 1) + " " + t("years") : nf(R[6], 1) + " " + t("days")]); rr.push([t("iGrav"), nf(R[7], 1) + " m/s²"]); if (R[8] != null) rr.push([t("iMoons"), R[8]]);
+    real = `<b class="small">${E(t("iReal"))}</b><dl>${rr.map(([k, v]) => `<dt>${E(k)}</dt><dd>${E(v)}</dd>`).join("")}</dl>`; }
+  const lm = Math.log10(Math.max(1e-4, b.m));
+  el.hidden = false;
+  el.innerHTML = `<h3><i style="background:${b.col === "#000" ? "#555" : b.col}"></i>${E(name)}</h3><dl>${rows.map(([k, v]) => `<dt>${E(k)}</dt><dd>${E(v)}</dd>`).join("")}</dl>${real}<label>${E(t("massL"))}<input type="range" id="mass" min="-4" max="3.9" step=".05" value="${lm}"></label><div class="row"><button type="button" id="fol" aria-pressed="${follow}">${E(t("follow"))}</button><button type="button" id="delB">${E(t("del"))}</button></div>`;
+  $("#mass").oninput = e => { b.m = Math.pow(10, +e.target.value); };
+  $("#fol").onclick = () => { follow = !follow; info(); };
+  $("#delB").onclick = () => { B = B.filter(x => x !== b); sel = null; follow = false; info(); };
+}
+/* input */
 const pos = e => { const r = cv.getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top]; };
-cv.addEventListener("pointerdown", e => { const [x, y] = pos(e); launch = { x0: x, y0: y, x1: x, y1: y }; cv.setPointerCapture(e.pointerId); });
-cv.addEventListener("pointermove", e => { if (!launch) return; const [x, y] = pos(e); launch.x1 = x; launch.y1 = y; });
-cv.addEventListener("pointerup", () => { if (!launch) return; const [wx, wy] = toWorld(launch.x0, launch.y0); const vx = (launch.x0 - launch.x1) / view.s * .02, vy = (launch.y0 - launch.y1) / view.s * .02; body(wx, wy, vx, vy, $("#type").value); launch = null; });
+function hit(px, py){ let best = null, bd = 18 * 18; for (const b of B) { const [x, y] = toScreen(b.x, b.y), d = (x - px) ** 2 + (y - py) ** 2 - (b.r * view.s) ** 2; if (d < bd) { bd = d; best = b; } } return best; }
+const pts = new Map(); let pinch = null;
+cv.addEventListener("pointerdown", e => { cv.setPointerCapture(e.pointerId); const [x, y] = pos(e); pts.set(e.pointerId, [x, y]);
+  if (pts.size === 2) { const [a, b] = [...pts.values()]; pinch = { d:Math.hypot(a[0] - b[0], a[1] - b[1]), z:view.z }; launch = null; return; }
+  launch = { x0:x, y0:y, x1:x, y1:y, cx:view.cx, cy:view.cy, moved:false, kind:mode === "launch" ? "launch" : "pan" }; });
+cv.addEventListener("pointermove", e => { if (!pts.has(e.pointerId)) return; const [x, y] = pos(e); pts.set(e.pointerId, [x, y]);
+  if (pinch && pts.size === 2) { const [a, b] = [...pts.values()]; zoomTo(pinch.z * Math.hypot(a[0] - b[0], a[1] - b[1]) / pinch.d); return; }
+  if (!launch) return; launch.x1 = x; launch.y1 = y; if (Math.hypot(x - launch.x0, y - launch.y0) > 6) launch.moved = true;
+  if (launch.kind === "pan" && launch.moved) { follow = false; view.cx = launch.cx - (x - launch.x0) / view.s; view.cy = launch.cy - (y - launch.y0) / view.s; } });
+function up(e){ pts.delete(e.pointerId); if (pts.size < 2) pinch = null; if (!launch) return; const L = launch; launch = null;
+  const h = !L.moved || L.kind === "pan" ? hit(L.x0, L.y0) : null;
+  if (!L.moved && h) { sel = h; info(); return; }
+  if (L.kind === "pan" && L.moved) return;
+  const ty = $("#type").value, [wx, wy] = toWorld(L.x0, L.y0);
+  if (mode === "select") { sel = null; info(); return; }
+  const mk = (vx, vy) => REALT[ty] ? realBody(ty, wx, wy, vx, vy) : body(wx, wy, vx, vy, ty);
+  if (mode === "launch") { const d = dominant(wx, wy); mk((d ? d.vx : 0) + (L.x0 - L.x1) / view.s * .02, (d ? d.vy : 0) + (L.y0 - L.y1) / view.s * .02); }
+  else if (mode === "still") { const d = dominant(wx, wy); mk(d ? d.vx : 0, d ? d.vy : 0); }
+  else { const d = dominant(wx, wy); if (!d) mk(0, 0); else { const dist = Math.hypot(wx - d.x, wy - d.y), v = vcirc(d.m, dist), a = Math.atan2(wy - d.y, wx - d.x); mk(d.vx - Math.sin(a) * v, d.vy + Math.cos(a) * v); } }
+  sel = B[B.length - 1]; info(); }
+cv.addEventListener("pointerup", up); cv.addEventListener("pointercancel", up);
+function zoomTo(z){ view.z = Math.max(.15, Math.min(40, z)); size(); }
+cv.addEventListener("wheel", e => { e.preventDefault(); const [px, py] = pos(e), [wx, wy] = toWorld(px, py); zoomTo(view.z * (e.deltaY < 0 ? 1.15 : .87)); if (!follow) { view.cx = wx - (px - W / 2) / view.s; view.cy = wy - (py - H / 2) / view.s; } }, { passive:false });
+$("#zin").onclick = () => zoomTo(view.z * 1.4); $("#zout").onclick = () => zoomTo(view.z / 1.4);
+$("#zfit").onclick = () => { follow = false; const big = B.filter(b => b.kind !== "small"); if (!big.length) { view.cx = view.cy = 0; zoomTo(1); return; } let mx = 50; big.forEach(b => mx = Math.max(mx, Math.abs(b.x - big[0].x), Math.abs(b.y - big[0].y))); view.cx = big[0].x; view.cy = big[0].y; zoomTo(330 / mx); };
 const syncPause = () => $("#pause").textContent = paused ? t("play") : t("pause");
 $("#pause").onclick = () => { paused = !paused; syncPause(); };
-$("#clear").onclick = () => { B = []; merged = 0; lost = 0; };
+$("#clear").onclick = () => { B = []; merged = 0; lost = 0; sel = null; info(); };
 $("#reset").onclick = () => preset($("#preset").value);
 $("#preset").onchange = e => preset(e.target.value);
-$("#sp").oninput = e => $("#spO").textContent = (+e.target.value).toFixed(1) + "×";
+$("#belt").onclick = () => { const s = B.find(b => b.kind === "star" || b.kind === "bh"); const far = s ? B.filter(b => b !== s && b.kind === "planet").reduce((m, b) => Math.max(m, Math.hypot(b.x - s.x, b.y - s.y)), 0) : 0; const r0 = s && far ? Math.min(far * .45, 140) : 120; belt(s, r0, r0 + 20, 60); };
+$("#comet").onclick = () => { sel = comet(); info(); };
+$("#sp").oninput = e => $("#spO").textContent = nf(+e.target.value, 1) + "×";
 addEventListener("resize", size);
+function modesUI(){ $("#modes").innerHTML = ["orbit", "launch", "still", "select"].map(m => `<button type="button" data-m="${m}" aria-pressed="${m === mode}">${E(t("m_" + m))}</button>`).join(""); $("#hint").textContent = t("h_" + mode); }
+$("#modes").addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; mode = b.dataset.m; KIT.store.set("gl-mode", mode); modesUI(); });
+
+/* real-distance calculator */
+const ORDER = ["sun", "mercury", "venus", "earth", "moon", "mars", "jupiter", "saturn", "uranus", "neptune", "pluto"];
+function avgDist(a, b){ if (!a || !b) return a + b; let s = 0; const N = 360; for (let i = 0; i < N; i++) { const th = i / N * 2 * Math.PI; s += Math.sqrt(a * a + b * b - 2 * a * b * Math.cos(th)); } return s / N; }
+function realDist(A, Bk, w){
+  if (A === Bk) return null;
+  const pair = [A, Bk].sort().join();
+  if (pair === "earth,moon") return w === "min" ? MOON_MIN : w === "max" ? MOON_MAX : MOON_KM;
+  const d = k => REAL[k][3];
+  let a = d(A), b = d(Bk), extra = 0;
+  if (A === "moon" || Bk === "moon") extra = w === "min" ? -MOON_KM : w === "max" ? MOON_KM : 0;
+  if (A === "sun" || Bk === "sun") return Math.max(0, (a || b) + (A === "moon" || Bk === "moon" ? extra : 0));
+  return Math.max(0, (w === "min" ? Math.abs(a - b) : w === "max" ? a + b : avgDist(a, b)) + extra);
+}
+function dur(h){ const s = h * 3600; if (s < 120) return nf(s, 1) + " " + t("u_s"); if (s < 7200) return nf(s / 60, 1) + " " + t("u_min"); if (h < 72) return nf(h, 1) + " " + t("u_h"); if (h < 24 * 365 * 2) return nf(h / 24, 0) + " " + t("u_d"); return nf(h / 24 / 365.25, h / 24 / 365.25 < 100 ? 1 : 0) + " " + t("u_y"); }
+function km(n){ return n >= 1e9 ? nf(n / 1e9, 2) + " " + t("bkm") : n >= 1e6 ? nf(n / 1e6, 1) + " " + t("mkm") : nf(n) + " km"; }
+function calc(){
+  const A = $("#fa").value, Bk = $("#fb").value, w = $("#fwhen").value, d = realDist(A, Bk, w);
+  if (d == null) { $("#calc").innerHTML = `<div class="big"><span>${E(t("c_same"))}</span></div>`; return; }
+  const items = [[t("c_au"), nf(d / 149597870.7, 4)], [t("c_light"), dur(d / LIGHT / 3600)], [t("c_walk"), dur(d / 5)], [t("c_car"), dur(d / 100)], [t("c_plane"), dur(d / 900)], [t("c_apollo"), dur(d / 39000)], [t("c_probe"), dur(d / 690000)], [t("c_earths"), nf(d / 40075)], [t("c_lined"), nf(d / 12742)]];
+  $("#calc").innerHTML = `<div class="big"><span>${E(t("c_km"))}: ${E(nm(A))} ↔ ${E(nm(Bk))}</span><b>${E(nf(d))} km</b> <span>${E(km(d))}</span></div>` + items.map(([k, v]) => `<div><span>${E(k)}</span><b>${E(v)}</b></div>`).join("");
+}
+function facts(){
+  const th = t("th");
+  $("#ftable").innerHTML = `<tr>${th.map(h => `<th>${E(h)}</th>`).join("")}</tr>` + ORDER.map(k => { const R = REAL[k], dist = k === "moon" ? R[3] : R[3]; return `<tr><td><i style="background:${R[2]}"></i>${E(nm(k))}</td><td>${k === "sun" ? "–" : k === "moon" ? E(km(MOON_KM)) + " *" : E(km(dist))}</td><td>${nf(R[4])} km</td><td>${nf(R[5], R[5] < 1 ? 4 : 1)}</td><td>${k === "moon" ? "* " : ""}${R[6] ? (R[6] > 800 ? nf(R[6] / 365.25, 1) + " " + E(t("u_y")) : nf(R[6], 1) + " " + E(t("u_d"))) : "–"}</td><td>${nf(R[7], 1)} m/s²</td><td>${R[8] ?? "–"}</td><td>${k === "sun" ? "–" : E(dur(R[3] / LIGHT / 3600))}</td></tr>`; }).join("") + `<tr><td colspan="8" class="muted small" style="text-align:left">* ${E(KIT.lang === "en" ? "Moon: distance to and orbit around Earth" : "Månen: avstånd till och varv runt jorden")}</td></tr>`;
+}
+["#fa", "#fb", "#fwhen"].forEach(s => $(s).addEventListener("change", () => { KIT.store.set("gl-calc", [$("#fa").value, $("#fb").value, $("#fwhen").value]); calc(); }));
+function calcUI(){ const [a, b, w] = KIT.store.get("gl-calc", ["earth", "moon", "avg"]); const opts = ORDER.map(k => `<option value="${k}">${E(nm(k))}</option>`).join(""); $("#fa").innerHTML = opts; $("#fb").innerHTML = opts; $("#fwhen").innerHTML = ["min", "avg", "max"].map(k => `<option value="${k}">${E(t("w_" + k))}</option>`).join(""); $("#fa").value = a; $("#fb").value = b; $("#fwhen").value = w; calc(); facts(); }
+
 size(); preset("solar");
-KIT.i18n(T, () => { const v = $("#preset").value || "solar", ty = $("#type").value || "planet"; $("#preset").innerHTML = ["solar","binary","eight","chaos","empty"].map(k => `<option value="${k}">${t("p_" + k)}</option>`).join(""); $("#preset").value = v; $("#type").innerHTML = ["planet","moon","star","bh"].map(k => `<option value="${k}">${t("ty_" + k)}</option>`).join(""); $("#type").value = ty; syncPause(); stats(); });
-$("#spO").textContent = "1.0×";
+KIT.i18n(T, () => {
+  const v = $("#preset").value || "solar", ty = $("#type").value || "earth";
+  $("#preset").innerHTML = ["solar", "inner", "earthmoon", "bh", "trojan", "simple", "binary", "eight", "chaos", "empty"].map(k => `<option value="${k}">${t("p_" + k)}</option>`).join(""); $("#preset").value = v;
+  $("#type").innerHTML = `<optgroup label="${E(t("g_real"))}">${ORDER.map(k => `<option value="${k}">${E(nm(k))}</option>`).join("")}</optgroup><optgroup label="${E(t("g_gen"))}">${Object.keys(TYPES).map(k => `<option value="${k}">${E(t("ty_" + k))}</option>`).join("")}</optgroup>`; $("#type").value = ty;
+  syncPause(); stats(); modesUI(); info(); calcUI();
+});
+$("#spO").textContent = nf(1, 1) + "×";
 requestAnimationFrame(draw);
