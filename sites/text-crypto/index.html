@@ -8,36 +8,37 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'none'; img-src 'self' data:; style-src 'self'; script-src 'self'; form-action 'none'; base-uri 'none'">
 <meta name="referrer" content="no-referrer">
 <link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="../_kit/langs.css">
 <link rel="manifest" href="../../manifest.webmanifest">
 </head>
 <body>
 <main class="wrap">
-  <a class="back" href="../">← All sites</a>
+  <a class="back" href="../" data-t="k0">← All sites</a>
   <header class="head">
-    <h1>🔐 Text encryption</h1>
-    <p class="sub">Everything happens in your browser. Nothing is sent anywhere: this page is not even allowed to make network requests.</p>
+    <h1 data-t="k1">🔐 Text encryption</h1>
+    <p class="sub" data-t="k2">Everything happens in your browser. Nothing is sent anywhere: this page is not even allowed to make network requests.</p>
   </header>
 
-  <div class="tabs" role="tablist" aria-label="Mode">
-    <button role="tab" id="tab-aes" aria-selected="true" aria-controls="panel-aes">Secure (AES-256)</button>
-    <button role="tab" id="tab-classic" aria-selected="false" aria-controls="panel-classic">Classic ciphers (for learning)</button>
+  <div class="tabs" role="tablist" aria-label="Mode" data-ta="modeA">
+    <button role="tab" id="tab-aes" aria-selected="true" aria-controls="panel-aes" data-t="k3">Secure (AES-256)</button>
+    <button role="tab" id="tab-classic" aria-selected="false" aria-controls="panel-classic" data-t="k4">Classic ciphers (for learning)</button>
   </div>
 
   <!-- ===== AES ===== -->
   <section id="panel-aes" role="tabpanel" aria-labelledby="tab-aes" class="panel">
-    <div class="mode" role="group" aria-label="Direction">
-      <button id="mEnc" class="on" aria-pressed="true">🔒 Encrypt</button>
-      <button id="mDec" aria-pressed="false">🔓 Decrypt</button>
+    <div class="mode" role="group" aria-label="Direction" data-ta="dirA">
+      <button id="mEnc" class="on" aria-pressed="true" data-t="mEncL">🔒 Encrypt</button>
+      <button id="mDec" aria-pressed="false" data-t="k6">🔓 Decrypt</button>
     </div>
 
     <label for="input" id="inputLabel">Text to encrypt</label>
     <textarea id="input" rows="7" placeholder="Write or paste your secret message…" spellcheck="false"></textarea>
 
-    <label for="pw">Password</label>
+    <label for="pw" data-t="k8">Password</label>
     <div class="pw-row">
       <input id="pw" type="password" autocomplete="new-password" placeholder="Choose a strong password" spellcheck="false">
       <button id="showPw" type="button" aria-pressed="false" aria-label="Show password">👁</button>
-      <button id="genPw" type="button" title="Generate a strong password">🎲 Generate</button>
+      <button id="genPw" type="button" title="Generate a strong password" data-t="k9">🎲 Generate</button>
     </div>
     <div class="meter" aria-hidden="true"><i id="meterBar"></i></div>
     <p id="pwHint" class="small muted" aria-live="polite"></p>
@@ -46,59 +47,62 @@
     <p id="msg" class="msg" role="status"></p>
 
     <label for="output" id="outputLabel">Encrypted text</label>
-    <textarea id="output" rows="7" readonly placeholder="The result appears here" spellcheck="false"></textarea>
+    <textarea id="output" rows="7" readonly placeholder="The result appears here" data-tp="outPh" spellcheck="false"></textarea>
     <div class="row">
-      <button id="copy" disabled>📋 Copy</button>
-      <button id="download" disabled>⤓ Download .txt</button>
-      <button id="swap" disabled title="Move the result into the input and switch direction">⇅ Use as input</button>
-      <button id="clear">🧹 Clear all</button>
+      <button id="copy" disabled data-t="k12">📋 Copy</button>
+      <button id="download" disabled data-t="k13">⤓ Download .txt</button>
+      <button id="swap" disabled title="Move the result into the input and switch direction" data-t="k14">⇅ Use as input</button>
+      <button id="clear" data-t="k15">🧹 Clear all</button>
     </div>
 
     <details class="how">
-      <summary>How it works</summary>
+      <summary data-t="k16">How it works</summary>
       <ul>
-        <li>Your password is stretched into a 256-bit key with <b>PBKDF2-SHA-256</b> (600 000 rounds) and a random 16-byte salt, which makes guessing passwords slow.</li>
-        <li>The text is encrypted with <b>AES-256-GCM</b> and a random 12-byte nonce. GCM also detects if anyone changed the encrypted text.</li>
-        <li>The result is <code>nqu1.</code> followed by salt + nonce + ciphertext in Base64. Encrypting the same text twice gives different results; that is expected.</li>
-        <li>It uses the browser's built-in <b>Web Crypto API</b>, no custom cryptography.</li>
-        <li>⚠ The encryption is only as strong as your password. If you forget it, the text cannot be recovered by anyone.</li>
+        <li data-th="k17">Your password is stretched into a 256-bit key with <b>PBKDF2-SHA-256</b> (600 000 rounds) and a random 16-byte salt, which makes guessing passwords slow.</li>
+        <li data-th="k18">The text is encrypted with <b>AES-256-GCM</b> and a random 12-byte nonce. GCM also detects if anyone changed the encrypted text.</li>
+        <li data-th="k19">The result is <code>nqu1.</code> followed by salt + nonce + ciphertext in Base64. Encrypting the same text twice gives different results; that is expected.</li>
+        <li data-th="k20">It uses the browser's built-in <b>Web Crypto API</b>, no custom cryptography.</li>
+        <li data-t="k21">⚠ The encryption is only as strong as your password. If you forget it, the text cannot be recovered by anyone.</li>
       </ul>
     </details>
   </section>
 
   <!-- ===== Classic ===== -->
   <section id="panel-classic" role="tabpanel" aria-labelledby="tab-classic" class="panel" hidden>
-    <p class="warn">⚠ These historical ciphers are fun to learn from but <b>not secure</b>. They can be broken in seconds. Use the AES tab for real secrets.</p>
+    <p class="warn" data-th="k22">⚠ These historical ciphers are fun to learn from but <b>not secure</b>. They can be broken in seconds. Use the AES tab for real secrets.</p>
     <div class="grid2">
       <label>Cipher
         <select id="cipher">
-          <option value="caesar">Caesar (shift letters)</option>
-          <option value="rot13">ROT13</option>
-          <option value="vigenere">Vigenère (keyword)</option>
-          <option value="atbash">Atbash (A↔Z)</option>
-          <option value="base64">Base64 (encoding, not encryption)</option>
-          <option value="hex">Hex (encoding)</option>
-          <option value="binary">Binary (encoding)</option>
-          <option value="morse">Morse code</option>
+          <option value="caesar" data-t="k23">Caesar (shift letters)</option>
+          <option value="rot13" data-t="k24">ROT13</option>
+          <option value="vigenere" data-t="k25">Vigenère (keyword)</option>
+          <option value="atbash" data-t="k26">Atbash (A↔Z)</option>
+          <option value="base64" data-t="k27">Base64 (encoding, not encryption)</option>
+          <option value="hex" data-t="k28">Hex (encoding)</option>
+          <option value="binary" data-t="k29">Binary (encoding)</option>
+          <option value="morse" data-t="k30">Morse code</option>
         </select>
       </label>
-      <label id="shiftWrap">Shift <input id="shift" type="number" min="1" max="25" value="3"></label>
-      <label id="keyWrap" hidden>Keyword <input id="key" type="text" value="SECRET" spellcheck="false"></label>
+      <label id="shiftWrap"><span data-t="shiftL">Shift</span> <input id="shift" type="number" min="1" max="25" value="3"></label>
+      <label id="keyWrap" hidden><span data-t="keyL">Keyword</span> <input id="key" type="text" value="SECRET" spellcheck="false"></label>
     </div>
-    <label for="cIn">Input</label>
+    <label for="cIn" data-t="k31">Input</label>
     <textarea id="cIn" rows="5" spellcheck="false">Hello, world! Åsa åker skidor.</textarea>
     <div class="row">
-      <button id="cEnc" class="primary">→ Encode</button>
-      <button id="cDec">← Decode</button>
-      <button id="cBrute" title="Try all 25 Caesar shifts">🔨 Crack Caesar</button>
+      <button id="cEnc" class="primary" data-t="k32">→ Encode</button>
+      <button id="cDec" data-t="k33">← Decode</button>
+      <button id="cBrute" title="Try all 25 Caesar shifts" data-t="k34">🔨 Crack Caesar</button>
     </div>
     <p id="cMsg" class="msg" role="status"></p>
-    <label for="cOut">Output</label>
+    <label for="cOut" data-t="k35">Output</label>
     <textarea id="cOut" rows="5" readonly spellcheck="false"></textarea>
-    <div class="row"><button id="cCopy">📋 Copy</button></div>
+    <div class="row"><button id="cCopy" data-t="k36">📋 Copy</button></div>
     <div id="brute" class="brute" hidden></div>
   </section>
 </main>
+<div class="k-langs k-float" role="group" aria-label="Språk / Language"><button type="button" data-l="sv">SV</button><button type="button" data-l="en">EN</button></div>
+<script src="../_kit/kit.js"></script>
+<script src="i18n.js"></script>
 <script src="script.js"></script>
 <script src="../_kit/nav.js" defer></script>
 </body>

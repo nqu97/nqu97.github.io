@@ -51,6 +51,8 @@ $("#form").addEventListener("submit", e => {
   input.classList.toggle("invalid", !ok);
   input.setAttribute("aria-invalid", !ok);
   msg.className = "form-msg " + (ok ? "ok" : "err");
-  msg.textContent = ok ? "🎉 You're on the list! (practice only: nothing was sent)" : "Please enter a valid email address.";
+  msg.textContent = ok ? KIT.t("ok") : KIT.t("bad");
   if (ok) input.value = "";
 });
+
+KIT.i18n(window.I18N);

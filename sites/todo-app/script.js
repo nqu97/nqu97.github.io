@@ -1,7 +1,18 @@
+const I18N = {
+  sv:{title:"Att göra",back:"← Alla sidor",h:"✅ Att göra",newTask:"Ny uppgift",ph:"Vad behöver göras?",prio:"Prioritet",low:"Låg",med:"Medel",high:"Hög",due:"Förfallodatum",add:"Lägg till",filter:"Filtrera uppgifter",all:"Alla",active:"Aktiva",doneF:"Klara",search:"Sök uppgifter",searchPh:"Sök…",sort:"Sortera",manual:"Min ordning",toggleAll:"Markera alla",clearDone:"Rensa klara",undo:"Ångra borttagning",
+    hint:"Dubbelklicka på en uppgift (eller tryck Enter) för att redigera · dra ⋮⋮ för att flytta · <kbd>/</kbd> för att skriva · sparas bara i den här webbläsaren",
+    drag:"Dra för att flytta",markDone:"Markera ”{t}” som klar",today:"I dag",del:"Ta bort ”{t}”",count:"{l} kvar · {d} klara",empty:"Inget att göra. Njut av dagen! 🎉",noMatch:"Inga uppgifter matchar filtret.",edit:"Redigera uppgift",ex1:"Prova att lägga till en uppgift ovan",ex2:"Dubbelklicka på mig för att redigera",ex3:"Bocka av mig"},
+  en:{title:"To-do app",back:"← All sites",h:"✅ To-do",newTask:"New task",ph:"What needs doing?",prio:"Priority",low:"Low",med:"Medium",high:"High",due:"Due date",add:"Add",filter:"Filter tasks",all:"All",active:"Active",doneF:"Done",search:"Search tasks",searchPh:"Search…",sort:"Sort",manual:"My order",toggleAll:"Toggle all",clearDone:"Clear done",undo:"Undo delete",
+    hint:"Double-click a task (or press Enter on it) to edit · drag ⋮⋮ to reorder · <kbd>/</kbd> to focus the input · saved in this browser only",
+    drag:"Drag to reorder",markDone:"Mark “{t}” as done",today:"Today",del:"Delete “{t}”",count:"{l} left · {d} done",empty:"Nothing to do. Enjoy your day! 🎉",noMatch:"No tasks match this filter.",edit:"Edit task",ex1:"Try adding a task above",ex2:"Double-click me to edit",ex3:"Check me off"}
+};
+const tr = (k, v) => KIT.t(k, v);
+let i18nReady = false;
+KIT.i18n(I18N, () => { if (i18nReady) { setToday(); render(); } });
 const $ = s => document.querySelector(s);
 const KEY = "todo-app:v1";
 const PRIO = { high: 0, med: 1, low: 2 };
-const PRIO_LABEL = { high: "High", med: "Medium", low: "Low" };
+const PRIO_LABEL = { get high(){ return tr("high"); }, get med(){ return tr("med"); }, get low(){ return tr("low"); } };
 
 let todos = load();
 let filter = "all";
@@ -10,9 +21,9 @@ let lastDeleted = null, undoTimer, justAdded = null;
 function load(){
   try { const d = JSON.parse(localStorage.getItem(KEY)); if (Array.isArray(d)) return d; } catch {}
   return [
-    { id: uid(), text: "Try adding a task above", done: false, prio: "med", due: "" },
-    { id: uid(), text: "Double-click me to edit", done: false, prio: "low", due: "" },
-    { id: uid(), text: "Check me off", done: true, prio: "high", due: "" }
+    { id: uid(), text: tr("ex1"), done: false, prio: "med", due: "" },
+    { id: uid(), text: tr("ex2"), done: false, prio: "low", due: "" },
+    { id: uid(), text: tr("ex3"), done: true, prio: "high", due: "" }
   ];
 }
 function save(){ try { localStorage.setItem(KEY, JSON.stringify(todos)); } catch {} }
@@ -40,10 +51,10 @@ function render(){
     li.draggable = $("#sort").value === "manual";
 
     const grip = document.createElement("span");
-    grip.className = "grip"; grip.textContent = "⋮⋮"; grip.title = "Drag to reorder"; grip.setAttribute("aria-hidden", "true");
+    grip.className = "grip"; grip.textContent = "⋮⋮"; grip.title = tr("drag"); grip.setAttribute("aria-hidden", "true");
 
     const cb = document.createElement("input");
-    cb.type = "checkbox"; cb.checked = t.done; cb.setAttribute("aria-label", `Mark "${t.text}" as done`);
+    cb.type = "checkbox"; cb.checked = t.done; cb.setAttribute("aria-label", tr("markDone", { t: t.text }));
     cb.addEventListener("change", () => update(t.id, { done: cb.checked }));
 
     const text = document.createElement("span");
@@ -58,12 +69,12 @@ function render(){
     if (t.due) {
       const due = document.createElement("span");
       due.className = "due" + (!t.done && t.due < today ? " overdue" : !t.done && t.due === today ? " today" : "");
-      due.textContent = t.due === today ? "Today" : new Date(t.due + "T00:00").toLocaleDateString("en-GB", { day: "numeric", month: "short" });
+      due.textContent = t.due === today ? tr("today") : new Date(t.due + "T00:00").toLocaleDateString(KIT.lang === "sv" ? "sv-SE" : "en-GB", { day: "numeric", month: "short" });
       meta.append(due);
     }
 
     const del = document.createElement("button");
-    del.className = "del"; del.textContent = "✕"; del.setAttribute("aria-label", `Delete "${t.text}"`);
+    del.className = "del"; del.textContent = "✕"; del.setAttribute("aria-label", tr("del", { t: t.text }));
     del.addEventListener("click", () => remove(t.id));
 
     li.append(grip, cb, text, meta, del);
@@ -71,11 +82,11 @@ function render(){
   }
 
   const done = todos.filter(t => t.done).length, left = todos.length - done;
-  $("#count").textContent = `${left} left · ${done} done`;
+  $("#count").textContent = tr("count", { l: left, d: done });
   $("#bar").style.width = todos.length ? (done / todos.length) * 100 + "%" : "0";
   const empty = $("#empty");
   empty.hidden = list.length > 0;
-  empty.textContent = todos.length === 0 ? "Nothing to do. Enjoy your day! 🎉" : "No tasks match this filter.";
+  empty.textContent = todos.length === 0 ? tr("empty") : tr("noMatch");
   $("#clearDone").disabled = done === 0;
   $("#toggleAll").disabled = todos.length === 0;
 }
@@ -102,7 +113,7 @@ function remove(id){
 function startEdit(li, t){
   const span = li.querySelector(".text");
   const input = document.createElement("input");
-  input.className = "edit"; input.value = t.text; input.maxLength = 200; input.setAttribute("aria-label", "Edit task");
+  input.className = "edit"; input.value = t.text; input.maxLength = 200; input.setAttribute("aria-label", tr("edit"));
   span.replaceWith(input); input.focus(); input.select();
   let finished = false;
   const finish = commit => {
@@ -155,5 +166,7 @@ addEventListener("keydown", e => {
 });
 addEventListener("storage", e => { if (e.key === KEY) { todos = load(); render(); } });
 
-$("#today").textContent = new Date().toLocaleDateString("en-GB", { weekday: "long", day: "numeric", month: "long" });
+function setToday(){ $("#today").textContent = new Date().toLocaleDateString(KIT.lang === "sv" ? "sv-SE" : "en-GB", { weekday: "long", day: "numeric", month: "long" }); }
+setToday();
 render();
+i18nReady = true;

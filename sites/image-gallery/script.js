@@ -1,3 +1,14 @@
+const I18N = {
+  sv:{title:"Galleri",back:"← Alla sidor",h:"🖼️ Galleri",sub:"Genererad konst (inga externa bilder) · lägg till egna foton också",filterA:"Filtrera på kategori",addPhotos:"＋ Lägg till foton",shuffle:"⤮ Blanda",size:"Storlek",sizeA:"Miniatyrstorlek",drop:"Släpp bilder för att lägga till dem",viewer:"Bildvisare",toggleFav:"Favorit på/av",download:"Ladda ner",close:"Stäng",prev:"Föregående bild",next:"Nästa bild",
+    hint:"Klicka på en bild för att öppna · ← → för att bläddra · mellanslag för bildspel · F för favorit · dubbelklicka för att zooma · svep på pekskärm · uppladdade foton finns bara i den här fliken",
+    all:"Alla",myPhotos:"Mina foton",open:"Öppna {t}",fav:"Favoritmarkera {t}",empty:"Inga bilder här än.",noFav:"Inga favoriter än. Tryck ♡ på en bild.",favs:"Favoriter",startShow:"Starta bildspel",pauseShow:"Pausa bildspel"},
+  en:{title:"Image gallery",back:"← All sites",h:"🖼️ Gallery",sub:"Generated artwork (no external images) · add your own photos too",filterA:"Filter by category",addPhotos:"＋ Add photos",shuffle:"⤮ Shuffle",size:"Size",sizeA:"Thumbnail size",drop:"Drop images to add them",viewer:"Image viewer",toggleFav:"Toggle favorite",download:"Download",close:"Close",prev:"Previous image",next:"Next image",
+    hint:"Click an image to open · ← → to navigate · Space for slideshow · F to favorite · double-click to zoom · swipe on touch · uploaded photos stay in this tab only",
+    all:"All",myPhotos:"My photos",open:"Open {t}",fav:"Favorite {t}",empty:"No images here yet.",noFav:"No favorites yet. Tap ♡ on an image.",favs:"Favorites",startShow:"Start slideshow",pauseShow:"Pause slideshow"}
+};
+const tr = (k, v) => KIT.t(k, v);
+const CATSV = { Sunset: "Solnedgång", Ocean: "Hav", Forest: "Skog", Neon: "Neon" };
+const catName = c => c === "All" ? tr("all") : c === "My photos" ? tr("myPhotos") : KIT.lang === "sv" ? (CATSV[c] || c) : c;
 const $ = s => document.querySelector(s);
 const FAV_KEY = "image-gallery:favs";
 
@@ -47,7 +58,7 @@ function renderFilters(){
   for (const c of cats) {
     const b = document.createElement("button");
     b.className = c === filter ? "on" : "";
-    b.textContent = c;
+    b.textContent = catName(c);
     const count = document.createElement("small");
     count.textContent = c === "All" ? images.length : images.filter(i => i.category === c).length;
     b.append(count);
@@ -61,16 +72,16 @@ function renderGrid(){
   list.forEach((img, i) => {
     const tile = document.createElement("div");
     tile.className = "tile"; tile.tabIndex = 0; tile.setAttribute("role", "button");
-    tile.setAttribute("aria-label", `Open ${img.title}`);
+    tile.setAttribute("aria-label", tr("open", { t: img.title }));
     tile.style.animationDelay = Math.min(i * 25, 400) + "ms";
     const im = document.createElement("img");
     im.src = img.src; im.alt = img.title; im.loading = "lazy"; im.decoding = "async";
     if (img.w && img.h) { im.width = img.w; im.height = img.h; }
     const cap = document.createElement("span"); cap.className = "cap"; cap.textContent = img.title;
-    const badge = document.createElement("span"); badge.className = "badge"; badge.textContent = img.category;
+    const badge = document.createElement("span"); badge.className = "badge"; badge.textContent = catName(img.category);
     const fav = document.createElement("button");
     fav.className = "fav" + (favs.has(img.id) ? " on" : ""); fav.textContent = favs.has(img.id) ? "♥" : "♡";
-    fav.setAttribute("aria-label", `Favorite ${img.title}`); fav.setAttribute("aria-pressed", favs.has(img.id));
+    fav.setAttribute("aria-label", tr("fav", { t: img.title })); fav.setAttribute("aria-pressed", favs.has(img.id));
     fav.addEventListener("click", e => { e.stopPropagation(); toggleFav(img.id); });
     tile.append(im, badge, cap, fav);
     tile.addEventListener("click", () => openAt(i));
@@ -79,7 +90,7 @@ function renderGrid(){
   });
   const empty = $("#empty");
   empty.hidden = list.length > 0;
-  empty.textContent = favOnly ? "No favorites yet. Tap ♡ on an image." : "No images here yet.";
+  empty.textContent = favOnly ? tr("noFav") : tr("empty");
 }
 function toggleFav(imgId){
   favs.has(imgId) ? favs.delete(imgId) : favs.add(imgId);
@@ -105,7 +116,7 @@ function updateLightbox(){
   lbImg.classList.remove("zoom"); lbImg.classList.add("loading");
   lbImg.onload = () => lbImg.classList.remove("loading");
   lbImg.src = img.src; lbImg.alt = img.title;
-  $("#lbCap").textContent = `${img.title} · ${img.category}`;
+  $("#lbCap").textContent = `${img.title} · ${catName(img.category)}`;
   $("#lbCount").textContent = `${current + 1} / ${list.length}`;
   const f = $("#lbFav"); f.textContent = favs.has(img.id) ? "♥" : "♡"; f.classList.toggle("on", favs.has(img.id));
   const dl = $("#lbDownload"); dl.href = img.src; dl.download = img.title.replace(/\s+/g, "-").toLowerCase() + (img.src.startsWith("data:image/svg") ? ".svg" : "");
@@ -115,8 +126,8 @@ function updateLightbox(){
 }
 const step = d => { current += d; updateLightbox(); };
 function closeLb(){ stopShow(); lb.close(); }
-function startShow(){ slideshow = setInterval(() => step(1), 2500); $("#lbPlay").textContent = "⏸"; $("#lbPlay").setAttribute("aria-label", "Pause slideshow"); }
-function stopShow(){ clearInterval(slideshow); slideshow = null; $("#lbPlay").textContent = "▶"; $("#lbPlay").setAttribute("aria-label", "Start slideshow"); }
+function startShow(){ slideshow = setInterval(() => step(1), 2500); $("#lbPlay").textContent = "⏸"; $("#lbPlay").setAttribute("aria-label", tr("pauseShow")); }
+function stopShow(){ clearInterval(slideshow); slideshow = null; $("#lbPlay").textContent = "▶"; $("#lbPlay").setAttribute("aria-label", tr("startShow")); }
 
 $("#lbPrev").addEventListener("click", () => step(-1));
 $("#lbNext").addEventListener("click", () => step(1));
@@ -141,7 +152,8 @@ $("#lbStage").addEventListener("touchend", e => {
 });
 
 /* ---------- toolbar ---------- */
-$("#favOnly").addEventListener("click", e => { favOnly = !favOnly; e.currentTarget.setAttribute("aria-pressed", favOnly); e.currentTarget.textContent = favOnly ? "♥ Favorites" : "♡ Favorites"; renderGrid(); });
+$("#favOnly").addEventListener("click", e => { favOnly = !favOnly; e.currentTarget.setAttribute("aria-pressed", favOnly); favLabel(); renderGrid(); });
+function favLabel(){ $("#favOnly").textContent = (favOnly ? "♥ " : "♡ ") + tr("favs"); }
 $("#shuffle").addEventListener("click", () => { for (let i = images.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [images[i], images[j]] = [images[j], images[i]]; } renderGrid(); });
 $("#size").addEventListener("input", e => document.documentElement.style.setProperty("--size", e.target.value + "px"));
 
@@ -158,5 +170,4 @@ addEventListener("dragleave", () => { if (--dragDepth <= 0) { dragDepth = 0; $("
 addEventListener("dragover", e => e.preventDefault());
 addEventListener("drop", e => { e.preventDefault(); dragDepth = 0; $("#drop").hidden = true; addFiles(e.dataTransfer.files); });
 
-renderFilters();
-renderGrid();
+KIT.i18n(I18N, () => { favLabel(); renderFilters(); renderGrid(); });
