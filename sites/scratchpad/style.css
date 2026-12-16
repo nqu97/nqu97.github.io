@@ -67,3 +67,4 @@ mark{background:#f59e0b55;color:inherit;border-radius:2px}
   .back{display:inline-block;padding:.45em 0}
   input[type=checkbox],input[type=radio]{width:20px;height:20px}
 }
+.filters{flex-wrap:wrap;max-width:100%}

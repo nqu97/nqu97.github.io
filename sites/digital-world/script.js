@@ -153,7 +153,7 @@ function start(){
 function pause(){
   running = false;
   $("#overlay").hidden = false; $("#touch").hidden = true;
-  $("#start").textContent = "Resume";
+  $("#start").textContent = L("Resume"); $("#start").dataset.resumed = 1;
   for (const k in keys) keys[k] = false;
 }
 $("#start").addEventListener("click", start);
@@ -235,10 +235,10 @@ function tick(){
       if (cube.visible && cube.position.distanceTo(v3.set(player.pos.x, player.pos.y + 1, player.pos.z)) < 1.6) {
         cube.visible = false; score++;
         $("#score").textContent = score;
-        toast(score === cubes.length ? "🎉 All data collected!" : `+1 data cube (${cubes.length - score} left)`);
+        toast(score === cubes.length ? L("🎉 All data collected!") : L("+1 data cube ({n} left)", { n: cubes.length - score }));
       }
     }
-    $("#zone").textContent = `Sector ${String.fromCharCode(65 + Math.floor((player.pos.x + WORLD) / 60))}${Math.floor((player.pos.z + WORLD) / 60) + 1}`;
+    $("#zone").textContent = `${L("Sector")} ${String.fromCharCode(65 + Math.floor((player.pos.x + WORLD) / 60))}${Math.floor((player.pos.z + WORLD) / 60) + 1}`;
     if (!$("#minimap").hidden) drawMinimap();
   }
 
@@ -259,6 +259,8 @@ function tick(){
 }
 addEventListener("resize", () => { camera.aspect = innerWidth / innerHeight; camera.updateProjectionMatrix(); renderer.setSize(innerWidth, innerHeight); });
 
-$("#loadMsg").textContent = isTouch ? "Touch controls enabled." : "Click Enter to capture the mouse.";
+$("#loadMsg").textContent = isTouch ? L("Touch controls enabled.") : L("Click Enter to capture the mouse.");
+$("#start").textContent = L("Enter");
+KIT.i18n(window.I18N, () => { const s = $("#start"); if (s) s.textContent = L(s.dataset.resumed ? "Resume" : "Enter"); });
 window.__world = { player, cubes, colliders, get score(){ return score; } }; // handy for debugging in the console
 tick();

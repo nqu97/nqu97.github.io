@@ -6,38 +6,40 @@
 <title>To-do app</title>
 <meta name="robots" content="noindex">
 <link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="../_kit/langs.css">
 <link rel="manifest" href="../../manifest.webmanifest">
 </head>
 <body>
-  <a class="back" href="../">← All sites</a>
+  <a class="back" href="../" data-t="back">← All sites</a>
+  <div class="k-langs k-float" role="group" aria-label="Språk / Language"><button type="button" data-l="sv">SV</button><button type="button" data-l="en">EN</button></div>
   <main class="app">
     <header class="head">
-      <h1>✅ To-do</h1>
+      <h1 data-t="h">✅ To-do</h1>
       <p class="date" id="today"></p>
     </header>
 
     <form id="addForm" class="add" autocomplete="off">
-      <label for="newText" class="sr-only">New task</label>
-      <input id="newText" placeholder="What needs doing?" maxlength="200" required>
-      <label for="newPrio" class="sr-only">Priority</label>
-      <select id="newPrio"><option value="low">Low</option><option value="med" selected>Medium</option><option value="high">High</option></select>
-      <label for="newDue" class="sr-only">Due date</label>
+      <label for="newText" class="sr-only" data-t="newTask">New task</label>
+      <input id="newText" placeholder="What needs doing?" data-tp="ph" maxlength="200" required>
+      <label for="newPrio" class="sr-only" data-t="prio">Priority</label>
+      <select id="newPrio"><option value="low" data-t="low">Low</option><option value="med" selected data-t="med">Medium</option><option value="high" data-t="high">High</option></select>
+      <label for="newDue" class="sr-only" data-t="due">Due date</label>
       <input id="newDue" type="date">
-      <button type="submit">Add</button>
+      <button type="submit" data-t="add">Add</button>
     </form>
 
     <div class="progress" aria-hidden="true"><i id="bar"></i></div>
 
     <div class="toolbar">
-      <div class="filters" role="group" aria-label="Filter tasks">
-        <button data-filter="all" class="on">All</button>
-        <button data-filter="active">Active</button>
-        <button data-filter="done">Done</button>
+      <div class="filters" role="group" data-ta="filter" aria-label="Filter tasks">
+        <button data-filter="all" class="on" data-t="all">All</button>
+        <button data-filter="active" data-t="active">Active</button>
+        <button data-filter="done" data-t="doneF">Done</button>
       </div>
-      <label for="search" class="sr-only">Search tasks</label>
-      <input id="search" type="search" placeholder="Search…">
-      <label for="sort" class="sr-only">Sort</label>
-      <select id="sort"><option value="manual">My order</option><option value="due">Due date</option><option value="prio">Priority</option></select>
+      <label for="search" class="sr-only" data-t="search">Search tasks</label>
+      <input id="search" type="search" placeholder="Search…" data-tp="searchPh">
+      <label for="sort" class="sr-only" data-t="sort">Sort</label>
+      <select id="sort"><option value="manual" data-t="manual">My order</option><option value="due" data-t="due">Due date</option><option value="prio" data-t="prio">Priority</option></select>
     </div>
 
     <ul id="list" class="list" aria-live="polite"></ul>
@@ -46,14 +48,15 @@
     <footer class="foot">
       <span id="count"></span>
       <span class="foot-actions">
-        <button id="toggleAll">Toggle all</button>
-        <button id="clearDone">Clear done</button>
-        <button id="undo" hidden>Undo delete</button>
+        <button id="toggleAll" data-t="toggleAll">Toggle all</button>
+        <button id="clearDone" data-t="clearDone">Clear done</button>
+        <button id="undo" hidden data-t="undo">Undo delete</button>
       </span>
     </footer>
 
-    <p class="hint">Double-click a task (or press Enter on it) to edit · drag ⋮⋮ to reorder · <kbd>/</kbd> to focus the input · saved in this browser only</p>
+    <p class="hint" data-th="hint">Double-click a task (or press Enter on it) to edit · drag ⋮⋮ to reorder · <kbd>/</kbd> to focus the input · saved in this browser only</p>
   </main>
+  <script src="../_kit/kit.js"></script>
   <script src="script.js"></script>
 <script src="../_kit/nav.js" defer></script>
 </body>

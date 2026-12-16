@@ -7,71 +7,75 @@
 <meta name="robots" content="noindex">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'none'; img-src 'self' data: blob:; style-src 'self'; script-src 'self'; form-action 'none'; base-uri 'none'">
 <link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="../_kit/langs.css">
 <link rel="manifest" href="../../manifest.webmanifest">
 </head>
 <body>
 <main class="wrap">
-  <a class="back" href="../">← All sites</a>
+  <a class="back" href="../" data-t="k0">← All sites</a>
   <header class="head">
     <div>
-      <h1>📋 Scratchpad</h1>
-      <p class="muted">Quick notes and code snippets that clean themselves up. Stored only in this browser.</p>
+      <h1 data-t="k1">📋 Scratchpad</h1>
+      <p class="muted" data-t="k2">Quick notes and code snippets that clean themselves up. Stored only in this browser.</p>
     </div>
     <div class="stats" id="stats"></div>
   </header>
 
-  <section class="composer card" aria-label="New item">
-    <div class="kind" role="group" aria-label="Type">
-      <button data-kind="note" class="on">📝 Note</button>
-      <button data-kind="snippet">⌨️ Snippet</button>
+  <section class="composer card" aria-label="New item" data-ta="newA">
+    <div class="kind" role="group" aria-label="Type" data-ta="typeA">
+      <button data-kind="note" class="on" data-t="k3">📝 Note</button>
+      <button data-kind="snippet" data-t="k4">⌨️ Snippet</button>
     </div>
-    <input id="title" type="text" placeholder="Title (optional)" maxlength="120" aria-label="Title">
-    <textarea id="body" rows="5" placeholder="Write a note… (Ctrl+Enter to save)" aria-label="Content" spellcheck="true"></textarea>
+    <input id="title" type="text" placeholder="Title (optional)" maxlength="120" aria-label="Title" data-tp="titlePh" data-ta="titleA">
+    <textarea id="body" rows="5" placeholder="Write a note… (Ctrl+Enter to save)" aria-label="Content" data-ta="bodyA" spellcheck="true"></textarea>
     <div class="row">
-      <label id="langWrap" hidden>Language
+      <label id="langWrap" hidden><span data-t="langL">Language</span>
         <select id="lang">
           <option value="js">JavaScript</option><option value="py">Python</option><option value="html">HTML</option><option value="css">CSS</option>
-          <option value="bash">Shell</option><option value="sql">SQL</option><option value="json">JSON</option><option value="text">Plain text</option>
+          <option value="bash">Shell</option><option value="sql">SQL</option><option value="json">JSON</option><option value="text" data-t="k12">Plain text</option>
         </select>
       </label>
-      <label>Delete after
+      <label><span data-t="delL">Delete after</span>
         <select id="ttl">
-          <option value="tab">closing this tab</option>
-          <option value="3600000">1 hour</option>
-          <option value="86400000" selected>24 hours</option>
-          <option value="604800000">7 days</option>
-          <option value="keep">never (keep)</option>
+          <option value="tab" data-t="k13">closing this tab</option>
+          <option value="3600000" data-t="k14">1 hour</option>
+          <option value="86400000" selected data-t="k15">24 hours</option>
+          <option value="604800000" data-t="k16">7 days</option>
+          <option value="keep" data-t="k17">never (keep)</option>
         </select>
       </label>
       <span class="spacer"></span>
       <span id="hint" class="muted small"></span>
-      <button id="save" class="primary">Save</button>
+      <button id="save" class="primary" data-t="k18">Save</button>
     </div>
   </section>
 
-  <section class="toolbar" aria-label="Filter">
-    <input id="q" type="search" placeholder="Search…  ( / )" aria-label="Search">
-    <div class="filters" role="group" aria-label="Show">
-      <button data-f="all" class="on">All</button><button data-f="note">Notes</button><button data-f="snippet">Snippets</button><button data-f="pinned">📌 Pinned</button>
+  <section class="toolbar" aria-label="Filter" data-ta="filterA">
+    <input id="q" type="search" placeholder="Search…  ( / )" aria-label="Search" data-tp="qPh" data-ta="qA">
+    <div class="filters" role="group" aria-label="Show" data-ta="showA">
+      <button data-f="all" class="on" data-t="k19">All</button><button data-f="note" data-t="k20">Notes</button><button data-f="snippet" data-t="k21">Snippets</button><button data-f="pinned" data-t="k22">📌 Pinned</button>
     </div>
     <div class="menu">
       <button id="moreBtn" aria-haspopup="true" aria-expanded="false">⋯</button>
       <div class="menu-list" id="moreMenu" hidden>
-        <button id="exportBtn">⤓ Export all (.json)</button>
-        <label class="as-btn" for="importFile">⤒ Import .json</label>
+        <button id="exportBtn" data-t="k23">⤓ Export all (.json)</button>
+        <label class="as-btn" for="importFile" data-t="k24">⤒ Import .json</label>
         <input type="file" id="importFile" accept="application/json,.json" hidden>
-        <button id="clearTemp">🧹 Delete all temporary items</button>
-        <button id="clearAll" class="danger">🗑 Delete everything</button>
+        <button id="clearTemp" data-t="k25">🧹 Delete all temporary items</button>
+        <button id="clearAll" class="danger" data-t="k26">🗑 Delete everything</button>
       </div>
     </div>
   </section>
 
   <ul id="list" class="list" aria-live="polite"></ul>
   <p id="empty" class="empty" hidden></p>
-  <p class="small muted foot">Items set to “closing this tab” live in sessionStorage and vanish with the tab. The others live in localStorage until they expire. Nothing is ever sent anywhere.</p>
+  <p class="small muted foot" data-t="k27">Items set to “closing this tab” live in sessionStorage and vanish with the tab. The others live in localStorage until they expire. Nothing is ever sent anywhere.</p>
 </main>
 <div id="toast" class="toast" role="status"></div>
 <script src="highlight.js"></script>
+<div class="k-langs k-float" role="group" aria-label="Språk / Language"><button type="button" data-l="sv">SV</button><button type="button" data-l="en">EN</button></div>
+<script src="../_kit/kit.js"></script>
+<script src="i18n.js"></script>
 <script src="script.js"></script>
 <script src="../_kit/nav.js" defer></script>
 </body>

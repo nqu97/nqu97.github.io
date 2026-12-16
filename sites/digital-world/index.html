@@ -6,6 +6,7 @@
 <title>Digital world 3D</title>
 <meta name="robots" content="noindex">
 <link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="../_kit/langs.css">
 <link rel="manifest" href="../../manifest.webmanifest">
 </head>
 <body>
@@ -22,18 +23,18 @@
 
   <div class="overlay" id="overlay">
     <div class="panel">
-      <a class="back" href="../">← All sites</a>
-      <h1>Digital world</h1>
-      <p>Walk through a neon world and collect the floating data cubes.</p>
+      <a class="back" href="../" data-t="k1">← All sites</a>
+      <h1 data-t="k2">Digital world</h1>
+      <p data-t="k3">Walk through a neon world and collect the floating data cubes.</p>
       <button id="start">Enter</button>
       <table class="keys">
-        <tr><td><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> / arrows</td><td>move</td></tr>
-        <tr><td>Mouse</td><td>look around</td></tr>
-        <tr><td><kbd>Space</kbd></td><td>jump</td></tr>
-        <tr><td><kbd>Shift</kbd></td><td>run</td></tr>
-        <tr><td><kbd>M</kbd></td><td>toggle map</td></tr>
-        <tr><td><kbd>Esc</kbd></td><td>pause</td></tr>
-        <tr><td>Touch</td><td>left stick moves, drag right side to look, tap ⤒ to jump</td></tr>
+        <tr><td data-th="k5"><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> / arrows</td><td data-t="k6">move</td></tr>
+        <tr><td data-t="k7">Mouse</td><td data-t="k8">look around</td></tr>
+        <tr><td><kbd>Space</kbd></td><td data-t="k10">jump</td></tr>
+        <tr><td><kbd>Shift</kbd></td><td data-t="k12">run</td></tr>
+        <tr><td><kbd>M</kbd></td><td data-t="k13">toggle map</td></tr>
+        <tr><td><kbd>Esc</kbd></td><td data-t="k15">pause</td></tr>
+        <tr><td data-t="k16">Touch</td><td data-t="k17">left stick moves, drag right side to look, tap ⤒ to jump</td></tr>
       </table>
       <p class="small" id="loadMsg">Loading…</p>
     </div>
@@ -45,7 +46,10 @@
     <button class="pause" id="pauseBtn" aria-label="Pause">⏸</button>
   </div>
 
-  <script type="module" src="script.js"></script>
+  <div class="k-langs k-float" role="group" aria-label="Språk / Language"><button type="button" data-l="sv">SV</button><button type="button" data-l="en">EN</button></div>
+<script src="../_kit/kit.js"></script>
+<script src="i18n.js"></script>
+<script type="module" src="script.js"></script>
 <script src="../_kit/nav.js" defer></script>
 </body>
 </html>
