@@ -82,3 +82,25 @@ select,input[type=number]{font:inherit;color:inherit;background:#162136;border:1
 .ctab svg{display:block}
 .tv{min-height:460px}
 @media(max-width:640px){.hide-s{display:none}}
+/* ---- mobile polish ---- */
+@media(max-width:640px){
+  body{font-size:15px}
+  .top{padding:.5rem .7rem;gap:.6rem}
+  .card{padding:.85rem .9rem;border-radius:14px}
+  button,select,.langs button{min-height:40px}
+  .link{min-height:40px;padding:.5rem 0}
+  .clock{font-size:clamp(2.8rem,17vw,4.2rem)}
+  .bar{grid-template-columns:4.6rem 1fr 3rem}
+  .zones{grid-template-columns:repeat(2,minmax(0,1fr));gap:.5rem}
+  .zone{padding:.5rem .6rem}.zone .t{font-size:1.3rem}
+  .ctab .c7d,.ctab .sym{display:none}
+  .ctab td,.ctab th{padding:.45rem .3rem}
+  .ctab td:nth-child(2){max-width:34vw;overflow:hidden;text-overflow:ellipsis}
+  .news-head{gap:.5rem}.news-head h2{flex-basis:100%}
+  .tabs{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}.tabs button{flex:0 0 auto}
+  .w-now .ico{font-size:2.8rem}.w-now .temp{font-size:2.4rem}
+  .tv{min-height:420px}
+}
+@media(max-width:360px){.zones{grid-template-columns:1fr 1fr}.zone .d{font-size:11px}.chip{font-size:12px}}
+@media(max-height:500px) and (orientation:landscape){.clock{font-size:3.4rem}}
+@media(pointer:coarse){button,select,.langs button,.link{min-height:40px}.back{padding:.5rem 0}}

@@ -229,7 +229,7 @@ async function loadCrypto(force){
 }
 function renderCrypto(){
   if (!cData) return; const cur = cCur;
-  $("#cBody").innerHTML = cData.data.map(c => { const img = safeUrl(c.image); return `<tr><td>${c.market_cap_rank ?? ""}</td><td>${img ? `<img src="${esc(img)}" alt="" loading="lazy">` : ""}${esc(c.name)}<span class="sym">${esc(c.symbol)}</span></td><td class="r">${money(c.current_price, cur)}</td>${pct(c.price_change_percentage_24h_in_currency)}${pct(c.price_change_percentage_7d_in_currency)}<td class="r hide-s">${compact(c.market_cap, cur)}</td><td class="hide-s">${spark(c.sparkline_in_7d && c.sparkline_in_7d.price)}</td></tr>`; }).join("");
+  $("#cBody").innerHTML = cData.data.map(c => { const img = safeUrl(c.image); return `<tr><td>${c.market_cap_rank ?? ""}</td><td>${img ? `<img src="${esc(img)}" alt="" loading="lazy">` : ""}${esc(c.name)}<span class="sym">${esc(c.symbol)}</span></td><td class="r">${money(c.current_price, cur)}</td>${pct(c.price_change_percentage_24h_in_currency)}${pct(c.price_change_percentage_7d_in_currency).replace('<td class="r', '<td class="r c7d')}<td class="r hide-s">${compact(c.market_cap, cur)}</td><td class="hide-s">${spark(c.sparkline_in_7d && c.sparkline_in_7d.price)}</td></tr>`; }).join("");
   $("#cUpdated").textContent = `${t("updated")} ${new Date(cData.at).toLocaleTimeString(loc(), { hour: "2-digit", minute: "2-digit" })}`;
 }
 $("#cCur").onchange = e => { cCur = e.target.value; try { localStorage.setItem("wd-ccur", cCur); } catch (er) {} loadCrypto(); };
@@ -240,7 +240,7 @@ let tvLang = null;
 function loadStocks(){
   if (tvLang === lang) return; tvLang = lang;
   const box = $("#tv"); box.innerHTML = '<div class="tradingview-widget-container"><div class="tradingview-widget-container__widget"></div></div>';
-  const cfg = { width: "100%", height: 460, colorTheme: "dark", isTransparent: true, showSymbolLogo: true, locale: lang === "sv" ? "sv_SE" : "en",
+  const cfg = { width: "100%", height: innerWidth < 640 ? 420 : 460, colorTheme: "dark", isTransparent: true, showSymbolLogo: true, locale: lang === "sv" ? "sv_SE" : "en",
     symbolsGroups: [
       { name: t("gSe"), symbols: [["OMXSTO:OMXS30", "OMXS30"], ["OMXSTO:VOLV_B", "Volvo B"], ["OMXSTO:ERIC_B", "Ericsson B"], ["OMXSTO:HM_B", "H&M B"], ["OMXSTO:ATCO_A", "Atlas Copco A"], ["OMXSTO:INVE_B", "Investor B"], ["OMXSTO:SEB_A", "SEB A"], ["OMXSTO:EVO", "Evolution"]].map(([s, d]) => ({ name: s, displayName: d })) },
       { name: t("gUs"), symbols: [["NASDAQ:AAPL", "Apple"], ["NASDAQ:MSFT", "Microsoft"], ["NASDAQ:NVDA", "Nvidia"], ["NASDAQ:AMZN", "Amazon"], ["NASDAQ:GOOGL", "Alphabet"], ["NASDAQ:META", "Meta"], ["NASDAQ:TSLA", "Tesla"]].map(([s, d]) => ({ name: s, displayName: d })) },
