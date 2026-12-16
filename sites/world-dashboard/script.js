@@ -110,7 +110,87 @@ function applyLang(){
   document.documentElement.lang = lang; document.title = t("title");
   $$("[data-t]").forEach(e => e.textContent = t(e.dataset.t));
   $$(".langs button").forEach(b => b.setAttribute("aria-pressed", b.dataset.l === lang));
-  renderTabs(); renderCal(); tick(); loadNews();
+  renderTabs(); renderCal(); tick(); loadNews(); wxLang(); fxLang();
 }
 $$(".langs button").forEach(b => b.onclick = () => { lang = b.dataset.l; try { localStorage.setItem("wd-lang", lang); } catch (e) {} applyLang(); });
+
+
+/* ---------- weather (Open-Meteo) ---------- */
+Object.assign(T.sv, { weatherH: "Väder", myPos: "📍 Min plats", weatherNote: "Väderdata: Open-Meteo. \"Min plats\" frågar webbläsaren om din position och skickar bara koordinaterna till Open-Meteo.", feels: "Känns som", wind: "Vind", hum: "Luftfuktighet", sun: "Sol upp / ned", wFail: "Kunde inte hämta väder just nu.", geoFail: "Positionen kunde inte hämtas.", myLoc: "Min plats", fxH: "Växelkurser", fxNote: "Kurser: Europeiska centralbanken via Frankfurter, uppdateras vardagar. Datum: ", fxFail: "Kunde inte hämta växelkurser just nu.", d30: "30 dagar" });
+Object.assign(T.en, { weatherH: "Weather", myPos: "📍 My location", weatherNote: "Weather data: Open-Meteo. \"My location\" asks your browser for your position and only sends the coordinates to Open-Meteo.", feels: "Feels like", wind: "Wind", hum: "Humidity", sun: "Sunrise / sunset", wFail: "Couldn't load the weather right now.", geoFail: "Couldn't get your position.", myLoc: "My location", fxH: "Exchange rates", fxNote: "Rates: European Central Bank via Frankfurter, updated on weekdays. Date: ", fxFail: "Couldn't load exchange rates right now.", d30: "30 days" });
+const WMO = { 0: ["☀️", "Klart", "Clear"], 1: ["🌤️", "Mestadels klart", "Mainly clear"], 2: ["⛅", "Halvklart", "Partly cloudy"], 3: ["☁️", "Mulet", "Overcast"], 45: ["🌫️", "Dimma", "Fog"], 48: ["🌫️", "Rimfrostdimma", "Rime fog"], 51: ["🌦️", "Lätt duggregn", "Light drizzle"], 53: ["🌦️", "Duggregn", "Drizzle"], 55: ["🌧️", "Tätt duggregn", "Dense drizzle"], 56: ["🌧️", "Underkylt duggregn", "Freezing drizzle"], 57: ["🌧️", "Underkylt duggregn", "Freezing drizzle"], 61: ["🌦️", "Lätt regn", "Light rain"], 63: ["🌧️", "Regn", "Rain"], 65: ["🌧️", "Kraftigt regn", "Heavy rain"], 66: ["🌧️", "Underkylt regn", "Freezing rain"], 67: ["🌧️", "Underkylt regn", "Freezing rain"], 71: ["🌨️", "Lätt snöfall", "Light snow"], 73: ["🌨️", "Snöfall", "Snow"], 75: ["❄️", "Kraftigt snöfall", "Heavy snow"], 77: ["🌨️", "Snökorn", "Snow grains"], 80: ["🌦️", "Regnskurar", "Rain showers"], 81: ["🌧️", "Regnskurar", "Rain showers"], 82: ["⛈️", "Kraftiga skurar", "Violent showers"], 85: ["🌨️", "Snöbyar", "Snow showers"], 86: ["❄️", "Kraftiga snöbyar", "Heavy snow showers"], 95: ["⛈️", "Åska", "Thunderstorm"], 96: ["⛈️", "Åska med hagel", "Thunderstorm with hail"], 99: ["⛈️", "Åska med hagel", "Thunderstorm with hail"] };
+const wmo = c => { const w = WMO[c] || ["🌡️", "–", "–"]; return [w[0], lang === "sv" ? w[1] : w[2]]; };
+const CITIES = [["Stockholm", 59.33, 18.07], ["Göteborg", 57.71, 11.97], ["Malmö", 55.6, 13.0], ["Umeå", 63.83, 20.26], ["Kiruna", 67.86, 20.23], ["London", 51.51, -0.13], ["New York", 40.71, -74.01], ["Los Angeles", 34.05, -118.24], ["São Paulo", -23.55, -46.63], ["Lagos", 6.52, 3.38], ["Dubai", 25.2, 55.27], ["Mumbai", 19.08, 72.88], ["Beijing", 39.9, 116.4], ["Tokyo", 35.68, 139.69], ["Sydney", -33.87, 151.21], ["Auckland", -36.85, 174.76]];
+let wPlace = null; try { wPlace = JSON.parse(localStorage.getItem("wd-place")); } catch (e) {}
+if (!wPlace || typeof wPlace.lat !== "number") wPlace = { name: "Stockholm", lat: 59.33, lon: 18.07 };
+let wData = null;
+function fillCities(){ const sel = $("#wCity"), mine = wPlace.name === "__me"; sel.innerHTML = (mine ? `<option value="__me">📍 ${t("myLoc")}</option>` : "") + CITIES.map(c => `<option value="${esc(c[0])}">${esc(c[0])}</option>`).join(""); sel.value = mine ? "__me" : wPlace.name; }
+async function loadWeather(){
+  $("#wNow").innerHTML = `<span class="muted">${t("loading").replace(/nyheter|news/, "…")}</span>`;
+  const k = `wd-wx-${wPlace.lat.toFixed(2)},${wPlace.lon.toFixed(2)}`;
+  try {
+    let v = cacheGet(k);
+    if (!v) { const r = await fetch(`https://api.open-meteo.com/v1/forecast?latitude=${wPlace.lat}&longitude=${wPlace.lon}&current=temperature_2m,apparent_temperature,weather_code,wind_speed_10m,relative_humidity_2m,is_day&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max,sunrise,sunset&timezone=auto&forecast_days=7&wind_speed_unit=ms`); if (!r.ok) throw new Error(r.status); v = cacheSet(k, await r.json()); }
+    wData = v.data; renderWeather();
+  } catch (e) { wData = null; $("#wNow").innerHTML = `<span class="muted">${t("wFail")}</span>`; $("#wDays").innerHTML = ""; }
+}
+function renderWeather(){
+  if (!wData) return; const c = wData.current, d = wData.daily, [ic, txt] = wmo(c.weather_code), night = c.is_day === 0 && c.weather_code <= 1;
+  const hm = s => (s || "").slice(11, 16);
+  $("#wNow").innerHTML = `<span class="ico">${night ? "🌙" : ic}</span><span class="temp">${Math.round(c.temperature_2m)}°</span><div class="meta"><b>${esc(wPlace.name === "__me" ? t("myLoc") : wPlace.name)} · ${esc(txt)}</b><span>${t("feels")} ${Math.round(c.apparent_temperature)}° · ${t("wind")} ${Math.round(c.wind_speed_10m)} m/s · ${t("hum")} ${Math.round(c.relative_humidity_2m)} %</span><span>${t("sun")}: ${hm(d.sunrise[0])} / ${hm(d.sunset[0])}</span></div>`;
+  $("#wDays").innerHTML = d.time.map((day, i) => { const [di] = wmo(d.weather_code[i]), wd = new Date(day + "T12:00:00").toLocaleDateString(loc(), { weekday: "short" }).replace(".", ""); return `<div class="w-day" title="${esc(wmo(d.weather_code[i])[1])}"><div>${esc(wd)}</div><div class="i">${di}</div><div class="hi">${Math.round(d.temperature_2m_max[i])}°</div><div class="lo">${Math.round(d.temperature_2m_min[i])}°</div><div class="pp">💧${d.precipitation_probability_max[i] ?? 0}%</div></div>`; }).join("");
+}
+function savePlace(){ try { localStorage.setItem("wd-place", JSON.stringify(wPlace)); } catch (e) {} }
+$("#wCity").onchange = e => { const c = CITIES.find(x => x[0] === e.target.value); if (!c) return; wPlace = { name: c[0], lat: c[1], lon: c[2] }; savePlace(); fillCities(); loadWeather(); };
+$("#wGeo").onclick = () => { if (!navigator.geolocation) { $("#wNow").innerHTML = `<span class="muted">${t("geoFail")}</span>`; return; }
+  navigator.geolocation.getCurrentPosition(p => { wPlace = { name: "__me", lat: Math.round(p.coords.latitude * 100) / 100, lon: Math.round(p.coords.longitude * 100) / 100 }; savePlace(); fillCities(); loadWeather(); }, () => { $("#wNow").innerHTML = `<span class="muted">${t("geoFail")}</span>`; }, { timeout: 10000, maximumAge: 600000 }); };
+function wxLang(){ fillCities(); if (wData) renderWeather(); else loadWeather(); }
+setInterval(() => loadWeather(), 15 * 60e3);
+
+/* ---------- exchange rates (Frankfurter / ECB) ---------- */
+const CUR = ["SEK", "EUR", "USD", "GBP", "NOK", "DKK", "JPY", "CHF", "CNY", "PLN", "CAD", "AUD"];
+let fx = null, fxFrom = "EUR", fxTo = "SEK", fxSeries = null;
+try { fxFrom = localStorage.getItem("wd-fx-from") || "EUR"; fxTo = localStorage.getItem("wd-fx-to") || "SEK"; } catch (e) {}
+const curName = c => { try { return new Intl.DisplayNames([loc()], { type: "currency" }).of(c); } catch (e) { return c; } };
+const fmt = (n, d = 4) => n.toLocaleString(loc(), { maximumFractionDigits: n >= 100 ? 2 : d });
+function fillFx(){ const o = CUR.map(c => `<option value="${c}">${c} – ${esc(curName(c))}</option>`).join(""); $("#fxFrom").innerHTML = o; $("#fxTo").innerHTML = o; $("#fxFrom").value = fxFrom; $("#fxTo").value = fxTo; }
+async function loadFx(){
+  try {
+    let v = cacheGet("wd-fx-" + fxFrom);
+    if (!v) { const r = await fetch(`https://api.frankfurter.dev/v1/latest?base=${fxFrom}&symbols=${CUR.filter(c => c !== fxFrom).join(",")}`); if (!r.ok) throw new Error(r.status); v = cacheSet("wd-fx-" + fxFrom, await r.json()); }
+    fx = v.data; fx.rates[fxFrom] = 1; renderFx(); loadSeries();
+  } catch (e) { fx = null; $("#fxRes").textContent = ""; $("#fxTab").innerHTML = ""; $("#fxNote").textContent = t("fxFail"); }
+}
+async function loadSeries(){
+  const key = `wd-fxs-${fxFrom}-${fxTo}`; fxSeries = null;
+  if (fxFrom !== fxTo) try {
+    let v = cacheGet(key);
+    if (!v) { const s = new Date(Date.now() - 31 * 864e5).toISOString().slice(0, 10), r = await fetch(`https://api.frankfurter.dev/v1/${s}..?base=${fxFrom}&symbols=${fxTo}`); if (!r.ok) throw new Error(r.status); v = cacheSet(key, await r.json()); }
+    fxSeries = Object.entries(v.data.rates).map(([d, o]) => [d, o[fxTo]]).filter(x => typeof x[1] === "number");
+  } catch (e) {}
+  drawFx(); renderFx();
+}
+function renderFx(){
+  if (!fx) return; const amt = Math.max(0, parseFloat($("#fxAmt").value) || 0), r = fx.rates[fxTo];
+  $("#fxRes").textContent = r ? `${fmt(amt, 2)} ${fxFrom} = ${fmt(amt * r)} ${fxTo}` : "–";
+  const prev = fxSeries && fxSeries.length > 1 ? fxSeries[fxSeries.length - 2][1] : null;
+  $("#fxTab").innerHTML = CUR.filter(c => c !== fxFrom).slice(0, 8).map(c => `<tr><td>1 ${fxFrom} → ${c}</td><td>${fmt(fx.rates[c])}${c === fxTo && prev ? ` <span class="${fx.rates[c] >= prev ? "up" : "dn"}">${fx.rates[c] >= prev ? "▲" : "▼"}</span>` : ""}</td></tr>`).join("");
+  $("#fxNote").textContent = t("fxNote") + new Date(fx.date + "T12:00:00").toLocaleDateString(loc(), { dateStyle: "medium" });
+}
+function drawFx(){
+  const cv = $("#fxChart"), w = cv.clientWidth || 300, h = 90, dpr = Math.min(2, devicePixelRatio || 1); cv.width = w * dpr; cv.height = h * dpr; const x = cv.getContext("2d"); x.setTransform(dpr, 0, 0, dpr, 0, 0); x.clearRect(0, 0, w, h);
+  if (!fxSeries || fxSeries.length < 2) return;
+  const v = fxSeries.map(s => s[1]), mn = Math.min(...v), mx = Math.max(...v), pad = (mx - mn) * .15 || mx * .01, lo = mn - pad, hi = mx + pad, X = i => 4 + i / (v.length - 1) * (w - 8), Y = y => h - 14 - (y - lo) / (hi - lo) * (h - 22);
+  const g = x.createLinearGradient(0, 0, 0, h); g.addColorStop(0, "#5ab0ff55"); g.addColorStop(1, "#5ab0ff00");
+  x.beginPath(); v.forEach((y, i) => i ? x.lineTo(X(i), Y(y)) : x.moveTo(X(i), Y(y))); x.lineTo(X(v.length - 1), h - 14); x.lineTo(X(0), h - 14); x.fillStyle = g; x.fill();
+  x.beginPath(); v.forEach((y, i) => i ? x.lineTo(X(i), Y(y)) : x.moveTo(X(i), Y(y))); x.strokeStyle = "#5ab0ff"; x.lineWidth = 2; x.stroke();
+  x.fillStyle = "#8c99b3"; x.font = "11px system-ui"; x.fillText(`${t("d30")} · ${fxFrom}/${fxTo} · min ${fmt(mn)} · max ${fmt(mx)}`, 4, h - 2);
+}
+$("#fxAmt").oninput = renderFx;
+$("#fxFrom").onchange = e => { fxFrom = e.target.value; try { localStorage.setItem("wd-fx-from", fxFrom); } catch (er) {} loadFx(); };
+$("#fxTo").onchange = e => { fxTo = e.target.value; try { localStorage.setItem("wd-fx-to", fxTo); } catch (er) {} renderFx(); loadSeries(); };
+$("#fxSwap").onclick = () => { [fxFrom, fxTo] = [fxTo, fxFrom]; try { localStorage.setItem("wd-fx-from", fxFrom); localStorage.setItem("wd-fx-to", fxTo); } catch (e) {} fillFx(); loadFx(); };
+addEventListener("resize", drawFx);
+function fxLang(){ fillFx(); if (fx) { renderFx(); drawFx(); } else loadFx(); }
+
 applyLang(); setInterval(tick, 1000);
