@@ -857,5 +857,41 @@
     ],
     "status": "in progress",
     "created": "2026-12-16"
+  },
+  {
+    "slug": "word-game-sv",
+    "title": "Ordjakten",
+    "description": "Daily Swedish word game – the same five-letter word for everyone each day, with stats",
+    "tags": [
+      "game",
+      "swedish",
+      "sv-en"
+    ],
+    "status": "in progress",
+    "created": "2026-12-16"
+  },
+  {
+    "slug": "memory-cards",
+    "title": "IT memory",
+    "description": "Memory with IT terms and explanations in three difficulty levels",
+    "tags": [
+      "game",
+      "learning",
+      "sv-en"
+    ],
+    "status": "in progress",
+    "created": "2026-12-16"
+  },
+  {
+    "slug": "music-sequencer",
+    "title": "Beat lab",
+    "description": "Drum machine and synth in the browser – save and share beats via link",
+    "tags": [
+      "music",
+      "audio",
+      "sv-en"
+    ],
+    "status": "in progress",
+    "created": "2026-12-16"
   }
 ]
