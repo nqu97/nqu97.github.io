@@ -210,4 +210,46 @@ async function searchCity(q){
 }
 function fxLang(){ $("#wSearch").placeholder = t("searchCity"); $("#zMore").textContent = allZones ? t("showLess") : t("showAll") + ` (${ZONES.length})`; fillFx(); if (fx) { renderFx(); drawFx(); } else loadFx(); }
 
+/* ---------- crypto (CoinGecko) ---------- */
+Object.assign(T.sv, { cryptoH: "Kryptovalutor", cName: "Namn", cPrice: "Pris", cCap: "Börsvärde", c7: "7 dagar", cryptoNote: "Data: CoinGecko, uppdateras varannan minut. Kryptovalutor är mycket volatila – detta är ingen finansiell rådgivning.", cFail: "Kunde inte hämta kryptokurser just nu.", stocksH: "Aktiekurser och index", stocksNote: "Kurswidget från TradingView (laddas från deras servrar). Kurser kan vara fördröjda beroende på börs.", gSe: "Sverige", gUs: "USA", gIdx: "Index", gFx: "Råvaror" });
+Object.assign(T.en, { cryptoH: "Cryptocurrencies", cName: "Name", cPrice: "Price", cCap: "Market cap", c7: "7 days", cryptoNote: "Data: CoinGecko, updated every two minutes. Crypto is very volatile – this is not financial advice.", cFail: "Couldn't load crypto prices right now.", stocksH: "Stocks and indices", stocksNote: "Quote widget from TradingView (loaded from their servers). Prices may be delayed depending on the exchange.", gSe: "Sweden", gUs: "USA", gIdx: "Indices", gFx: "Commodities" });
+let cCur = "SEK"; try { cCur = localStorage.getItem("wd-ccur") || "SEK"; } catch (e) {}
+let cData = null;
+const money = (n, cur, max) => n == null ? "–" : n.toLocaleString(loc(), { style: "currency", currency: cur, maximumFractionDigits: max != null ? max : n >= 100 ? 0 : n >= 1 ? 2 : 6 });
+const compact = (n, cur) => n == null ? "–" : n.toLocaleString(loc(), { style: "currency", currency: cur, notation: "compact", maximumFractionDigits: 1 });
+const pct = n => n == null ? "<td class=\"r\">–</td>" : `<td class="r ${n >= 0 ? "up" : "dn"}">${n >= 0 ? "▲" : "▼"} ${Math.abs(n).toLocaleString(loc(), { maximumFractionDigits: 1 })} %</td>`;
+function spark(v){ if (!v || v.length < 2) return ""; const w = 110, h = 30, mn = Math.min(...v), mx = Math.max(...v), step = Math.max(1, Math.floor(v.length / 60)), pts = v.filter((_, i) => i % step === 0).map((y, i, a) => `${(i / (a.length - 1) * w).toFixed(1)},${(h - 2 - (y - mn) / ((mx - mn) || 1) * (h - 4)).toFixed(1)}`).join(" "); return `<svg width="${w}" height="${h}" viewBox="0 0 ${w} ${h}" aria-hidden="true"><polyline fill="none" stroke="${v[v.length - 1] >= v[0] ? "#46e0a0" : "#ff8a8a"}" stroke-width="1.6" points="${pts}"/></svg>`; }
+async function loadCrypto(force){
+  const k = "wd-cg-" + cCur;
+  try {
+    let v = !force && (() => { try { const x = JSON.parse(localStorage.getItem(k)); return x && Date.now() - x.at < 120e3 ? x : null; } catch (e) { return null; } })();
+    if (!v) { const r = await fetch(`https://api.coingecko.com/api/v3/coins/markets?vs_currency=${cCur.toLowerCase()}&order=market_cap_desc&per_page=15&page=1&sparkline=true&price_change_percentage=24h,7d`); if (!r.ok) throw new Error(r.status); v = cacheSet(k, await r.json()); }
+    cData = v; renderCrypto();
+  } catch (e) { if (!cData) $("#cBody").innerHTML = `<tr><td colspan="7" class="muted">${t("cFail")}</td></tr>`; }
+}
+function renderCrypto(){
+  if (!cData) return; const cur = cCur;
+  $("#cBody").innerHTML = cData.data.map(c => { const img = safeUrl(c.image); return `<tr><td>${c.market_cap_rank ?? ""}</td><td>${img ? `<img src="${esc(img)}" alt="" loading="lazy">` : ""}${esc(c.name)}<span class="sym">${esc(c.symbol)}</span></td><td class="r">${money(c.current_price, cur)}</td>${pct(c.price_change_percentage_24h_in_currency)}${pct(c.price_change_percentage_7d_in_currency)}<td class="r hide-s">${compact(c.market_cap, cur)}</td><td class="hide-s">${spark(c.sparkline_in_7d && c.sparkline_in_7d.price)}</td></tr>`; }).join("");
+  $("#cUpdated").textContent = `${t("updated")} ${new Date(cData.at).toLocaleTimeString(loc(), { hour: "2-digit", minute: "2-digit" })}`;
+}
+$("#cCur").onchange = e => { cCur = e.target.value; try { localStorage.setItem("wd-ccur", cCur); } catch (er) {} loadCrypto(); };
+setInterval(() => loadCrypto(true), 120e3);
+
+/* ---------- stocks (TradingView embed) ---------- */
+let tvLang = null;
+function loadStocks(){
+  if (tvLang === lang) return; tvLang = lang;
+  const box = $("#tv"); box.innerHTML = '<div class="tradingview-widget-container"><div class="tradingview-widget-container__widget"></div></div>';
+  const cfg = { width: "100%", height: 460, colorTheme: "dark", isTransparent: true, showSymbolLogo: true, locale: lang === "sv" ? "sv_SE" : "en",
+    symbolsGroups: [
+      { name: t("gSe"), symbols: [["OMXSTO:OMXS30", "OMXS30"], ["OMXSTO:VOLV_B", "Volvo B"], ["OMXSTO:ERIC_B", "Ericsson B"], ["OMXSTO:HM_B", "H&M B"], ["OMXSTO:ATCO_A", "Atlas Copco A"], ["OMXSTO:INVE_B", "Investor B"], ["OMXSTO:SEB_A", "SEB A"], ["OMXSTO:EVO", "Evolution"]].map(([s, d]) => ({ name: s, displayName: d })) },
+      { name: t("gUs"), symbols: [["NASDAQ:AAPL", "Apple"], ["NASDAQ:MSFT", "Microsoft"], ["NASDAQ:NVDA", "Nvidia"], ["NASDAQ:AMZN", "Amazon"], ["NASDAQ:GOOGL", "Alphabet"], ["NASDAQ:META", "Meta"], ["NASDAQ:TSLA", "Tesla"]].map(([s, d]) => ({ name: s, displayName: d })) },
+      { name: t("gIdx"), symbols: [["FOREXCOM:SPXUSD", "S&P 500"], ["FOREXCOM:NSXUSD", "Nasdaq 100"], ["FOREXCOM:DJI", "Dow Jones"], ["XETR:DAX", "DAX"], ["FOREXCOM:UKXGBP", "FTSE 100"], ["INDEX:NKY", "Nikkei 225"]].map(([s, d]) => ({ name: s, displayName: d })) },
+      { name: t("gFx"), symbols: [["TVC:GOLD", "Gold"], ["TVC:SILVER", "Silver"], ["TVC:UKOIL", "Brent"], ["TVC:USOIL", "WTI"]].map(([s, d]) => ({ name: s, displayName: d })) }] };
+  const sc = document.createElement("script"); sc.src = "https://s3.tradingview.com/external-embedding/embed-widget-market-quotes.js"; sc.async = true; sc.textContent = JSON.stringify(cfg);
+  box.firstChild.appendChild(sc);
+}
+const _applyLang2 = applyLang;
+applyLang = function(){ _applyLang2(); $("#cCur").value = cCur; renderCrypto(); if (!cData) loadCrypto(); loadStocks(); };
+
 applyLang(); setInterval(tick, 1000);
