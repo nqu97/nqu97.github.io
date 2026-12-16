@@ -48,7 +48,7 @@ function render(){
   const lvl = !pw ? 0 : a.bits < 28 ? 1 : a.bits < 40 ? 2 : a.bits < 60 ? 3 : a.bits < 80 ? 4 : 5;
   const col = ["#333", "#ff5b6b", "#ff9a4d", "#ffd84d", "#7ee07a", "#46e0a0"][lvl];
   $("#bar").style.width = (pw ? Math.min(100, 8 + a.bits) : 0) + "%"; $("#bar").style.background = col;
-  $("#verdict").textContent = t("v")[lvl]; $("#verdict").style.color = col;
+  $("#verdict").textContent = t("v")[lvl]; $("#verdict").style.color = lvl ? (document.documentElement.dataset.theme === "light" ? ["", "#c42c3d", "#c25a00", "#9a7400", "#3d8a33", "#13875a"][lvl] : col) : "var(--mu)";
   $("#stats").innerHTML = pw ? [t("len",{n:pw.length}), t("bits",{n:Math.round(a.bits)}), t("pool",{n:a.pool})].map(x => `<span class="tag">${KIT.esc(x)}</span>`).join("") : "";
   const tips = [];
   if (pw) {
@@ -94,3 +94,4 @@ let hT; $("#hpw").addEventListener("input", () => { clearTimeout(hT); hT = setTi
 $("#iters").addEventListener("change", hashes);
 $("#resalt").addEventListener("click", () => { salt = crypto.getRandomValues(new Uint8Array(16)); salt2 = crypto.getRandomValues(new Uint8Array(16)); hashes(); });
 KIT.i18n(D, () => { render(); hashes(); });
+addEventListener("kit-theme", render);

@@ -25,7 +25,7 @@ const STR = {
       mirror: ["Backspegel", "Sidospeglar. Många är lite välvda så man ser mer, vilket gör att bilar ser längre bort ut än de är."], seat: ["Säte", "Säten och nackskydd är byggda för att minska whiplashskador vid påkörning bakifrån."],
       steering: ["Ratt", "När du vrider den flyttas framhjulen via en kuggstång. Testa styrningsreglaget."] } }
 };
-let lang = localStorage.getItem("car:lang") || ((navigator.language || "").toLowerCase().startsWith("sv") ? "sv" : "en");
+let lang = (localStorage.getItem("kit-lang") || localStorage.getItem("car:lang")) || ((navigator.language || "").toLowerCase().startsWith("sv") ? "sv" : "en");
 const t = k => STR[lang][k];
 let picked = null;
 
@@ -217,6 +217,6 @@ function applyLang(){
   if (state.drive) $("#drive").textContent = t("drive").replace("▶", "⏸");
   showInfo();
 }
-$$("[data-lang]").forEach(b => b.addEventListener("click", () => { lang = b.dataset.lang; localStorage.setItem("car:lang", lang); applyLang(); }));
+$$("[data-lang]").forEach(b => b.addEventListener("click", () => { lang = b.dataset.lang; localStorage.setItem("car:lang", lang); localStorage.setItem("kit-lang", lang); applyLang(); }));
 setColor(localStorage.getItem("car:color") || "#d22b2b"); setFinish("gloss"); applyLang();
 window.__car = { state, orbit, pick: (x, y) => pick({ clientX: x, clientY: y }) };

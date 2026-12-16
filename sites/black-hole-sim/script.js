@@ -6,7 +6,7 @@ const T = {
  en:{back:"← All sites",title:"Black hole vs the Solar System",tip:"Tip: click in space to place a black hole there. Scroll/pinch to zoom.",target:"Target",mass:"Mass (solar masses)",speed:"Approach speed",drop:"🕳 Drop black hole",swap:"☀→🕳 Replace the Sun",pause:"⏸ Pause",play:"▶ Resume",reset:"↺ Reset",time:"Time speed",trails:"Trails",objs:"Objects",onlySun:"Only the Sun",allObj:"All",scene:"Scene",solar:"Solar system",galaxy:"Whole galaxy",events:"Events",factsH:"What would really happen?",all:"Whole solar system",appear:"A {m} solar-mass black hole appears near {t}.",placed:"A {m} solar-mass black hole is placed in space.",swapped:"The Sun is replaced by a black hole of equal mass – orbits continue, but everything goes dark and cold.",torn:"{b} is torn apart by tidal forces (spaghettification).",eaten:"The last remains of {b} vanish behind the event horizon.",ejected:"{b} is flung out of the solar system!",captured:"{b} is captured into orbit around the black hole.",bodies:"Bodies",parts:"Particles",bh:"Black hole",yr:"yr",
   facts:["<b>Spaghettification:</b> the difference in pull between the near and far side of a body stretches it into a long thread before it is swallowed.","<b>Accretion disk:</b> gas spiralling in heats to millions of degrees and shines in X-rays – black holes can power some of the brightest objects in the universe.","<b>Not a vacuum cleaner:</b> a black hole with the Sun's mass would have an event horizon only ~3 km across. Swap it for the Sun and the planets keep the very same orbits – but without sunlight Earth freezes.","<b>Fly-by:</b> even a stellar black hole passing a few AU away would wreck the orbits: planets could be ejected, captured or collide.","<b>Time dilation:</b> near the horizon time runs slower as seen from far away; an infalling object appears to freeze and redshift out of view.","<b>The simulation</b> is simplified (scaled distances, masses and sizes) to show the process clearly."]}};
 const NAMES = { sv:{Sun:"Solen",Mercury:"Merkurius",Venus:"Venus",Earth:"Jorden",Moon:"Månen",Mars:"Mars",Jupiter:"Jupiter",Saturn:"Saturnus"}, en:{Sun:"the Sun",Mercury:"Mercury",Venus:"Venus",Earth:"Earth",Moon:"the Moon",Mars:"Mars",Jupiter:"Jupiter",Saturn:"Saturn"} };
-let lang = "sv"; try { lang = localStorage.getItem("bh-lang") || "sv"; } catch (e) {}
+let lang = "sv"; try { lang = (localStorage.getItem("kit-lang") || localStorage.getItem("bh-lang")) || "sv"; } catch (e) {}
 const t = (k, o = {}) => T[lang][k].replace(/\{(\w)\}/g, (_, x) => o[x]);
 const nm = id => NAMES[lang][id] || id, cap = s => s[0].toUpperCase() + s.slice(1);
 
@@ -136,7 +136,7 @@ function applyLang(){
   $("#objList").innerHTML = ALL.map(id => `<label class="chk"><input type="checkbox" value="${id}"${isOnPrev(id) ? " checked" : ""}> ${cap(nm(id))}</label>`).join(""); fillTargets();
   $("#facts").innerHTML = T[lang].facts.map(f => `<p>${f}</p>`).join(""); $("#lang").textContent = lang === "sv" ? "EN" : "SV"; syncO();
 }
-$("#lang").onclick = () => { lang = lang === "sv" ? "en" : "sv"; try { localStorage.setItem("bh-lang", lang); } catch (e) {} applyLang(); };
+$("#lang").onclick = () => { lang = lang === "sv" ? "en" : "sv"; try { localStorage.setItem("bh-lang", lang); localStorage.setItem("kit-lang", lang); } catch (e) {} applyLang(); };
 function isOnPrev(id){ const c = document.querySelector(`#objs input[value="${id}"]`); return !c || c.checked; }
 addEventListener("resize", resize);
 resize(); applyLang(); reset(); requestAnimationFrame(loop);

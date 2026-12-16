@@ -27,7 +27,7 @@ const STR = {
       ["Sju dimensioner: en hepterakt", "128 hörn och 448 kanter, hoptryckta på din platta skärm. Matematiken fortsätter i all oändlighet; det svåra är att rita den."]
     ] }
 };
-let lang = localStorage.getItem("dim:lang") || ((navigator.language || "").toLowerCase().startsWith("sv") ? "sv" : "en");
+let lang = (localStorage.getItem("kit-lang") || localStorage.getItem("dim:lang")) || ((navigator.language || "").toLowerCase().startsWith("sv") ? "sv" : "en");
 const t = k => STR[lang][k];
 
 /* geometry: unit hypercube in MAX dims; vertices are bit patterns */
@@ -124,6 +124,6 @@ function applyLang(){
   $$("[data-lang]").forEach(b => b.setAttribute("aria-pressed", b.dataset.lang === lang));
   $("#pause").textContent = paused ? t("play") : t("pause"); info();
 }
-$$("[data-lang]").forEach(b => b.addEventListener("click", () => { lang = b.dataset.lang; localStorage.setItem("dim:lang", lang); applyLang(); }));
+$$("[data-lang]").forEach(b => b.addEventListener("click", () => { lang = b.dataset.lang; localStorage.setItem("dim:lang", lang); localStorage.setItem("kit-lang", lang); applyLang(); }));
 applyLang();
 window.__dim = { jump, get dim(){ return dim; } };

@@ -17,7 +17,7 @@ const V = [
 const ERAS = [["era-85","1985–1989"],["era-90","1990–1994"],["era-95","1995–2000"],["era-xp","2001–2006"],["era-7","2007–2009"]];
 const T = {sv:{start:"Meny",tl:"Tidslinje",cmp:"Jämför",quiz:"Quiz",term:"Terminal",about:"Om appen",dos:"DOS-baserade",nt:"NT-baserade",year:"År",fam:"Familj",ram:"Minsta RAM",cpu:"Processor",theme:"Använd tema",aboutT:"En skrivbordsapp i webbläsaren: fungerar på Windows, macOS, Linux, Android och iOS. Dra fönster i titelraden, dubbelklicka för att maximera. Gränssnittet är en egen, generisk retrostil – inte en kopia av något riktigt system.",src:"Källor: sv.wikipedia.org (Microsoft Windows; Lista över operativsystem från Microsoft).",next:"Nästa",right:"Rätt!",wrong:"Fel – rätt svar: ",q:"Vilket år kom",score:"Poäng",help:"Kommandon: help, list, info <id>, year <år>, cls",open:"Öppna"},
  en:{start:"Menu",tl:"Timeline",cmp:"Compare",quiz:"Quiz",term:"Terminal",about:"About",dos:"DOS-based",nt:"NT-based",year:"Year",fam:"Family",ram:"Min. RAM",cpu:"CPU",theme:"Use theme",aboutT:"A desktop app in the browser: runs on Windows, macOS, Linux, Android and iOS. Drag windows by the title bar, double-click to maximise. The interface is an original, generic retro style – not a copy of any real system.",src:"Sources: sv.wikipedia.org (Microsoft Windows; list of Microsoft operating systems).",next:"Next",right:"Correct!",wrong:"Wrong – answer: ",q:"Which year was released:",score:"Score",help:"Commands: help, list, info <id>, year <year>, cls",open:"Open"}};
-let lang = "sv"; try { lang = localStorage.getItem("wh-lang") || "sv"; } catch (e) {}
+let lang = "sv"; try { lang = (localStorage.getItem("kit-lang") || localStorage.getItem("wh-lang")) || "sv"; } catch (e) {}
 const t = k => T[lang][k];
 const APPS = { tl:["🕘",renderTl], cmp:["📊",renderCmp], quiz:["❓",renderQuiz], term:["⌨",renderTerm], about:["ℹ",renderAbout] };
 let z = 10, wins = {}, n = 0;
@@ -68,6 +68,6 @@ document.addEventListener("click", e => { if (!e.target.closest("#menu")) $("#me
 $("#era").innerHTML = ERAS.map(([v, l]) => `<option value="${v}">${l}</option>`).join(""); $("#era").onchange = e => setEra(e.target.value); $("#era").value = "era-90";
 function applyLang(){ document.documentElement.lang = lang; $("[data-t=start]").textContent = t("start"); $("#lang").textContent = lang === "sv" ? "EN" : "SV"; icons(); menu(); Object.entries(wins).forEach(([k, w]) => { if (APPS[k]) { w.title = t(k); w.el.querySelector(".tb span").textContent = w.title; } w.el.querySelector(".body").className = "body"; w.el.querySelector(".body").innerHTML = ""; (APPS[k] ? APPS[k][1] : null) ? APPS[k][1](w.el.querySelector(".body")) : openVerRefresh(k); }); tasks(); }
 function openVerRefresh(k){ const v = V.find(x => x.id === k), w = wins[k]; delete wins[k]; w.el.remove(); openVer(v); }
-$("#lang").onclick = () => { lang = lang === "sv" ? "en" : "sv"; try { localStorage.setItem("wh-lang", lang); } catch (e) {} applyLang(); };
+$("#lang").onclick = () => { lang = lang === "sv" ? "en" : "sv"; try { localStorage.setItem("wh-lang", lang); localStorage.setItem("kit-lang", lang); } catch (e) {} applyLang(); };
 const tick = () => $("#clock").textContent = new Date().toLocaleTimeString(lang, { hour: "2-digit", minute: "2-digit" }); tick(); setInterval(tick, 1000);
 applyLang(); openApp("tl");

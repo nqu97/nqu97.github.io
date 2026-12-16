@@ -1,6 +1,6 @@
 "use strict";
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
-let lang = "sv"; try { lang = localStorage.getItem("wd-lang") || "sv"; } catch (e) {}
+let lang = "sv"; try { lang = (localStorage.getItem("kit-lang") || localStorage.getItem("wd-lang")) || "sv"; } catch (e) {}
 const loc = () => lang === "sv" ? "sv-SE" : "en-GB";
 const T = {
  sv:{back:"← Alla sidor",title:"Världsdashboard",todayBtn:"Idag",countH:"Nedräkningar",worldH:"Världsklockor",newsH:"Nyheter från världen",refresh:"↻ Uppdatera",newsNote:"Rubriker hämtas direkt från källorna (via Wikipedia och rss2json) och öppnas hos respektive nyhetssajt.",otdH:"Hände på denna dag",week:"Vecka",day:"Dag",of:"av",quarter:"Kvartal",dayBar:"Dagen",weekBar:"Veckan",monthBar:"Månaden",yearBar:"Året",wk:"v.",weekend:"Till helgen",weekendNow:"Det är helg! 🎉",newyear:"Till nyår",xmas:"Till julafton",hour:"Till nästa hel timme",days:"d",updated:"Uppdaterad",loading:"Hämtar nyheter …",fail:"Kunde inte hämta nyheter just nu. Försök igen om en stund.",wiki:"Wikipedia: I nyheterna",ahead:"före",behind:"efter",same:"samma tid som du",h:"h",tomorrow:"imorgon",yesterday:"igår",otdFail:"Kunde inte hämta.",enNote:"(på engelska)"},
@@ -113,7 +113,7 @@ function applyLang(){
   $$(".langs button").forEach(b => b.setAttribute("aria-pressed", b.dataset.l === lang));
   renderTabs(); renderCal(); tick(); loadNews(); wxLang(); fxLang();
 }
-$$(".langs button").forEach(b => b.onclick = () => { lang = b.dataset.l; try { localStorage.setItem("wd-lang", lang); } catch (e) {} applyLang(); });
+$$(".langs button").forEach(b => b.onclick = () => { lang = b.dataset.l; try { localStorage.setItem("wd-lang", lang); localStorage.setItem("kit-lang", lang); } catch (e) {} applyLang(); });
 
 
 /* ---------- weather (Open-Meteo) ---------- */

@@ -38,7 +38,7 @@ const CV = {
     points: { en: ["Thesis: incremental processing of streaming sensor data."], sv: ["Exjobb: inkrementell bearbetning av strömmande sensordata."] } }],
   certs: [["AWS Certified Data Engineer – Associate", "2024"], ["Microsoft Certified: Azure Fundamentals", "2021"], ["Certified Kubernetes Application Developer (CKAD)", "2023"]]
 };
-let lang = localStorage.getItem("cv:lang") || ((navigator.language || "").toLowerCase().startsWith("sv") ? "sv" : "en");
+let lang = (localStorage.getItem("kit-lang") || localStorage.getItem("cv:lang")) || ((navigator.language || "").toLowerCase().startsWith("sv") ? "sv" : "en");
 const L = v => (v && typeof v === "object" && !Array.isArray(v) ? v[lang] : v);
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 const u = k => UI[lang][k];
@@ -63,7 +63,7 @@ function applyLang(){
   $("#theme").textContent = document.body.classList.contains("dark") ? u("themeOn") : u("theme");
   document.title = `${CV.name} – CV`; render();
 }
-$$("[data-lang]").forEach(b => b.addEventListener("click", () => { lang = b.dataset.lang; localStorage.setItem("cv:lang", lang); applyLang(); }));
+$$("[data-lang]").forEach(b => b.addEventListener("click", () => { lang = b.dataset.lang; localStorage.setItem("cv:lang", lang); localStorage.setItem("kit-lang", lang); applyLang(); }));
 $("#theme").addEventListener("click", () => { const d = document.body.classList.toggle("dark"); localStorage.setItem("cv:dark", d); $("#theme").setAttribute("aria-pressed", d); applyLang(); });
 $("#print").addEventListener("click", () => print());
 if (localStorage.getItem("cv:dark") === "true") { document.body.classList.add("dark"); $("#theme").setAttribute("aria-pressed", true); }

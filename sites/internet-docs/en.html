@@ -749,7 +749,7 @@
     .lang-sw a[aria-current]{background:var(--accent);color:#fff}
     .lang-sw a:hover{color:var(--text)}
   </style>
-  <script>try{if(localStorage.getItem("docs-lang")==="en"&&document.documentElement.lang==="sv")location.replace("en.html"+location.hash)}catch(e){}</script>
+  <script>try{if((localStorage.getItem("kit-lang")||localStorage.getItem("docs-lang"))==="en"&&document.documentElement.lang==="sv")location.replace("en.html"+location.hash)}catch(e){}</script>
 </head>
 <body>
 
@@ -2868,7 +2868,7 @@ window.addEventListener('resize', () => {
 // ── Language switch: remember the choice and keep the current section ──
 document.querySelectorAll('.lang-sw a').forEach(a => a.addEventListener('click', e => {
   e.preventDefault();
-  try { localStorage.setItem('docs-lang', a.dataset.l); } catch (err) {}
+  try { localStorage.setItem('docs-lang', a.dataset.l);  localStorage.setItem("kit-lang", a.dataset.l); } catch (err) {}
   location.href = a.getAttribute('href') + location.hash;
 }));
 </script>

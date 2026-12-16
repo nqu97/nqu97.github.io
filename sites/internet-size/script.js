@@ -1,6 +1,6 @@
 "use strict";
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
-let lang = "sv"; try { lang = localStorage.getItem("is-lang") || "sv"; } catch (e) {}
+let lang = "sv"; try { lang = (localStorage.getItem("kit-lang") || localStorage.getItem("is-lang")) || "sv"; } catch (e) {}
 const L = (sv, en) => lang === "sv" ? sv : en;
 const nf = (n, d = 0) => new Intl.NumberFormat(lang === "sv" ? "sv-SE" : "en-GB", { maximumFractionDigits: d }).format(n);
 
@@ -161,6 +161,6 @@ function applyLang(){
   $("[data-t=more]").href = lang === "en" ? "../internet-docs/en.html" : "../internet-docs/";
   renderStats(); tickLive(); renderScale(); renderLayers(); renderJourney(); showHub();
 }
-$$(".langs button").forEach(b => b.onclick = () => { lang = b.dataset.l; try { localStorage.setItem("is-lang", lang); } catch (e) {} applyLang(); });
+$$(".langs button").forEach(b => b.onclick = () => { lang = b.dataset.l; try { localStorage.setItem("is-lang", lang); localStorage.setItem("kit-lang", lang); } catch (e) {} applyLang(); });
 addEventListener("resize", () => { sizeG(); sizeC(); });
 sizeG(); sizeC(); applyLang(); requestAnimationFrame(drawGlobe); requestAnimationFrame(drawCubes);

@@ -75,7 +75,7 @@ const T = {
       ["sources", "Källor", null]
     ] }
 };
-let lang = localStorage.getItem("cyber:lang") || ((navigator.language || "").toLowerCase().startsWith("sv") ? "sv" : "en");
+let lang = (localStorage.getItem("kit-lang") || localStorage.getItem("cyber:lang")) || ((navigator.language || "").toLowerCase().startsWith("sv") ? "sv" : "en");
 
 function chart(){
   const W = 640, H = 280, P = { l: 48, r: 16, t: 20, b: 36 }, max = 5.5, bw = (W - P.l - P.r) / COST.length;
@@ -104,6 +104,6 @@ function render(){
 // highlight the current section in the contents list
 let io;
 function spy(){ io && io.disconnect(); io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) $$("#toc a").forEach(a => a.classList.toggle("on", a.getAttribute("href") === "#" + e.target.id)); }), { rootMargin: "-20% 0px -70% 0px" }); $$("#report h2").forEach(h => io.observe(h)); }
-$$("[data-lang]").forEach(b => b.addEventListener("click", () => { lang = b.dataset.lang; localStorage.setItem("cyber:lang", lang); render(); }));
+$$("[data-lang]").forEach(b => b.addEventListener("click", () => { lang = b.dataset.lang; localStorage.setItem("cyber:lang", lang); localStorage.setItem("kit-lang", lang); render(); }));
 $("#print").addEventListener("click", () => print());
 render();

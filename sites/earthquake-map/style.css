@@ -9,7 +9,7 @@
 .list li:hover,.list li.sel{background:var(--pn2)}
 .mag{flex:0 0 2.8rem;height:2.8rem;border-radius:50%;display:grid;place-items:center;font-weight:800;color:#0b1220}
 .list .p{flex:1;min-width:0}.list .p b{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:600}.list .p span{font-size:12px;color:var(--mu)}
-.detail{background:#0b1220;border-radius:10px;padding:.7rem}.detail h3{margin:0 0 .3rem;font-size:1rem}.detail dl{display:grid;grid-template-columns:auto 1fr;gap:.2rem .8rem;margin:.3rem 0;font-size:13.5px}.detail dt{color:var(--mu)}.detail dd{margin:0}
+.detail{background:var(--well);border-radius:10px;padding:.7rem}.detail h3{margin:0 0 .3rem;font-size:1rem}.detail dl{display:grid;grid-template-columns:auto 1fr;gap:.2rem .8rem;margin:.3rem 0;font-size:13.5px}.detail dt{color:var(--mu)}.detail dd{margin:0}
 .side button[aria-pressed=true]{border-color:var(--ac);color:var(--ac)}
 section.card.small{margin-top:1rem}
 @media(max-width:860px){.layout{grid-template-columns:1fr}.side{max-height:none}.list{max-height:60vh}}

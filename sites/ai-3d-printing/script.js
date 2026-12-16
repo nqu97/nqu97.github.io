@@ -136,7 +136,7 @@ const T = {
     foot: "Simuleringar och uppskattningar på sidan är förenklade för lärande. Verktyg som nämns som exempel förändras snabbt; kolla vad de kan idag."
   }
 };
-let lang = localStorage.getItem("ap:lang") || ((navigator.language || "").toLowerCase().startsWith("sv") ? "sv" : "en");
+let lang = (localStorage.getItem("kit-lang") || localStorage.getItem("ap:lang")) || ((navigator.language || "").toLowerCase().startsWith("sv") ? "sv" : "en");
 const t = k => T[lang][k];
 
 /* ------------------------------------------------------------------ theme */
@@ -430,7 +430,7 @@ function applyLang(){
   renderPipeline(); renderRisks(); renderBuild(); renderPrompts(); slicer(); drawGen(); updateUi();
   const pressed = $("[data-goal][aria-pressed=true]"); $("#why").textContent = pressed ? t("goalWhy")[pressed.dataset.goal] : "";
 }
-$$("[data-lang]").forEach(b => b.addEventListener("click", () => { lang = b.dataset.lang; localStorage.setItem("ap:lang", lang); applyLang(); }));
+$$("[data-lang]").forEach(b => b.addEventListener("click", () => { lang = b.dataset.lang; localStorage.setItem("ap:lang", lang); localStorage.setItem("kit-lang", lang); applyLang(); }));
 $("#theme").addEventListener("click", drawGen);
 applyLang(); resetSim(); resize();
 if (renderer) requestAnimationFrame(loop);

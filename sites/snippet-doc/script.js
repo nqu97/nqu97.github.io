@@ -57,7 +57,7 @@ const UI = {
     copied: "Kopierat till urklipp.", copyFail: "Kopieringen misslyckades: använd Ladda ner.", saved: "Nedladdat.", cleared: "Rensat.", count: (b, w) => `${b} block · ${w} ord`, blank: "…",
     theme: "Tema", light: "☀️ Ljust", dark: "🌙 Mörkt", keepEn: "Avancerade prompter behålls på engelska, eftersom de är tänkta att skickas till en AI." }
 };
-let lang = localStorage.getItem("sd:lang") || ((navigator.language || "").toLowerCase().startsWith("sv") ? "sv" : "en");
+let lang = (localStorage.getItem("kit-lang") || localStorage.getItem("sd:lang")) || ((navigator.language || "").toLowerCase().startsWith("sv") ? "sv" : "en");
 const t = k => { const v = UI[lang][k]; return typeof v === "function" && /^(lead|searchPh)$/.test(k) ? v(SNIPS.length, GROUPS.length) : v; };
 let state = { title: "", blocks: [], fmt: "md", cat: "all", pipe: [], favs: [] };
 try { Object.assign(state, JSON.parse(localStorage.getItem("sd:state")) || {}); } catch (e) {}
@@ -199,5 +199,5 @@ function applyLang(){
   setTheme(document.documentElement.dataset.theme || theme0);
   renderCats(); renderLib(); renderPipe(); renderDoc();
 }
-$$("[data-lang]").forEach(b => b.addEventListener("click", () => { lang = b.dataset.lang; localStorage.setItem("sd:lang", lang); applyLang(); }));
+$$("[data-lang]").forEach(b => b.addEventListener("click", () => { lang = b.dataset.lang; localStorage.setItem("sd:lang", lang); localStorage.setItem("kit-lang", lang); applyLang(); }));
 setTheme(theme0); applyLang();

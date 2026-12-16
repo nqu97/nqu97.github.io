@@ -23,7 +23,7 @@ const T = {
     loadedGh: n => n ? `${n} mapp(ar) hittade på GitHub som inte finns i sites.json än` : "", offline: "Visar sites.json (GitHub-listan gick inte att nå)",
     groups: { "3d": "3D & simulering", space: "Rymd", security: "Säkerhet & nätverk", science: "Vetenskap", games: "Spel & musik", design: "Design & UI", docs: "Dokument & tryck", tools: "Verktyg", apps: "Appar", new: "Nytt", hub: "Nav" } }
 };
-let lang = localStorage.getItem("hub:lang") || ((navigator.language || "").toLowerCase().startsWith("sv") ? "sv" : "en");
+let lang = localStorage.getItem("kit-lang") || localStorage.getItem("hub:lang") || ((navigator.language || "").toLowerCase().startsWith("sv") ? "sv" : "en");
 const t = k => T[lang][k];
 
 const GROUP_COLORS = { science: "#a3e635", games: "#c084fc", "3d": "#38d6c4", space: "#8b9cff", security: "#ff5d6c", design: "#f472b6", docs: "#facc15", tools: "#ff8a3d", apps: "#4ade80", new: "#e5e7eb", hub: "#94a3b8" };
@@ -265,7 +265,7 @@ addEventListener("keydown", e => { if (e.key === "Escape") deselect(); });
 new ResizeObserver(fit).observe($("#stage"));
 
 /* ---------- theme & language ---------- */
-function setTheme(th){ document.documentElement.dataset.theme = th; localStorage.setItem("hub:theme", th); $("#theme").textContent = th === "dark" ? t("light") : t("dark"); }
+function setTheme(th){ document.documentElement.dataset.theme = th; localStorage.setItem("hub:theme", th); localStorage.setItem("kit-theme", th); $("#theme").textContent = th === "dark" ? t("light") : t("dark"); }
 $("#theme").addEventListener("click", () => setTheme(document.documentElement.dataset.theme === "dark" ? "light" : "dark"));
 function applyLang(){
   document.documentElement.lang = lang;
@@ -280,7 +280,7 @@ function applyLang(){
   renderChips(); draw();
   if (state.sel) { const p = [...projects, ...hubs].find(x => x.slug === state.sel.slug); p ? select(p) : deselect(); }
 }
-$$("[data-lang]").forEach(b => b.addEventListener("click", () => { lang = b.dataset.lang; localStorage.setItem("hub:lang", lang); applyLang(); }));
+$$("[data-lang]").forEach(b => b.addEventListener("click", () => { lang = b.dataset.lang; localStorage.setItem("hub:lang", lang); localStorage.setItem("kit-lang", lang); applyLang(); }));
 
 load().then(() => { layout(); applyLang(); fit(); });
 if ("serviceWorker" in navigator && location.protocol === "https:") navigator.serviceWorker.register("/sw.js").catch(() => {});
