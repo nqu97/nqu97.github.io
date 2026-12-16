@@ -1016,5 +1016,41 @@
     ],
     "status": "in progress",
     "created": "2026-12-16"
+  },
+  {
+    "slug": "exoplanet-explorer",
+    "title": "Exoplanet explorer",
+    "description": "Real exoplanets from NASA's archive: size, distance and the habitable zone",
+    "tags": [
+      "space",
+      "science",
+      "sv-en"
+    ],
+    "status": "in progress",
+    "created": "2026-12-16"
+  },
+  {
+    "slug": "periodic-table",
+    "title": "Periodic table",
+    "description": "Interactive periodic table with properties, search, electron shells and an atom model",
+    "tags": [
+      "science",
+      "learning",
+      "sv-en"
+    ],
+    "status": "in progress",
+    "created": "2026-12-16"
+  },
+  {
+    "slug": "climate-data",
+    "title": "Climate data",
+    "description": "Temperature and CO₂ over time with real data, compared between cities",
+    "tags": [
+      "science",
+      "api",
+      "sv-en"
+    ],
+    "status": "in progress",
+    "created": "2026-12-16"
   }
 ]
