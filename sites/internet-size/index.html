@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hur stort är internet?</title>
+<meta name="description" content="3D explainer: how big is the internet – globe of the backbone, live counters, data-scale explorer and network layers. Swedish and English.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <a class="back" href="../../" data-t="back">← Alla sidor</a>
+  <nav class="jump"><a href="#globe" data-t="nGlobe">Globen</a><a href="#numbers" data-t="nNum">Siffror</a><a href="#scale" data-t="nScale">Skala</a><a href="#layers" data-t="nLayers">Lager</a><a href="#journey" data-t="nJourney">Resan</a></nav>
+  <div class="langs" role="group" aria-label="Språk / Language"><button type="button" data-l="sv" aria-pressed="true">SV</button><button type="button" data-l="en" aria-pressed="false">EN</button></div>
+</header>
+
+<section class="hero" id="globe">
+  <div class="heroText">
+    <p class="kicker" data-t="kicker">Ett 3D-uppslag</p>
+    <h1 data-t="h1">Hur stort är internet?</h1>
+    <p data-t="lead">Internet är inget moln – det är hundratals undervattenskablar, tusentals datacenter och miljarder enheter som pratar samma språk. Dra i globen för att snurra den, scrolla för att zooma och klicka på en nod.</p>
+    <div class="ctl">
+      <label class="chk"><input type="checkbox" id="spin" checked> <span data-t="spin">Rotera</span></label>
+      <label class="chk"><input type="checkbox" id="packets" checked> <span data-t="packets">Datapaket</span></label>
+      <label class="chk"><input type="checkbox" id="labels" checked> <span data-t="labelsT">Namn</span></label>
+    </div>
+    <div id="hubInfo" class="hubInfo" aria-live="polite"></div>
+  </div>
+  <div class="globeWrap"><canvas id="globeCv" aria-label="3D globe"></canvas><p class="note" data-t="globeNote">Illustrativt urval av knutpunkter och kabelvägar – inte exakta rutter.</p></div>
+</section>
+
+<section id="numbers" class="band">
+  <h2 data-t="numH">Internet i siffror</h2>
+  <p class="muted" data-t="numP">Avrundade uppskattningar från offentliga källor (ITU, TeleGeography, IDC m.fl.). Olika källor ger olika siffror.</p>
+  <div class="stats" id="stats"></div>
+  <h3 data-t="liveH">Sedan du öppnade sidan …</h3>
+  <div class="live" id="live"></div>
+</section>
+
+<section id="scale" class="band alt">
+  <h2 data-t="scaleH">Utforska skalan</h2>
+  <p class="muted" data-t="scaleP">Dra reglaget från en enda byte till all data som finns. Varje kub i 3D-vyn är 1000 gånger större än den förra.</p>
+  <div class="scaleGrid">
+    <div>
+      <input id="mag" type="range" min="0" max="24" step="1" value="21" aria-label="magnitude">
+      <div class="big" id="magOut"></div>
+      <div class="ex" id="magEx"></div>
+      <label><span data-t="medium">Lagra på</span>
+        <select id="medium"></select></label>
+      <table class="cmp"><tbody id="cmp"></tbody></table>
+    </div>
+    <canvas id="cubeCv" aria-label="3D cubes"></canvas>
+  </div>
+</section>
+
+<section id="layers" class="band">
+  <h2 data-t="layH">Internets lager</h2>
+  <p class="muted" data-t="layP">All trafik packas i lager, som kuvert i kuvert. Klicka på ett lager.</p>
+  <div class="layGrid">
+    <div class="stack" id="stack"></div>
+    <div class="layInfo" id="layInfo"></div>
+  </div>
+</section>
+
+<section id="journey" class="band alt">
+  <h2 data-t="jH">Resan när du öppnar en webbsida</h2>
+  <div class="row"><button id="jPlay" type="button" data-t="jPlay">▶ Spela upp</button><label><span data-t="dist">Avstånd till servern</span>
+    <select id="jDist"></select></label></div>
+  <ol class="journey" id="jList"></ol>
+  <p class="muted" id="jTotal"></p>
+</section>
+
+<footer class="foot"><p data-t="foot">Siffrorna är avrundade uppskattningar och ändras hela tiden. Gjord som en övningssida.</p></footer>
+<script src="script.js"></script>
+</body>
+</html>

@@ -448,5 +448,17 @@
     ],
     "status": "in progress",
     "created": "2026-12-15"
+  },
+  {
+    "slug": "internet-size",
+    "title": "How big is the Internet?",
+    "description": "3D explainer: a rotatable globe of the internet backbone, live estimate counters, a data-scale explorer and the network layers – in Swedish and English.",
+    "tags": [
+      "3d",
+      "internet",
+      "explainer"
+    ],
+    "status": "in progress",
+    "created": "2026-12-16"
   }
 ]
