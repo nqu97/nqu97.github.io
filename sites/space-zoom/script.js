@@ -101,30 +101,30 @@ const sunLight = new THREE.DirectionalLight(0xffffff, 2.2); sunLight.position.co
 scene.add(new THREE.AmbientLight(0x334466, 0.35));
 
 const R_E = 6.371e6;
-const earthL = layer("Earth", R_E, 6.9, 10.3, g => {
+const earthL = layer(window.L("Earth"), R_E, 6.9, 10.3, g => {
   const earth = new THREE.Mesh(new THREE.SphereGeometry(1, 64, 48), new THREE.MeshStandardMaterial({ map: earthTexture(), roughness: .9 }));
   earth.rotation.z = 0.41; g.add(earth); g.userData.spin = earth;
   const clouds = new THREE.Mesh(new THREE.SphereGeometry(1.012, 64, 48), new THREE.MeshStandardMaterial({ map: cloudTexture(), transparent: true, depthWrite: false }));
   g.add(clouds); g.userData.clouds = clouds;
   const atm = new THREE.Mesh(new THREE.SphereGeometry(1.05, 48, 32), new THREE.MeshBasicMaterial({ color: 0x5ea2ff, transparent: true, opacity: .14, side: THREE.BackSide, depthWrite: false, blending: THREE.AdditiveBlending }));
   g.add(atm);
-}, "Our home: 12 742 km across. Everything you will see is measured from here. (The continents are stylised.)");
+}, window.L("Our home: 12 742 km across. Everything you will see is measured from here. (The continents are stylised.)"));
 
 // Earth as a blue dot once the sphere is too small to see
-const earthDotL = layer("Earth (dot)", 1e9, 9.6, 13.2, g => { g.add(glow(0x6fa8ff, 0.02, 1)); }, null);
-label(earthDotL, "Earth", new THREE.Vector3(0, 0, 0));
+const earthDotL = layer(window.L("Earth (dot)"), 1e9, 9.6, 13.2, g => { g.add(glow(0x6fa8ff, 0.02, 1)); }, null);
+label(earthDotL, window.L("Earth"), new THREE.Vector3(0, 0, 0));
 
 const MOON = 3.844e8;
-const moonL = layer("Earth & Moon", MOON, 7.9, 11.6, (g, L) => {
+const moonL = layer(window.L("Earth & Moon"), MOON, 7.9, 11.6, (g, L) => {
   g.add(ringLine(1, 0x8899bb, .35));
   const moon = new THREE.Mesh(new THREE.SphereGeometry(1737e3 / MOON, 32, 24), new THREE.MeshStandardMaterial({ color: 0xbbbbbb, roughness: 1 }));
   moon.position.set(Math.cos(2.2), 0, Math.sin(2.2)); g.add(moon);
   g.add(at(glow(0xdddddd, .015, .9), moon.position.clone()));
-  label(L, "Moon · 384 400 km", moon.position.clone());
-}, "The Moon orbits 384 400 km away. Light takes 1.3 seconds to cross that gap.");
+  label(L, window.L("Moon · 384 400 km"), moon.position.clone());
+}, window.L("The Moon orbits 384 400 km away. Light takes 1.3 seconds to cross that gap."));
 
-const PLANETS = [["Mercury", .387, 0xb5a28c], ["Venus", .723, 0xf1d9a6], ["Mars", 1.524, 0xff7b54], ["Jupiter", 5.2, 0xe3c39b], ["Saturn", 9.58, 0xf2dfa3], ["Uranus", 19.2, 0x9fe8f2], ["Neptune", 30.1, 0x5b7cff]];
-const solarL = layer("Solar System", AU, 10.0, 14.8, (g, L) => {
+const PLANETS = [[window.L("Mercury"), .387, 0xb5a28c], ["Venus", .723, 0xf1d9a6], ["Mars", 1.524, 0xff7b54], ["Jupiter", 5.2, 0xe3c39b], [window.L("Saturn"), 9.58, 0xf2dfa3], ["Uranus", 19.2, 0x9fe8f2], [window.L("Neptune"), 30.1, 0x5b7cff]];
+const solarL = layer(window.L("Solar System"), AU, 10.0, 14.8, (g, L) => {
   // the Sun sits 1 AU away from Earth (Earth is the origin of everything here)
   const sun = sunDir.clone().setY(0).normalize(); g.userData.sun = sun;
   g.add(ringLine(1, 0x6fa8ff, .45, 256, sun.x, sun.z));
@@ -137,32 +137,32 @@ const solarL = layer("Solar System", AU, 10.0, 14.8, (g, L) => {
   }
   const sunMesh = new THREE.Mesh(new THREE.SphereGeometry(6.96e8 / AU, 32, 24), new THREE.MeshBasicMaterial({ color: 0xfff1c4 }));
   sunMesh.position.copy(sun); g.add(sunMesh);
-  label(L, "Sun · 150 million km", sun);
-}, "The Sun and its eight planets. Neptune orbits 30 times farther out than Earth.");
+  label(L, window.L("Sun · 150 million km"), sun);
+}, window.L("The Sun and its eight planets. Neptune orbits 30 times farther out than Earth."));
 
-const sunStarL = layer("Sun (star)", 1e13, 11.5, 17.3, g => {
+const sunStarL = layer(window.L("Sun (star)"), 1e13, 11.5, 17.3, g => {
   const s = glow(0xfff1c4, .05, 1); s.position.copy(sunDir).setY(0).normalize().multiplyScalar(AU / 1e13); g.add(s); g.add(at(glow(0xffb347, .12, .35), s.position.clone()));
 }, null);
 
-const outerL = layer("Kuiper belt & Oort cloud", 1e4 * AU, 12.6, 17.6, (g, L) => {
+const outerL = layer(window.L("Kuiper belt & Oort cloud"), 1e4 * AU, 12.6, 17.6, (g, L) => {
   const r = rng(11), pos = [], col = [], sun = sunDir.clone().setY(0).normalize().multiplyScalar(1e-4), sx = sun.x, sz = sun.z;
   for (let i = 0; i < 4000; i++) { const a = r() * 6.283, d = (30 + r() * 20) / 1e4; pos.push(sx + Math.cos(a) * d, gauss(r) * .0006, sz + Math.sin(a) * d); col.push(.6, .7, .9); }        // Kuiper belt 30–50 AU
   for (let i = 0; i < 9000; i++) { const v = new THREE.Vector3(gauss(r), gauss(r), gauss(r)).normalize().multiplyScalar(.2 + Math.pow(r(), .6) * 9.8); pos.push(sx + v.x, v.y, sz + v.z); col.push(.45, .55, .8); } // Oort cloud 2 000–100 000 AU
   g.add(points(pos, col, 1.6, .55));
-  label(L, "Oort cloud (up to ~1.5 light years)", new THREE.Vector3(6, 2, 0));
-}, "Icy bodies beyond Neptune, then the Oort cloud: a huge, faint shell of comets reaching up to 1.5 light years out.");
+  label(L, window.L("Oort cloud (up to ~1.5 light years)"), new THREE.Vector3(6, 2, 0));
+}, window.L("Icy bodies beyond Neptune, then the Oort cloud: a huge, faint shell of comets reaching up to 1.5 light years out."));
 
-const STARS = [["Alpha Centauri", 4.37], ["Barnard's Star", 5.96], ["Wolf 359", 7.9], ["Sirius", 8.6], ["Epsilon Eridani", 10.5], ["Procyon", 11.5], ["Altair", 16.7], ["Vega", 25], ["Fomalhaut", 25.1], ["Pollux", 33.8], ["Arcturus", 36.7], ["Capella", 42.9]];
-const starsL = layer("Nearby stars", LY, 15.4, 19.6, (g, L) => {
+const STARS = [["Alpha Centauri", 4.37], [window.L("Barnard's Star"), 5.96], ["Wolf 359", 7.9], ["Sirius", 8.6], ["Epsilon Eridani", 10.5], ["Procyon", 11.5], ["Altair", 16.7], ["Vega", 25], ["Fomalhaut", 25.1], ["Pollux", 33.8], ["Arcturus", 36.7], ["Capella", 42.9]];
+const starsL = layer(window.L("Nearby stars"), LY, 15.4, 19.6, (g, L) => {
   const r = rng(21), pos = [], col = [];
   const tint = () => { const t = r(); return t < .7 ? [1, .78, .6] : t < .9 ? [1, .96, .88] : [.75, .85, 1]; };
   for (let i = 0; i < 6000; i++) { const v = new THREE.Vector3(gauss(r), gauss(r) * .9, gauss(r)).normalize().multiplyScalar(4 + Math.cbrt(r()) * 120); pos.push(v.x, v.y, v.z); col.push(...tint()); }
   g.add(points(pos, col, 2.2, .9));
   for (const [n, d] of STARS) { const v = new THREE.Vector3(gauss(r), gauss(r) * .6, gauss(r)).normalize().multiplyScalar(d); g.add(at(glow(0xfff4e0, .6 + d / 40, 1), v)); label(L, `${n} · ${d} ly`, v); }
-}, "Our stellar neighbours. The nearest, Alpha Centauri, is 4.37 light years away. (Distances are real; directions are approximate.)");
+}, window.L("Our stellar neighbours. The nearest, Alpha Centauri, is 4.37 light years away. (Distances are real; directions are approximate.)"));
 
 const GAL = 5e20; // ≈ 53 000 ly, the Milky Way's radius
-const galaxyL = layer("Milky Way", GAL, 18.7, 23.0, (g, L) => {
+const galaxyL = layer(window.L("Milky Way"), GAL, 18.7, 23.0, (g, L) => {
   const r = rng(5), pos = [], col = [], cx = 26000 * LY / GAL; // the Sun is ~26 000 ly from the centre
   for (let i = 0; i < 60000; i++) {
     const arm = Math.floor(r() * 4), rad = Math.pow(r(), .55) * 1.0, ang = arm * Math.PI / 2 + rad * 5.2 + gauss(r) * .28 / (rad + .2);
@@ -173,23 +173,23 @@ const galaxyL = layer("Milky Way", GAL, 18.7, 23.0, (g, L) => {
   for (let i = 0; i < 9000; i++) { const v = new THREE.Vector3(gauss(r) * .12, gauss(r) * .05, gauss(r) * .12); pos.push(v.x - cx, v.y, v.z); col.push(1, .85, .6); } // central bulge
   const pts = points(pos, col, 1.7, .8); g.add(pts);
   g.rotation.set(0.5, 0, 0.15);
-  label(L, "Galactic centre · 26 000 ly", new THREE.Vector3(-cx, 0, 0));
-  label(L, "You are here", new THREE.Vector3(0, 0, 0));
-}, "The Milky Way: 100 000 light years across, with a few hundred billion stars. The Sun sits in a quiet spiral arm.");
+  label(L, window.L("Galactic centre · 26 000 ly"), new THREE.Vector3(-cx, 0, 0));
+  label(L, window.L("You are here"), new THREE.Vector3(0, 0, 0));
+}, window.L("The Milky Way: 100 000 light years across, with a few hundred billion stars. The Sun sits in a quiet spiral arm."));
 
 const LG = 1e22; // ≈ 1 million ly
-const localL = layer("Local Group", LG, 21.6, 25.0, (g, L) => {
+const localL = layer(window.L("Local Group"), LG, 21.6, 25.0, (g, L) => {
   const r = rng(9);
   const gal = (name, ly, size, color, op = 1) => { const v = new THREE.Vector3(gauss(r), gauss(r) * .5, gauss(r)).normalize().multiplyScalar(ly * LY / LG); g.add(at(glow(color, size, op), v)); if (name) label(L, name, v); return v; };
-  g.add(glow(0xbfd4ff, .25, 1)); label(L, "Milky Way", new THREE.Vector3(0, 0, 0));
-  gal("Andromeda · 2.5 million ly", 2.54e6, .45, 0xd9e4ff);
-  gal("Triangulum · 2.7 million ly", 2.73e6, .18, 0xc8d8ff);
-  gal("Large Magellanic Cloud", 1.6e5, .07, 0xdfe8ff);
+  g.add(glow(0xbfd4ff, .25, 1)); label(L, window.L("Milky Way"), new THREE.Vector3(0, 0, 0));
+  gal(window.L("Andromeda · 2.5 million ly"), 2.54e6, .45, 0xd9e4ff);
+  gal(window.L("Triangulum · 2.7 million ly"), 2.73e6, .18, 0xc8d8ff);
+  gal(window.L("Large Magellanic Cloud"), 1.6e5, .07, 0xdfe8ff);
   for (let i = 0; i < 60; i++) gal(null, 2e5 + r() * 3.5e6, .03 + r() * .05, 0xaab8dd, .8);
-}, "The Local Group: about 80 galaxies bound together. Andromeda is heading our way and will merge with the Milky Way in ~4.5 billion years.");
+}, window.L("The Local Group: about 80 galaxies bound together. Andromeda is heading our way and will merge with the Milky Way in ~4.5 billion years."));
 
 const WEB = 1e25; // ≈ 1 billion ly
-const webL = layer("Cosmic web", WEB, 23.7, 27.6, (g, L) => {
+const webL = layer(window.L("Cosmic web"), WEB, 23.7, 27.6, (g, L) => {
   const r = rng(13), nodes = [], pos = [], col = [];
   for (let i = 0; i < 160; i++) nodes.push(new THREE.Vector3(gauss(r), gauss(r), gauss(r)).multiplyScalar(.9));
   nodes[0].set(.005, 0, 0); // our neighbourhood
@@ -199,25 +199,25 @@ const webL = layer("Cosmic web", WEB, 23.7, 27.6, (g, L) => {
     for (let k = 0; k < 60; k++) { const p = a.clone().add(new THREE.Vector3(gauss(r), gauss(r), gauss(r)).multiplyScalar(.02)); pos.push(p.x, p.y, p.z); col.push(1, .85, .7); }
   }
   g.add(points(pos, col, 1.5, .7));
-  label(L, "Virgo Cluster · 54 million ly", new THREE.Vector3(54e6 * LY / WEB, .01, 0));
-  label(L, "Laniakea supercluster (our home)", new THREE.Vector3(.12, .08, 0));
-}, "Galaxies gather in clusters and long filaments around enormous empty voids: the cosmic web.");
+  label(L, window.L("Virgo Cluster · 54 million ly"), new THREE.Vector3(54e6 * LY / WEB, .01, 0));
+  label(L, window.L("Laniakea supercluster (our home)"), new THREE.Vector3(.12, .08, 0));
+}, window.L("Galaxies gather in clusters and long filaments around enormous empty voids: the cosmic web."));
 
-const edgeL = layer("Observable universe", 4.4e26, 26.0, 29.0, (g, L) => {
+const edgeL = layer(window.L("Observable universe"), 4.4e26, 26.0, 29.0, (g, L) => {
   const r = rng(17), pos = [], col = [];
   for (let i = 0; i < 25000; i++) { const v = new THREE.Vector3(gauss(r), gauss(r), gauss(r)).normalize().multiplyScalar(1 + gauss(r) * .004); pos.push(v.x, v.y, v.z); const t = r(); col.push(1, .55 + t * .3, .35 + t * .2); }
   g.add(points(pos, col, 1.8, .55));
   const inner = []; const ic = [];
   for (let i = 0; i < 20000; i++) { const v = new THREE.Vector3(gauss(r), gauss(r), gauss(r)).normalize().multiplyScalar(Math.cbrt(r())); inner.push(v.x, v.y, v.z); ic.push(.5, .6, 1); }
   g.add(points(inner, ic, 1, .35));
-  label(L, "Edge of what we can see · 46.5 billion ly", new THREE.Vector3(0, 1, 0), .5);
-  label(L, "Everything we have ever observed", new THREE.Vector3(0, 0, 0), .5);
-}, "The observable universe, 93 billion light years across. Light from beyond this edge has not had time to reach us.");
+  label(L, window.L("Edge of what we can see · 46.5 billion ly"), new THREE.Vector3(0, 1, 0), .5);
+  label(L, window.L("Everything we have ever observed"), new THREE.Vector3(0, 0, 0), .5);
+}, window.L("The observable universe, 93 billion light years across. Light from beyond this edge has not had time to reach us."));
 
 /* ---------- beyond: imagined structures, generated for every scale, forever ---------- */
 const BEYOND_START = 28.4, TIER = 2.0; // a new tier every 100× in size
 const tiers = new Map(); // tier index → layer-like object
-const IDEAS = ["Bubble universes", "Sibling cosmos", "A foam of universes", "Meta-clusters", "Vast quiet", "Strange lattices", "Universes like beads", "Clouds of realities"];
+const IDEAS = [window.L("Bubble universes"), window.L("Sibling cosmos"), window.L("A foam of universes"), window.L("Meta-clusters"), window.L("Vast quiet"), window.L("Strange lattices"), window.L("Universes like beads"), window.L("Clouds of realities")];
 function makeTier(n){
   const group = new THREE.Group(); scene.add(group);
   const r = rng(1000 + n * 7919), pos = [], col = [];
@@ -231,8 +231,8 @@ function makeTier(n){
   group.add(points(pos, col, 1.7, .75));
   group.add(glow(0xffffff, .02, 1)); // "you came from here"
   group.rotation.set(r() * 3, r() * 3, 0);
-  return { name: `${IDEAS[n % IDEAS.length]} (imagined)`, logS: BEYOND_START + 0.6 + n * TIER, zIn: BEYOND_START + n * TIER - .6, zOut: BEYOND_START + (n + 1) * TIER + 1.0, group, fade: 0, beyond: true, n,
-    info: "Nobody knows what lies beyond the observable universe. From here on the structures are imagined, generated by code from your zoom level. They never run out: keep going." };
+  return { name: window.L("{x} (imagined)", { x: window.L(IDEAS[n % IDEAS.length]) }), logS: BEYOND_START + 0.6 + n * TIER, zIn: BEYOND_START + n * TIER - .6, zOut: BEYOND_START + (n + 1) * TIER + 1.0, group, fade: 0, beyond: true, n,
+    info: window.L("Nobody knows what lies beyond the observable universe. From here on the structures are imagined, generated by code from your zoom level. They never run out: keep going.") };
 }
 
 /* ---------- camera & input ---------- */
@@ -253,7 +253,7 @@ const step = dz => { targetZ = clampZ(targetZ + dz); stopAutoIfManual(); };
 $("#zoomIn").addEventListener("click", () => step(-0.5));
 $("#zoomOut").addEventListener("click", () => step(0.5));
 $("#home").addEventListener("click", () => { setAuto(false); targetZ = 7.35; });
-function setAuto(on){ auto = on; const b = $("#auto"); b.setAttribute("aria-pressed", on); b.textContent = on ? "⏸ Pause" : "▶ Fly out"; }
+function setAuto(on){ auto = on; const b = $("#auto"); b.setAttribute("aria-pressed", on); b.textContent = on ? window.L("⏸ Pause") : window.L("▶ Fly out"); }
 function stopAutoIfManual(){ if (auto) setAuto(false); lastInput = performance.now(); }
 $("#auto").addEventListener("click", () => setAuto(!auto));
 $("#speed").addEventListener("input", e => speed = +e.target.value);
@@ -276,12 +276,12 @@ function readable(zv){
   if (zv < 9.2) return fmtNum(m / 1000) + " km";
   if (zv < 15.2) return fmtNum(m / AU) + " AU";
   const ly = zv - Math.log10(LY);
-  if (ly < 3) return fmtNum(10 ** ly) + " light years";
-  if (ly < 6) return fmtNum(10 ** (ly - 3)) + " thousand light years";
-  if (ly < 9) return fmtNum(10 ** (ly - 6)) + " million light years";
-  if (ly < 12) return fmtNum(10 ** (ly - 9)) + " billion light years";
+  if (ly < 3) return fmtNum(10 ** ly) + window.L(" light years");
+  if (ly < 6) return fmtNum(10 ** (ly - 3)) + window.L(" thousand light years");
+  if (ly < 9) return fmtNum(10 ** (ly - 6)) + window.L(" million light years");
+  if (ly < 12) return fmtNum(10 ** (ly - 9)) + window.L(" billion light years");
   const e = Math.floor(ly), mant = 10 ** (ly - e);
-  return `${mant.toFixed(1)} × 10${sup(e)} light years`;
+  return `${mant.toFixed(1)} × 10${sup(e)} ${window.L("light years")}`;
 }
 
 /* ---------- frame ---------- */
@@ -357,5 +357,6 @@ function tick(){
   requestAnimationFrame(tick);
 }
 addEventListener("resize", () => { camera.aspect = innerWidth / innerHeight; camera.updateProjectionMatrix(); renderer.setSize(innerWidth, innerHeight); });
+{ let first = true; KIT.i18n(window.I18N, () => { if (!first) location.reload(); first = false; }); }
 window.__space = { get z(){ return z; }, set z(v){ z = targetZ = v; }, layers, tiers, readable };
 tick();

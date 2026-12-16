@@ -6,6 +6,7 @@
 <title>Endless space zoom</title>
 <meta name="robots" content="noindex">
 <link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="../_kit/langs.css">
 <link rel="manifest" href="../../manifest.webmanifest">
 </head>
 <body>
@@ -13,7 +14,7 @@
   <div id="labels" class="labels" aria-hidden="true"></div>
 
   <header class="top">
-    <a class="back" href="../">← All sites</a>
+    <a class="back" href="../" data-t="k0">← All sites</a>
     <div class="where">
       <div class="scale" id="scale">10 000 km</div>
       <div class="region" id="region">Earth</div>
@@ -23,17 +24,20 @@
 
   <div class="ruler" aria-hidden="true"><div class="track"><i id="marker"></i></div><span id="power">10⁷ m</span></div>
 
-  <nav class="controls" aria-label="Controls">
+  <nav class="controls" aria-label="Controls" data-ta="ctlA">
     <button id="zoomIn" title="Zoom in (W / scroll up)" aria-label="Zoom in">＋</button>
     <button id="zoomOut" title="Zoom out (S / scroll down)" aria-label="Zoom out">－</button>
     <button id="auto" title="Fly out automatically (Space)" aria-pressed="false">▶ Fly out</button>
-    <label class="speed">Speed <input id="speed" type="range" min="0.2" max="4" step="0.1" value="1" aria-label="Auto flight speed"></label>
-    <button id="home" title="Back to Earth (H)">🌍 Home</button>
-    <button id="labelsBtn" aria-pressed="true" title="Toggle labels (L)">🏷 Labels</button>
+    <label class="speed"><span data-t="speedL">Speed</span> <input id="speed" type="range" min="0.2" max="4" step="0.1" value="1" aria-label="Auto flight speed"></label>
+    <button id="home" title="Back to Earth (H)" data-t="k4">🌍 Home</button>
+    <button id="labelsBtn" aria-pressed="true" title="Toggle labels (L)" data-t="k5">🏷 Labels</button>
   </nav>
 
-  <p class="hint" id="hint">Scroll / pinch to zoom · drag to rotate · Space to fly out · there is no end</p>
-  <script type="module" src="script.js"></script>
+  <p class="hint" id="hint" data-t="k6">Scroll / pinch to zoom · drag to rotate · Space to fly out · there is no end</p>
+  <div class="k-langs k-float" role="group" aria-label="Språk / Language"><button type="button" data-l="sv">SV</button><button type="button" data-l="en">EN</button></div>
+<script src="../_kit/kit.js"></script>
+<script src="i18n.js"></script>
+<script type="module" src="script.js"></script>
 <script src="../_kit/nav.js" defer></script>
 </body>
 </html>

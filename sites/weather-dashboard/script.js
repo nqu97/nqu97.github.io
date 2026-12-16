@@ -5,15 +5,15 @@ const SAVED_KEY = "weather:saved", LAST_KEY = "weather:last", UNIT_KEY = "weathe
 
 /* WMO weather codes → icon + text */
 const WMO = {
-  0: ["☀️", "Clear sky"], 1: ["🌤️", "Mainly clear"], 2: ["⛅", "Partly cloudy"], 3: ["☁️", "Overcast"],
-  45: ["🌫️", "Fog"], 48: ["🌫️", "Rime fog"],
-  51: ["🌦️", "Light drizzle"], 53: ["🌦️", "Drizzle"], 55: ["🌧️", "Heavy drizzle"], 56: ["🌧️", "Freezing drizzle"], 57: ["🌧️", "Freezing drizzle"],
-  61: ["🌦️", "Light rain"], 63: ["🌧️", "Rain"], 65: ["🌧️", "Heavy rain"], 66: ["🌧️", "Freezing rain"], 67: ["🌧️", "Freezing rain"],
-  71: ["🌨️", "Light snow"], 73: ["🌨️", "Snow"], 75: ["❄️", "Heavy snow"], 77: ["🌨️", "Snow grains"],
-  80: ["🌦️", "Rain showers"], 81: ["🌧️", "Rain showers"], 82: ["⛈️", "Violent showers"], 85: ["🌨️", "Snow showers"], 86: ["❄️", "Snow showers"],
-  95: ["⛈️", "Thunderstorm"], 96: ["⛈️", "Thunderstorm, hail"], 99: ["⛈️", "Thunderstorm, hail"]
+  0: ["☀️", L("Clear sky")], 1: ["🌤️", L("Mainly clear")], 2: ["⛅", L("Partly cloudy")], 3: ["☁️", L("Overcast")],
+  45: ["🌫️", L("Fog")], 48: ["🌫️", L("Rime fog")],
+  51: ["🌦️", L("Light drizzle")], 53: ["🌦️", L("Drizzle")], 55: ["🌧️", L("Heavy drizzle")], 56: ["🌧️", L("Freezing drizzle")], 57: ["🌧️", L("Freezing drizzle")],
+  61: ["🌦️", L("Light rain")], 63: ["🌧️", L("Rain")], 65: ["🌧️", L("Heavy rain")], 66: ["🌧️", L("Freezing rain")], 67: ["🌧️", L("Freezing rain")],
+  71: ["🌨️", L("Light snow")], 73: ["🌨️", L("Snow")], 75: ["❄️", L("Heavy snow")], 77: ["🌨️", L("Snow grains")],
+  80: ["🌦️", L("Rain showers")], 81: ["🌧️", L("Rain showers")], 82: ["⛈️", L("Violent showers")], 85: ["🌨️", L("Snow showers")], 86: ["❄️", L("Snow showers")],
+  95: ["⛈️", L("Thunderstorm")], 96: ["⛈️", L("Thunderstorm, hail")], 99: ["⛈️", L("Thunderstorm, hail")]
 };
-const wmo = c => WMO[c] || ["❔", "Unknown"];
+const wmo = c => WMO[c] || ["❔", L("Unknown")];
 
 let unit = localStorage.getItem(UNIT_KEY) || "c";
 let saved = JSON.parse(localStorage.getItem(SAVED_KEY) || "[]");
@@ -28,7 +28,7 @@ const tUnit = () => unit === "c" ? "°C" : "°F";
 const fmtT = v => v == null ? "–" : Math.round(v) + "°";
 // Open-Meteo returns local times without offset ("2026-12-12T14:00"); format them as-is
 const hourOf = iso => iso.slice(11, 16);
-const dayName = (iso, i) => i === 0 ? "Today" : new Date(iso + "T12:00").toLocaleDateString("en-GB", { weekday: "short", day: "numeric" });
+const dayName = (iso, i) => i === 0 ? L("Today") : new Date(iso + "T12:00").toLocaleDateString(KIT.lang === "sv" ? "sv-SE" : "en-GB", { weekday: "short", day: "numeric" });
 
 /* ---------- search with autocomplete ---------- */
 let searchTimer, results = [], active = -1;
@@ -40,15 +40,15 @@ $("#q").addEventListener("input", e => {
 });
 async function search(q){
   try {
-    const r = await fetch(`${GEO}?name=${encodeURIComponent(q)}&count=6&language=en&format=json`);
+    const r = await fetch(`${GEO}?name=${encodeURIComponent(q)}&count=6&language=${KIT.lang}&format=json`);
     const j = await r.json();
     results = j.results || []; active = -1; renderResults();
-  } catch { results = []; renderResults("Search failed. Check your connection."); }
+  } catch { results = []; renderResults(L("Search failed. Check your connection.")); }
 }
 function renderResults(errMsg){
   const ul = $("#results"); ul.innerHTML = "";
   if (errMsg || !results.length) {
-    const li = document.createElement("li"); li.textContent = errMsg || "No places found"; li.className = "muted"; ul.append(li);
+    const li = document.createElement("li"); li.textContent = errMsg || L("No places found"); li.className = "muted"; ul.append(li);
   }
   results.forEach((p, i) => {
     const li = document.createElement("li");
@@ -76,11 +76,11 @@ function choose(p){
 
 /* ---------- geolocation ---------- */
 $("#locate").addEventListener("click", () => {
-  if (!navigator.geolocation) return status("Location is not available in this browser.", true);
-  status("Finding your location…");
+  if (!navigator.geolocation) return status(L("Location is not available in this browser."), true);
+  status(L("Finding your location…"));
   navigator.geolocation.getCurrentPosition(
-    pos => load({ name: "My location", latitude: +pos.coords.latitude.toFixed(3), longitude: +pos.coords.longitude.toFixed(3) }),
-    err => status("Could not get your location: " + err.message, true),
+    pos => load({ name: L("My location"), latitude: +pos.coords.latitude.toFixed(3), longitude: +pos.coords.longitude.toFixed(3) }),
+    err => status(L("Could not get your location: ") + err.message, true),
     { timeout: 10000 }
   );
 });
@@ -111,7 +111,7 @@ function renderSaved(){
 }
 function updateStar(){
   const on = saved.some(s => sameSpot(s, current));
-  const b = $("#star"); b.setAttribute("aria-pressed", on); b.textContent = on ? "★ Saved" : "☆ Save place";
+  const b = $("#star"); b.setAttribute("aria-pressed", on); b.textContent = on ? L("★ Saved") : L("☆ Save place");
 }
 $("#star").addEventListener("click", () => {
   if (!current) return;
@@ -124,7 +124,7 @@ $("#star").addEventListener("click", () => {
 async function load(place){
   const id = ++reqId;
   current = place; localStorage.setItem(LAST_KEY, JSON.stringify(place));
-  status(`Loading weather for ${placeLabel(place)}…`);
+  status(L("Loading weather for {p}…", { p: placeLabel(place) }));
   const params = new URLSearchParams({
     latitude: place.latitude, longitude: place.longitude, timezone: "auto", forecast_days: 7,
     current: "temperature_2m,apparent_temperature,relative_humidity_2m,weather_code,wind_speed_10m,wind_direction_10m,precipitation,is_day,pressure_msl",
@@ -140,7 +140,7 @@ async function load(place){
     data = j; render(); status("");
   } catch (e) {
     if (id !== reqId) return;
-    status(`Could not load the weather (${e.message}). Try again in a moment.`, true);
+    status(L("Could not load the weather ({e}). Try again in a moment.", { e: e.message }), true);
   }
 }
 
@@ -150,21 +150,21 @@ function render(){
   const [icon, desc] = wmo(c.weather_code);
   $("#dash").hidden = false;
   $("#place").textContent = placeLabel(current);
-  $("#updated").textContent = `Updated ${hourOf(c.time)} local time`;
+  $("#updated").textContent = L("Updated {t} local time", { t: hourOf(c.time) });
   $("#nowIcon").textContent = c.is_day === 0 && c.weather_code <= 1 ? "🌙" : icon;
   $("#nowTemp").textContent = Math.round(c.temperature_2m) + tUnit();
   $("#nowDesc").textContent = desc;
-  $("#nowRange").textContent = `H ${fmtT(d.temperature_2m_max[0])}  ·  L ${fmtT(d.temperature_2m_min[0])}`;
+  $("#nowRange").textContent = L("H {h}  ·  L {l}", { h: fmtT(d.temperature_2m_max[0]), l: fmtT(d.temperature_2m_min[0]) });
   const dir = ["N", "NE", "E", "SE", "S", "SW", "W", "NW"][Math.round(c.wind_direction_10m / 45) % 8];
   const facts = [
-    ["Feels like", Math.round(c.apparent_temperature) + tUnit()],
-    ["Humidity", c.relative_humidity_2m + "%"],
-    ["Wind", `${Math.round(c.wind_speed_10m)} ${cu.wind_speed_10m.replace("m/s", "m/s")} ${dir}`],
-    ["Precipitation", c.precipitation + " mm"],
-    ["Pressure", Math.round(c.pressure_msl) + " hPa"],
-    ["UV index (max)", d.uv_index_max[0] ?? "–"],
-    ["Sunrise", hourOf(d.sunrise[0])],
-    ["Sunset", hourOf(d.sunset[0])]
+    [L("Feels like"), Math.round(c.apparent_temperature) + tUnit()],
+    [L("Humidity"), c.relative_humidity_2m + "%"],
+    [L("Wind"), `${Math.round(c.wind_speed_10m)} ${cu.wind_speed_10m.replace("m/s", "m/s")} ${dir}`],
+    [L("Precipitation"), c.precipitation + " mm"],
+    [L("Pressure"), Math.round(c.pressure_msl) + " hPa"],
+    [L("UV index (max)"), d.uv_index_max[0] ?? "–"],
+    [L("Sunrise"), hourOf(d.sunrise[0])],
+    [L("Sunset"), hourOf(d.sunset[0])]
   ];
   $("#facts").innerHTML = facts.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join("");
 
@@ -174,8 +174,8 @@ function render(){
   const hours = idx.map(i => ({ time: h.time[i], temp: h.temperature_2m[i], rain: h.precipitation[i], prob: h.precipitation_probability[i], code: h.weather_code[i] }));
   lineChart($("#tempChart"), hours);
   barChart($("#rainChart"), hours);
-  $("#tempTable").innerHTML = table(["Time", `Temp (${tUnit()})`, "Conditions"], hours.map(x => [hourOf(x.time), Math.round(x.temp), wmo(x.code)[1]]));
-  $("#rainTable").innerHTML = table(["Time", "Precipitation (mm)", "Chance (%)"], hours.map(x => [hourOf(x.time), x.rain.toFixed(1), x.prob ?? "–"]));
+  $("#tempTable").innerHTML = table([L("Time"), L("Temp ({u})", { u: tUnit() }), L("Conditions")], hours.map(x => [hourOf(x.time), Math.round(x.temp), wmo(x.code)[1]]));
+  $("#rainTable").innerHTML = table([L("Time"), L("Precipitation (mm)"), L("Chance (%)")], hours.map(x => [hourOf(x.time), x.rain.toFixed(1), x.prob ?? "–"]));
 
   // 7-day list with min–max range bars on a shared scale
   const lo = Math.min(...d.temperature_2m_min), hi = Math.max(...d.temperature_2m_max), span = Math.max(hi - lo, 1);
@@ -185,7 +185,7 @@ function render(){
     return `<li class="day"><span>${esc(dayName(t, i))}</span><span class="ico" title="${esc(ds)}" aria-label="${esc(ds)}">${ic}</span>
       <span class="rain">💧 ${d.precipitation_sum[i].toFixed(1)} mm · ${d.precipitation_probability_max[i] ?? "–"}%</span>
       <span class="lo">${fmtT(d.temperature_2m_min[i])}</span>
-      <span class="range" role="img" aria-label="Low ${fmtT(d.temperature_2m_min[i])}, high ${fmtT(d.temperature_2m_max[i])}"><i style="left:${l}%;width:${w}%"></i></span>
+      <span class="range" role="img" aria-label="${L("Low {l}, high {h}", { l: fmtT(d.temperature_2m_min[i]), h: fmtT(d.temperature_2m_max[i]) })}"><i style="left:${l}%;width:${w}%"></i></span>
       <span>${fmtT(d.temperature_2m_max[i])}</span></li>`;
   }).join("");
 
@@ -197,7 +197,7 @@ function table(head, rows){
 }
 document.querySelectorAll("[data-table]").forEach(b => b.addEventListener("click", () => {
   const t = document.getElementById(b.dataset.table), show = t.hidden;
-  t.hidden = !show; b.textContent = show ? "Hide table" : "Show table"; b.setAttribute("aria-expanded", show);
+  t.hidden = !show; b.textContent = show ? L("Hide table") : L("Show table"); b.setAttribute("aria-expanded", show);
 }));
 
 /* ---------- charts (plain SVG) ---------- */
@@ -244,7 +244,7 @@ function lineChart(container, hours){
   const ticks = niceTicks(mn - 1, mx + 1), y0 = ticks[0], y1 = ticks[ticks.length - 1];
   const xOf = i => M.l + (i / (hours.length - 1)) * (W - M.l - M.r);
   const yOf = v => M.t + (1 - (v - y0) / (y1 - y0 || 1)) * (H - M.t - M.b);
-  const svg = frame(container, ticks, yOf, hours.map((h, i) => [xOf(i), hourOf(h.time)]).filter((_, i) => i % labelEvery() === 0), `Temperature over the next 24 hours, from ${Math.round(mn)} to ${Math.round(mx)} ${tUnit()}`);
+  const svg = frame(container, ticks, yOf, hours.map((h, i) => [xOf(i), hourOf(h.time)]).filter((_, i) => i % labelEvery() === 0), L("Temperature over the next 24 hours, from {a} to {b}", { a: Math.round(mn), b: Math.round(mx) + " " + tUnit() }));
   el("path", { d: hours.map((h, i) => `${i ? "L" : "M"}${xOf(i).toFixed(1)},${yOf(h.temp).toFixed(1)}`).join(""), fill: "none", stroke: "var(--temp)", "stroke-width": 2, "stroke-linejoin": "round", "stroke-linecap": "round" }, svg);
   // label only the extremes
   const iMax = vals.indexOf(mx), iMin = vals.indexOf(mn);
@@ -267,7 +267,7 @@ function barChart(container, hours){
   const xOf = i => M.l + band * i + band / 2;
   const yOf = v => M.t + (1 - v / top) * (H - M.t - M.b);
   const total = vals.reduce((a, b) => a + b, 0);
-  const svg = frame(container, ticks, yOf, hours.map((h, i) => [xOf(i), hourOf(h.time)]).filter((_, i) => i % labelEvery() === 0), `Precipitation over the next 24 hours, ${total.toFixed(1)} mm in total`);
+  const svg = frame(container, ticks, yOf, hours.map((h, i) => [xOf(i), hourOf(h.time)]).filter((_, i) => i % labelEvery() === 0), L("Precipitation over the next 24 hours, {t} mm in total", { t: total.toFixed(1) }));
   const bw = Math.max(band - gap, 1), base = yOf(0);
   hours.forEach((h, i) => {
     if (h.rain <= 0) return;
@@ -276,9 +276,9 @@ function barChart(container, hours){
     el("path", { d: `M${xOf(i) - bw / 2},${base}V${y + r}Q${xOf(i) - bw / 2},${y} ${xOf(i) - bw / 2 + r},${y}H${xOf(i) + bw / 2 - r}Q${xOf(i) + bw / 2},${y} ${xOf(i) + bw / 2},${y + r}V${base}Z`, fill: "var(--rain)" }, svg);
   });
   el("line", { class: "baseline", x1: M.l, x2: W - M.r, y1: base, y2: base }, svg);
-  if (total === 0) el("text", { class: "label", x: W / 2, y: H / 2, "text-anchor": "middle" }, svg).textContent = "No precipitation expected";
+  if (total === 0) el("text", { class: "label", x: W / 2, y: H / 2, "text-anchor": "middle" }, svg).textContent = L("No precipitation expected");
   else { const iMax = vals.indexOf(Math.max(...vals)); el("text", { class: "label", x: xOf(iMax), y: yOf(vals[iMax]) - 6, "text-anchor": "middle" }, svg).textContent = vals[iMax].toFixed(1) + " mm"; }
-  hover(svg, hours.length, xOf, i => `<b>${esc(hourOf(hours[i].time))}</b>${hours[i].rain.toFixed(1)} mm · ${hours[i].prob ?? "–"}% chance`);
+  hover(svg, hours.length, xOf, i => `<b>${esc(hourOf(hours[i].time))}</b>${hours[i].rain.toFixed(1)} mm · ${hours[i].prob ?? "–"}${KIT.lang === "sv" ? " risk" : " chance"}`);
 }
 
 /* redraw charts at their real width so text stays readable */
@@ -288,4 +288,6 @@ addEventListener("resize", () => { clearTimeout(resizeTimer); resizeTimer = setT
 /* ---------- start ---------- */
 renderSaved();
 const last = JSON.parse(localStorage.getItem(LAST_KEY) || "null");
+{ let first = true; KIT.i18n(window.I18N, () => { if (!first) location.reload(); first = false; }); }
+document.querySelectorAll("[data-table]").forEach(b => b.textContent = L("Show table"));
 load(last || { name: "Stockholm", admin1: "Stockholm", country: "Sweden", latitude: 59.329, longitude: 18.069 });

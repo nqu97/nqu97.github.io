@@ -50,16 +50,16 @@ function load(){
 let saveTimer = null;
 function saveNow(){
   clearTimeout(saveTimer); saveTimer = null;
-  try { localStorage.setItem(KEY, JSON.stringify(docs)); localStorage.setItem(ACTIVE, activeId); $("#saved").textContent = "Saved"; }
-  catch { $("#saved").textContent = "⚠ Could not save (storage full?)"; }
+  try { localStorage.setItem(KEY, JSON.stringify(docs)); localStorage.setItem(ACTIVE, activeId); $("#saved").textContent = L("Saved"); }
+  catch { $("#saved").textContent = L("⚠ Could not save (storage full?)"); }
 }
-function persist(){ clearTimeout(saveTimer); $("#saved").textContent = "Saving…"; saveTimer = setTimeout(saveNow, 300); }
+function persist(){ clearTimeout(saveTimer); $("#saved").textContent = L("Saving…"); saveTimer = setTimeout(saveNow, 300); }
 // never lose the last keystrokes when the tab is closed, reloaded or hidden
 addEventListener("pagehide", () => { if (saveTimer) saveNow(); });
 document.addEventListener("visibilitychange", () => { if (document.hidden && saveTimer) saveNow(); });
 const active = () => docs.find(d => d.id === activeId);
-const titleOf = d => (d.text.match(/^\s*#{1,6}\s+(.+)$/m)?.[1] || d.text.trim().split("\n")[0] || "Untitled").replace(/[*_`~#>\[\]]/g, "").trim().slice(0, 60) || "Untitled";
-const ago = t => { const s = (Date.now() - t) / 1000; return s < 60 ? "just now" : s < 3600 ? `${Math.floor(s / 60)} min ago` : s < 86400 ? `${Math.floor(s / 3600)} h ago` : new Date(t).toLocaleDateString("en-GB", { day: "numeric", month: "short" }); };
+const titleOf = d => (d.text.match(/^\s*#{1,6}\s+(.+)$/m)?.[1] || d.text.trim().split("\n")[0] || L("Untitled")).replace(/[*_`~#>\[\]]/g, "").trim().slice(0, 60) || L("Untitled");
+const ago = t => { const s = (Date.now() - t) / 1000; return s < 60 ? L("just now") : s < 3600 ? L("{n} min ago", { n: Math.floor(s / 60) }) : s < 86400 ? L("{n} h ago", { n: Math.floor(s / 3600) }) : new Date(t).toLocaleDateString(KIT.lang === "sv" ? "sv-SE" : "en-GB", { day: "numeric", month: "short" }); };
 
 function renderDocs(){
   const q = $("#filter").value.trim().toLowerCase(), ul = $("#docs"); ul.innerHTML = "";
@@ -69,7 +69,7 @@ function renderDocs(){
     const b = document.createElement("b"); b.textContent = titleOf(d);
     const sm = document.createElement("small"); sm.textContent = `${ago(d.updated)} · ${wordCount(d.text)} words`;
     open.append(b, sm); open.addEventListener("click", () => openDoc(d.id));
-    const del = document.createElement("button"); del.className = "del"; del.textContent = "🗑"; del.setAttribute("aria-label", `Delete ${titleOf(d)}`);
+    const del = document.createElement("button"); del.className = "del"; del.textContent = "🗑"; del.setAttribute("aria-label", L("Delete {t}", { t: titleOf(d) }));
     del.addEventListener("click", () => deleteDoc(d.id));
     li.append(open, del); ul.append(li);
   });
@@ -86,11 +86,11 @@ function newDoc(text = "# Untitled\n\n"){
 let lastDeleted = null;
 function deleteDoc(id){
   const d = docs.find(x => x.id === id);
-  if (!confirm(`Delete "${titleOf(d)}"? This cannot be undone.`)) return;
+  if (!confirm(L("Delete \"{t}\"? This cannot be undone.", { t: titleOf(d) }))) return;
   docs = docs.filter(x => x.id !== id);
   if (!docs.length) docs.push({ id: uid(), text: "# Untitled\n\n", updated: Date.now() });
   if (id === activeId) activeId = docs[0].id;
-  openDoc(activeId); toast("Document deleted");
+  openDoc(activeId); toast(L("Document deleted"));
 }
 $("#newDoc").addEventListener("click", () => newDoc());
 $("#filter").addEventListener("input", renderDocs);
@@ -103,7 +103,7 @@ let renderQueued = false;
 function render(){
   pv.innerHTML = Markdown.parse(ed.value).html;
   const words = wordCount(ed.value);
-  $("#stats").textContent = `${words} words · ${ed.value.length} characters · ${Math.max(1, Math.round(words / 200))} min read`;
+  $("#stats").textContent = L("{w} words · {c} characters · {m} min read", { w: words, c: ed.value.length, m: Math.max(1, Math.round(words / 200)) });
   document.title = `${titleOf(active())} · Markdown editor`;
 }
 ed.addEventListener("input", () => {
@@ -219,12 +219,12 @@ $$("[data-export]").forEach(b => b.addEventListener("click", async () => {
   const kind = b.dataset.export;
   if (kind === "md") download(fileName("md"), ed.value, "text/markdown");
   if (kind === "html") download(fileName("html"), htmlDoc(), "text/html");
-  if (kind === "copy") { try { await navigator.clipboard.writeText(Markdown.parse(ed.value).html); toast("HTML copied"); } catch { toast("Could not copy"); } }
+  if (kind === "copy") { try { await navigator.clipboard.writeText(Markdown.parse(ed.value).html); toast(L("HTML copied")); } catch { toast(L("Could not copy")); } }
   if (kind === "print") { const prev = $("#app").dataset.view; setView("preview"); setTimeout(() => { print(); setView(prev); }, 50); }
 }));
 $("#importFile").addEventListener("change", async e => {
   const f = e.target.files[0]; if (!f) return;
-  if (f.size > 2_000_000) { toast("File is too large (max 2 MB)"); return; }
+  if (f.size > 2_000_000) { toast(L("File is too large (max 2 MB)")); return; }
   newDoc(await f.text()); toast(`Imported ${f.name}`); e.target.value = "";
 });
 // drop a .md file anywhere
@@ -237,3 +237,4 @@ addEventListener("storage", e => { if (e.key === KEY) { docs = load(); if (!docs
 /* ---------- start ---------- */
 ed.value = active().text;
 render(); renderDocs();
+KIT.i18n(window.I18N, () => { render(); renderDocs(); });

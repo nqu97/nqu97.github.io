@@ -1,0 +1,67 @@
+/* SV/EN texts: I18N for data-t attributes, SVMAP for strings built in script.js (L()). */
+window.I18N = {
+"sv": {
+"k1": "← Alla sidor",
+"k3": "Du har glitchat ut ur verkligheten. Oändliga gula rum, surrande lampor, fuktig heltäckningsmatta.<br>Hitta <b>utgångsdörren</b> för att fly.",
+"k4": "Liten",
+"k5": "Medel",
+"k6": "Stor",
+"k7": "Gå in",
+"k8": "<kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> / pilar",
+"k9": "gå",
+"k10": "Mus",
+"k11": "titta runt",
+"k13": "spring",
+"k14": "ficklampa",
+"k15": "<kbd>M</kbd> (håll in)",
+"k16": "skiss över var du har varit",
+"k18": "paus",
+"k19": "Pekskärm",
+"k20": "vänster spak går, dra på högra sidan för att titta",
+"title": "Backrooms",
+"sizeL": "Labyrintens storlek",
+"soundL": "Ljud",
+"compL": "Kompass (lätt)"
+},
+"en": {
+"k1": "← All sites",
+"k3": "You noclipped out of reality. Endless yellow rooms, buzzing lights, damp carpet.<br>Find the <b>exit door</b> to escape.",
+"k4": "Small",
+"k5": "Medium",
+"k6": "Large",
+"k7": "Enter",
+"k8": "<kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> / arrows",
+"k9": "walk",
+"k10": "Mouse",
+"k11": "look around",
+"k13": "run",
+"k14": "flashlight",
+"k15": "<kbd>M</kbd> (hold)",
+"k16": "sketch map of where you've been",
+"k18": "pause",
+"k19": "Touch",
+"k20": "left stick walks, drag right side to look",
+"title": "The Backrooms",
+"sizeL": "Maze size",
+"soundL": "Sound",
+"compL": "Compass (easy)"
+}
+};
+window.SVMAP = {
+"Level {n}": "Nivå {n}",
+"Flashlight on": "Ficklampan på",
+"Flashlight off": "Ficklampan av",
+"The Backrooms": "Backrooms",
+"Next level": "Nästa nivå",
+"Resume": "Fortsätt",
+"Paused": "Paus",
+"The lights keep buzzing.": "Lamporna fortsätter att surra.",
+"Only what you've seen": "Bara det du har sett",
+"Best time on this size: {t}": "Bästa tid på den här storleken: {t}",
+"Enter": "Gå in",
+"Escaped in {t}": "Flydde på {t}",
+"New best time! 🎉<br>But the door just leads to another level…": "Nytt rekord! 🎉<br>Men dörren leder bara till en ny nivå …",
+"The door just leads to another level…": "Dörren leder bara till en ny nivå …",
+"EXIT": "UTGÅNG"
+};
+window.L = (s, v) => { let r = KIT.lang === "sv" && SVMAP[s] || s; if (v) r = r.replace(/\{(\w+)\}/g, (_, k) => v[k] ?? ""); return r; };

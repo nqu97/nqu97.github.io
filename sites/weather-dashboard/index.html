@@ -6,27 +6,28 @@
 <title>Weather dashboard</title>
 <meta name="robots" content="noindex">
 <link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="../_kit/langs.css">
 <link rel="manifest" href="../../manifest.webmanifest">
 </head>
 <body>
 <div class="wrap">
-  <a class="back" href="../">← All sites</a>
+  <a class="back" href="../" data-t="k0">← All sites</a>
   <header class="top">
-    <h1>🌦️ Weather</h1>
+    <h1 data-t="k1">🌦️ Weather</h1>
     <div class="controls">
       <div class="search">
-        <label for="q" class="sr-only">Search city</label>
-        <input id="q" type="search" placeholder="Search city…" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="results" aria-autocomplete="list">
+        <label for="q" class="sr-only" data-t="k2">Search city</label>
+        <input id="q" type="search" placeholder="Search city…" data-tp="qPh" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="results" aria-autocomplete="list">
         <ul id="results" class="results" role="listbox" hidden></ul>
       </div>
-      <button id="locate" title="Use my location" aria-label="Use my location">📍</button>
-      <div class="units" role="group" aria-label="Units">
+      <button id="locate" title="Use my location" aria-label="Use my location" data-ta="locA">📍</button>
+      <div class="units" role="group" aria-label="Units" data-ta="unitsA">
         <button data-unit="c" class="on">°C</button><button data-unit="f">°F</button>
       </div>
     </div>
   </header>
 
-  <div id="saved" class="saved" aria-label="Saved places"></div>
+  <div id="saved" class="saved" aria-label="Saved places" data-ta="savedA"></div>
   <p id="status" class="status" role="status"></p>
 
   <main id="dash" hidden>
@@ -44,7 +45,7 @@
 
     <section class="card">
       <div class="card-head">
-        <h3>Temperature, next 24 hours</h3>
+        <h3 data-t="k4">Temperature, next 24 hours</h3>
         <button class="link" data-table="tempTable" aria-expanded="false">Show table</button>
       </div>
       <div class="chart" id="tempChart"></div>
@@ -53,7 +54,7 @@
 
     <section class="card">
       <div class="card-head">
-        <h3>Precipitation, next 24 hours</h3>
+        <h3 data-t="k5">Precipitation, next 24 hours</h3>
         <button class="link" data-table="rainTable" aria-expanded="false">Show table</button>
       </div>
       <div class="chart" id="rainChart"></div>
@@ -61,7 +62,7 @@
     </section>
 
     <section class="card">
-      <h3>7-day forecast</h3>
+      <h3 data-t="k6">7-day forecast</h3>
       <ol class="days" id="days"></ol>
     </section>
   </main>
@@ -69,6 +70,9 @@
   <div id="tip" class="tip" role="tooltip" hidden></div>
   <footer class="foot muted small">Data: <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a> (free, no key) · times shown in the place's local time</footer>
 </div>
+<div class="k-langs k-float" role="group" aria-label="Språk / Language"><button type="button" data-l="sv">SV</button><button type="button" data-l="en">EN</button></div>
+<script src="../_kit/kit.js"></script>
+<script src="i18n.js"></script>
 <script src="script.js"></script>
 <script src="../_kit/nav.js" defer></script>
 </body>

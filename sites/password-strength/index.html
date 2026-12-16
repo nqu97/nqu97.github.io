@@ -8,18 +8,19 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'none'; img-src 'self' data:; style-src 'self'; script-src 'self'; form-action 'none'; base-uri 'none'">
 <meta name="referrer" content="no-referrer">
 <link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="../_kit/langs.css">
 <link rel="manifest" href="../../manifest.webmanifest">
 </head>
 <body>
 <main class="wrap">
-  <a class="back" href="../">← All sites</a>
+  <a class="back" href="../" data-t="k0">← All sites</a>
   <header>
-    <h1>🛡️ How strong is your password?</h1>
-    <p class="muted">Checked entirely in your browser. Nothing is saved or sent: this page is blocked from making any network requests.</p>
+    <h1 data-t="k1">🛡️ How strong is your password?</h1>
+    <p class="muted" data-t="k2">Checked entirely in your browser. Nothing is saved or sent: this page is blocked from making any network requests.</p>
   </header>
 
   <section class="card">
-    <label for="pw" class="lbl">Type a password to test</label>
+    <label for="pw" class="lbl" data-t="k3">Type a password to test</label>
     <div class="pw-row">
       <input id="pw" type="password" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="Type or paste a password…" maxlength="200">
       <button id="show" type="button" aria-pressed="false" aria-label="Show password">👁 Show</button>
@@ -31,7 +32,7 @@
     </div>
     <div id="segments" class="segments" aria-label="How the password was broken down"></div>
     <div class="examples">
-      <span class="muted small">Try:</span>
+      <span class="muted small" data-t="k6">Try:</span>
       <button data-ex="password123">password123</button>
       <button data-ex="P@ssw0rd!">P@ssw0rd!</button>
       <button data-ex="qwerty2024">qwerty2024</button>
@@ -44,8 +45,8 @@
 
   <div class="grid">
     <section class="card">
-      <h2>⏱ Time to crack</h2>
-      <p class="muted small">Roughly how long an attacker would need to guess it, depending on the situation.</p>
+      <h2 data-t="k14">⏱ Time to crack</h2>
+      <p class="muted small" data-t="k15">Roughly how long an attacker would need to guess it, depending on the situation.</p>
       <table class="times">
         <tbody id="times"></tbody>
       </table>
@@ -53,44 +54,47 @@
     </section>
 
     <section class="card">
-      <h2>💡 Feedback</h2>
+      <h2 data-t="k16">💡 Feedback</h2>
       <p id="warning" class="warning" hidden></p>
       <ul id="tips" class="tips"><li class="muted">Tips appear here.</li></ul>
-      <h3>Checklist</h3>
+      <h3 data-t="k18">Checklist</h3>
       <ul id="checks" class="checks"></ul>
     </section>
   </div>
 
   <section class="card">
-    <h2>🎲 Need a strong one?</h2>
+    <h2 data-t="k19">🎲 Need a strong one?</h2>
     <div class="gen">
       <div class="gen-opts" role="group" aria-label="Password type">
-        <button data-gen="phrase" class="on">Passphrase</button>
-        <button data-gen="random">Random characters</button>
+        <button data-gen="phrase" class="on" data-t="k20">Passphrase</button>
+        <button data-gen="random" data-t="k21">Random characters</button>
       </div>
-      <label class="len">Length <input id="genLen" type="range" min="3" max="8" value="5" aria-label="Length"> <span id="genLenVal">5 words</span></label>
-      <button id="genBtn" class="primary">Generate</button>
+      <label class="len">Length <input id="genLen" type="range" min="3" max="8" value="5" aria-label="Length"> <span id="genLenVal" data-t="k22">5 words</span></label>
+      <button id="genBtn" class="primary" data-t="k23">Generate</button>
     </div>
     <div class="gen-out">
       <code id="genOut">—</code>
-      <button id="genCopy" disabled>📋 Copy</button>
-      <button id="genTest" disabled>Test it ↑</button>
+      <button id="genCopy" disabled data-t="k24">📋 Copy</button>
+      <button id="genTest" disabled data-t="k25">Test it ↑</button>
     </div>
-    <p class="small muted">Generated with <code>crypto.getRandomValues</code>. Store passwords in a password manager, and use a different one for every site.</p>
+    <p class="small muted" data-th="k26">Generated with <code>crypto.getRandomValues</code>. Store passwords in a password manager, and use a different one for every site.</p>
   </section>
 
   <details class="card how">
-    <summary>How is this calculated?</summary>
+    <summary data-t="k27">How is this calculated?</summary>
     <ul>
-      <li>The password is split into the cheapest pieces an attacker would try: common passwords and words (also reversed or with l33t like <code>@</code>→<code>a</code>), keyboard runs like <code>qwerty</code>, sequences like <code>1234</code>, repeats, years and dates, and finally plain brute force.</li>
-      <li>Each piece gets an estimated number of guesses; the cheapest combination is the estimate for the whole password. This is the same idea as the well-known zxcvbn library, written from scratch here and simplified.</li>
-      <li>Crack times assume these guessing speeds: <b>100/hour</b> (online, rate-limited), <b>10/second</b> (online, not limited), <b>10 000/second</b> (stolen database with a slow hash such as bcrypt), <b>10 billion/second</b> (stolen database with a fast hash, many GPUs).</li>
-      <li>It is an estimate, not a guarantee. A password that has leaked before is weak no matter how it looks.</li>
+      <li data-th="k28">The password is split into the cheapest pieces an attacker would try: common passwords and words (also reversed or with l33t like <code>@</code>→<code>a</code>), keyboard runs like <code>qwerty</code>, sequences like <code>1234</code>, repeats, years and dates, and finally plain brute force.</li>
+      <li data-t="k29">Each piece gets an estimated number of guesses; the cheapest combination is the estimate for the whole password. This is the same idea as the well-known zxcvbn library, written from scratch here and simplified.</li>
+      <li data-th="k30">Crack times assume these guessing speeds: <b>100/hour</b> (online, rate-limited), <b>10/second</b> (online, not limited), <b>10 000/second</b> (stolen database with a slow hash such as bcrypt), <b>10 billion/second</b> (stolen database with a fast hash, many GPUs).</li>
+      <li data-t="k31">It is an estimate, not a guarantee. A password that has leaked before is weak no matter how it looks.</li>
     </ul>
   </details>
 </main>
 <script src="wordlists.js"></script>
 <script src="strength.js"></script>
+<div class="k-langs k-float" role="group" aria-label="Språk / Language"><button type="button" data-l="sv">SV</button><button type="button" data-l="en">EN</button></div>
+<script src="../_kit/kit.js"></script>
+<script src="i18n.js"></script>
 <script src="script.js"></script>
 <script src="../_kit/nav.js" defer></script>
 </body>
