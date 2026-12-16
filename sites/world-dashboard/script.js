@@ -38,11 +38,12 @@ function counts(n){
 }
 
 /* ---------- world clocks ---------- */
-const ZONES = [["Stockholm", "Europe/Stockholm", "🇸🇪"], ["London", "Europe/London", "🇬🇧"], ["New York", "America/New_York", "🇺🇸"], ["Los Angeles", "America/Los_Angeles", "🇺🇸"], ["São Paulo", "America/Sao_Paulo", "🇧🇷"], ["Lagos", "Africa/Lagos", "🇳🇬"], ["Dubai", "Asia/Dubai", "🇦🇪"], ["Mumbai", "Asia/Kolkata", "🇮🇳"], ["Beijing", "Asia/Shanghai", "🇨🇳"], ["Tokyo", "Asia/Tokyo", "🇯🇵"], ["Sydney", "Australia/Sydney", "🇦🇺"], ["Auckland", "Pacific/Auckland", "🇳🇿"]];
+const ZONES = [["Stockholm", "Europe/Stockholm", "🇸🇪"], ["London", "Europe/London", "🇬🇧"], ["New York", "America/New_York", "🇺🇸"], ["Los Angeles", "America/Los_Angeles", "🇺🇸"], ["São Paulo", "America/Sao_Paulo", "🇧🇷"], ["Lagos", "Africa/Lagos", "🇳🇬"], ["Dubai", "Asia/Dubai", "🇦🇪"], ["Mumbai", "Asia/Kolkata", "🇮🇳"], ["Beijing", "Asia/Shanghai", "🇨🇳"], ["Tokyo", "Asia/Tokyo", "🇯🇵"], ["Sydney", "Australia/Sydney", "🇦🇺"], ["Auckland", "Pacific/Auckland", "🇳🇿"], ["Reykjavík", "Atlantic/Reykjavik", "🇮🇸"], ["Helsinki", "Europe/Helsinki", "🇫🇮"], ["Berlin", "Europe/Berlin", "🇩🇪"], ["Paris", "Europe/Paris", "🇫🇷"], ["Madrid", "Europe/Madrid", "🇪🇸"], ["Istanbul", "Europe/Istanbul", "🇹🇷"], ["Moskva", "Europe/Moscow", "🇷🇺"], ["Kairo", "Africa/Cairo", "🇪🇬"], ["Nairobi", "Africa/Nairobi", "🇰🇪"], ["Johannesburg", "Africa/Johannesburg", "🇿🇦"], ["Karachi", "Asia/Karachi", "🇵🇰"], ["Bangkok", "Asia/Bangkok", "🇹🇭"], ["Singapore", "Asia/Singapore", "🇸🇬"], ["Hongkong", "Asia/Hong_Kong", "🇭🇰"], ["Seoul", "Asia/Seoul", "🇰🇷"], ["Honolulu", "Pacific/Honolulu", "🇺🇸"], ["Anchorage", "America/Anchorage", "🇺🇸"], ["Chicago", "America/Chicago", "🇺🇸"], ["Toronto", "America/Toronto", "🇨🇦"], ["Mexico City", "America/Mexico_City", "🇲🇽"], ["Bogotá", "America/Bogota", "🇨🇴"], ["Buenos Aires", "America/Argentina/Buenos_Aires", "🇦🇷"]];
+let allZones = false;
 function zoneParts(d, tz){ const o = {}; new Intl.DateTimeFormat("en-GB", { timeZone: tz, year: "numeric", month: "2-digit", day: "2-digit", hour: "2-digit", minute: "2-digit", hourCycle: "h23" }).formatToParts(d).forEach(p => o[p.type] = p.value); return o; }
 function zones(n){
   const here = new Date(n.getFullYear(), n.getMonth(), n.getDate(), n.getHours(), n.getMinutes());
-  $("#zones").innerHTML = ZONES.map(([name, tz, flag]) => {
+  $("#zones").innerHTML = ZONES.slice(0, allZones ? ZONES.length : 12).map(([name, tz, flag]) => {
     const p = zoneParts(n, tz), there = new Date(+p.year, p.month - 1, +p.day, +p.hour, +p.minute), diff = Math.round((there - here) / 36e5 * 2) / 2, hh = +p.hour, night = hh < 6 || hh >= 20;
     const dayDiff = Math.round((new Date(+p.year, p.month - 1, +p.day) - new Date(n.getFullYear(), n.getMonth(), n.getDate())) / 864e5);
     const rel = diff === 0 ? t("same") : `${Math.abs(diff)} ${t("h")} ${diff > 0 ? t("ahead") : t("behind")}` + (dayDiff > 0 ? ` · ${t("tomorrow")}` : dayDiff < 0 ? ` · ${t("yesterday")}` : "");
@@ -116,15 +117,17 @@ $$(".langs button").forEach(b => b.onclick = () => { lang = b.dataset.l; try { l
 
 
 /* ---------- weather (Open-Meteo) ---------- */
-Object.assign(T.sv, { weatherH: "Väder", myPos: "📍 Min plats", weatherNote: "Väderdata: Open-Meteo. \"Min plats\" frågar webbläsaren om din position och skickar bara koordinaterna till Open-Meteo.", feels: "Känns som", wind: "Vind", hum: "Luftfuktighet", sun: "Sol upp / ned", wFail: "Kunde inte hämta väder just nu.", geoFail: "Positionen kunde inte hämtas.", myLoc: "Min plats", fxH: "Växelkurser", fxNote: "Kurser: Europeiska centralbanken via Frankfurter, uppdateras vardagar. Datum: ", fxFail: "Kunde inte hämta växelkurser just nu.", d30: "30 dagar" });
-Object.assign(T.en, { weatherH: "Weather", myPos: "📍 My location", weatherNote: "Weather data: Open-Meteo. \"My location\" asks your browser for your position and only sends the coordinates to Open-Meteo.", feels: "Feels like", wind: "Wind", hum: "Humidity", sun: "Sunrise / sunset", wFail: "Couldn't load the weather right now.", geoFail: "Couldn't get your position.", myLoc: "My location", fxH: "Exchange rates", fxNote: "Rates: European Central Bank via Frankfurter, updated on weekdays. Date: ", fxFail: "Couldn't load exchange rates right now.", d30: "30 days" });
+Object.assign(T.sv, { weatherH: "Väder", myPos: "📍 Min plats", weatherNote: "Väderdata: Open-Meteo. \"Min plats\" frågar webbläsaren om din position och skickar bara koordinaterna till Open-Meteo.", feels: "Känns som", wind: "Vind", hum: "Luftfuktighet", sun: "Sol upp / ned", wFail: "Kunde inte hämta väder just nu.", geoFail: "Positionen kunde inte hämtas.", myLoc: "Min plats", fxH: "Växelkurser", fxNote: "Kurser: Europeiska centralbanken via Frankfurter, uppdateras vardagar. Datum: ", fxFail: "Kunde inte hämta växelkurser just nu.", d30: "30 dagar", showAll: "Visa alla", showLess: "Visa färre", searchCity: "Sök valfri stad …", noHits: "Inga träffar." });
+Object.assign(T.en, { weatherH: "Weather", myPos: "📍 My location", weatherNote: "Weather data: Open-Meteo. \"My location\" asks your browser for your position and only sends the coordinates to Open-Meteo.", feels: "Feels like", wind: "Wind", hum: "Humidity", sun: "Sunrise / sunset", wFail: "Couldn't load the weather right now.", geoFail: "Couldn't get your position.", myLoc: "My location", fxH: "Exchange rates", fxNote: "Rates: European Central Bank via Frankfurter, updated on weekdays. Date: ", fxFail: "Couldn't load exchange rates right now.", d30: "30 days", showAll: "Show all", showLess: "Show fewer", searchCity: "Search any city …", noHits: "No matches." });
 const WMO = { 0: ["☀️", "Klart", "Clear"], 1: ["🌤️", "Mestadels klart", "Mainly clear"], 2: ["⛅", "Halvklart", "Partly cloudy"], 3: ["☁️", "Mulet", "Overcast"], 45: ["🌫️", "Dimma", "Fog"], 48: ["🌫️", "Rimfrostdimma", "Rime fog"], 51: ["🌦️", "Lätt duggregn", "Light drizzle"], 53: ["🌦️", "Duggregn", "Drizzle"], 55: ["🌧️", "Tätt duggregn", "Dense drizzle"], 56: ["🌧️", "Underkylt duggregn", "Freezing drizzle"], 57: ["🌧️", "Underkylt duggregn", "Freezing drizzle"], 61: ["🌦️", "Lätt regn", "Light rain"], 63: ["🌧️", "Regn", "Rain"], 65: ["🌧️", "Kraftigt regn", "Heavy rain"], 66: ["🌧️", "Underkylt regn", "Freezing rain"], 67: ["🌧️", "Underkylt regn", "Freezing rain"], 71: ["🌨️", "Lätt snöfall", "Light snow"], 73: ["🌨️", "Snöfall", "Snow"], 75: ["❄️", "Kraftigt snöfall", "Heavy snow"], 77: ["🌨️", "Snökorn", "Snow grains"], 80: ["🌦️", "Regnskurar", "Rain showers"], 81: ["🌧️", "Regnskurar", "Rain showers"], 82: ["⛈️", "Kraftiga skurar", "Violent showers"], 85: ["🌨️", "Snöbyar", "Snow showers"], 86: ["❄️", "Kraftiga snöbyar", "Heavy snow showers"], 95: ["⛈️", "Åska", "Thunderstorm"], 96: ["⛈️", "Åska med hagel", "Thunderstorm with hail"], 99: ["⛈️", "Åska med hagel", "Thunderstorm with hail"] };
 const wmo = c => { const w = WMO[c] || ["🌡️", "–", "–"]; return [w[0], lang === "sv" ? w[1] : w[2]]; };
-const CITIES = [["Stockholm", 59.33, 18.07], ["Göteborg", 57.71, 11.97], ["Malmö", 55.6, 13.0], ["Umeå", 63.83, 20.26], ["Kiruna", 67.86, 20.23], ["London", 51.51, -0.13], ["New York", 40.71, -74.01], ["Los Angeles", 34.05, -118.24], ["São Paulo", -23.55, -46.63], ["Lagos", 6.52, 3.38], ["Dubai", 25.2, 55.27], ["Mumbai", 19.08, 72.88], ["Beijing", 39.9, 116.4], ["Tokyo", 35.68, 139.69], ["Sydney", -33.87, 151.21], ["Auckland", -36.85, 174.76]];
+const CITIES = [["Stockholm", 59.33, 18.07], ["Göteborg", 57.71, 11.97], ["Malmö", 55.6, 13.0], ["Uppsala", 59.86, 17.64], ["Västerås", 59.61, 16.54], ["Örebro", 59.27, 15.21], ["Linköping", 58.41, 15.62], ["Norrköping", 58.59, 16.19], ["Jönköping", 57.78, 14.16], ["Växjö", 56.88, 14.81], ["Kalmar", 56.66, 16.36], ["Visby", 57.64, 18.29], ["Karlstad", 59.38, 13.5], ["Gävle", 60.67, 17.14], ["Sundsvall", 62.39, 17.31], ["Östersund", 63.18, 14.64], ["Umeå", 63.83, 20.26], ["Luleå", 65.58, 22.15], ["Kiruna", 67.86, 20.23], ["Oslo", 59.91, 10.75], ["Köpenhamn", 55.68, 12.57], ["Helsingfors", 60.17, 24.94], ["Reykjavík", 64.15, -21.94], ["London", 51.51, -0.13], ["Paris", 48.86, 2.35], ["Berlin", 52.52, 13.4], ["Amsterdam", 52.37, 4.9], ["Madrid", 40.42, -3.7], ["Rom", 41.9, 12.5], ["Wien", 48.21, 16.37], ["Warszawa", 52.23, 21.01], ["Aten", 37.98, 23.73], ["Istanbul", 41.01, 28.98], ["Moskva", 55.76, 37.62], ["Kairo", 30.04, 31.24], ["Nairobi", -1.29, 36.82], ["Lagos", 6.52, 3.38], ["Kapstaden", -33.92, 18.42], ["Dubai", 25.2, 55.27], ["Mumbai", 19.08, 72.88], ["Bangkok", 13.76, 100.5], ["Singapore", 1.35, 103.82], ["Hongkong", 22.32, 114.17], ["Beijing", 39.9, 116.4], ["Seoul", 37.57, 126.98], ["Tokyo", 35.68, 139.69], ["Sydney", -33.87, 151.21], ["Auckland", -36.85, 174.76], ["Honolulu", 21.31, -157.86], ["Los Angeles", 34.05, -118.24], ["Chicago", 41.88, -87.63], ["Toronto", 43.65, -79.38], ["New York", 40.71, -74.01], ["Mexico City", 19.43, -99.13], ["Bogotá", 4.71, -74.07], ["Lima", -12.05, -77.04], ["São Paulo", -23.55, -46.63], ["Buenos Aires", -34.6, -58.38]];
 let wPlace = null; try { wPlace = JSON.parse(localStorage.getItem("wd-place")); } catch (e) {}
 if (!wPlace || typeof wPlace.lat !== "number") wPlace = { name: "Stockholm", lat: 59.33, lon: 18.07 };
 let wData = null;
-function fillCities(){ const sel = $("#wCity"), mine = wPlace.name === "__me"; sel.innerHTML = (mine ? `<option value="__me">📍 ${t("myLoc")}</option>` : "") + CITIES.map(c => `<option value="${esc(c[0])}">${esc(c[0])}</option>`).join(""); sel.value = mine ? "__me" : wPlace.name; }
+function fillCities(){ const sel = $("#wCity"), mine = wPlace.name === "__me", known = CITIES.some(c => c[0] === wPlace.name), custom = !mine && !known;
+  sel.innerHTML = (mine ? `<option value="__me">📍 ${t("myLoc")}</option>` : "") + (custom ? `<option value="__custom">🔎 ${esc(wPlace.name)}</option>` : "") + CITIES.map(c => `<option value="${esc(c[0])}">${esc(c[0])}</option>`).join("");
+  sel.value = mine ? "__me" : custom ? "__custom" : wPlace.name; }
 async function loadWeather(){
   $("#wNow").innerHTML = `<span class="muted">${t("loading").replace(/nyheter|news/, "…")}</span>`;
   const k = `wd-wx-${wPlace.lat.toFixed(2)},${wPlace.lon.toFixed(2)}`;
@@ -148,7 +151,8 @@ function wxLang(){ fillCities(); if (wData) renderWeather(); else loadWeather();
 setInterval(() => loadWeather(), 15 * 60e3);
 
 /* ---------- exchange rates (Frankfurter / ECB) ---------- */
-const CUR = ["SEK", "EUR", "USD", "GBP", "NOK", "DKK", "JPY", "CHF", "CNY", "PLN", "CAD", "AUD"];
+const CUR = ["SEK", "EUR", "USD", "GBP", "NOK", "DKK", "ISK", "CHF", "PLN", "CZK", "HUF", "RON", "TRY", "JPY", "CNY", "HKD", "KRW", "INR", "IDR", "MYR", "PHP", "SGD", "THB", "AUD", "NZD", "CAD", "MXN", "BRL", "ILS", "ZAR"];
+let allFx = false;
 let fx = null, fxFrom = "EUR", fxTo = "SEK", fxSeries = null;
 try { fxFrom = localStorage.getItem("wd-fx-from") || "EUR"; fxTo = localStorage.getItem("wd-fx-to") || "SEK"; } catch (e) {}
 const curName = c => { try { return new Intl.DisplayNames([loc()], { type: "currency" }).of(c); } catch (e) { return c; } };
@@ -174,7 +178,8 @@ function renderFx(){
   if (!fx) return; const amt = Math.max(0, parseFloat($("#fxAmt").value) || 0), r = fx.rates[fxTo];
   $("#fxRes").textContent = r ? `${fmt(amt, 2)} ${fxFrom} = ${fmt(amt * r)} ${fxTo}` : "–";
   const prev = fxSeries && fxSeries.length > 1 ? fxSeries[fxSeries.length - 2][1] : null;
-  $("#fxTab").innerHTML = CUR.filter(c => c !== fxFrom).slice(0, 8).map(c => `<tr><td>1 ${fxFrom} → ${c}</td><td>${fmt(fx.rates[c])}${c === fxTo && prev ? ` <span class="${fx.rates[c] >= prev ? "up" : "dn"}">${fx.rates[c] >= prev ? "▲" : "▼"}</span>` : ""}</td></tr>`).join("");
+  $("#fxTab").innerHTML = CUR.filter(c => c !== fxFrom).slice(0, allFx ? 99 : 8).map(c => `<tr><td>1 ${fxFrom} → ${c}</td><td>${fmt(fx.rates[c])}${c === fxTo && prev ? ` <span class="${fx.rates[c] >= prev ? "up" : "dn"}">${fx.rates[c] >= prev ? "▲" : "▼"}</span>` : ""}</td></tr>`).join("");
+  $("#fxMore").textContent = allFx ? t("showLess") : t("showAll") + ` (${CUR.length - 1})`;
   $("#fxNote").textContent = t("fxNote") + new Date(fx.date + "T12:00:00").toLocaleDateString(loc(), { dateStyle: "medium" });
 }
 function drawFx(){
@@ -191,6 +196,18 @@ $("#fxFrom").onchange = e => { fxFrom = e.target.value; try { localStorage.setIt
 $("#fxTo").onchange = e => { fxTo = e.target.value; try { localStorage.setItem("wd-fx-to", fxTo); } catch (er) {} renderFx(); loadSeries(); };
 $("#fxSwap").onclick = () => { [fxFrom, fxTo] = [fxTo, fxFrom]; try { localStorage.setItem("wd-fx-from", fxFrom); localStorage.setItem("wd-fx-to", fxTo); } catch (e) {} fillFx(); loadFx(); };
 addEventListener("resize", drawFx);
-function fxLang(){ fillFx(); if (fx) { renderFx(); drawFx(); } else loadFx(); }
+$("#fxMore").onclick = () => { allFx = !allFx; renderFx(); };
+$("#zMore").onclick = () => { allZones = !allZones; $("#zMore").textContent = allZones ? t("showLess") : t("showAll") + ` (${ZONES.length})`; tick(); };
+/* city search (Open-Meteo geocoding) */
+let sTimer = null;
+$("#wSearch").oninput = e => { clearTimeout(sTimer); const q = e.target.value.trim(); if (q.length < 2) { $("#wHits").innerHTML = ""; return; } sTimer = setTimeout(() => searchCity(q), 350); };
+async function searchCity(q){
+  try { const r = await fetch(`https://geocoding-api.open-meteo.com/v1/search?name=${encodeURIComponent(q)}&count=6&language=${lang}&format=json`); const j = await r.json();
+    const res = (j.results || []).filter(x => typeof x.latitude === "number");
+    $("#wHits").innerHTML = res.length ? res.map((x, i) => `<li><button type="button" data-i="${i}">${esc(x.name)}<small>${esc([x.admin1, x.country].filter(Boolean).join(", "))}</small></button></li>`).join("") : `<li class="muted">${t("noHits")}</li>`;
+    $("#wHits").onclick = ev => { const b = ev.target.closest("button"); if (!b) return; const x = res[+b.dataset.i]; wPlace = { name: x.name, lat: Math.round(x.latitude * 100) / 100, lon: Math.round(x.longitude * 100) / 100 }; savePlace(); $("#wHits").innerHTML = ""; $("#wSearch").value = ""; fillCities(); loadWeather(); };
+  } catch (err) { $("#wHits").innerHTML = `<li class="muted">${t("wFail")}</li>`; }
+}
+function fxLang(){ $("#wSearch").placeholder = t("searchCity"); $("#zMore").textContent = allZones ? t("showLess") : t("showAll") + ` (${ZONES.length})`; fillFx(); if (fx) { renderFx(); drawFx(); } else loadFx(); }
 
 applyLang(); setInterval(tick, 1000);

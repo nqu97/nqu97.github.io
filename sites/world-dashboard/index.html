@@ -38,6 +38,7 @@
       <select id="wCity" aria-label="Stad"></select>
       <button id="wGeo" type="button" data-t="myPos">📍 Min plats</button>
     </div>
+    <div class="w-search"><input id="wSearch" type="search" autocomplete="off" aria-label="Sök stad"><ul id="wHits" class="w-hits"></ul></div>
     <div class="w-now" id="wNow" aria-live="polite"></div>
     <div class="w-days" id="wDays"></div>
     <p class="muted small" data-t="weatherNote">Väderdata: Open-Meteo. "Min plats" frågar webbläsaren om din position och skickar bara koordinaterna till Open-Meteo.</p>
@@ -54,12 +55,14 @@
     <div class="fx-res" id="fxRes"></div>
     <canvas id="fxChart" height="90" aria-label="30 dagar"></canvas>
     <table class="fx-tab"><tbody id="fxTab"></tbody></table>
+    <button id="fxMore" type="button" class="link"></button>
     <p class="muted small" id="fxNote"></p>
   </section>
 
   <section class="card wide">
     <h2 data-t="worldH">Världsklockor</h2>
     <div class="zones" id="zones"></div>
+    <button id="zMore" type="button" class="link"></button>
   </section>
 
   <section class="card wide news">
