@@ -1052,5 +1052,41 @@
     ],
     "status": "in progress",
     "created": "2026-12-16"
+  },
+  {
+    "slug": "chess-trainer",
+    "title": "Chess trainer",
+    "description": "Play chess against a simple computer, solve puzzles and get your moves explained",
+    "tags": [
+      "game",
+      "learning",
+      "sv-en"
+    ],
+    "status": "in progress",
+    "created": "2026-12-16"
+  },
+  {
+    "slug": "geo-quiz-map",
+    "title": "Geo quiz",
+    "description": "Click the right place on the map: countries, world cities and Swedish cities",
+    "tags": [
+      "game",
+      "geography",
+      "sv-en"
+    ],
+    "status": "in progress",
+    "created": "2026-12-16"
+  },
+  {
+    "slug": "pixel-art",
+    "title": "Pixel art",
+    "description": "Pixel art editor with animation frames and export to PNG and GIF",
+    "tags": [
+      "tool",
+      "design",
+      "sv-en"
+    ],
+    "status": "in progress",
+    "created": "2026-12-16"
   }
 ]
