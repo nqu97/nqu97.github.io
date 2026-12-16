@@ -979,5 +979,42 @@
     ],
     "status": "in progress",
     "created": "2026-12-16"
+  },
+  {
+    "slug": "cipher-escape",
+    "title": "Cipher escape",
+    "description": "Escape room: crack five codes to get out",
+    "tags": [
+      "security",
+      "game",
+      "crypto",
+      "sv-en"
+    ],
+    "status": "in progress",
+    "created": "2026-12-16"
+  },
+  {
+    "slug": "wifi-explainer",
+    "title": "Wi-Fi explained",
+    "description": "How Wi-Fi works: channels, 2.4 vs 5 GHz, signal strength and WPA2/WPA3 – visualised",
+    "tags": [
+      "security",
+      "network",
+      "sv-en"
+    ],
+    "status": "in progress",
+    "created": "2026-12-16"
+  },
+  {
+    "slug": "log-detective",
+    "title": "Log detective",
+    "description": "Find the attacker in fictional server logs with filters and a timeline",
+    "tags": [
+      "security",
+      "game",
+      "sv-en"
+    ],
+    "status": "in progress",
+    "created": "2026-12-16"
   }
 ]
