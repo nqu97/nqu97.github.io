@@ -1,4 +1,4 @@
-import * as THREE from "./vendor/three.module.min.js";
+import * as THREE from "../_kit/vendor/three.module.min.js";
 
 /* How this works
    z = log10(distance from Earth's centre in metres). The camera always sits 10 units from the origin;

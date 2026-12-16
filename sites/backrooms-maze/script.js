@@ -1,4 +1,4 @@
-import * as THREE from "./vendor/three.module.min.js";
+import * as THREE from "../_kit/vendor/three.module.min.js";
 
 const $ = s => document.querySelector(s);
 const isTouch = matchMedia("(pointer: coarse)").matches;

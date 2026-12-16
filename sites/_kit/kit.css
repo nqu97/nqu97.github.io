@@ -31,3 +31,10 @@ input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px soli
 @media(pointer:coarse){button,select,.btn,.k-langs button{min-height:40px}input{min-height:40px}}
 .grid2>*{min-width:0}
 [hidden]{display:none!important}
+/* light theme (toggle in the header, stored in localStorage "kit-theme") */
+html[data-theme=light]{--bg:#f3f6fb;--pn:#ffffff;--pn2:#eef2f8;--ln:#d6deea;--tx:#15203a;--mu:#5a6781;--ac:#1d6fd6;--ac2:#b85f00;--ok:#13875a;--bad:#c42c3d;color-scheme:light}
+html[data-theme=light] body{background:radial-gradient(1000px 500px at 0% -10%,#dfe9fb,transparent),var(--bg)}
+html[data-theme=light] .k-top{background:#ffffffd9}
+html[data-theme=light] input,html[data-theme=light] select,html[data-theme=light] textarea{background:#fff}
+html[data-theme=light] button.primary{color:#fff}html[data-theme=light] .k-langs button[aria-pressed=true]{color:#fff}
+.k-theme{background:none;border:1px solid var(--ln);border-radius:99px;padding:.25rem .6rem;font-size:14px;flex-shrink:0;min-height:0}

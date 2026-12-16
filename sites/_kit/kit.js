@@ -1,6 +1,8 @@
 /* Shared SV/EN helper. Usage: KIT.i18n({sv:{...},en:{...}}, onChange)
    - elements with data-t get textContent, data-tp get placeholder, data-th get innerHTML (trusted strings only)
    - .k-langs buttons with data-l switch language; choice stored in localStorage "kit-lang" */
+/* theme: apply before first paint as early as possible */
+(function(){ let th = null; try { th = localStorage.getItem("kit-theme") || localStorage.getItem("hub:theme"); } catch (e) {} if (th === "light") document.documentElement.dataset.theme = "light"; })();
 window.KIT = (function(){
   let dict = {}, lang = "sv", cbs = [];
   try { lang = localStorage.getItem("kit-lang") || "sv"; } catch (e) {}
@@ -15,10 +17,17 @@ window.KIT = (function(){
     if (dict[lang] && dict[lang].title) document.title = dict[lang].title;
     cbs.forEach(f => f(lang));
   }
+  function themeBtn(){
+    const top = document.querySelector(".k-top"); if (!top || top.querySelector(".k-theme")) return;
+    const b = document.createElement("button"); b.type = "button"; b.className = "k-theme";
+    const sync = () => { const light = document.documentElement.dataset.theme === "light"; b.textContent = light ? "🌙" : "☀️"; b.setAttribute("aria-label", lang === "en" ? (light ? "Dark mode" : "Light mode") : (light ? "Mörkt läge" : "Ljust läge")); };
+    b.addEventListener("click", () => { const light = document.documentElement.dataset.theme !== "light"; if (light) document.documentElement.dataset.theme = "light"; else delete document.documentElement.dataset.theme; try { localStorage.setItem("kit-theme", light ? "light" : "dark"); } catch (e) {} sync(); dispatchEvent(new Event("kit-theme")); });
+    const langs = top.querySelector(".k-langs"); langs ? top.insertBefore(b, langs) : top.appendChild(b); cbs.push(sync); sync();
+  }
   function i18n(d, onChange){
     dict = d; if (onChange) cbs.push(onChange);
     document.querySelectorAll(".k-langs button").forEach(b => b.addEventListener("click", () => { lang = b.dataset.l; try { localStorage.setItem("kit-lang", lang); } catch (e) {} apply(); }));
-    apply();
+    themeBtn(); apply();
   }
   const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
   const store = { get(k, d){ try { const v = localStorage.getItem(k); return v == null ? d : JSON.parse(v); } catch (e) { return d; } }, set(k, v){ try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} } };
