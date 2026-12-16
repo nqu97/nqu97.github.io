@@ -186,14 +186,31 @@ function drawSpider(){
 }
 
 /* ---------- filter, search, chips ---------- */
+/* full-text search: sites/search-index.json is loaded the first time someone types */
+let TEXT = null, textLoading = false;
+function loadText(){ if (TEXT || textLoading) return; textLoading = true; fetch("sites/search-index.json").then(r => r.json()).then(j => { TEXT = Object.fromEntries(j.map(x => [x.slug, x.text])); applyFilter(); }).catch(() => {}); }
 function applyFilter(){
-  const q = state.q.toLowerCase();
+  const q = state.q.toLowerCase().trim(); if (q) loadText();
+  const res = [];
   projects.forEach(p => {
-    const hit = (state.group === "all" || p.group === state.group) && (!q || [p.title, p.description, ...(p.tags || [])].join(" ").toLowerCase().includes(q));
+    const meta = [p.title, p.description, ...(p.tags || [])].join(" ").toLowerCase(), body = TEXT && q.length >= 2 ? (TEXT[p.slug] || "") : "", bi = body ? body.toLowerCase().indexOf(q) : -1;
+    const hit = (state.group === "all" || p.group === state.group) && (!q || meta.includes(q) || bi >= 0);
     p.hit = hit; p.el && p.el.classList.toggle("dim", !hit);
+    if (q && hit) res.push({ p, score:(p.title.toLowerCase().includes(q) ? 3 : 0) + (meta.includes(q) ? 2 : 0) + (bi >= 0 ? 1 : 0), snip:bi >= 0 ? body.slice(Math.max(0, bi - 50), bi + q.length + 70) : (p.description || ""), bi:bi >= 0 ? Math.min(50, bi) : -1 });
   });
+  renderResults(q, res.sort((a, b) => b.score - a.score).slice(0, 8));
   renderList();
 }
+function renderResults(q, res){
+  let box = $("#results"); if (!box) { box = document.createElement("ul"); box.id = "results"; box.className = "results"; $(".search").append(box); }
+  box.hidden = !q || !res.length; box.innerHTML = "";
+  res.forEach(({ p, snip, bi }) => { const li = document.createElement("li"), a = document.createElement("a"); a.href = p.href; const b = document.createElement("b"), sm = document.createElement("small"); b.textContent = p.title;
+    if (bi >= 0) { sm.append("…" + snip.slice(0, bi)); const m = document.createElement("mark"); m.textContent = snip.slice(bi, bi + q.length); sm.append(m, snip.slice(bi + q.length) + "…"); } else sm.textContent = snip;
+    a.append(b, sm); li.append(a); box.append(li); });
+}
+document.addEventListener("click", e => { const r = $("#results"); if (r && !e.target.closest(".search")) r.hidden = true; });
+$("#q").addEventListener("focus", () => { loadText(); if (state.q) applyFilter(); });
+$("#q").addEventListener("keydown", e => { if (e.key === "Escape") { const r = $("#results"); if (r) r.hidden = true; } if (e.key === "Enter") { const a = document.querySelector("#results:not([hidden]) a"); if (a) location.href = a.href; } });
 function renderChips(){
   const box = $("#chips"); box.innerHTML = "";
   const counts = {}; projects.forEach(p => counts[p.group] = (counts[p.group] || 0) + 1);

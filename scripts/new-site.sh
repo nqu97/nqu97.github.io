@@ -31,3 +31,6 @@ data.append({"slug": slug, "title": title, "description": desc,
 p.write_text(json.dumps(data, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
 PY
 echo "Created $dir — open sites/$slug/index.html. It shows up in the web on the home page and in the list at /sites/."
+
+# keep the hub full-text search up to date
+python3 "$(dirname "$0")/build-search-index.py" >/dev/null 2>&1 || true
