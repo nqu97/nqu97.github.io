@@ -1,4 +1,6 @@
 "use strict";
+const TRXMAP = [["longer than the age of the universe", "längre än universums ålder"], ["instantly", "direkt"], ["million centuries", "miljoner sekler"], ["centuries", "sekler"], ["century", "sekel"], ["seconds", "sekunder"], ["second", "sekund"], ["minutes", "minuter"], ["minute", "minut"], ["hours", "timmar"], ["hour", "timme"], ["days", "dagar"], ["day", "dag"], ["months", "månader"], ["month", "månad"], ["years", "år"], ["1 year", "1 år"], ["year", "årtal"], ["common password", "vanligt lösenord"], ["common name", "vanligt namn"], ["Swedish word", "svenskt ord"], ["English word", "engelskt ord"], ["reversed", "baklänges"], ["keyboard pattern", "tangentbordsmönster"], ["reverse sequence", "omvänd sekvens"], ["sequence", "sekvens"], ["repeated", "upprepat"], ["random-looking characters", "slumpmässiga tecken"], ["random-looking character", "slumpmässigt tecken"], ["date", "datum"]];
+const TRX = s => { if (KIT.lang !== "sv" || !s) return s; let r = String(s); for (const [a, b] of TRXMAP) r = r.split(a).join(b); return r; };
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
 const LABELS = ["Very weak", "Weak", "Fair", "Strong", "Very strong"];
 const COLORS = ["var(--s0)", "var(--s1)", "var(--s2)", "var(--s3)", "var(--s4)"];
@@ -9,37 +11,37 @@ function render(){
   const bars = $$(".meter i");
   if (!v) {
     bars.forEach(b => b.style.background = "");
-    $("#label").textContent = "Start typing"; $("#label").style.color = ""; $("#bits").textContent = "";
+    $("#label").textContent = L("Start typing"); $("#label").style.color = ""; $("#bits").textContent = "";
     $("#segments").innerHTML = ""; $("#times").innerHTML = ""; $("#guesses").textContent = "";
-    $("#warning").hidden = true; $("#tips").innerHTML = '<li class="muted">Tips appear here.</li>';
+    $("#warning").hidden = true; $("#tips").innerHTML = '<li class="muted">' + L("Tips appear here.") + '</li>';
     renderChecks(""); return;
   }
   const r = Strength.estimate(v);
   bars.forEach((b, i) => b.style.background = i <= r.score ? COLORS[r.score] : "");
-  $("#label").textContent = LABELS[r.score]; $("#label").style.color = COLORS[r.score];
-  $("#bits").textContent = `≈ 10^${r.log10.toFixed(1)} guesses · ${v.length} characters`;
+  $("#label").textContent = L(LABELS[r.score]); $("#label").style.color = COLORS[r.score];
+  $("#bits").textContent = L("≈ 10^{l} guesses · {n} characters", { l: r.log10.toFixed(1), n: v.length });
 
   // pattern breakdown (built with textContent so nothing is interpreted as HTML)
   const segBox = $("#segments"); segBox.innerHTML = "";
   for (const s of r.sequence) {
     const d = document.createElement("div"); d.className = "seg " + s.type;
     const c = document.createElement("code"); c.textContent = s.token.replace(/ /g, "␣");
-    const sm = document.createElement("small"); sm.textContent = s.info;
+    const sm = document.createElement("small"); sm.textContent = TRX(s.info);
     d.append(c, sm); segBox.append(d);
   }
 
   $("#times").innerHTML = "";
   for (const t of Strength.crackTimes(r.log10)) {
     const tr = document.createElement("tr"), a = document.createElement("td"), b = document.createElement("td");
-    a.textContent = t.name; const sm = document.createElement("small"); sm.textContent = t.desc; a.append(sm);
-    b.textContent = t.text; b.style.color = t.seconds < 3600 ? "var(--s0)" : t.seconds < 86400 * 365 ? "var(--s2)" : "var(--s4)";
+    a.textContent = L(t.name); const sm = document.createElement("small"); sm.textContent = L(t.desc); a.append(sm);
+    b.textContent = TRX(t.text); b.style.color = t.seconds < 3600 ? "var(--s0)" : t.seconds < 86400 * 365 ? "var(--s2)" : "var(--s4)";
     tr.append(a, b); $("#times").append(tr);
   }
-  $("#guesses").textContent = `Estimated guesses needed: about ${r.log10 < 15 ? Math.round(r.guesses).toLocaleString("en-US") : "10^" + r.log10.toFixed(1)}.`;
+  $("#guesses").textContent = L("Estimated guesses needed: about {g}.", { g: r.log10 < 15 ? Math.round(r.guesses).toLocaleString(KIT.lang === "sv" ? "sv-SE" : "en-US") : "10^" + r.log10.toFixed(1) });
 
   const fb = Strength.feedback(v, r);
-  $("#warning").hidden = !fb.warning; $("#warning").textContent = fb.warning ? "⚠ " + fb.warning : "";
-  $("#tips").innerHTML = ""; fb.tips.forEach(t => { const li = document.createElement("li"); li.textContent = t; $("#tips").append(li); });
+  $("#warning").hidden = !fb.warning; $("#warning").textContent = fb.warning ? "⚠ " + L(fb.warning) : "";
+  $("#tips").innerHTML = ""; fb.tips.forEach(t => { const li = document.createElement("li"); li.textContent = L(t); $("#tips").append(li); });
   renderChecks(v, r);
 }
 function renderChecks(v, r){
@@ -50,12 +52,12 @@ function renderChecks(v, r){
     [v && !common, "Not a common password"], [v && !r?.sequence.some(s => ["spatial", "sequence", "repeat"].includes(s.type)), "No keyboard runs, sequences or repeats"]
   ];
   $("#checks").innerHTML = "";
-  for (const [ok, text] of items) { const li = document.createElement("li"); li.className = ok ? "ok" : "no"; li.textContent = text; $("#checks").append(li); }
+  for (const [ok, text] of items) { const li = document.createElement("li"); li.className = ok ? "ok" : "no"; li.textContent = L(text); $("#checks").append(li); }
 }
 let raf = 0;
 pw.addEventListener("input", () => { cancelAnimationFrame(raf); raf = requestAnimationFrame(render); });
-$("#show").addEventListener("click", e => { const on = pw.type === "password"; pw.type = on ? "text" : "password"; e.currentTarget.setAttribute("aria-pressed", on); e.currentTarget.textContent = on ? "🙈 Hide" : "👁 Show"; e.currentTarget.setAttribute("aria-label", on ? "Hide password" : "Show password"); });
-$$("[data-ex]").forEach(b => b.addEventListener("click", () => { pw.value = b.dataset.ex; pw.type = "text"; $("#show").setAttribute("aria-pressed", "true"); $("#show").textContent = "🙈 Hide"; render(); pw.focus(); }));
+$("#show").addEventListener("click", e => { const on = pw.type === "password"; pw.type = on ? "text" : "password"; e.currentTarget.setAttribute("aria-pressed", on); e.currentTarget.textContent = on ? L("🙈 Hide") : L("👁 Show"); e.currentTarget.setAttribute("aria-label", on ? "Hide password" : "Show password"); });
+$$("[data-ex]").forEach(b => b.addEventListener("click", () => { pw.value = b.dataset.ex; pw.type = "text"; $("#show").setAttribute("aria-pressed", "true"); $("#show").textContent = L("🙈 Hide"); render(); pw.focus(); }));
 
 /* ---------- generator ---------- */
 const randInt = n => { // unbiased random integer in [0, n)
@@ -84,4 +86,5 @@ $("#genCopy").addEventListener("click", async () => { try { await navigator.clip
 $("#genTest").addEventListener("click", () => { pw.value = $("#genOut").textContent; render(); pw.scrollIntoView({ behavior: "smooth", block: "center" }); });
 
 syncGen(); render();
+KIT.i18n(window.I18N, () => { $("#show").textContent = L(pw.type === "password" ? "👁 Show" : "🙈 Hide"); render(); });
 window.__render = render;

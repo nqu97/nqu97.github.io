@@ -139,7 +139,7 @@ function buildLevel(n){
   player.pos.set(TILE * 1.5, 0, TILE * 1.5);
   player.yaw = grid[1][2] === 0 ? -Math.PI / 2 : Math.PI; player.pitch = 0;
   startTime = performance.now(); won = false;
-  $("#level").textContent = `Level ${level}`;
+  $("#level").textContent = L("Level {n}", { n: level });
 }
 
 /* ---------- player & input ---------- */
@@ -162,25 +162,25 @@ addEventListener("keyup", e => { keys[e.code] = false; if (e.code === "KeyM") $(
 addEventListener("blur", () => { for (const k in keys) keys[k] = false; });
 const look = (dx, dy, s) => { player.yaw -= dx * s; player.pitch = Math.max(-1.3, Math.min(1.3, player.pitch - dy * s)); };
 document.addEventListener("mousemove", e => { if (document.pointerLockElement === canvas) look(e.movementX, e.movementY, 0.0022); });
-function toggleLight(){ light = !light; flashlight.intensity = light ? 4 : 0; say(light ? "Flashlight on" : "Flashlight off", 900); }
+function toggleLight(){ light = !light; flashlight.intensity = light ? 4 : 0; say(light ? L("Flashlight on") : L("Flashlight off"), 900); }
 
 function start(){
   if (won) buildLevel(+$("#size").value);                  // next level (level was already increased)
   else if (needsBuild) { level = 1; buildLevel(+$("#size").value); }
   else startTime += performance.now() - pausedAt;         // resume: don't count paused time
   needsBuild = false;
-  $("#overlay h1").textContent = "The Backrooms";
+  $("#overlay h1").textContent = L("The Backrooms");
   running = true; $("#overlay").hidden = true; $("#hud").hidden = false;
   $("#compass").classList.toggle("off", !$("#compassOpt").checked);
   if (isTouch) $("#touch").hidden = false; else canvas.requestPointerLock?.();
   if ($("#sound").checked) audio.start(); else audio.stop();
 }
-function pause(title = "Paused"){
+function pause(title = L("Paused")){
   running = false; pausedAt = performance.now();
   $("#overlay").hidden = false; $("#touch").hidden = true; $("#map").hidden = true;
-  $("#start").textContent = won ? "Next level" : "Resume";
+  $("#start").textContent = won ? L("Next level") : L("Resume");
   $("#overlay h1").textContent = title;
-  if (!won) $("#intro").textContent = "The lights keep buzzing.";
+  if (!won) $("#intro").textContent = L("The lights keep buzzing.");
   for (const k in keys) keys[k] = false; audio.stop();
 }
 $("#start").addEventListener("click", start);
@@ -239,11 +239,11 @@ function drawMap(){
   g.save(); g.translate(tx * px, ty * px); g.rotate(-player.yaw);
   g.fillStyle = "#b3261e"; g.beginPath(); g.moveTo(0, -px * 1.2); g.lineTo(-px * .7, px * .7); g.lineTo(px * .7, px * .7); g.fill(); g.restore();
   g.fillStyle = "rgba(239,227,166,.85)"; g.fillRect(0, c.height - 24, c.width, 24);
-  g.fillStyle = "#3a3008"; g.font = "bold 14px monospace"; g.textAlign = "center"; g.fillText("Only what you've seen", c.width / 2, c.height - 8); g.textAlign = "left";
+  g.fillStyle = "#3a3008"; g.font = "bold 14px monospace"; g.textAlign = "center"; g.fillText(L("Only what you've seen"), c.width / 2, c.height - 8); g.textAlign = "left";
 }
 const bestKey = n => "backrooms:best:" + n;
-function showBest(){ const b = localStorage.getItem(bestKey($("#size").value)); $("#best").textContent = b ? `Best time on this size: ${fmtTime(+b)}` : ""; }
-$("#size").addEventListener("change", () => { showBest(); needsBuild = true; won = false; $("#start").textContent = "Enter"; });
+function showBest(){ const b = localStorage.getItem(bestKey($("#size").value)); $("#best").textContent = b ? L("Best time on this size: {t}", { t: fmtTime(+b) }) : ""; }
+$("#size").addEventListener("change", () => { showBest(); needsBuild = true; won = false; $("#start").textContent = L("Enter"); });
 showBest();
 
 /* ---------- loop ---------- */
@@ -279,8 +279,8 @@ function tick(){
       const prev = +localStorage.getItem(bestKey(grid.length >> 1)) || Infinity;
       if (elapsed < prev) localStorage.setItem(bestKey(grid.length >> 1), Math.floor(elapsed));
       document.exitPointerLock?.();
-      pause(`Escaped in ${fmtTime(elapsed)}`);
-      $("#intro").innerHTML = elapsed < prev ? "New best time! 🎉<br>But the door just leads to another level…" : "The door just leads to another level…";
+      pause(L("Escaped in {t}", { t: fmtTime(elapsed) }));
+      $("#intro").innerHTML = elapsed < prev ? L("New best time! 🎉<br>But the door just leads to another level…") : L("The door just leads to another level…");
       level++; showBest();
       return requestAnimationFrame(tick);
     }
@@ -307,5 +307,7 @@ addEventListener("resize", () => { camera.aspect = innerWidth / innerHeight; cam
 
 // show a static view behind the menu
 level = 1; buildLevel(+$("#size").value);
+{ let first = true; KIT.i18n(window.I18N, () => { if (!first) location.reload(); first = false; }); }
+$("#level").textContent = L("Level {n}", { n: level });
 window.__maze = { player, get grid(){ return grid; }, get exit(){ return exitTile; }, get won(){ return won; }, TILE };
 tick();

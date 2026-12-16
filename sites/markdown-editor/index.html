@@ -6,26 +6,27 @@
 <title>Markdown editor</title>
 <meta name="robots" content="noindex">
 <link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="../_kit/langs.css">
 <link rel="manifest" href="../../manifest.webmanifest">
 </head>
 <body>
 <div class="app" id="app" data-view="split">
   <aside class="side" id="side">
-    <a class="back" href="../">← All sites</a>
-    <div class="side-head"><h1>📝 Notes</h1><button id="newDoc" title="New document (Alt+N)">＋ New</button></div>
-    <label for="filter" class="sr-only">Filter documents</label>
-    <input id="filter" type="search" placeholder="Filter…">
+    <a class="back" href="../" data-t="k0">← All sites</a>
+    <div class="side-head"><h1 data-t="k1">📝 Notes</h1><button id="newDoc" title="New document (Alt+N)" data-t="k2">＋ New</button></div>
+    <label for="filter" class="sr-only" data-t="k3">Filter documents</label>
+    <input id="filter" type="search" placeholder="Filter…" data-tp="filterPh">
     <ul id="docs" class="docs"></ul>
     <div class="side-foot">
-      <label class="btn-like" for="importFile">Import .md</label>
+      <label class="btn-like" for="importFile" data-t="k4">Import .md</label>
       <input id="importFile" type="file" accept=".md,.markdown,.txt,text/markdown,text/plain" hidden>
     </div>
   </aside>
 
   <main class="main">
     <header class="bar">
-      <button id="toggleSide" aria-label="Toggle document list" title="Documents">☰</button>
-      <div class="tools" role="toolbar" aria-label="Formatting">
+      <button id="toggleSide" aria-label="Toggle document list" data-ta="sideA" title="Documents">☰</button>
+      <div class="tools" role="toolbar" aria-label="Formatting" data-ta="fmtA">
         <button data-cmd="h1" title="Heading">H</button>
         <button data-cmd="bold" title="Bold (Ctrl+B)"><b>B</b></button>
         <button data-cmd="italic" title="Italic (Ctrl+I)"><i>I</i></button>
@@ -40,23 +41,23 @@
         <button data-cmd="table" title="Table">▦</button>
         <button data-cmd="hr" title="Divider">―</button>
       </div>
-      <div class="views" role="group" aria-label="View">
-        <button data-view="edit">Edit</button><button data-view="split" class="on">Split</button><button data-view="preview">Preview</button>
+      <div class="views" role="group" aria-label="View" data-ta="viewA">
+        <button data-view="edit" data-t="k6">Edit</button><button data-view="split" class="on" data-t="k7">Split</button><button data-view="preview" data-t="k8">Preview</button>
       </div>
       <div class="menu">
-        <button id="exportBtn" aria-haspopup="true" aria-expanded="false">Export ▾</button>
+        <button id="exportBtn" aria-haspopup="true" aria-expanded="false" data-t="k9">Export ▾</button>
         <div class="menu-list" id="exportMenu" hidden>
-          <button data-export="md">Download .md</button>
-          <button data-export="html">Download .html</button>
-          <button data-export="copy">Copy HTML</button>
-          <button data-export="print">Print / PDF</button>
+          <button data-export="md" data-t="k10">Download .md</button>
+          <button data-export="html" data-t="k11">Download .html</button>
+          <button data-export="copy" data-t="k12">Copy HTML</button>
+          <button data-export="print" data-t="k13">Print / PDF</button>
         </div>
       </div>
     </header>
 
     <div class="panes">
       <label for="editor" class="sr-only">Markdown</label>
-      <textarea id="editor" spellcheck="true" placeholder="Start writing markdown…"></textarea>
+      <textarea id="editor" spellcheck="true" placeholder="Start writing markdown…" data-tp="edPh"></textarea>
       <article id="preview" class="preview" aria-live="off"></article>
     </div>
 
@@ -68,6 +69,9 @@
 </div>
 <div id="toast" class="toast" role="status"></div>
 <script src="markdown.js"></script>
+<div class="k-langs k-float" role="group" aria-label="Språk / Language"><button type="button" data-l="sv">SV</button><button type="button" data-l="en">EN</button></div>
+<script src="../_kit/kit.js"></script>
+<script src="i18n.js"></script>
 <script src="script.js"></script>
 <script src="../_kit/nav.js" defer></script>
 </body>

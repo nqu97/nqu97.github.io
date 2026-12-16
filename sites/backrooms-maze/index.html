@@ -6,6 +6,7 @@
 <title>Backrooms maze</title>
 <meta name="robots" content="noindex">
 <link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="../_kit/langs.css">
 <link rel="manifest" href="../../manifest.webmanifest">
 </head>
 <body>
@@ -22,25 +23,25 @@
 
   <div class="overlay" id="overlay">
     <div class="panel">
-      <a class="back" href="../">← All sites</a>
+      <a class="back" href="../" data-t="k1">← All sites</a>
       <h1>The Backrooms</h1>
-      <p id="intro">You noclipped out of reality. Endless yellow rooms, buzzing lights, damp carpet.<br>Find the <b>exit door</b> to escape.</p>
+      <p id="intro" data-th="k3">You noclipped out of reality. Endless yellow rooms, buzzing lights, damp carpet.<br>Find the <b>exit door</b> to escape.</p>
       <div class="opts">
-        <label>Maze size
-          <select id="size"><option value="9">Small</option><option value="15" selected>Medium</option><option value="23">Large</option></select>
+        <label><span data-t="sizeL">Maze size</span>
+          <select id="size"><option value="9" data-t="k4">Small</option><option value="15" selected data-t="k5">Medium</option><option value="23" data-t="k6">Large</option></select>
         </label>
-        <label><input type="checkbox" id="sound" checked> Sound</label>
-        <label><input type="checkbox" id="compassOpt"> Compass (easy)</label>
+        <label><input type="checkbox" id="sound" checked> <span data-t="soundL">Sound</span></label>
+        <label><input type="checkbox" id="compassOpt"> <span data-t="compL">Compass (easy)</span></label>
       </div>
-      <button id="start">Enter</button>
+      <button id="start" data-t="k7">Enter</button>
       <table class="keys">
-        <tr><td><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> / arrows</td><td>walk</td></tr>
-        <tr><td>Mouse</td><td>look around</td></tr>
-        <tr><td><kbd>Shift</kbd></td><td>run</td></tr>
-        <tr><td><kbd>F</kbd></td><td>flashlight</td></tr>
-        <tr><td><kbd>M</kbd> (hold)</td><td>sketch map of where you've been</td></tr>
-        <tr><td><kbd>Esc</kbd></td><td>pause</td></tr>
-        <tr><td>Touch</td><td>left stick walks, drag right side to look</td></tr>
+        <tr><td data-th="k8"><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> / arrows</td><td data-t="k9">walk</td></tr>
+        <tr><td data-t="k10">Mouse</td><td data-t="k11">look around</td></tr>
+        <tr><td><kbd>Shift</kbd></td><td data-t="k13">run</td></tr>
+        <tr><td><kbd>F</kbd></td><td data-t="k14">flashlight</td></tr>
+        <tr><td data-th="k15"><kbd>M</kbd> (hold)</td><td data-t="k16">sketch map of where you've been</td></tr>
+        <tr><td><kbd>Esc</kbd></td><td data-t="k18">pause</td></tr>
+        <tr><td data-t="k19">Touch</td><td data-t="k20">left stick walks, drag right side to look</td></tr>
       </table>
       <p class="small" id="best"></p>
     </div>
@@ -53,7 +54,10 @@
     <button class="tbtn pause-btn" id="pauseBtn" aria-label="Pause">❚❚</button>
   </div>
 
-  <script type="module" src="script.js"></script>
+  <div class="k-langs k-float" role="group" aria-label="Språk / Language"><button type="button" data-l="sv">SV</button><button type="button" data-l="en">EN</button></div>
+<script src="../_kit/kit.js"></script>
+<script src="i18n.js"></script>
+<script type="module" src="script.js"></script>
 <script src="../_kit/nav.js" defer></script>
 </body>
 </html>
