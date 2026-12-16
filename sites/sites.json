@@ -1088,5 +1088,41 @@
     ],
     "status": "in progress",
     "created": "2026-12-16"
+  },
+  {
+    "slug": "recipe-scaler",
+    "title": "Recipe scaler",
+    "description": "Recipe collection that scales amounts for more people and builds a shopping list",
+    "tags": [
+      "tool",
+      "food",
+      "sv-en"
+    ],
+    "status": "in progress",
+    "created": "2026-12-16"
+  },
+  {
+    "slug": "unit-converter",
+    "title": "Unit converter",
+    "description": "Convert every kind of unit, including live currency rates from the ECB, with quick search",
+    "tags": [
+      "tool",
+      "math",
+      "sv-en"
+    ],
+    "status": "in progress",
+    "created": "2026-12-16"
+  },
+  {
+    "slug": "qr-share",
+    "title": "QR share",
+    "description": "Share text, links, Wi-Fi passwords or contact cards via QR – entirely local",
+    "tags": [
+      "tool",
+      "security",
+      "sv-en"
+    ],
+    "status": "in progress",
+    "created": "2026-12-16"
   }
 ]
