@@ -744,7 +744,12 @@
     }
     .back-hub{color:var(--text-muted);text-decoration:none;font-size:18px;padding:0 6px}
     .back-hub:hover{color:inherit}
+    .lang-sw{display:flex;border:1px solid var(--border);border-radius:999px;overflow:hidden;flex-shrink:0}
+    .lang-sw a{padding:4px 10px;font-size:12px;font-weight:600;color:var(--text-muted);text-decoration:none}
+    .lang-sw a[aria-current]{background:var(--accent);color:#fff}
+    .lang-sw a:hover{color:var(--text)}
   </style>
+  <script>try{if(localStorage.getItem("docs-lang")==="en"&&document.documentElement.lang==="sv")location.replace("en.html"+location.hash)}catch(e){}</script>
 </head>
 <body>
 
@@ -773,6 +778,9 @@
     </div>
   </div>
 
+  <div class="lang-sw" role="group" aria-label="Språk / Language">
+    <a href="index.html" hreflang="sv" data-l="sv" aria-current="true">SV</a><a href="en.html" hreflang="en" data-l="en">EN</a>
+  </div>
   <!-- Theme toggle -->
   <button class="theme-toggle" id="theme-toggle" aria-label="Växla tema">
     <!-- Moon icon (shown in dark mode) -->
@@ -2847,6 +2855,13 @@ document.querySelectorAll('#sidebar a, #sidebar .cat-btn').forEach(el => {
 window.addEventListener('resize', () => {
   if (window.innerWidth > 768) closeDrawer();
 });
+
+// ── Language switch: remember the choice and keep the current section ──
+document.querySelectorAll('.lang-sw a').forEach(a => a.addEventListener('click', e => {
+  e.preventDefault();
+  try { localStorage.setItem('docs-lang', a.dataset.l); } catch (err) {}
+  location.href = a.getAttribute('href') + location.hash;
+}));
 </script>
 
 </body>
