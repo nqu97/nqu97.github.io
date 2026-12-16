@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Världsdashboard</title>
+<meta name="description" content="Live dashboard: clock, date, weekday, ISO week, calendar, world clocks, countdowns and world news.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <a class="back" href="../../" data-t="back">← Alla sidor</a>
+  <strong class="logo">◷ <span data-t="title">Världsdashboard</span></strong>
+  <div class="langs" role="group" aria-label="Språk / Language"><button type="button" data-l="sv" aria-pressed="true">SV</button><button type="button" data-l="en" aria-pressed="false">EN</button></div>
+</header>
+<main class="grid">
+  <section class="card hero" aria-live="off">
+    <div class="clock" id="clock">--:--<small>:--</small></div>
+    <div class="date" id="date"></div>
+    <div class="chips" id="chips"></div>
+    <div class="bars" id="bars"></div>
+  </section>
+
+  <section class="card">
+    <div class="cal-head"><button id="prevM" type="button" aria-label="‹">‹</button><h2 id="calTitle"></h2><button id="nextM" type="button" aria-label="›">›</button></div>
+    <table class="cal"><thead id="calHead"></thead><tbody id="calBody"></tbody></table>
+    <button id="today" type="button" class="link" data-t="todayBtn">Idag</button>
+  </section>
+
+  <section class="card">
+    <h2 data-t="countH">Nedräkningar</h2>
+    <ul class="counts" id="counts"></ul>
+  </section>
+
+  <section class="card wide">
+    <h2 data-t="worldH">Världsklockor</h2>
+    <div class="zones" id="zones"></div>
+  </section>
+
+  <section class="card wide news">
+    <div class="news-head">
+      <h2 data-t="newsH">Nyheter från världen</h2>
+      <span class="muted" id="updated"></span>
+      <button id="refresh" type="button" data-t="refresh">↻ Uppdatera</button>
+    </div>
+    <div class="tabs" id="tabs" role="tablist"></div>
+    <ul class="items" id="items" aria-live="polite"></ul>
+    <p class="muted small" data-t="newsNote">Rubriker hämtas direkt från källorna (via Wikipedia och rss2json) och öppnas hos respektive nyhetssajt.</p>
+  </section>
+
+  <section class="card wide">
+    <h2 data-t="otdH">Hände på denna dag</h2>
+    <ul class="otd" id="otd"></ul>
+  </section>
+</main>
+<script src="script.js"></script>
+</body>
+</html>

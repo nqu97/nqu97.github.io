@@ -472,5 +472,17 @@
     ],
     "status": "in progress",
     "created": "2026-12-16"
+  },
+  {
+    "slug": "world-dashboard",
+    "title": "World Dashboard",
+    "description": "Live dashboard: clock, date, weekday, ISO week, calendar, world clocks, countdowns and world news (Wikipedia, BBC, Al Jazeera, DW, SVT) – Swedish and English.",
+    "tags": [
+      "dashboard",
+      "news",
+      "time"
+    ],
+    "status": "in progress",
+    "created": "2026-12-16"
   }
 ]
