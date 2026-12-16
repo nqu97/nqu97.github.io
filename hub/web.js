@@ -14,20 +14,20 @@ const T = {
     tests: "🧪 Test page", grid: "📁 Grid of sites", source: "Source on GitHub", center: "nqu97", hubTests: "Tests", hubSites: "All sites",
     stats: (n, t) => `${n} projects · ${t} tags`, created: "Created", status: "Status", rel: n => `Linked to ${n} projects with shared tags`, newest: "newest", noDesc: "New folder: no description yet.",
     loadedGh: n => n ? `${n} folder(s) found on GitHub that aren't in sites.json yet` : "", offline: "Showing sites.json (GitHub listing not reachable)",
-    groups: { "3d": "3D & simulation", space: "Space", security: "Security", design: "Design & UI", docs: "Docs & print", tools: "Tools", apps: "Apps", new: "New", hub: "Hub" } },
+    groups: { "3d": "3D & simulation", space: "Space", security: "Security & network", science: "Science", games: "Games & music", design: "Design & UI", docs: "Docs & print", tools: "Tools", apps: "Apps", new: "New", hub: "Hub" } },
   sv: { subtitle: "Alla projekt i repot, som ett växande nät", search: "Sök projekt", searchPh: "Sök…", list: "☰ Lista", web: "🕸️ Nät", light: "☀️ Ljust", dark: "🌙 Mörkt",
     filter: "Filtrera på grupp", all: "Alla", webAria: "Spindelnät av projekt", zoom: "Zoom", reset: "Återställ vy", close: "Stäng",
     hint: "Hovra eller tryck på en nod för att se vad den är · dra för att flytta · scrolla eller nyp för att zooma", open: "Öppna →", allProjects: "Alla projekt",
     tests: "🧪 Testsida", grid: "📁 Rutnät med sidor", source: "Källkod på GitHub", center: "nqu97", hubTests: "Tester", hubSites: "Alla sidor",
     stats: (n, t) => `${n} projekt · ${t} taggar`, created: "Skapad", status: "Status", rel: n => `Kopplad till ${n} projekt med gemensamma taggar`, newest: "nyast", noDesc: "Ny mapp: ingen beskrivning än.",
     loadedGh: n => n ? `${n} mapp(ar) hittade på GitHub som inte finns i sites.json än` : "", offline: "Visar sites.json (GitHub-listan gick inte att nå)",
-    groups: { "3d": "3D & simulering", space: "Rymd", security: "Säkerhet", design: "Design & UI", docs: "Dokument & tryck", tools: "Verktyg", apps: "Appar", new: "Nytt", hub: "Nav" } }
+    groups: { "3d": "3D & simulering", space: "Rymd", security: "Säkerhet & nätverk", science: "Vetenskap", games: "Spel & musik", design: "Design & UI", docs: "Dokument & tryck", tools: "Verktyg", apps: "Appar", new: "Nytt", hub: "Nav" } }
 };
 let lang = localStorage.getItem("hub:lang") || ((navigator.language || "").toLowerCase().startsWith("sv") ? "sv" : "en");
 const t = k => T[lang][k];
 
-const GROUP_COLORS = { "3d": "#38d6c4", space: "#8b9cff", security: "#ff5d6c", design: "#f472b6", docs: "#facc15", tools: "#ff8a3d", apps: "#4ade80", new: "#e5e7eb", hub: "#94a3b8" };
-const GROUP_RULES = [["space", ["space"]], ["security", ["security", "crypto"]], ["3d", ["threejs", "3d", "webgl", "canvas", "animation"]], ["design", ["design", "ui", "mockup", "color", "typography", "email"]], ["docs", ["report", "cv", "print", "slides", "writing", "markdown"]], ["tools", ["tool", "storage", "api", "math"]]];
+const GROUP_COLORS = { science: "#a3e635", games: "#c084fc", "3d": "#38d6c4", space: "#8b9cff", security: "#ff5d6c", design: "#f472b6", docs: "#facc15", tools: "#ff8a3d", apps: "#4ade80", new: "#e5e7eb", hub: "#94a3b8" };
+const GROUP_RULES = [["space", ["space"]], ["security", ["security", "crypto", "network", "dns", "privacy"]], ["games", ["game", "music", "audio"]], ["science", ["science", "sim", "algorithms", "electronics"]], ["3d", ["threejs", "3d", "webgl", "canvas", "animation"]], ["design", ["design", "ui", "mockup", "color", "typography", "email"]], ["docs", ["report", "cv", "print", "slides", "writing", "markdown"]], ["tools", ["tool", "storage", "api", "math", "productivity", "finance"]]];
 const GENERIC = new Set(["html", "css", "js"]);
 const groupOf = p => { if (p.isNew) return "new"; const tags = (p.tags || []).map(x => x.toLowerCase()); for (const [g, keys] of GROUP_RULES) if (tags.some(x => keys.includes(x))) return g; return "apps"; };
 
@@ -59,14 +59,32 @@ async function load(){
 const W = 1000, H = 1000, C = { x: W / 2, y: H / 2 };
 let R = 380;
 const el = (n, a = {}, p) => { const e = document.createElementNS(NS, n); for (const k in a) e.setAttribute(k, a[k]); if (p) p.append(e); return e; };
+const GROUP_ORDER = ["security", "space", "science", "3d", "games", "tools", "apps", "design", "docs", "new"];
+let sectors = [];
+/* Projects are grouped into sectors (one per group, small gap between). Each node then picks the
+   ring whose label box overlaps the fewest already placed labels, so labels stop piling up. */
 function layout(){
-  const n = projects.length || 1;
-  R = Math.min(440, 300 + n * 3);
-  projects.forEach((p, i) => {
-    p.a = -Math.PI / 2 + i / n * Math.PI * 2;
-    p.r = R * [1, .8, .62][i % 3];                     // three rings so labels don't collide
-    p.x = C.x + Math.cos(p.a) * p.r; p.y = C.y + Math.sin(p.a) * p.r;
-  });
+  const gi = g => { const i = GROUP_ORDER.indexOf(g); return i < 0 ? 99 : i; };
+  projects.sort((a, b) => gi(a.group) - gi(b.group) || (a.created || "9999").localeCompare(b.created || "9999") || a.i - b.i);
+  const n = projects.length || 1, groups = [...new Set(projects.map(p => p.group))], slots = n + groups.length;
+  R = Math.min(420, 270 + n * 2.4);
+  const r0 = svg.getBoundingClientRect(), pad = r0.width < 640 ? 30 : 70, side = Math.min(r0.width || 1000, r0.height || 1000), RINGS = [1, .84, .68, .54, 1.13];
+  const ov = (a, b) => Math.max(0, Math.min(a[2], b[2]) - Math.max(a[0], b[0])) * Math.max(0, Math.min(a[3], b[3]) - Math.max(a[1], b[1]));
+  {
+    const s0 = side / ((R * 1.25 + pad) * 2), fs = Math.min(30, 11.5 / s0), cw = fs * .56, boxes = [];
+    const box = (p, rf) => { const x = C.x + Math.cos(p.a) * R * rf, y = C.y + Math.sin(p.a) * R * rf, out = 18, lx = x + Math.cos(p.a) * out, ly = y + Math.sin(p.a) * out, w = short(p.title).length * cw + 6, h = fs * (p.newest ? 2.4 : 1.3), ca = Math.cos(p.a);
+      const x0 = Math.abs(ca) < .25 ? lx - w / 2 : ca > 0 ? lx : lx - w; return { x, y, b:[Math.min(x0, x - 10), ly - fs, Math.max(x0 + w, x + 10), ly - fs + h] }; };
+    let slot = 0, prev = null; sectors = [];
+    projects.forEach(p => {
+      if (prev !== null && p.group !== prev) slot++;
+      if (p.group !== prev) sectors.push({ g:p.group, from:slot });
+      prev = p.group; p.a = -Math.PI / 2 + (slot + .5) / slots * Math.PI * 2; sectors[sectors.length - 1].to = slot; slot++;
+      let best = null; for (const rf of RINGS) { const c = box(p, rf), o = boxes.reduce((acc, bb) => acc + ov(c.b, bb), 0); if (!best || o < best.o - .5) best = { ...c, rf, o }; if (o === 0) break; }
+      p.r = R * best.rf; p.x = best.x; p.y = best.y; boxes.push(best.b);
+      const [bx0, by0, bx1, by1] = best.b, ext = Math.max(...[[bx0, by0], [bx1, by0], [bx0, by1], [bx1, by1]].map(([x, y]) => Math.hypot(x - C.x, y - C.y))); sectors[sectors.length - 1].ext = Math.max(sectors[sectors.length - 1].ext || 0, ext);
+    });
+  }
+  sectors.forEach(sc => { sc.a0 = -Math.PI / 2 + sc.from / slots * Math.PI * 2; sc.a1 = -Math.PI / 2 + (sc.to + 1) / slots * Math.PI * 2; });
   hubs.forEach((h, i) => { h.a = Math.PI / 2 + (i - (hubs.length - 1) / 2) * .9; h.x = C.x + Math.cos(h.a) * R * .3; h.y = C.y + Math.sin(h.a) * R * .3; });
 }
 function draw(){
@@ -74,6 +92,9 @@ function draw(){
   const n = projects.length, outer = R * 1.12;
   // spokes
   projects.forEach(p => el("line", { class: "spoke", x1: C.x, y1: C.y, x2: C.x + Math.cos(p.a) * outer, y2: C.y + Math.sin(p.a) * outer }, threads));
+  // coloured arcs + names for each group sector
+  sectors.forEach(sc => { const rr = R * .43, a0 = sc.a0 + .02, a1 = sc.a1 - .02, big = a1 - a0 > Math.PI ? 1 : 0, p0 = [C.x + Math.cos(a0) * rr, C.y + Math.sin(a0) * rr], p1 = [C.x + Math.cos(a1) * rr, C.y + Math.sin(a1) * rr];
+    const arc = el("path", { class: "sector", d: `M${p0[0].toFixed(1)},${p0[1].toFixed(1)} A${rr},${rr} 0 ${big} 1 ${p1[0].toFixed(1)},${p1[1].toFixed(1)}`, stroke: GROUP_COLORS[sc.g] }, threads); el("title", {}, arc).textContent = t("groups")[sc.g] || sc.g; });
   // spiral-ish rings that sag a little between spokes, like real silk
   for (let k = 1; k <= 9; k++) {
     const rr = outer * k / 9; let d = "";
@@ -198,14 +219,14 @@ $("#view").addEventListener("click", () => { state.view = state.view === "web" ?
 const svg = $("#web"), world = $("#world");
 const view = { s: 1, x: 0, y: 0 };
 function fit(){
-  const r = svg.getBoundingClientRect(), pad = r.width < 640 ? 40 : 90, need = (R * 1.12 + pad) * 2;
+  const r = svg.getBoundingClientRect(), pad = r.width < 640 ? 30 : 70, need = (R * 1.25 + pad) * 2;
   view.s = Math.min(r.width, r.height) / need; view.x = r.width / 2 - C.x * view.s; view.y = r.height / 2 - C.y * view.s; apply();
 }
 const apply = () => {
   world.setAttribute("transform", `translate(${view.x.toFixed(1)},${view.y.toFixed(1)}) scale(${view.s.toFixed(4)})`);
   // keep labels readable: grow them as you zoom out, and hide them when they'd only be clutter
   svg.style.setProperty("--fs", `${Math.min(30, 11.5 / view.s).toFixed(1)}px`);
-  svg.classList.toggle("tiny", view.s < .5);
+  svg.classList.toggle("tiny", view.s < .36);
 };
 function zoomAt(f, cx, cy){ const s = Math.min(4, Math.max(.3, view.s * f)); f = s / view.s; view.x = cx - (cx - view.x) * f; view.y = cy - (cy - view.y) * f; view.s = s; apply(); }
 const ptrs = new Map(); let dragged = false, lastPointer = "mouse", pinch = 0, downAt = null;
