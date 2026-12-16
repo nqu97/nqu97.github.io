@@ -460,5 +460,17 @@
     ],
     "status": "in progress",
     "created": "2026-12-16"
+  },
+  {
+    "slug": "internet-docs",
+    "title": "Internet & security docs",
+    "description": "Read more: how the internet works – IP, DNS, NAT, ISPs, backbone, P2P, Steam networking, glossary, cybersecurity and IT security (Swedish).",
+    "tags": [
+      "docs",
+      "internet",
+      "security"
+    ],
+    "status": "in progress",
+    "created": "2026-12-16"
   }
 ]
