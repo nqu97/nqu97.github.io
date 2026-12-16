@@ -70,3 +70,4 @@ svg.tiny .node:not(.sel):not(.center):not(.hub-node):not(:hover):not(:focus-visi
 @media (max-height:500px) and (orientation:landscape){.top{padding:6px 12px}.brand p,.logo{display:none}.chips{padding-bottom:4px}.stage{min-height:calc(100dvh - 100px)}.card{top:8px;bottom:8px;right:8px;left:auto;width:min(300px,45%);overflow:auto}.hint{display:none}.foot{padding:6px 12px}}
 @media (prefers-reduced-motion:reduce){.link,.node,.node circle.dot{transition:none}}
 .card .thumb{display:block;width:100%;aspect-ratio:16/10;object-fit:cover;object-position:top;border-radius:10px;margin:0 0 10px;border:1px solid var(--line);background:#0b1220}.card .thumb[hidden]{display:none}
+.sector{fill:none;stroke-width:10;stroke-linecap:round;opacity:.5}
