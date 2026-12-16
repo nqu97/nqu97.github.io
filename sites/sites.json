@@ -929,5 +929,55 @@
     ],
     "status": "in progress",
     "created": "2026-12-16"
+  },
+  {
+    "slug": "wave-lab",
+    "title": "Wave lab",
+    "description": "Sound and waves: interference, Doppler effect and a live frequency spectrum from your microphone",
+    "tags": [
+      "science",
+      "audio",
+      "sim",
+      "sv-en"
+    ],
+    "status": "in progress",
+    "created": "2026-12-16"
+  },
+  {
+    "slug": "neural-playground",
+    "title": "Neural playground",
+    "description": "Train a small neural network in the browser and watch it learn to separate points",
+    "tags": [
+      "science",
+      "ai",
+      "sim",
+      "sv-en"
+    ],
+    "status": "in progress",
+    "created": "2026-12-16"
+  },
+  {
+    "slug": "city-builder-mini",
+    "title": "Mini city",
+    "description": "Build a small city with power, water and roads and watch it grow",
+    "tags": [
+      "game",
+      "sim",
+      "sv-en"
+    ],
+    "status": "in progress",
+    "created": "2026-12-16"
+  },
+  {
+    "slug": "light-optics",
+    "title": "Light and optics",
+    "description": "Drag lenses, mirrors and prisms and watch light rays bend",
+    "tags": [
+      "science",
+      "sim",
+      "sv-en"
+    ],
+    "status": "in progress",
+    "created": "2026-12-16"
   }
 ]
