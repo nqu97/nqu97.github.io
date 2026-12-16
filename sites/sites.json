@@ -484,5 +484,149 @@
     ],
     "status": "in progress",
     "created": "2026-12-16"
+  },
+  {
+    "slug": "packet-journey",
+    "title": "Packet Journey 3D",
+    "description": "Follow a data packet in 3D from your computer through router, ISP, IXP and undersea cable to a server – with explanations at each stop (SV/EN).",
+    "tags": [
+      "3d",
+      "network",
+      "explainer"
+    ],
+    "status": "in progress",
+    "created": "2026-12-16"
+  },
+  {
+    "slug": "network-lab",
+    "title": "Network Lab",
+    "description": "Drag out PCs, switches and routers, give them IP addresses and test whether a ping gets through – a playful exercise in subnets, gateways and routing (SV/EN).",
+    "tags": [
+      "network",
+      "simulator",
+      "learning"
+    ],
+    "status": "in progress",
+    "created": "2026-12-16"
+  },
+  {
+    "slug": "ctf-beginner",
+    "title": "CTF for Beginners",
+    "description": "12 small capture-the-flag puzzles for beginners: Base64, Caesar, ROT13, hex, binary, Morse, log analysis and more – with built-in decoding tools, points and a local leaderboard (SV/EN).",
+    "tags": [
+      "security",
+      "ctf",
+      "game"
+    ],
+    "status": "in progress",
+    "created": "2026-12-16"
+  },
+  {
+    "slug": "phishing-quiz",
+    "title": "Phishing Quiz",
+    "description": "Spot the scam: 10 made-up emails and texts – decide if each is phishing or legitimate, inspect the real link addresses and learn the red flags (SV/EN).",
+    "tags": [
+      "security",
+      "quiz",
+      "learning"
+    ],
+    "status": "in progress",
+    "created": "2026-12-16"
+  },
+  {
+    "slug": "iss-tracker",
+    "title": "ISS Live Tracker",
+    "description": "Where is the International Space Station right now? Live position on a rotatable 3D globe, the coming orbit, speed and altitude, and when it passes near your city (SV/EN).",
+    "tags": [
+      "space",
+      "live",
+      "3d"
+    ],
+    "status": "in progress",
+    "created": "2026-12-16"
+  },
+  {
+    "slug": "gravity-lab",
+    "title": "Gravity Lab",
+    "description": "Build your own solar systems: drag to launch planets, add stars and see whether the orbits hold – presets for binary stars, the figure-eight and chaos (SV/EN).",
+    "tags": [
+      "space",
+      "physics",
+      "simulation"
+    ],
+    "status": "in progress",
+    "created": "2026-12-16"
+  },
+  {
+    "slug": "scale-universe",
+    "title": "From Atom to Universe",
+    "description": "Zoom through 42 powers of ten – from a proton to the observable universe – with comparisons and facts at every scale (SV/EN).",
+    "tags": [
+      "space",
+      "science",
+      "scale"
+    ],
+    "status": "in progress",
+    "created": "2026-12-16"
+  },
+  {
+    "slug": "start-page",
+    "title": "My Start Page",
+    "description": "A personal start page: greeting and clock, search, bookmarks, to-do list, notes and weather – everything saved in your browser, with themes and backup (SV/EN).",
+    "tags": [
+      "productivity",
+      "dashboard",
+      "tools"
+    ],
+    "status": "in progress",
+    "created": "2026-12-16"
+  },
+  {
+    "slug": "dev-tools",
+    "title": "Developer Toolbox",
+    "description": "Developer tools on one page: JSON formatter, regex tester, colour converter with contrast check, QR code generator, cron explainer, UUIDs and timestamps – all running locally (SV/EN).",
+    "tags": [
+      "tools",
+      "dev",
+      "utility"
+    ],
+    "status": "in progress",
+    "created": "2026-12-16"
+  },
+  {
+    "slug": "elpris",
+    "title": "Electricity Prices Sweden",
+    "description": "Today's and tomorrow's electricity spot prices in Sweden per price area (SE1–SE4), hour by hour, with the cheapest hours highlighted (SV/EN).",
+    "tags": [
+      "energy",
+      "sweden",
+      "live"
+    ],
+    "status": "in progress",
+    "created": "2026-12-16"
+  },
+  {
+    "slug": "hacker-terminal",
+    "title": "Hacker Terminal",
+    "description": "A text adventure in a fake terminal: solve missions with commands like ls, cd, cat, grep, decode, scan and ssh – all fictional, nothing real is hacked (SV/EN).",
+    "tags": [
+      "game",
+      "terminal",
+      "security"
+    ],
+    "status": "in progress",
+    "created": "2026-12-16"
+  },
+  {
+    "slug": "guess-country",
+    "title": "Guess the Country",
+    "description": "Geography quiz: guess the country from its flag, the capital from the country or the country from the capital – with difficulty levels, streaks and a high score (SV/EN).",
+    "tags": [
+      "game",
+      "quiz",
+      "geography"
+    ],
+    "status": "in progress",
+    "created": "2026-12-16"
   }
 ]
