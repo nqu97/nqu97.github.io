@@ -53,3 +53,4 @@ h2{font-size:clamp(1.5rem,3vw,2.2rem);margin:0 0 .3rem}h3{margin:2rem 0 .8rem}
 .foot{padding:2rem;text-align:center;color:var(--mu);font-size:13px;border-top:1px solid var(--ln)}
 @media(max-width:860px){.hero,.scaleGrid,.layGrid{grid-template-columns:1fr}.hero{min-height:0}.globeWrap{order:-1}.back{display:none}.stack{height:400px}.jump{gap:.8rem}}
 @media(max-width:480px){.journey li{grid-template-columns:2.2rem 1fr}.journey li em{grid-column:2}}
+.row label{flex-wrap:wrap;min-width:0;max-width:100%}.row select{max-width:100%;min-width:0}

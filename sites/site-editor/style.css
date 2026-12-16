@@ -188,3 +188,4 @@ dialog::backdrop{background:#0008}
 }
 @media (max-width:480px){.mid .zoomSel{display:none}.lib{grid-template-columns:1fr 1fr}.right .lang button{padding:.4em .5em}}
 @media (pointer:coarse){button,select{min-height:40px}.back{padding:.5em 0}}
+@media (max-width:400px){.mid{flex-wrap:wrap;gap:4px;max-width:100%}.mid button{padding:.35em .5em}}

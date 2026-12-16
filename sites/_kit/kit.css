@@ -30,3 +30,4 @@ input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px soli
 @media(max-width:520px){.k-top .k-back{display:none}}
 @media(pointer:coarse){button,select,.btn,.k-langs button{min-height:40px}input{min-height:40px}}
 .grid2>*{min-width:0}
+[hidden]{display:none!important}
