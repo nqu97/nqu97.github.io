@@ -148,6 +148,7 @@ function showCard(p){
   $("#cMeta").textContent = p.created ? `${t("created")}: ${p.created}${p.status ? " · " + t("status") + ": " + p.status : ""}` : "";
   const rel = p.hub ? 0 : related(p).length; $("#cRel").textContent = rel ? t("rel")(rel) : "";
   $("#cOpen").href = p.href;
+  const th = $("#cThumb"); if (p.slug && !p.hub) { th.hidden = false; th.onerror = () => { th.hidden = true; }; th.src = "hub/thumbs/" + p.slug + ".webp"; } else th.hidden = true;
 }
 function deselect(){ state.sel = null; $("#card").hidden = true; $$(".node.sel").forEach(n => n.classList.remove("sel")); unpreview(); }
 $("#close").addEventListener("click", deselect);
@@ -244,3 +245,4 @@ function applyLang(){
 $$("[data-lang]").forEach(b => b.addEventListener("click", () => { lang = b.dataset.lang; localStorage.setItem("hub:lang", lang); applyLang(); }));
 
 load().then(() => { layout(); applyLang(); fit(); });
+if ("serviceWorker" in navigator && location.protocol === "https:") navigator.serviceWorker.register("/sw.js").catch(() => {});
