@@ -1275,5 +1275,29 @@
     ],
     "status": "in progress",
     "created": "2026-12-17"
+  },
+  {
+    "slug": "site-health",
+    "title": "Sajtens hälsopanel",
+    "description": "Hälsokoll för hela nqu97.github.io: senaste ändringarna, om varje sida svarar, svarstider och ett säkerhetsbetyg per sida med förslag på förbättringar.",
+    "tags": [
+      "verktyg",
+      "säkerhet",
+      "webb"
+    ],
+    "status": "in progress",
+    "created": "2026-12-17"
+  },
+  {
+    "slug": "life-numbers",
+    "title": "Livet i siffror",
+    "description": "Din ålder på andra planeter, ungefär hur många hjärtslag, andetag och timmar sömn du har hunnit med, och när du fyller jämnt i dagar, timmar och sekunder.",
+    "tags": [
+      "kul",
+      "rymd",
+      "matte"
+    ],
+    "status": "in progress",
+    "created": "2026-12-17"
   }
 ]
