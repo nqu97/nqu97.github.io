@@ -367,16 +367,32 @@ function placeTools(w){
 
 /* ---------- device size and zoom: the frame is drawn at the real width and scaled to fit ---------- */
 let device = "desktop", scale = 1;
+/* The stage must fit inside the canvas's padding box exactly. If it is even a few pixels too big,
+   scrollbars appear, the canvas shrinks, the stage is refitted smaller, the scrollbars go away and
+   the loop starts again: the page shakes on every frame where scrollbars take up space (Windows, Linux). */
 function fitFrame(){
-  const cv = $("#canvas"), wrap = $("#frameWrap"), inner = $("#stageInner");
-  const availW = cv.clientWidth - 24, availH = cv.clientHeight - 24;
+  const cv = $("#canvas"), wrap = $("#frameWrap"), inner = $("#stageInner"), cs = getComputedStyle(cv);
+  const availW = Math.floor(cv.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight));
+  const availH = Math.floor(cv.clientHeight - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom));
+  if (availW <= 0 || availH <= 0) return;
   const devW = device === "mobile" ? 390 : device === "tablet" ? 768 : Math.max(1100, availW);
   const z = $("#zoom").value;
   scale = z === "fit" ? Math.min(1, availW / devW) : +z;
-  wrap.style.width = devW + "px"; wrap.style.height = Math.max(300, availH / scale) + "px"; wrap.style.transform = `scale(${scale})`;
-  inner.style.width = devW * scale + "px"; inner.style.height = Math.max(300, availH / scale) * scale + "px";
+  const devH = Math.max(300, availH / scale);
+  wrap.style.width = devW + "px"; wrap.style.height = devH + "px"; wrap.style.transform = `scale(${scale})`;
+  inner.style.width = Math.min(Math.ceil(devW * scale), z === "fit" ? availW : Infinity) + "px";
+  inner.style.height = Math.min(Math.ceil(devH * scale), availH >= 300 * scale ? availH : Infinity) + "px";
 }
-new ResizeObserver(fitFrame).observe($("#canvas"));
+/* Refit at most once per frame and only when the canvas size really changed. */
+let fitQueued = 0, lastCanvas = "";
+new ResizeObserver(() => {
+  if (fitQueued) return;
+  fitQueued = requestAnimationFrame(() => {
+    fitQueued = 0;
+    const cv = $("#canvas"), key = cv.clientWidth + "x" + cv.clientHeight;
+    if (key !== lastCanvas) { lastCanvas = key; fitFrame(); }
+  });
+}).observe($("#canvas"));
 $$("[data-dev]").forEach(b => b.addEventListener("click", () => { device = b.dataset.dev; $$("[data-dev]").forEach(x => x.setAttribute("aria-pressed", x === b)); fitFrame(); }));
 $("#zoom").addEventListener("change", fitFrame);
 
