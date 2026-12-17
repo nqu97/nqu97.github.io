@@ -1214,5 +1214,42 @@
     ],
     "status": "in progress",
     "created": "2026-12-17"
+  },
+  {
+    "slug": "star-sky",
+    "title": "Night sky now",
+    "description": "A planetarium for your location: stars, constellations, planets and the Moon right now, with a time slider and search.",
+    "tags": [
+      "space",
+      "astronomy",
+      "canvas"
+    ],
+    "status": "in progress",
+    "created": "2026-12-17"
+  },
+  {
+    "slug": "satellite-tracker",
+    "title": "Satellite tracker",
+    "description": "Thousands of satellites on a 3D globe, computed with SGP4 in the browser from CelesTrak data – including Starlink trains and when the ISS is visible over your town.",
+    "tags": [
+      "space",
+      "3d",
+      "three.js",
+      "api"
+    ],
+    "status": "in progress",
+    "created": "2026-12-17"
+  },
+  {
+    "slug": "evolution-sim",
+    "title": "Evolution simulator",
+    "description": "Creatures that evolve with a genetic algorithm: watch natural selection change speed, size and senses generation by generation.",
+    "tags": [
+      "simulation",
+      "biology",
+      "science"
+    ],
+    "status": "in progress",
+    "created": "2026-12-17"
   }
 ]
