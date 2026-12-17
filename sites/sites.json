@@ -1251,5 +1251,29 @@
     ],
     "status": "in progress",
     "created": "2026-12-17"
+  },
+  {
+    "slug": "riksdagskollen",
+    "title": "Riksdagskollen",
+    "description": "Hur röstar partierna i riksdagen? Vilka partier röstar lika, vad beslutades senast och hur ofta är ledamöterna på plats? Öppna data direkt från riksdagen.",
+    "tags": [
+      "samhälle",
+      "data",
+      "politik"
+    ],
+    "status": "in progress",
+    "created": "2026-12-17"
+  },
+  {
+    "slug": "kommun-jamfor",
+    "title": "Kommunjämföraren",
+    "description": "Karta över Sveriges 290 kommuner: folkmängd, tillväxt, ålder, inkomst, utbildning och kommunalskatt från SCB. Jämför två kommuner sida vid sida.",
+    "tags": [
+      "samhälle",
+      "data",
+      "karta"
+    ],
+    "status": "in progress",
+    "created": "2026-12-17"
   }
 ]
