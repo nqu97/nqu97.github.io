@@ -1359,5 +1359,41 @@
     ],
     "status": "in progress",
     "created": "2026-12-17"
+  },
+  {
+    "slug": "local-speech",
+    "title": "Tal till text lokalt",
+    "description": "Taligenkänning med Whisper som körs helt i webbläsaren: ljudet lämnar aldrig datorn. Välj svensk KB-Whisper eller flerspråkig Whisper, spela in eller välj en ljudfil.",
+    "tags": [
+      "ai",
+      "verktyg",
+      "integritet"
+    ],
+    "status": "in progress",
+    "created": "2026-12-17"
+  },
+  {
+    "slug": "tokenizer",
+    "title": "Tokenizern",
+    "description": "Se hur en språkmodell delar upp text i tokens, jämför GPT-4o, GPT-4, Llama 3, BERT och en äldre Claude-tokenizer och se varför svenska blir fler tokens än engelska.",
+    "tags": [
+      "ai",
+      "lära",
+      "språk"
+    ],
+    "status": "in progress",
+    "created": "2026-12-17"
+  },
+  {
+    "slug": "camera-detect",
+    "title": "Vad ser kameran?",
+    "description": "Objektigenkänning live från webbkameran eller en bild med en AI-modell (YOLOS) som körs lokalt i webbläsaren. Inget skickas iväg.",
+    "tags": [
+      "ai",
+      "kamera",
+      "integritet"
+    ],
+    "status": "in progress",
+    "created": "2026-12-17"
   }
 ]

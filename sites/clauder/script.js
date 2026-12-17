@@ -11,7 +11,10 @@ const D = {
     aboutS: "Om Clauder", setS: "Inställningar", optHist: "Spara sökhistorik i den här webbläsaren", clearHist: "Rensa historik", histCleared: "Historiken är rensad.",
     optNew: "Öppna resultat i ny flik", optWiki: "Wikipedia på", wAuto: "samma språk som sidan", close: "Stäng",
     optSem: "AI-förslag: hitta sidor med liknande betydelse (laddar 90 kB)", semH: "🧠 AI-förslag – liknande betydelse", semNote: "Hittade via betydelse, inte exakta ord. Experimentellt: en språkmodell (multilingual-e5) har i förväg räknat ut vilka sidor ord hör ihop med.",
-    mic: "Röstsökning", micTitle: "Röstsökning. I Chrome skickas ljudet till Googles taligenkänning.", listening: "Lyssnar … säg vad du vill söka efter", micErr: "Röstsökningen fungerade inte ({e}).", micDenied: "Du behöver tillåta mikrofonen för röstsökning.",
+    mic: "Röstsökning", micTitle: "Röstsökning. Välj i inställningarna om talet ska tolkas av webbläsarens molntjänst eller av en AI-modell här på datorn.",
+    optVoice: "Röstsökning", vBrowser: "webbläsarens taligenkänning (ljudet skickas till en molntjänst)", vLocal: "lokal AI-modell (ljudet stannar på datorn)",
+    vConsent: "Lokal röstsökning: första gången laddas en taligenkänningsmodell ner (cirka {mb} MB). Den sparas i webbläsaren och ljudet lämnar aldrig datorn. Fortsätt?",
+    vLoading: "Laddar taligenkänningen … {p}", vListening: "Lyssnar … (slutar när du tystnar)", vThinking: "Tolkar talet …", vNothing: "Hörde inget tal.", listening: "Lyssnar … säg vad du vill söka efter", micErr: "Röstsökningen fungerade inte ({e}).", micDenied: "Du behöver tillåta mikrofonen för röstsökning.",
     fine: "Clauder är ett eget hobbyprojekt. Sökningar går direkt från din webbläsare till källorna; inget sparas på någon server.",
     ex: ["solsystemet", "väder i lund", "12*(3+4)^2", "100 usd i sek", "dagar till julafton", "vad betyder hygge", "schack", "!gh three.js"],
     meta: "{n} resultat · {s} s · {src}", metaNone: "{s} s · {src}", searching: "Söker …",
@@ -47,7 +50,10 @@ const D = {
     aboutS: "About Clauder", setS: "Settings", optHist: "Save search history in this browser", clearHist: "Clear history", histCleared: "History cleared.",
     optNew: "Open results in a new tab", optWiki: "Wikipedia in", wAuto: "the page language", close: "Close",
     optSem: "AI suggestions: find pages with a similar meaning (loads 90 kB)", semH: "🧠 AI suggestions – similar meaning", semNote: "Found by meaning, not exact words. Experimental: a language model (multilingual-e5) worked out in advance which pages words belong with.",
-    mic: "Voice search", micTitle: "Voice search. In Chrome the audio is sent to Google's speech recognition.", listening: "Listening … say what you want to search for", micErr: "Voice search did not work ({e}).", micDenied: "Allow the microphone to use voice search.",
+    mic: "Voice search", micTitle: "Voice search. Choose in the settings whether speech is understood by the browser's cloud service or by an AI model on this computer.",
+    optVoice: "Voice search", vBrowser: "the browser's speech recognition (audio is sent to a cloud service)", vLocal: "local AI model (audio stays on the computer)",
+    vConsent: "Local voice search: the first time, a speech recognition model is downloaded (about {mb} MB). It is kept in the browser and the audio never leaves the computer. Continue?",
+    vLoading: "Loading speech recognition … {p}", vListening: "Listening … (stops when you go quiet)", vThinking: "Understanding the speech …", vNothing: "Heard no speech.", listening: "Listening … say what you want to search for", micErr: "Voice search did not work ({e}).", micDenied: "Allow the microphone to use voice search.",
     fine: "Clauder is a personal hobby project. Searches go straight from your browser to the sources; nothing is stored on a server.",
     ex: ["solar system", "weather in london", "12*(3+4)^2", "100 usd to eur", "days until new year", "define serendipity", "chess", "!gh three.js"],
     meta: "{n} results · {s} s · {src}", metaNone: "{s} s · {src}", searching: "Searching …",
@@ -82,7 +88,7 @@ const TABS = ["all", "images", "news", "code", "books", "science"];
 
 /* ---------- state & settings ---------- */
 const st = { q: "", tab: "all", run: 0, more: {}, news: "rel" };
-const set = Object.assign({ hist: true, newTab: false, wiki: "auto", sem: true }, S.get("clauder:set", {}));
+const set = Object.assign({ hist: true, newTab: false, wiki: "auto", sem: true, voice: "" }, S.get("clauder:set", {}));
 let hist = S.get("clauder:hist", []);
 const saveSet = () => S.set("clauder:set", set);
 const wl = () => set.wiki === "auto" ? (KIT.lang === "en" ? "en" : "sv") : set.wiki;
@@ -211,6 +217,26 @@ function voice() {
   rec.onerror = e => { $("#meta").textContent = e.error === "not-allowed" || e.error === "service-not-allowed" ? t("micDenied") : t("micErr", { e: e.error }); };
   rec.onend = () => { btn.setAttribute("aria-pressed", "false"); $("#q").placeholder = before; rec = null; };
   try { rec.start(); } catch (e) { rec = null; btn.setAttribute("aria-pressed", "false"); }
+}
+
+/* local voice search: Whisper in a Web Worker (../_kit/voice.js), nothing leaves the computer */
+let localJob = null;
+const voiceMode = () => set.voice || (SR ? "browser" : "local");
+async function voiceLocal() {
+  if (localJob) { localJob.stop(); return; }
+  const lang = KIT.lang === "en" ? "en" : "sv", btn = $("#mic"), before = $("#q").placeholder;
+  let v;
+  try { v = await import("../_kit/voice.js"); } catch (e) { $("#meta").textContent = t("micErr", { e: e.message }); return; }
+  if (!v.hasConsent(lang)) { if (!confirm(t("vConsent", { mb: v.MODELS[lang].mb }))) return; v.giveConsent(lang); }
+  btn.setAttribute("aria-pressed", "true"); $("#q").value = "";
+  localJob = v.listen({ lang, onState: (state, info) => {
+    $("#q").placeholder = state === "loading" ? t("vLoading", { p: info && info.total ? Math.round(info.ratio * 100) + " %" : "" }) : state === "listening" ? t("vListening") : t("vThinking");
+  } });
+  try {
+    const text = await localJob.promise;
+    if (text) { $("#q").value = text; $("#clear").hidden = false; go(text.replace(/[.!?]$/, "")); } else $("#meta").textContent = t("vNothing");
+  } catch (e) { $("#meta").textContent = e && e.name === "NotAllowedError" ? t("micDenied") : t("micErr", { e: e && e.message || e }); }
+  finally { btn.setAttribute("aria-pressed", "false"); $("#q").placeholder = before; localJob = null; }
 }
 
 /* ---------- instant answers ---------- */
@@ -641,6 +667,7 @@ function renderStatic() {
     <p>${E(t("aboutRank"))}</p><p>${E(t("aboutPriv"))}</p><p class="muted">${E(t("aboutAdd"))}</p>`;
   $("#optHist").checked = set.hist; $("#optNew").checked = set.newTab; $("#optWiki").value = set.wiki; $("#optSem").checked = set.sem !== false;
   $("#mic").title = t("micTitle");
+  $("#optVoice").innerHTML = (SR ? `<option value="browser">${E(t("vBrowser"))}</option>` : "") + `<option value="local">${E(t("vLocal"))}</option>`; $("#optVoice").value = voiceMode();
 }
 
 /* ---------- events ---------- */
@@ -708,7 +735,10 @@ addEventListener("keydown", e => {
 $("#optHist").addEventListener("change", e => { set.hist = e.target.checked; saveSet(); });
 $("#optNew").addEventListener("change", e => { set.newTab = e.target.checked; saveSet(); if (st.q) run(); });
 $("#optSem").addEventListener("change", e => { set.sem = e.target.checked; saveSet(); if (st.q) run(); });
-if (SR) { $("#mic").hidden = false; $("#mic").addEventListener("click", voice); }
+const localVoiceOk = !!(navigator.mediaDevices && navigator.mediaDevices.getUserMedia && window.MediaRecorder && window.Worker);
+if (SR || localVoiceOk) { $("#mic").hidden = false; $("#mic").addEventListener("click", () => voiceMode() === "local" && localVoiceOk ? voiceLocal() : voice()); }
+$("#voiceRow").hidden = !(SR || localVoiceOk);
+$("#optVoice").addEventListener("change", e => { set.voice = e.target.value; saveSet(); });
 $("#optWiki").addEventListener("change", e => { set.wiki = e.target.value; saveSet(); if (st.q) run(); });
 $("#clearHist").addEventListener("click", () => { hist = []; S.set("clauder:hist", hist); const b = $("#clearHist"); b.textContent = t("histCleared"); setTimeout(() => { b.textContent = t("clearHist"); }, 1500); });
 
