@@ -2,12 +2,14 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https:; style-src 'self' 'unsafe-inline' https:; img-src 'self' data: blob: https:; font-src 'self' data: https:; connect-src 'self' data: blob: https:; media-src 'self' data: blob: https:; worker-src 'self' blob:; frame-src 'self' https:; object-src 'none'; base-uri 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="dark light">
 <title>Site editor</title>
 <meta name="description" content="Design websites with Bootstrap by drag and drop: blocks, templates, themes, several sites, and download each site as a ZIP, EN/SV">
-<script>try{localStorage.getItem("_")}catch(e){try{var m={};Object.defineProperty(window,"localStorage",{configurable:true,value:{getItem:function(k){return k in m?m[k]:null},setItem:function(k,v){m[k]=String(v)},removeItem:function(k){delete m[k]}}})}catch(_){}}</script>
-<script>document.documentElement.dataset.theme = localStorage.getItem("se:ui") || (matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark");</script>
+<script src="boot.js"></script>
+<script src="boot-theme.js"></script>
 <link rel="stylesheet" href="style.css?v=20261213d">
 <link rel="manifest" href="../../manifest.webmanifest">
 </head>

@@ -1,6 +1,6 @@
 /* Offline support: pages network-first (falls back to cache), static files stale-while-revalidate.
    Only same-origin GET requests are cached; external APIs always go to the network. */
-const C = "nqu97-v3";
+const C = "nqu97-v4";
 self.addEventListener("install", e => { e.waitUntil(caches.open(C).then(c => c.addAll(["/", "/hub/web.css", "/hub/web.js", "/sites/sites.json", "/sites/_kit/kit.css", "/sites/_kit/kit.js"]).catch(() => {}))); self.skipWaiting(); });
 self.addEventListener("activate", e => { e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== C).map(k => caches.delete(k)))).then(() => self.clients.claim())); });
 self.addEventListener("fetch", e => {

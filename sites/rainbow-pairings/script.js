@@ -73,13 +73,13 @@ function render(){
     b.addEventListener("click", async () => { try { await navigator.clipboard.writeText(c); $("#status").textContent = c; } catch (e) {} }); $("#swatches").append(b); });
   const btnTxt = onColor(P.primary), hd = `font-family:${F.h};font-weight:${F.w}`, bd = `font-family:${F.b}`;
   $("#pv1").setAttribute("style", `background:${P.bg};color:${P.text};${bd}`);
-  $("#pv1").innerHTML = `<span class="tag" style="background:${P.secondary};color:${onColor(P.secondary)}">${t("cardK")}</span><h3 style="${hd};font-size:28px;color:${P.text}">${t("cardH")}</h3><p>${t("cardP")}</p><a class="btn" href="#" onclick="return false" style="background:${P.primary};color:${btnTxt}">${t("cardB")} →</a> <a href="#" onclick="return false" style="color:${ratio(P.accent, P.bg) >= 3 ? P.accent : P.text};font-weight:700;margin-left:10px">★</a>`;
+  $("#pv1").innerHTML = `<span class="tag" style="background:${P.secondary};color:${onColor(P.secondary)}">${t("cardK")}</span><h3 style="${hd};font-size:28px;color:${P.text}">${t("cardH")}</h3><p>${t("cardP")}</p><a class="btn" href="#" style="background:${P.primary};color:${btnTxt}">${t("cardB")} →</a> <a href="#" style="color:${ratio(P.accent, P.bg) >= 3 ? P.accent : P.text};font-weight:700;margin-left:10px">★</a>`;
   $("#pv2").setAttribute("style", `background:linear-gradient(135deg,${P.rainbow.join(",")});color:#fff;${bd}`);
   $("#pv2").innerHTML = `<span class="tag" style="background:#ffffffe6;color:#111">${t("posterK")}</span><p class="big" style="${hd};text-shadow:0 2px 12px #0007">${t("posterH")}</p><p style="font-weight:700;text-shadow:0 1px 6px #0008">${t("posterP")}</p>`;
   $("#pv3").setAttribute("style", `background:${P.bg};color:${P.text};${bd}`);
   $("#pv3").innerHTML = `<div class="bar"><h3 style="${hd};font-size:22px">${t("uiH")}</h3><span class="tag" style="background:${P.accent};color:${onColor(P.accent)}">3</span></div>` +
     t("ui").map((x, i) => `<div class="item" style="background:${[P.primary, P.secondary, P.accent][i]}22"><span class="dot" style="background:${[P.primary, P.secondary, P.accent][i]}"></span><span>${x}</span></div>`).join("") +
-    `<a class="btn" href="#" onclick="return false" style="background:${P.primary};color:${btnTxt}">+ ${t("uiB")}</a>`;
+    `<a class="btn" href="#" style="background:${P.primary};color:${btnTxt}">+ ${t("uiB")}</a>`;
   // contrast table
   const pairs = [[P.text, P.bg], [P.primary, P.bg], [btnTxt, P.primary], [P.accent, P.bg], [onColor(P.secondary), P.secondary]];
   const fmt = r => (lang === "sv" ? r.toFixed(2).replace(".", ",") : r.toFixed(2)) + ":1";
@@ -127,3 +127,5 @@ try { Object.assign(st, JSON.parse(localStorage.getItem("rp:state")) || {}); } c
 if (!FONTS[st.font]) st.font = "classic";
 applyLang();
 window.__rp = { st, palette, ratio };
+/* preview buttons are only for show (no inline handlers, so the page works with a strict CSP) */
+document.addEventListener("click", e => { const a = e.target.closest && e.target.closest("a.btn[href='#']"); if (a) e.preventDefault(); });

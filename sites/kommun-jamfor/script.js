@@ -275,6 +275,7 @@ function renderCmp() {
 }
 $("#cmp").addEventListener("click", e => { const b = e.target.closest("[data-m]"); if (b) setMetric(b.dataset.m); });
 function renderRanks() {
+  if (!ranks[metric]) return;
   const L = ranks[metric].list;
   $("#rankH").textContent = t("rankH", { m: t("m")[metric] });
   const li = (x, i) => `<li value="${i}"><button type="button" class="linkish" data-k="${x[0]}">${E(names.get(x[0]))}</button><span>${E(fmt(metric, x[1]))}</span></li>`;
@@ -291,7 +292,7 @@ function renderMetrics() {
   if (DATA) $("#metrics").insertAdjacentHTML("beforeend", `<p class="mdesc muted small" id="mdesc">${E(t("md")[metric].replace("{p}", "(" + period(DATA.period[metric]) + ")"))}</p>`);
 }
 $("#metrics").addEventListener("click", e => { const b = e.target.closest("[data-metric]"); if (b) setMetric(b.dataset.metric); });
-function setMetric(m) { metric = m; saveSel(); computeBreaks(); renderMetrics(); paint(); renderCmp(); renderRanks(); }
+function setMetric(m) { metric = m; saveSel(); if (!DATA || !ranks[metric]) { renderMetrics(); return; } computeBreaks(); renderMetrics(); paint(); renderCmp(); renderRanks(); }
 function renderAll() { if (!DATA) { renderMetrics(); return; } computeBreaks(); renderMetrics(); paint(); renderCmp(); renderRanks(); }
 
 /* repaint when the kit theme toggle switches light/dark */
