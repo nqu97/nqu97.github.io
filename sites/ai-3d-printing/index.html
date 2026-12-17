@@ -2,11 +2,13 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' data: blob:; media-src 'self' data: blob:; worker-src 'self' blob:; frame-src 'self'; object-src 'none'; base-uri 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light dark">
 <title>AI + 3D printing</title>
 <meta name="description" content="What happens when 3D printers meet AI: a 3D print simulator with AI failure detection, a slicer estimator with an auto-tuner, and the whole idea-to-part pipeline explained, EN/SV">
-<script>document.documentElement.dataset.theme = localStorage.getItem("ap:theme") || (matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark");</script>
+<script src="boot.js"></script>
 <link rel="stylesheet" href="style.css">
 <link rel="manifest" href="../../manifest.webmanifest">
 </head>
