@@ -1299,5 +1299,65 @@
     ],
     "status": "in progress",
     "created": "2026-12-17"
+  },
+  {
+    "slug": "cpu-sim",
+    "title": "Bygg en dator",
+    "description": "En liten 8-bitars processor i webbläsaren: skriv assembler, stega igenom programmet och se register, minne, flaggor och en pixelskärm ändras instruktion för instruktion.",
+    "tags": [
+      "lära",
+      "dator",
+      "programmering"
+    ],
+    "status": "in progress",
+    "created": "2026-12-17"
+  },
+  {
+    "slug": "quantum-lab",
+    "title": "Kvantdatorn",
+    "description": "Dra kvantgrindar på upp till fyra qubits och se sannolikheter, faser och Bloch-sfären ändras. Prova superposition, sammanflätning och Grovers sökning.",
+    "tags": [
+      "lära",
+      "fysik",
+      "dator"
+    ],
+    "status": "in progress",
+    "created": "2026-12-17"
+  },
+  {
+    "slug": "compression-lab",
+    "title": "Komprimeringslabbet",
+    "description": "Se hur Huffman-kodning och LZ77 packar en text steg för steg, hur entropi sätter gränsen och jämför med webbläsarens egen gzip.",
+    "tags": [
+      "lära",
+      "dator",
+      "data"
+    ],
+    "status": "in progress",
+    "created": "2026-12-17"
+  },
+  {
+    "slug": "jpeg-inside",
+    "title": "JPEG inifrån",
+    "description": "Dela en bild i 8×8-block, se frekvenserna efter DCT och hur kvalitetsreglaget kastar bort detaljer som ögat ändå inte ser.",
+    "tags": [
+      "lära",
+      "bild",
+      "dator"
+    ],
+    "status": "in progress",
+    "created": "2026-12-17"
+  },
+  {
+    "slug": "git-inside",
+    "title": "Git inifrån",
+    "description": "Gör commits, brancher och merge i ett riktigt litet Git i webbläsaren och se hur allt sparas som objekt med SHA-1-nycklar – samma som i git.",
+    "tags": [
+      "lära",
+      "programmering",
+      "verktyg"
+    ],
+    "status": "in progress",
+    "created": "2026-12-17"
   }
 ]
