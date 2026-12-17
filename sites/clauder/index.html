@@ -27,6 +27,7 @@
       <svg class="lens" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="m15.5 15.5 5 5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
       <input id="q" name="q" type="search" maxlength="200" spellcheck="false" enterkeyhint="search" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="sug" data-tp="ph" placeholder="Sök eller skriv en fråga …">
       <button type="button" class="clear" id="clear" data-ta="clear" aria-label="Rensa" hidden>✕</button>
+      <button type="button" class="mic" id="mic" data-ta="mic" aria-label="Röstsökning" aria-pressed="false" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3" fill="currentColor"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
       <button type="submit" class="go" data-ta="search" aria-label="Sök"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="m15.5 15.5 5 5" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></button>
       <ul class="sug" id="sug" role="listbox" data-ta="sugA" aria-label="Förslag" hidden></ul>
     </form>
@@ -59,6 +60,7 @@
         <label><input type="checkbox" id="optHist"> <span data-t="optHist">Spara sökhistorik i den här webbläsaren</span></label>
         <button type="button" id="clearHist" data-t="clearHist">Rensa historik</button>
         <label><input type="checkbox" id="optNew"> <span data-t="optNew">Öppna resultat i ny flik</span></label>
+        <label><input type="checkbox" id="optSem"> <span data-t="optSem">AI-förslag: hitta sidor med liknande betydelse (laddar 90 kB)</span></label>
         <label><span data-t="optWiki">Wikipedia på</span>
           <select id="optWiki"><option value="auto" data-t="wAuto">samma språk som sidan</option><option value="sv">svenska</option><option value="en">English</option></select></label>
       </div>

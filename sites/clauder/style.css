@@ -206,3 +206,13 @@ html[data-theme=light] .logo span{background:linear-gradient(90deg,#0d9488,#5b5b
   .kp img{width:84px}
   .grid{columns:2 140px}
 }
+
+/* voice + AI suggestions */
+.sbox .mic{flex:none;width:40px;height:40px;border-radius:50%;padding:0;border:0;background:none;color:var(--mu);display:grid;place-items:center;min-height:0}
+.sbox .mic svg{width:20px;height:20px}
+.sbox .mic:hover{color:var(--ac)}
+.sbox .mic[aria-pressed=true]{color:#fff;background:#ef4444;animation:pulse 1.2s ease-in-out infinite}
+@keyframes pulse{50%{box-shadow:0 0 0 8px #ef444433}}
+@media(prefers-reduced-motion:reduce){.sbox .mic[aria-pressed=true]{animation:none}}
+.own.sem{border-color:color-mix(in srgb,#a78bfa 40%,var(--ln));background:color-mix(in srgb,#a78bfa 6%,var(--pn))}
+.semnote{font-size:12.5px;color:var(--mu);margin:-.4rem 0 .9rem}

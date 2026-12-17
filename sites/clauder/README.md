@@ -21,6 +21,19 @@ Calculator (own parser, no `eval`), units, currency (Frankfurter / ECB), weather
 
 `engine.js` builds a BM25 index from `../search-index.json` (title weighted 4×, description 2×, text 1×). Each query word is expanded with prefixes, Swedish compound words and one-letter typos. An exact phrase doubles the score. The same index gives "Did you mean" when nothing matches.
 
+## AI suggestions (semantic search)
+
+When the word search finds nothing on the site, Clauder looks up `semantic.json`. For each of about 10,000 words, this table lists the pages closest in meaning.
+
+- **How it was made:** `scripts/semantic/build.mjs` runs the multilingual sentence model `multilingual-e5-small` once, on clean page descriptions. The results are "distilled" into the table, so visitors download about 90 kB instead of the 135 MB model.
+- **How it is used:** words are matched exactly, or after removing common Swedish endings.
+- **How it is shown:** results are labelled as experimental AI suggestions, and the feature can be turned off in Settings.
+- **Keeping it current:** rebuild the table after adding pages with `cd scripts/semantic && npm install && node build.mjs`.
+
+## Voice search
+
+A microphone button appears where the browser supports the Web Speech API. It recognises speech in Swedish or English (following the page language) and runs the search. The button tooltip notes that Chrome sends the audio to Google's speech service.
+
 ## Other features
 
 - Suggestions while typing (history, Wikipedia titles, sites here).

@@ -13,6 +13,10 @@ An interactive page that shows how AI assistants talk to tools with the **Model 
 - **Call the tools yourself:** edit the arguments as JSON, and see the result the AI would get.
 - **Connect to a real server:** give the address of a remote MCP server that uses Streamable HTTP and allows CORS (for example `nqu97-mcp` on Cloudflare Workers). An access key is optional. The page then sends real `POST` requests, handles JSON and SSE answers, and shows images the tools return.
 
+## Voice control
+
+Where the browser supports the Web Speech API, you can say commands in Swedish or English, such as "steg ett", "lista verktyg", "spela upp allt", "list tools" or "start over". They are matched against the steps; å, ä and ö are normalised before matching.
+
 ## How it works
 
 - **Demo server:** about 100 lines of JavaScript in `script.js` that run in the page. It has five tools (calculator and unit converter from Clauder's `engine.js`, subnet calculator, dice, Swedish holidays), two resources and one prompt. It checks the argument schema the same way a real server does.

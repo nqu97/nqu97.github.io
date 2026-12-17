@@ -11,6 +11,7 @@ const D = {
     flowA: "Flöde: AI-modell, värdapp med MCP-klient, MCP-server och datakällor", fAi: "AI-modellen", fAiS: "t.ex. Claude", fHost: "Värdapp + klient", fHostS: "Claude Desktop, Code …", fServer: "MCP-server", fServerS: "verktyg, resurser", fData: "Data", fDataS: "API:er, filer", fTr: "via stdio eller HTTP",
     modeA: "Vilken server", mDemo: "🧪 Demoserver i webbläsaren", mRemote: "🌐 Riktig server (URL)", urlL: "Adress till en MCP-server med Streamable HTTP som tillåter CORS", keyP: "Nyckel (valfri)",
     urlNote: "Anropen går direkt från din webbläsare till servern. Inget sparas. Fungerar t.ex. med nqu97-mcp på Cloudflare Workers.",
+    voice: "Röststyrning", voiceHelp: "Säg till exempel ”steg ett”, ”lista verktyg”, ”anropa”, ”resurser”, ”prompter”, ”spela upp allt” eller ”börja om”. I Chrome skickas ljudet till Googles taligenkänning.", heard: "Hörde: ”{t}”", notUnderstood: "Hörde ”{t}” men förstod inte – prova ”steg ett” eller ”spela upp allt”.",
     stepsH: "Steg för steg", s1: "initialize", s2: "initialized", s3: "tools/list", s4: "tools/call", s5: "resources", s6: "prompts", sErr1: "⚠️ Okänt verktyg", sErr2: "⚠️ Fel parametrar", sAuto: "▶ Spela upp allt", sReset: "↺ Börja om",
     callH: "Anropa ett verktyg", toolL: "Verktyg", send: "Skicka tools/call", argsL: "Argument (JSON)", noTools: "Kör tools/list först", badJson: "Argumenten är inte giltig JSON: {e}",
     logH: "Meddelanden", lReq: "anrop", lRes: "svar", lNote: "notis", lErr: "fel", laneC: "Klient", laneS: "Server", empty: "Inga meddelanden än – börja med steg 1.",
@@ -36,6 +37,7 @@ const D = {
     flowA: "Flow: AI model, host app with MCP client, MCP server and data sources", fAi: "The AI model", fAiS: "e.g. Claude", fHost: "Host app + client", fHostS: "Claude Desktop, Code …", fServer: "MCP server", fServerS: "tools, resources", fData: "Data", fDataS: "APIs, files", fTr: "over stdio or HTTP",
     modeA: "Which server", mDemo: "🧪 Demo server in the browser", mRemote: "🌐 Real server (URL)", urlL: "Address of an MCP server with Streamable HTTP that allows CORS", keyP: "Key (optional)",
     urlNote: "Requests go straight from your browser to the server. Nothing is stored. Works with, for example, nqu97-mcp on Cloudflare Workers.",
+    voice: "Voice control", voiceHelp: "Say for example “step one”, “list tools”, “call a tool”, “resources”, “prompts”, “play everything” or “start over”. In Chrome the audio is sent to Google's speech recognition.", heard: "Heard: “{t}”", notUnderstood: "Heard “{t}” but did not understand – try “step one” or “play everything”.",
     stepsH: "Step by step", s1: "initialize", s2: "initialized", s3: "tools/list", s4: "tools/call", s5: "resources", s6: "prompts", sErr1: "⚠️ Unknown tool", sErr2: "⚠️ Wrong arguments", sAuto: "▶ Play everything", sReset: "↺ Start over",
     callH: "Call a tool", toolL: "Tool", send: "Send tools/call", argsL: "Arguments (JSON)", noTools: "Run tools/list first", badJson: "The arguments are not valid JSON: {e}",
     logH: "Messages", lReq: "request", lRes: "response", lNote: "notification", lErr: "error", laneC: "Client", laneS: "Server", empty: "No messages yet – start with step 1.",
@@ -264,7 +266,34 @@ $$(".mode").forEach(b => b.addEventListener("click", () => {
   if (mode === "remote") { explain("remote"); $("#url").focus(); }
 }));
 
+/* ---------- voice control (Web Speech API) ---------- */
+const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+const VOICE = [
+  [/\b(spela upp|play)\b.*\b(allt|all|everything)\b|\bauto\b/, "auto"], [/\b(borja om|aterstall|start over|reset)\b/, "reset"],
+  [/\b(okant|unknown)\b/, "errTool"], [/\b(fel parametr|wrong arg|bad arg)/, "errArgs"],
+  [/\b(steg )?(ett|1|one|initiali[sz]e)\b|handskak|handshake/, "init"], [/\b(steg )?(tva|2|two)\b|initialized/, "initialized"],
+  [/\b(steg )?(tre|3|three)\b|(lista|list).*(verktyg|tools)|tools ?list/, "tools"], [/\b(steg )?(fyra|4|four)\b|anropa|call|kor verktyg|run tool/, "call"],
+  [/\b(steg )?(fem|5|five)\b|resurs|resource/, "resources"], [/\b(steg )?(sex|6|six)\b|prompt/, "prompts"]
+];
+let vrec = null;
+function listen() {
+  if (vrec) { vrec.stop(); return; }
+  vrec = new SR(); vrec.lang = KIT.lang === "en" ? "en-GB" : "sv-SE"; vrec.interimResults = false;
+  $("#voice").setAttribute("aria-pressed", "true");
+  vrec.onresult = async e => {
+    const said = e.results[e.results.length - 1][0].transcript.trim(), low = said.toLowerCase().replace(/[åä]/g, "a").replace(/ö/g, "o");
+    const hit = VOICE.find(([re]) => re.test(low));
+    $("#voiceHelp").textContent = hit ? t("heard", { t: said }) : t("notUnderstood", { t: said });
+    if (hit) { $$("#steps button").forEach(x => { x.disabled = true; }); try { await step(hit[1]); } finally { $$("#steps button").forEach(x => { x.disabled = false; }); } }
+  };
+  vrec.onend = () => { $("#voice").setAttribute("aria-pressed", "false"); vrec = null; };
+  vrec.onerror = e => { $("#voiceHelp").textContent = e.error; };
+  try { vrec.start(); } catch (err) { vrec = null; }
+}
+if (SR) { $("#voice").hidden = false; $("#voiceHelp").hidden = false; $("#voice").addEventListener("click", listen); }
+
 KIT.i18n(D, () => {
+  if (SR) $("#voiceHelp").textContent = t("voiceHelp");
   $("#gloss").innerHTML = t("gloss").map(([a, b]) => `<dt>${E(a)}</dt><dd>${E(b)}</dd>`).join("");
   explain(exKey);
   if (!tools.length) fillTools([]);

@@ -52,7 +52,9 @@
       <button type="button" data-step="errArgs" class="warn" data-t="sErr2">⚠️ Fel parametrar</button>
       <button type="button" data-step="auto" class="primary" data-t="sAuto">▶ Spela upp allt</button>
       <button type="button" data-step="reset" data-t="sReset">↺ Börja om</button>
+      <button type="button" id="voice" class="voice" aria-pressed="false" hidden><span aria-hidden="true">🎙️</span> <span data-t="voice">Röststyrning</span></button>
     </div>
+    <p class="small muted" id="voiceHelp" hidden></p>
     <div class="call" id="callBox">
       <h3 data-t="callH">Anropa ett verktyg</h3>
       <div class="row">
