@@ -60,3 +60,4 @@ html[data-theme=light] .json .k{color:#0369a1}html[data-theme=light] .json .s{co
 .gloss dt{font-weight:700}
 .gloss dd{margin:0;color:var(--mu)}
 @media(max-width:760px){.log li{width:100%}.log li.s2c{align-self:stretch}.gloss{grid-template-columns:1fr}.gloss dd{margin-bottom:.4rem}}
+.voice[aria-pressed=true]{background:#ef4444;color:#fff;border-color:#ef4444}

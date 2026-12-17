@@ -10,6 +10,8 @@ const D = {
     tAll: "Allt", tImages: "Bilder", tNews: "Nyheter", tCode: "Kod", tBooks: "Böcker", tScience: "Forskning", panelA: "Fakta",
     aboutS: "Om Clauder", setS: "Inställningar", optHist: "Spara sökhistorik i den här webbläsaren", clearHist: "Rensa historik", histCleared: "Historiken är rensad.",
     optNew: "Öppna resultat i ny flik", optWiki: "Wikipedia på", wAuto: "samma språk som sidan", close: "Stäng",
+    optSem: "AI-förslag: hitta sidor med liknande betydelse (laddar 90 kB)", semH: "🧠 AI-förslag – liknande betydelse", semNote: "Hittade via betydelse, inte exakta ord. Experimentellt: en språkmodell (multilingual-e5) har i förväg räknat ut vilka sidor ord hör ihop med.",
+    mic: "Röstsökning", micTitle: "Röstsökning. I Chrome skickas ljudet till Googles taligenkänning.", listening: "Lyssnar … säg vad du vill söka efter", micErr: "Röstsökningen fungerade inte ({e}).", micDenied: "Du behöver tillåta mikrofonen för röstsökning.",
     fine: "Clauder är ett eget hobbyprojekt. Sökningar går direkt från din webbläsare till källorna; inget sparas på någon server.",
     ex: ["solsystemet", "väder i lund", "12*(3+4)^2", "100 usd i sek", "dagar till julafton", "vad betyder hygge", "schack", "!gh three.js"],
     meta: "{n} resultat · {s} s · {src}", metaNone: "{s} s · {src}", searching: "Söker …",
@@ -44,6 +46,8 @@ const D = {
     tAll: "All", tImages: "Images", tNews: "News", tCode: "Code", tBooks: "Books", tScience: "Research", panelA: "Facts",
     aboutS: "About Clauder", setS: "Settings", optHist: "Save search history in this browser", clearHist: "Clear history", histCleared: "History cleared.",
     optNew: "Open results in a new tab", optWiki: "Wikipedia in", wAuto: "the page language", close: "Close",
+    optSem: "AI suggestions: find pages with a similar meaning (loads 90 kB)", semH: "🧠 AI suggestions – similar meaning", semNote: "Found by meaning, not exact words. Experimental: a language model (multilingual-e5) worked out in advance which pages words belong with.",
+    mic: "Voice search", micTitle: "Voice search. In Chrome the audio is sent to Google's speech recognition.", listening: "Listening … say what you want to search for", micErr: "Voice search did not work ({e}).", micDenied: "Allow the microphone to use voice search.",
     fine: "Clauder is a personal hobby project. Searches go straight from your browser to the sources; nothing is stored on a server.",
     ex: ["solar system", "weather in london", "12*(3+4)^2", "100 usd to eur", "days until new year", "define serendipity", "chess", "!gh three.js"],
     meta: "{n} results · {s} s · {src}", metaNone: "{s} s · {src}", searching: "Searching …",
@@ -78,7 +82,7 @@ const TABS = ["all", "images", "news", "code", "books", "science"];
 
 /* ---------- state & settings ---------- */
 const st = { q: "", tab: "all", run: 0, more: {}, news: "rel" };
-const set = Object.assign({ hist: true, newTab: false, wiki: "auto" }, S.get("clauder:set", {}));
+const set = Object.assign({ hist: true, newTab: false, wiki: "auto", sem: true }, S.get("clauder:set", {}));
 let hist = S.get("clauder:hist", []);
 const saveSet = () => S.set("clauder:set", set);
 const wl = () => set.wiki === "auto" ? (KIT.lang === "en" ? "en" : "sv") : set.wiki;
@@ -166,6 +170,48 @@ function loadOwn() {
   return ownP;
 }
 const ownTitle = d => KIT.lang === "en" ? d.enT : d.svT;
+
+/* ---------- AI suggestions: a word→page table distilled from a multilingual sentence model (see scripts/semantic) ---------- */
+let semP = null;
+const loadSem = () => semP || (semP = getJSON("semantic.json", 15000).catch(e => { semP = null; throw e; }));
+const STEMS = ["arnas", "ernas", "ornas", "arna", "erna", "orna", "ande", "ende", "aren", "ens", "ets", "are", "ar", "er", "or", "en", "et", "na", "s"];
+async function semantic(q, idx, skipUrls) {
+  const sem = await loadSem(), score = new Map();
+  const words = CL.tokenize(q).filter(w => w.length >= 3);
+  for (const w of words) {
+    let e = sem.words[w];
+    if (!e) for (const s of STEMS) if (w.length - s.length >= 4 && w.endsWith(s) && (e = sem.words[w.slice(0, -s.length)])) break;
+    if (!e) continue;
+    for (const [i, sc] of e) score.set(i, (score.get(i) || 0) + sc / words.length);
+  }
+  const bySlug = Object.fromEntries(idx.docs.map(d => [d.slug, d]));
+  const ranked = [...score].sort((a, b) => b[1] - a[1]);
+  if (!ranked.length || ranked[0][1] < 13) return [];
+  const best = ranked[0][1];
+  return ranked.filter(([, sc]) => sc >= best * 0.75).map(([i]) => bySlug[sem.sites[i]]).filter(d => d && !skipUrls.includes(d.url)).slice(0, 3).map(d => ({
+    url: d.url, title: ownTitle(d), desc: d.desc, snippet: "", src: "nqu97.github.io", badge: "🧠", color: "#a78bfa", terms: []
+  }));
+}
+
+/* ---------- voice search (Web Speech API, where the browser has it) ---------- */
+const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+let rec = null;
+function voice() {
+  if (!SR) return;
+  if (rec) { rec.stop(); return; }
+  rec = new SR();
+  rec.lang = KIT.lang === "en" ? "en-GB" : "sv-SE"; rec.interimResults = true; rec.maxAlternatives = 1;
+  const btn = $("#mic"), before = $("#q").placeholder;
+  btn.setAttribute("aria-pressed", "true"); $("#q").placeholder = t("listening"); $("#q").value = "";
+  rec.onresult = e => {
+    const r = e.results[e.results.length - 1], text = r[0].transcript.trim();
+    $("#q").value = text; $("#clear").hidden = !text;
+    if (r.isFinal && text) { rec.stop(); go(text.replace(/[.!?]$/, "")); }
+  };
+  rec.onerror = e => { $("#meta").textContent = e.error === "not-allowed" || e.error === "service-not-allowed" ? t("micDenied") : t("micErr", { e: e.error }); };
+  rec.onend = () => { btn.setAttribute("aria-pressed", "false"); $("#q").placeholder = before; rec = null; };
+  try { rec.start(); } catch (e) { rec = null; btn.setAttribute("aria-pressed", "false"); }
+}
 
 /* ---------- instant answers ---------- */
 async function geocode(place) {
@@ -287,7 +333,12 @@ async function runAll(q, run) {
       src: "nqu97.github.io", badge: "n", color: "#2dd4bf", terms: own.res.terms
     }));
   }
-  const total = wiki.length + ownHits.length;
+  let semHits = [];
+  if (set.sem && own && !ownHits.length) { // only when the word search found nothing on the site
+    try { semHits = await semantic(q, own.idx, ownHits.map(h => h.url)); } catch (e) { semHits = []; }
+    if (run !== st.run) return;
+  }
+  const total = wiki.length + ownHits.length + semHits.length;
   const srcs = ["Wikipedia", "nqu97"];
 
   let sug = await Promise.race([sugP, new Promise(r => setTimeout(() => r(null), 1200))]);
@@ -300,7 +351,8 @@ async function runAll(q, run) {
   if (pages === null) html += errBox("Wikipedia", "all");
   const ownBlock = ownHits.length ? `<section class="own"><h2>${E(t("fromSites"))}</h2>${ownHits.map(card).join("")}</section>` : "";
   const first = wiki.slice(0, 1).map(card).join(""), rest = wiki.slice(1, 10).map(card).join("");
-  html += first + ownBlock + rest;
+  const semBlock = semHits.length ? `<section class="own sem"><h2>${E(t("semH"))}</h2><p class="semnote">${E(t("semNote"))}</p>${semHits.map(card).join("")}</section>` : "";
+  html += first + ownBlock + semBlock + rest;
   if (wiki.length > 10) html += `<div class="morewrap"><button type="button" class="more" data-act="moreWiki">${E(t("more"))}</button></div><div id="wikiMore" hidden>${wiki.slice(10).map(card).join("")}</div>`;
   if (!total && !ins && pages !== null) html += `<div class="none"><p>${E(t("noRes", { q }))}</p><p class="muted">${E(t("noTip"))}</p></div>`;
   $("#results").innerHTML = html;
@@ -587,7 +639,8 @@ function renderStatic() {
     <h4>${E(t("aboutIA"))}</h4><p class="chips left">${ex.map(x => `<button type="button" class="chip" data-q="${E(x)}">${E(x)}</button>`).join("")}</p>
     <h4>${E(t("aboutBang"))}</h4><ul class="bangs">${bangs}</ul>
     <p>${E(t("aboutRank"))}</p><p>${E(t("aboutPriv"))}</p><p class="muted">${E(t("aboutAdd"))}</p>`;
-  $("#optHist").checked = set.hist; $("#optNew").checked = set.newTab; $("#optWiki").value = set.wiki;
+  $("#optHist").checked = set.hist; $("#optNew").checked = set.newTab; $("#optWiki").value = set.wiki; $("#optSem").checked = set.sem !== false;
+  $("#mic").title = t("micTitle");
 }
 
 /* ---------- events ---------- */
@@ -654,6 +707,8 @@ addEventListener("keydown", e => {
 });
 $("#optHist").addEventListener("change", e => { set.hist = e.target.checked; saveSet(); });
 $("#optNew").addEventListener("change", e => { set.newTab = e.target.checked; saveSet(); if (st.q) run(); });
+$("#optSem").addEventListener("change", e => { set.sem = e.target.checked; saveSet(); if (st.q) run(); });
+if (SR) { $("#mic").hidden = false; $("#mic").addEventListener("click", voice); }
 $("#optWiki").addEventListener("change", e => { set.wiki = e.target.value; saveSet(); if (st.q) run(); });
 $("#clearHist").addEventListener("click", () => { hist = []; S.set("clauder:hist", hist); const b = $("#clearHist"); b.textContent = t("histCleared"); setTimeout(() => { b.textContent = t("clearHist"); }, 1500); });
 
