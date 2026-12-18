@@ -11,7 +11,7 @@ const D = {
     flowA: "Flöde: AI-modell, värdapp med MCP-klient, MCP-server och datakällor", fAi: "AI-modellen", fAiS: "t.ex. Claude", fHost: "Värdapp + klient", fHostS: "Claude Desktop, Code …", fServer: "MCP-server", fServerS: "verktyg, resurser", fData: "Data", fDataS: "API:er, filer", fTr: "via stdio eller HTTP",
     modeA: "Vilken server", mDemo: "🧪 Demoserver i webbläsaren", mRemote: "🌐 Riktig server (URL)", urlL: "Adress till en MCP-server med Streamable HTTP som tillåter CORS", keyP: "Nyckel (valfri)",
     urlNote: "Anropen går direkt från din webbläsare till servern. Inget sparas. Fungerar t.ex. med nqu97-mcp på Cloudflare Workers.",
-    voice: "Röststyrning", voiceHelp: "Säg till exempel ”steg ett”, ”lista verktyg”, ”anropa”, ”resurser”, ”prompter”, ”spela upp allt” eller ”börja om”. I Chrome skickas ljudet till Googles taligenkänning.", heard: "Hörde: ”{t}”", notUnderstood: "Hörde ”{t}” men förstod inte – prova ”steg ett” eller ”spela upp allt”.",
+    voice: "Röststyrning", voiceHelpLocal: "Säg till exempel ”steg ett”, ”lista verktyg”, ”anropa” eller ”spela upp allt”. Talet tolkas av en AI-modell här på datorn, och första gången laddas den ner (cirka 120 MB).", vConsent: "Röststyrning: första gången laddas en taligenkänningsmodell ner (cirka {mb} MB). Den sparas i webbläsaren och ljudet lämnar aldrig datorn. Fortsätt?", vLoading: "Laddar taligenkänningen … {p}", vListening: "Lyssnar …", vThinking: "Tolkar …", voiceHelp: "Säg till exempel ”steg ett”, ”lista verktyg”, ”anropa”, ”resurser”, ”prompter”, ”spela upp allt” eller ”börja om”. I Chrome skickas ljudet till Googles taligenkänning.", heard: "Hörde: ”{t}”", notUnderstood: "Hörde ”{t}” men förstod inte – prova ”steg ett” eller ”spela upp allt”.",
     stepsH: "Steg för steg", s1: "initialize", s2: "initialized", s3: "tools/list", s4: "tools/call", s5: "resources", s6: "prompts", sErr1: "⚠️ Okänt verktyg", sErr2: "⚠️ Fel parametrar", sAuto: "▶ Spela upp allt", sReset: "↺ Börja om",
     callH: "Anropa ett verktyg", toolL: "Verktyg", send: "Skicka tools/call", argsL: "Argument (JSON)", noTools: "Kör tools/list först", badJson: "Argumenten är inte giltig JSON: {e}",
     logH: "Meddelanden", lReq: "anrop", lRes: "svar", lNote: "notis", lErr: "fel", laneC: "Klient", laneS: "Server", empty: "Inga meddelanden än – börja med steg 1.",
@@ -37,7 +37,7 @@ const D = {
     flowA: "Flow: AI model, host app with MCP client, MCP server and data sources", fAi: "The AI model", fAiS: "e.g. Claude", fHost: "Host app + client", fHostS: "Claude Desktop, Code …", fServer: "MCP server", fServerS: "tools, resources", fData: "Data", fDataS: "APIs, files", fTr: "over stdio or HTTP",
     modeA: "Which server", mDemo: "🧪 Demo server in the browser", mRemote: "🌐 Real server (URL)", urlL: "Address of an MCP server with Streamable HTTP that allows CORS", keyP: "Key (optional)",
     urlNote: "Requests go straight from your browser to the server. Nothing is stored. Works with, for example, nqu97-mcp on Cloudflare Workers.",
-    voice: "Voice control", voiceHelp: "Say for example “step one”, “list tools”, “call a tool”, “resources”, “prompts”, “play everything” or “start over”. In Chrome the audio is sent to Google's speech recognition.", heard: "Heard: “{t}”", notUnderstood: "Heard “{t}” but did not understand – try “step one” or “play everything”.",
+    voice: "Voice control", voiceHelpLocal: "Say for example “step one”, “list tools”, “call a tool” or “play everything”. The speech is understood by an AI model on this computer, which is downloaded the first time (about 41 MB).", vConsent: "Voice control: the first time, a speech recognition model is downloaded (about {mb} MB). It is kept in the browser and the audio never leaves the computer. Continue?", vLoading: "Loading speech recognition … {p}", vListening: "Listening …", vThinking: "Understanding …", voiceHelp: "Say for example “step one”, “list tools”, “call a tool”, “resources”, “prompts”, “play everything” or “start over”. In Chrome the audio is sent to Google's speech recognition.", heard: "Heard: “{t}”", notUnderstood: "Heard “{t}” but did not understand – try “step one” or “play everything”.",
     stepsH: "Step by step", s1: "initialize", s2: "initialized", s3: "tools/list", s4: "tools/call", s5: "resources", s6: "prompts", sErr1: "⚠️ Unknown tool", sErr2: "⚠️ Wrong arguments", sAuto: "▶ Play everything", sReset: "↺ Start over",
     callH: "Call a tool", toolL: "Tool", send: "Send tools/call", argsL: "Arguments (JSON)", noTools: "Run tools/list first", badJson: "The arguments are not valid JSON: {e}",
     logH: "Messages", lReq: "request", lRes: "response", lNote: "notification", lErr: "error", laneC: "Client", laneS: "Server", empty: "No messages yet – start with step 1.",
@@ -275,25 +275,39 @@ const VOICE = [
   [/\b(steg )?(tre|3|three)\b|(lista|list).*(verktyg|tools)|tools ?list/, "tools"], [/\b(steg )?(fyra|4|four)\b|anropa|call|kor verktyg|run tool/, "call"],
   [/\b(steg )?(fem|5|five)\b|resurs|resource/, "resources"], [/\b(steg )?(sex|6|six)\b|prompt/, "prompts"]
 ];
-let vrec = null;
+let vrec = null, vjob = null;
+async function heard(said) {
+  const low = said.toLowerCase().replace(/[åä]/g, "a").replace(/ö/g, "o").replace(/[.!?,]/g, "");
+  const hit = VOICE.find(([re]) => re.test(low));
+  $("#voiceHelp").textContent = hit ? t("heard", { t: said }) : t("notUnderstood", { t: said });
+  if (hit) { $$("#steps button").forEach(x => { x.disabled = true; }); try { await step(hit[1]); } finally { $$("#steps button").forEach(x => { x.disabled = false; }); } }
+}
+/* no Web Speech API (e.g. Firefox): Whisper runs locally in a Web Worker, the audio never leaves the computer */
+async function listenLocal() {
+  if (vjob) { vjob.stop(); return; }
+  const lang = KIT.lang === "en" ? "en" : "sv";
+  const v = await import("../_kit/voice.js");
+  if (!v.hasConsent(lang)) { if (!confirm(t("vConsent", { mb: v.MODELS[lang].mb }))) return; v.giveConsent(lang); }
+  $("#voice").setAttribute("aria-pressed", "true");
+  vjob = v.listen({ lang, maxMs: 6000, silenceMs: 900, onState: (st, info) => { $("#voiceHelp").textContent = st === "loading" ? t("vLoading", { p: info && info.total ? Math.round(info.ratio * 100) + " %" : "" }) : st === "listening" ? t("vListening") : t("vThinking"); } });
+  try { const said = await vjob.promise; if (said) await heard(said); else $("#voiceHelp").textContent = t("notUnderstood", { t: "…" }); }
+  catch (e) { $("#voiceHelp").textContent = e && e.message || String(e); }
+  finally { $("#voice").setAttribute("aria-pressed", "false"); vjob = null; }
+}
 function listen() {
   if (vrec) { vrec.stop(); return; }
   vrec = new SR(); vrec.lang = KIT.lang === "en" ? "en-GB" : "sv-SE"; vrec.interimResults = false;
   $("#voice").setAttribute("aria-pressed", "true");
-  vrec.onresult = async e => {
-    const said = e.results[e.results.length - 1][0].transcript.trim(), low = said.toLowerCase().replace(/[åä]/g, "a").replace(/ö/g, "o");
-    const hit = VOICE.find(([re]) => re.test(low));
-    $("#voiceHelp").textContent = hit ? t("heard", { t: said }) : t("notUnderstood", { t: said });
-    if (hit) { $$("#steps button").forEach(x => { x.disabled = true; }); try { await step(hit[1]); } finally { $$("#steps button").forEach(x => { x.disabled = false; }); } }
-  };
+  vrec.onresult = e => heard(e.results[e.results.length - 1][0].transcript.trim());
   vrec.onend = () => { $("#voice").setAttribute("aria-pressed", "false"); vrec = null; };
   vrec.onerror = e => { $("#voiceHelp").textContent = e.error; };
   try { vrec.start(); } catch (err) { vrec = null; }
 }
-if (SR) { $("#voice").hidden = false; $("#voiceHelp").hidden = false; $("#voice").addEventListener("click", listen); }
+const LOCAL_OK = !!(navigator.mediaDevices && navigator.mediaDevices.getUserMedia && window.MediaRecorder && window.Worker);
+if (SR || LOCAL_OK) { $("#voice").hidden = false; $("#voiceHelp").hidden = false; $("#voice").addEventListener("click", () => SR ? listen() : listenLocal()); }
 
 KIT.i18n(D, () => {
-  if (SR) $("#voiceHelp").textContent = t("voiceHelp");
+  if (SR || LOCAL_OK) $("#voiceHelp").textContent = t(SR ? "voiceHelp" : "voiceHelpLocal");
   $("#gloss").innerHTML = t("gloss").map(([a, b]) => `<dt>${E(a)}</dt><dd>${E(b)}</dd>`).join("");
   explain(exKey);
   if (!tools.length) fillTools([]);

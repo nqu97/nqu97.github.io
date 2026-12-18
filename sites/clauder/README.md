@@ -32,7 +32,10 @@ When the word search finds nothing on the site, Clauder looks up `semantic.json`
 
 ## Voice search
 
-A microphone button appears where the browser supports the Web Speech API. It recognises speech in Swedish or English (following the page language) and runs the search. The button tooltip notes that Chrome sends the audio to Google's speech service.
+The microphone button recognises speech in Swedish or English (following the page language) and runs the search. Under Settings → Voice search you choose how:
+
+- **Local AI model** (default where the browser has no built-in speech recognition, for example Firefox): Whisper runs in a Web Worker on your computer through `../_kit/voice.js`. Swedish uses KB-Whisper tiny from the National Library of Sweden (about 120 MB the first time). English uses Whisper tiny (about 41 MB). The model is cached by the browser, the recording stops by itself when you go quiet, and the audio never leaves the computer. The page asks before the first download.
+- **The browser's speech recognition** (Web Speech API, where available): faster to start, but the browser sends the audio to its cloud service. The tooltip says so.
 
 ## Other features
 
