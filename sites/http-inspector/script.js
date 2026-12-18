@@ -121,7 +121,7 @@ function analyse(){
   const max = core.length * 2, pct = Math.max(0, pts) / max, g = pct >= .9 ? "A" : pct >= .75 ? "B" : pct >= .55 ? "C" : pct >= .35 ? "D" : pct >= .15 ? "E" : "F";
   const col = { A:"#46e0a0", B:"#9be38f", C:"#ffd84d", D:"#ffb35a", E:"#ff9a4d", F:"#ff5b6b" }[g];
   $("#grade").innerHTML = Object.keys(h).length ? `<b style="background:${col}">${g}</b><span>${E(t("gradeT"))}</span>` : "";
-  $("#checks").innerHTML = Object.keys(h).length ? res.map(r => `<div class="chk"><span class="i">${["❌", "⚠️", "✅"][r.state]}</span><div><h4>${E(C[r.k][0])} – ${E([t("missing"), t("weak"), t("present")][r.state])}</h4><p>${E(C[r.k][1])}</p>${r.detail ? `<p><code>${E(r.detail)}</code></p>` : ""}</div></div>`).join("") : "";
+  $("#checks").innerHTML = Object.keys(h).length ? res.map(r => `<div class="chk"><span class="i">${["❌", "⚠️", "✅"][r.state]}</span><div><h3>${E(C[r.k][0])} – ${E([t("missing"), t("weak"), t("present")][r.state])}</h3><p>${E(C[r.k][1])}</p>${r.detail ? `<p><code>${E(r.detail)}</code></p>` : ""}</div></div>`).join("") : "";
 }
 const BAD = "HTTP/1.1 200 OK\nServer: Apache/2.4.29 (Ubuntu)\nX-Powered-By: PHP/7.2.24\nContent-Type: text/html\nSet-Cookie: PHPSESSID=abc123; path=/\nAccess-Control-Allow-Origin: *\nAccess-Control-Allow-Credentials: true";
 const GOOD = "HTTP/2 200\ncontent-type: text/html; charset=utf-8\nstrict-transport-security: max-age=63072000; includeSubDomains; preload\ncontent-security-policy: default-src 'self'; script-src 'self'; frame-ancestors 'none'; object-src 'none'\nx-content-type-options: nosniff\nreferrer-policy: strict-origin-when-cross-origin\npermissions-policy: camera=(), microphone=(), geolocation=()\nset-cookie: sid=9f8e; Secure; HttpOnly; SameSite=Lax; Path=/\nserver: nginx";

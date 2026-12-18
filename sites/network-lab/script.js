@@ -1,13 +1,13 @@
 "use strict";
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)], t = KIT.t, esc = KIT.esc;
 const T = {
- sv:{title:"Nätverkslabbet",back:"← Alla sidor",h:"Nätverkslabbet",pc:"Dator",sw:"Switch",rt:"Router",link:"Koppla ihop",del:"Ta bort",preset:"Exempel",props:"Egenskaper",toP:"IP-adress",
+ sv:{fromA: "Från dator", title:"Nätverkslabbet",back:"← Alla sidor",h:"Nätverkslabbet",pc:"Dator",sw:"Switch",rt:"Router",link:"Koppla ihop",del:"Ta bort",preset:"Exempel",props:"Egenskaper",toP:"IP-adress",
   p1:"Ett lokalt nät",p2:"Två nät + router",p3:"Felsök: fel gateway",p4:"Tomt",
   hintIdle:"Dra enheter för att flytta dem. Klicka på en enhet eller kabel för att ändra den.",hintLink:"Klicka på två enheter för att koppla ihop dem.",
   noSel:"Välj en enhet eller kabel.",name:"Namn",ip:"IP-adress",mask:"Nätmask (prefix)",gw:"Standardgateway",ifc:"Port mot {n}",swInfo:"En switch skickar vidare trafik inom samma lokala nät. Den har ingen IP-adress.",linkInfo:"Kabel mellan {a} och {b}.",
   bad:"Ogiltig IP-adress",start:"Ping från {a} till {b} …",ok:"✅ Svar från {b}! Vägen: {p}",fNoTarget:"❌ Ingen enhet har adressen {b}.",fSame:"❌ {b} ligger i samma nät men nås inte – saknas en kabel?",fGw:"❌ {b} ligger i ett annat nät och {a} har ingen fungerande gateway.",fGw2:"❌ Gatewayen {g} finns inte i {a}s lokala nät.",fRoute:"❌ Routern har ingen port i {b}s nät.",fRouteL2:"❌ Routern når inte {b} – saknas en kabel?",fBack:"❌ Paketet kom fram, men svaret hittar inte tillbaka: {b} har fel eller ingen gateway.",fSelf:"✅ Svar från dig själv (loopback).",
   help:"<b>Tips</b><ul><li>Datorer i <b>samma nät</b> (t.ex. 192.168.1.x/24) når varandra via en switch.</li><li>För att nå ett <b>annat nät</b> behövs en router, och datorn måste ha routerns IP som <b>gateway</b>.</li><li>Svaret behöver också en väg tillbaka – kolla mottagarens gateway.</li></ul>"},
- en:{title:"Network Lab",back:"← All sites",h:"Network Lab",pc:"Computer",sw:"Switch",rt:"Router",link:"Connect",del:"Delete",preset:"Example",props:"Properties",toP:"IP address",
+ en:{fromA: "From computer", title:"Network Lab",back:"← All sites",h:"Network Lab",pc:"Computer",sw:"Switch",rt:"Router",link:"Connect",del:"Delete",preset:"Example",props:"Properties",toP:"IP address",
   p1:"One local network",p2:"Two networks + router",p3:"Troubleshoot: wrong gateway",p4:"Empty",
   hintIdle:"Drag devices to move them. Click a device or cable to edit it.",hintLink:"Click two devices to connect them.",
   noSel:"Select a device or cable.",name:"Name",ip:"IP address",mask:"Netmask (prefix)",gw:"Default gateway",ifc:"Port towards {n}",swInfo:"A switch forwards traffic within the same local network. It has no IP address.",linkInfo:"Cable between {a} and {b}.",

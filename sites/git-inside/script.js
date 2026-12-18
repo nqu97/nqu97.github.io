@@ -176,7 +176,7 @@ function catFile(id) {
 
 /* ---------- rendering ---------- */
 function renderFiles() {
-  $("#files").innerHTML = Object.keys(R.wd).sort().map(p => `<div class="file"><div class="fh"><b>${E(p)}</b><button type="button" class="linkish" data-del="${E(p)}">${E(t("del"))}</button></div><textarea data-f="${E(p)}" rows="${Math.min(6, R.wd[p].split("\n").length + 1)}" spellcheck="false">${E(R.wd[p])}</textarea></div>`).join("");
+  $("#files").innerHTML = Object.keys(R.wd).sort().map(p => `<div class="file"><div class="fh"><b>${E(p)}</b><button type="button" class="linkish" data-del="${E(p)}">${E(t("del"))}</button></div><textarea data-f="${E(p)}" aria-label="${E(p)}" rows="${Math.min(6, R.wd[p].split("\n").length + 1)}" spellcheck="false">${E(R.wd[p])}</textarea></div>`).join("");
 }
 function renderTerm() { const el = $("#term"); el.innerHTML = out.slice(-200).map(o => `<div class="tl ${o.cls}">${E(o.s)}</div>`).join(""); el.scrollTop = el.scrollHeight; }
 function renderGraph() {

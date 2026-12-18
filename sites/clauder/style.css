@@ -155,7 +155,7 @@ mark{background:none;color:inherit;font-weight:700}
 .book p{margin:.1rem 0}
 .seg{display:inline-flex;border:1px solid var(--ln);border-radius:99px;overflow:hidden;margin-bottom:1rem}
 .seg button{border:0;border-radius:0;background:none;padding:.35rem .9rem;font-size:13px;min-height:0}
-.seg [aria-pressed=true]{background:var(--ac);color:#001224;font-weight:650}
+.seg [aria-pressed=true]{background:var(--ac);color:var(--on-ac);font-weight:650}
 
 /* footer */
 .foot{margin-top:3rem;border-top:1px solid var(--ln);padding-top:1rem;width:100%;font-size:14px;color:var(--mu)}
@@ -164,8 +164,8 @@ mark{background:none;color:inherit;font-weight:700}
 .foot details{margin:.35rem 0}
 .foot summary{cursor:pointer;color:var(--tx);width:max-content;max-width:100%}
 .about{padding:.3rem 0 .6rem;line-height:1.6}
-.about h3{margin:.6rem 0 .3rem;color:var(--tx)}
-.about h4{margin:1rem 0 .3rem;color:var(--tx)}
+.about h2{margin:.6rem 0 .3rem;color:var(--tx);font-size:1.17em}
+.about h3{margin:1rem 0 .3rem;color:var(--tx);font-size:1em}
 .about ul{margin:.2rem 0;padding-left:1.2rem}
 .bangs{columns:2 190px}
 .about code{background:var(--pn2);border:1px solid var(--ln);border-radius:6px;padding:0 .3rem;color:var(--tx)}

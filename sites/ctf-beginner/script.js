@@ -47,7 +47,7 @@ function score(){ return C.filter(c => solved[c[0]]).reduce((a, c) => a + c[1], 
 function render(){
   const cc = T[KIT.lang].c;
   $("#chals").innerHTML = C.map(([id, p, data]) => { const [h, d, hint] = cc[id], ok = solved[id];
-    return `<article class="card chal${ok ? " done" : ""}" data-id="${id}"><header><h3>${esc(h)}</h3><span class="tag">${p}</span></header><p class="small">${esc(d)}</p><div class="data">${esc(data)}${id === "src" ? "<!-- flag{view_source} -->" : ""}</div>
+    return `<article class="card chal${ok ? " done" : ""}" data-id="${id}"><header><h2>${esc(h)}</h2><span class="tag">${p}</span></header><p class="small">${esc(d)}</p><div class="data">${esc(data)}${id === "src" ? "<!-- flag{view_source} -->" : ""}</div>
     ${ok ? `<p class="ok small">${t("done")}</p>` : `<form><input aria-label="flag" placeholder="flag{…}" autocomplete="off" spellcheck="false"><button class="primary">${t("check")}</button></form><p class="msg" aria-live="polite"></p><details><summary>${t("hint")}</summary>${esc(hint)}</details>`}</article>`; }).join("");
   $("#pts").textContent = score(); $("#solvedN").textContent = t("solved", { n: Object.keys(solved).length, m: C.length }); board();
 }

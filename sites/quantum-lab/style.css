@@ -3,7 +3,7 @@
 .note{background:color-mix(in srgb,var(--ac) 10%,transparent);border:1px solid color-mix(in srgb,var(--ac) 35%,transparent);border-radius:10px;padding:.55rem .75rem;margin:.7rem 0 0}
 .tools{display:flex;flex-wrap:wrap;gap:.35rem}
 .tool{font:700 14px ui-monospace,monospace;min-width:2.6rem;justify-content:center}
-.tool[aria-pressed=true]{background:var(--ac);border-color:var(--ac);color:#03101f}
+.tool[aria-pressed=true]{background:var(--ac);border-color:var(--ac);color:var(--on-ac)}
 .circwrap{overflow-x:auto;margin-top:.6rem;padding-bottom:.3rem}
 .circ{display:grid;gap:.2rem;min-width:max-content}
 .wire{display:grid;grid-template-columns:4.2rem repeat(var(--cols),44px);align-items:center;position:relative}

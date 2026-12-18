@@ -21,7 +21,7 @@
 .muted{color:var(--mu)}
 .steps-h{font-size:1rem;margin:.4rem 0 .5rem}
 .steps{display:flex;flex-wrap:wrap;gap:.45rem}
-.steps button b{display:inline-grid;place-items:center;width:1.4rem;height:1.4rem;border-radius:50%;background:var(--ac);color:#001224;font-size:12px;margin-right:.15rem}
+.steps button b{display:inline-grid;place-items:center;width:1.4rem;height:1.4rem;border-radius:50%;background:var(--ac);color:var(--on-ac);font-size:12px;margin-right:.15rem}
 .steps button.warn{border-color:color-mix(in srgb,var(--ac2) 60%,var(--ln))}
 .call{margin-top:1rem;border-top:1px solid var(--ln);padding-top:.8rem}
 .call h3{margin:0 0 .5rem;font-size:1rem}

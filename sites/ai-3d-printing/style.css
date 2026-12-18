@@ -1,5 +1,5 @@
 :root{--bg:#0d1117;--panel:#151b24;--card:#1b2330;--fg:#e8edf5;--mut:#9aa6b8;--line:#283244;--acc:#ff8a3d;--acc2:#38d6c4;--bad:#ff5d6c;--ok:#4ade80;--chip:#222c3b;color-scheme:dark}
-[data-theme=light]{--bg:#f4f6fa;--panel:#fff;--card:#f7f9fc;--fg:#18202b;--mut:#5b6678;--line:#dfe4ec;--acc:#e0621a;--acc2:#0e9f90;--bad:#d9344a;--ok:#15803d;--chip:#eef2f7;color-scheme:light}
+[data-theme=light]{--bg:#f4f6fa;--panel:#fff;--card:#f7f9fc;--fg:#18202b;--mut:#5b6678;--line:#dfe4ec;--acc:#b8480c;--acc2:#0b7a6e;--bad:#c42c3d;--ok:#11692f;--chip:#eef2f7;color-scheme:light}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
 body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:hidden}
@@ -7,6 +7,7 @@ button,input,select{font:inherit;color:inherit}
 button,select{background:var(--panel);border:1px solid var(--line);border-radius:9px;padding:.45em .8em;cursor:pointer}
 button:hover{border-color:var(--acc)}
 button[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:#111}
+[data-theme=light] button[aria-pressed=true]{color:#fff}
 button:disabled{opacity:.45;cursor:default}
 :focus-visible{outline:2px solid var(--acc);outline-offset:2px}
 .top{position:sticky;top:0;z-index:10;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 18px;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
@@ -51,6 +52,7 @@ h2{font-size:clamp(22px,3vw,28px);margin:0 0 .2em}
 .legend{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px}
 .tag{display:inline-block;font-size:12px;font-weight:700;border-radius:99px;padding:.15em .7em}
 .tag.now{background:#4ade8026;color:var(--ok)}.tag.soon{background:#facc1526;color:#d9a400}.tag.future{background:#a78bfa26;color:#a78bfa}
+[data-theme=light] .tag.soon{color:#8a6200}[data-theme=light] .tag.future,[data-theme=light] .bcard .meta .lvl-pro{color:#6d3fd0}
 .pipeline{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(4,1fr);gap:12px;counter-reset:s}
 .step{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:14px;position:relative;counter-increment:s}
 .step::before{content:counter(s);position:absolute;top:12px;right:14px;font-weight:800;color:var(--line);font-size:28px;line-height:1}

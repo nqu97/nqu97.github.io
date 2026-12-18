@@ -59,11 +59,11 @@ const caesar = (s, k) => s.toUpperCase().replace(/[A-Z]/g, c => String.fromCharC
 const vig = (s, key, d) => { const k = key.toUpperCase().replace(/[^A-Z]/g, "") || "A"; let j = 0; return s.toUpperCase().replace(/[A-Z]/g, c => String.fromCharCode((c.charCodeAt(0) - 65 + d * (k.charCodeAt(j++ % k.length) - 65) + 2600) % 26 + 65)); };
 function tools(){
   const T = t("tools");
-  $("#tools").innerHTML = `<details><summary>${E(T.caesar)}</summary><input id="cIn" placeholder="${E(t("input"))}"><label class="small">${E(t("shift"))} <input type="range" id="cK" min="-25" max="25" value="-3"></label><pre id="cOut"></pre></details>
+  $("#tools").innerHTML = `<details><summary>${E(T.caesar)}</summary><input id="cIn" placeholder="${E(t("input"))}" aria-label="${E(T.caesar)}: ${E(t("input"))}"><label class="small">${E(t("shift"))} <input type="range" id="cK" min="-25" max="25" value="-3"></label><pre id="cOut"></pre></details>
   <details><summary>${E(T.morse)}</summary><pre>${Object.entries(MORSE).map(([k, v]) => `${k} ${v}`).join("   ")}</pre></details>
-  <details><summary>${E(T.ascii)}</summary><input id="aIn" placeholder="01000001 …"><pre id="aOut"></pre></details>
-  <details><summary>${E(T.vig)}</summary><input id="vIn" placeholder="${E(t("input"))}"><input id="vK" placeholder="${E(t("keyL"))}"><pre id="vOut"></pre></details>
-  <details><summary>${E(T.b64)}</summary><input id="bIn" placeholder="${E(t("input"))}"><pre id="bOut"></pre></details>`;
+  <details><summary>${E(T.ascii)}</summary><input id="aIn" placeholder="01000001 …" aria-label="${E(T.ascii)}"><pre id="aOut"></pre></details>
+  <details><summary>${E(T.vig)}</summary><input id="vIn" placeholder="${E(t("input"))}" aria-label="${E(T.vig)}: ${E(t("input"))}"><input id="vK" placeholder="${E(t("keyL"))}" aria-label="${E(T.vig)}: ${E(t("keyL"))}"><pre id="vOut"></pre></details>
+  <details><summary>${E(T.b64)}</summary><input id="bIn" placeholder="${E(t("input"))}" aria-label="${E(T.b64)}: ${E(t("input"))}"><pre id="bOut"></pre></details>`;
   const upd = () => { $("#cOut").textContent = caesar($("#cIn").value, +$("#cK").value) + `  (${$("#cK").value})`;
     const bits = $("#aIn").value.trim(); $("#aOut").textContent = /^[01\s]+$/.test(bits) ? bits.split(/\s+/).filter(Boolean).map(b => String.fromCharCode(parseInt(b, 2))).join("") : [...bits].map(c => c.charCodeAt(0).toString(2).padStart(8, "0")).join(" ");
     $("#vOut").textContent = $("#vK").value ? `${t("dec")}: ${vig($("#vIn").value, $("#vK").value, -1)}\n${t("enc")}: ${vig($("#vIn").value, $("#vK").value, 1)}` : "";

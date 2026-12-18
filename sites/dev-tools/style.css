@@ -1,4 +1,4 @@
-.tabs{display:flex;gap:.4rem;overflow-x:auto;margin-bottom:1rem;scrollbar-width:none}.tabs button{flex:0 0 auto}.tabs button[aria-selected=true]{background:var(--ac);color:#001224;border-color:var(--ac);font-weight:700}
+.tabs{display:flex;gap:.4rem;overflow-x:auto;margin-bottom:1rem;scrollbar-width:none}.tabs button{flex:0 0 auto}.tabs button[aria-selected=true]{background:var(--ac);color:var(--on-ac);border-color:var(--ac);font-weight:700}
 .view textarea{width:100%;font:13px/1.5 ui-monospace,monospace;margin-top:.6rem}
 .mono{font-family:ui-monospace,monospace}
 .re input#rP{flex:1;font-family:ui-monospace,monospace}

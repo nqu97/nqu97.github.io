@@ -2,7 +2,7 @@
 .k-main>*{margin:0}
 .metrics{display:flex;flex-wrap:wrap;gap:.4rem;margin-top:.7rem}
 .chip{border-radius:99px;padding:.3rem .85rem;font-size:13.5px}
-.chip[aria-pressed=true]{background:var(--ac);border-color:var(--ac);color:#001224;font-weight:700}
+.chip[aria-pressed=true]{background:var(--ac);border-color:var(--ac);color:var(--on-ac);font-weight:700}
 html[data-theme=light] .chip[aria-pressed=true]{color:#fff}
 .status{min-height:0;margin:.5rem 0 0;color:var(--mu)}.status:empty{display:none}
 .layout{display:grid;grid-template-columns:minmax(300px,460px) minmax(0,1fr);gap:1rem;align-items:start}

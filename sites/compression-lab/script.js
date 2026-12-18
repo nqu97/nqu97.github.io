@@ -2,7 +2,7 @@
 "use strict";
 const $ = s => document.querySelector(s), E = KIT.esc, t = KIT.t;
 const D = {
-  sv: { title: "Komprimeringslabbet", h: "Komprimeringslabbet", back: "← Alla sidor", h1: "Komprimeringslabbet",
+  sv: { stepA: "Steg", title: "Komprimeringslabbet", h: "Komprimeringslabbet", back: "← Alla sidor", h1: "Komprimeringslabbet",
     lead: "Zip, gzip och PNG använder två gamla knep tillsammans. LZ77 ersätter upprepningar med en hänvisning bakåt, och Huffman ger vanliga tecken korta koder. Skriv en text och se båda arbeta.",
     exL: "Exempel", txtL: "Text", sumH: "Hur mycket mindre blir den?", hufH: "Huffman: korta koder för vanliga tecken",
     hufLead: "Tecknen sorteras efter hur ofta de förekommer. De två ovanligaste slås ihop tills ett träd återstår. Vänster gren är 0 och höger gren är 1.", treeA: "Huffman-träd",
@@ -15,7 +15,7 @@ const D = {
     entropy: "{c} tecken, {u} olika. Entropi: {h} bitar per tecken (mot 8 i vanlig text). Huffman använder i snitt {a} bitar per tecken.", empty: "Skriv någon text ovan.",
     th: ["Tecken", "Antal", "Kod", "Bitar"], space: "mellanslag", nl: "radbrytning",
     ex: { banana: "Banan", sv: "Svensk text", rep: "Mycket upprepning", dna: "DNA", rand: "Slumptecken" } },
-  en: { title: "Compression lab", h: "Compression lab", back: "← All sites", h1: "Compression lab",
+  en: { stepA: "Step", title: "Compression lab", h: "Compression lab", back: "← All sites", h1: "Compression lab",
     lead: "Zip, gzip and PNG use two old tricks together. LZ77 replaces repetitions with a reference back, and Huffman gives common characters short codes. Type a text and watch both work.",
     exL: "Example", txtL: "Text", sumH: "How much smaller does it get?", hufH: "Huffman: short codes for common characters",
     hufLead: "The characters are sorted by how often they occur. The two rarest are merged until one tree remains. The left branch is 0 and the right branch is 1.", treeA: "Huffman tree",

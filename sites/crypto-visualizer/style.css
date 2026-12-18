@@ -1,4 +1,4 @@
-.tabs{margin-bottom:1rem}.tabs button[aria-selected=true]{background:var(--ac);color:#001224;border-color:var(--ac);font-weight:700}
+.tabs{margin-bottom:1rem}.tabs button[aria-selected=true]{background:var(--ac);color:var(--on-ac);border-color:var(--ac);font-weight:700}
 .lbl{display:grid;gap:.3rem}.lbl textarea{width:100%;font-family:ui-monospace,monospace;font-size:1.05rem}
 .ctl{margin-top:.8rem}
 section.card+section.card{margin-top:1rem}

@@ -11,14 +11,14 @@
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<header class="k-top"><a class="k-back" href="../../" data-t="back">← Alla sidor</a><span class="k-title" data-t="h">Utvecklarverktyg</span><div class="k-langs" role="group" aria-label="Språk / Language"><button type="button" data-l="sv">SV</button><button type="button" data-l="en">EN</button></div></header>
+<header class="k-top"><a class="k-back" href="../../" data-t="back">← Alla sidor</a><h1 class="k-title" data-t="h">Utvecklarverktyg</h1><div class="k-langs" role="group" aria-label="Språk / Language"><button type="button" data-l="sv">SV</button><button type="button" data-l="en">EN</button></div></header>
 <main class="k-main">
   <nav class="tabs" id="tabs" role="tablist" data-scrollx>
     <button role="tab" data-v="json">{ } JSON</button><button role="tab" data-v="re">.* Regex</button><button role="tab" data-v="col">🎨 <span data-t="tCol">Färg</span></button><button role="tab" data-v="qr">▦ QR</button><button role="tab" data-v="cron">⏱ Cron</button><button role="tab" data-v="misc">🔧 <span data-t="tMisc">UUID & tid</span></button>
   </nav>
   <section class="card view" data-view="json">
     <div class="row"><button id="jFmt" class="primary" type="button" data-t="fmt">Formatera</button><button id="jMin" type="button" data-t="min">Minifiera</button><label class="row small"><span data-t="indent">Indrag</span> <select id="jInd"><option>2</option><option>4</option><option value="t">Tab</option></select></label><button id="jCopy" type="button" data-t="copy">Kopiera</button><span id="jMsg" class="small"></span></div>
-    <textarea id="jIn" rows="16" spellcheck="false">{"namn":"Luki","sidor":["hub","dashboard"],"aktiv":true,"poäng":42}</textarea>
+    <textarea id="jIn" rows="16" spellcheck="false" aria-label="JSON-indata" data-ta="jsonA">{"namn":"Luki","sidor":["hub","dashboard"],"aktiv":true,"poäng":42}</textarea>
   </section>
   <section class="card view" data-view="re" hidden>
     <div class="row re"><span class="mono">/</span><input id="rP" value="(\d{4})-(\d{2})-(\d{2})" spellcheck="false" aria-label="pattern"><span class="mono">/</span><input id="rF" value="g" size="4" aria-label="flags"></div>

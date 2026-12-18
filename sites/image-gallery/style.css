@@ -9,7 +9,7 @@ h1{font-size:2rem;margin-top:10px}
 .filters,.actions{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
 .btn,.filters button{font:inherit;font-size:.9rem;color:var(--text);background:var(--card);border:1px solid var(--line);border-radius:99px;padding:7px 14px;cursor:pointer;user-select:none}
 .btn:hover,.filters button:hover{border-color:var(--accent)}
-.filters button.on,.btn[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:#fff}
+.filters button.on,.btn[aria-pressed="true"]{background:#be185d;border-color:#be185d;color:#fff}
 .filters button small{opacity:.7;margin-left:4px}
 .size{display:flex;gap:6px;align-items:center;font-size:.85rem;color:var(--muted)}
 .size input{accent-color:var(--accent)}

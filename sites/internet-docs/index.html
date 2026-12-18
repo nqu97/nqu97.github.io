@@ -45,7 +45,10 @@
     }
     [data-theme="light"] .diagram .hl  { color: #0969da; }
     [data-theme="light"] .diagram .hl2 { color: #1a7f37; }
-    [data-theme="light"] .diagram .hl3 { color: #9a6700; }
+    [data-theme="light"] .diagram .hl3 { color: #7d5800; }
+    [data-theme="light"] .box.warn, [data-theme="light"] .pill.always { color: #7d5800; }
+    [data-theme="light"] .box.danger, [data-theme="light"] .pill.never { color: #b42318; }
+    [data-theme="light"] .cat-btn.all-btn.active, [data-theme="light"] .nav-sub a.active, [data-theme="light"] #toc-list a.active { color: #0969da; }
     [data-theme="light"] code { color: #0550ae; background: #eaf0f8; border-color: #c8d0da; }
     [data-theme="light"] #search-input { background: #f0f3f6; border-color: #8da3c0; color: #1f2328; }
     [data-theme="light"] .copy-btn.copied { color: #ffffff; }
@@ -73,6 +76,7 @@
       z-index: 100;
     }
     .topbar .brand {
+      margin: 0;
       font-size: 15px;
       font-weight: 700;
       color: var(--text-bright);
@@ -200,7 +204,7 @@
       background: none;
       border: none;
       cursor: pointer;
-      color: #627080;
+      color: var(--text-muted);
       font-size: 12.5px;
       text-align: left;
       border-left: 3px solid transparent;
@@ -248,7 +252,7 @@
       font-weight: 700;
       text-transform: uppercase;
       letter-spacing: .12em;
-      color: #3a4550;
+      color: var(--text-muted);
       padding: 18px 14px 5px;
       white-space: nowrap;
       overflow: hidden;
@@ -262,7 +266,7 @@
     .nav-sub a {
       display: block;
       padding: 5px 14px 5px 24px;
-      color: #5a6e7e;
+      color: var(--text-muted);
       text-decoration: none;
       font-size: 12px;
       border-left: 2px solid transparent;
@@ -349,7 +353,7 @@
       min-height: 100px;
     }
     .card .icon { font-size: 20px; margin-bottom: 8px; }
-    .card h4 { margin: 0 0 5px; font-size: 13.5px; color: var(--text-bright); }
+    .card h3, .card h4 { margin: 0 0 5px; font-size: 13.5px; color: var(--text-bright); }
     .card p { font-size: 12.5px; color: var(--text-muted); margin: 0; max-width: none; }
 
     /* Boxes */
@@ -484,11 +488,11 @@
       padding: 3px 8px;
       font-size: 11px;
       line-height: 1.45;
-      color: #5a6e7e;
+      color: var(--text-muted);
       text-decoration: none;
       border-left: 2px solid transparent;
       border-radius: 0 3px 3px 0;
-      opacity: .72;
+      opacity: .9;
       transition: color .12s, background .12s, border-color .12s, opacity .12s;
       word-break: normal;
     }
@@ -531,7 +535,7 @@
       border: 1px solid #2e3c4e;
       border-radius: 4px;
       font-size: 10px;
-      color: #4e6070;
+      color: #8b949e;
       padding: 1px 5px;
       font-family: inherit;
       line-height: 1.6;
@@ -750,7 +754,7 @@
     .back-hub:hover{color:inherit}
     .lang-sw{display:flex;border:1px solid var(--border);border-radius:999px;overflow:hidden;flex-shrink:0}
     .lang-sw a{padding:4px 10px;font-size:12px;font-weight:600;color:var(--text-muted);text-decoration:none}
-    .lang-sw a[aria-current]{background:var(--accent);color:#fff}
+    .lang-sw a[aria-current]{background:var(--accent);color:var(--bg)}
     .lang-sw a:hover{color:var(--text)}
   </style>
   <script src="boot.js"></script>
@@ -767,7 +771,7 @@
     <span class="bar"></span>
   </button>
   <a class="back-hub" href="../../" title="Alla sidor">←</a>
-  <div class="brand">🌐 <span>Nätverks</span>dokumentation</div>
+  <h1 class="brand">🌐 <span>Nätverks</span>dokumentation</h1>
 
   <div class="search-wrap">
     <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
@@ -896,10 +900,10 @@
       <p class="lead">Internet är ett globalt nätverk av sammankopplade datorer och enheter som kommunicerar via standardiserade protokoll.</p>
       <p>Internet består av miljontals nätverk – hemmanätverk, företagsnätverk, universitets­nätverk och datacenternätverk – som alla är sammankopplade via <strong>Internetleverantörer (ISP:er)</strong>. Data skickas i form av <strong>paket</strong> – små datablock som routas oberoende av varandra och sätts ihop igen vid mottagaren.</p>
       <div class="card-grid">
-        <div class="card"><div class="icon">📦</div><h4>Paketswitching</h4><p>Data delas upp i paket. Varje paket tar sin egen väg och sammanfogas hos mottagaren.</p></div>
-        <div class="card"><div class="icon">🔗</div><h4>TCP/IP-modellen</h4><p>Det grundläggande protokollstacket: IP hanterar adressering, TCP garanterar leverans.</p></div>
-        <div class="card"><div class="icon">🌐</div><h4>ISP-hierarki</h4><p>Tier-1 (globalt ryggmärg), Tier-2 (regionalt) och Tier-3 (lokala leverantörer).</p></div>
-        <div class="card"><div class="icon">🔄</div><h4>Routing</h4><p>Routers vidarebefordrar paket baserat på routingtabeller och hittar effektivaste vägen.</p></div>
+        <div class="card"><div class="icon">📦</div><h3>Paketswitching</h3><p>Data delas upp i paket. Varje paket tar sin egen väg och sammanfogas hos mottagaren.</p></div>
+        <div class="card"><div class="icon">🔗</div><h3>TCP/IP-modellen</h3><p>Det grundläggande protokollstacket: IP hanterar adressering, TCP garanterar leverans.</p></div>
+        <div class="card"><div class="icon">🌐</div><h3>ISP-hierarki</h3><p>Tier-1 (globalt ryggmärg), Tier-2 (regionalt) och Tier-3 (lokala leverantörer).</p></div>
+        <div class="card"><div class="icon">🔄</div><h3>Routing</h3><p>Routers vidarebefordrar paket baserat på routingtabeller och hittar effektivaste vägen.</p></div>
       </div>
       <div class="diagram"><span class="hl">Din dator</span> ──── <span class="hl2">Hem-router</span> ──── <span class="hl3">ISP</span> ──── Internet ──── <span class="hl3">ISP</span> ──── <span class="hl2">Server-router</span> ──── <span class="hl">Webbserver</span>
 
@@ -948,10 +952,10 @@ nätverksförhållanden (hastighet, belastning, tillgänglighet).</div>
       </ol>
       <div class="box warn"><strong>Portvidarebefordran (Port Forwarding)</strong>Om du öppnar portar i din router exponeras de direkt mot internet. Öppna enbart de portar som verkligen behövs.</div>
       <div class="card-grid">
-        <div class="card"><div class="icon">📡</div><h4>DHCP-server</h4><p>Tilldelar automatiskt privata IP-adresser till enheter i hemmanätverket.</p></div>
-        <div class="card"><div class="icon">🔒</div><h4>WPA3-kryptering</h4><p>Krypterar trådlös kommunikation mellan enheterna och routern.</p></div>
-        <div class="card"><div class="icon">📊</div><h4>QoS</h4><p>Prioriterar viss trafik (t.ex. videosamtal) framför annan.</p></div>
-        <div class="card"><div class="icon">🌐</div><h4>DNS-vidarebefordran</h4><p>Skickar DNS-förfrågningar till ISP:ns eller valda DNS-servrar.</p></div>
+        <div class="card"><div class="icon">📡</div><h3>DHCP-server</h3><p>Tilldelar automatiskt privata IP-adresser till enheter i hemmanätverket.</p></div>
+        <div class="card"><div class="icon">🔒</div><h3>WPA3-kryptering</h3><p>Krypterar trådlös kommunikation mellan enheterna och routern.</p></div>
+        <div class="card"><div class="icon">📊</div><h3>QoS</h3><p>Prioriterar viss trafik (t.ex. videosamtal) framför annan.</p></div>
+        <div class="card"><div class="icon">🌐</div><h3>DNS-vidarebefordran</h3><p>Skickar DNS-förfrågningar till ISP:ns eller valda DNS-servrar.</p></div>
       </div>
     </section>
 
@@ -998,9 +1002,9 @@ Router håller en <span class="hl2">NAT-tabell</span>:
       <h2>Hur internetleverantörer fungerar</h2>
       <p class="lead">En ISP (Internet Service Provider) fungerar som mellanled mellan ditt hem eller företag och resten av internet. De kopplar ihop ditt nät med det globala nätverket av nät.</p>
       <div class="card-grid">
-        <div class="card"><div class="icon">📡</div><h4>Ansluter dig fysiskt</h4><p>Via fiber, kabel, mobilnät (4G/5G), DSL eller radiolänk beroende på tillgänglig infrastruktur.</p></div>
-        <div class="card"><div class="icon">🔢</div><h4>Ger nätverksåtkomst</h4><p>Tilldelar IP-adress, hanterar routing och tillhandahåller DNS-servrar.</p></div>
-        <div class="card"><div class="icon">🌐</div><h4>Kopplar till andra nät</h4><p>Köper, byter eller hyr kapacitet från större nät via transit och peering för att nå hela internet.</p></div>
+        <div class="card"><div class="icon">📡</div><h3>Ansluter dig fysiskt</h3><p>Via fiber, kabel, mobilnät (4G/5G), DSL eller radiolänk beroende på tillgänglig infrastruktur.</p></div>
+        <div class="card"><div class="icon">🔢</div><h3>Ger nätverksåtkomst</h3><p>Tilldelar IP-adress, hanterar routing och tillhandahåller DNS-servrar.</p></div>
+        <div class="card"><div class="icon">🌐</div><h3>Kopplar till andra nät</h3><p>Köper, byter eller hyr kapacitet från större nät via transit och peering för att nå hela internet.</p></div>
       </div>
       <h3>Accesstyper</h3>
       <table>
@@ -1077,10 +1081,10 @@ Router håller en <span class="hl2">NAT-tabell</span>:
     <section id="isp-nat-cgnat" data-cat="isp">
       <h2>NAT, bridge mode, CGNAT och port forwarding</h2>
       <div class="card-grid">
-        <div class="card"><div class="icon">🔄</div><h4>NAT</h4><p>Network Address Translation – routern översätter dina privata IP-adresser till en enda publik IP. Alla hemenheter delar en publik adress.</p></div>
-        <div class="card"><div class="icon">🌉</div><h4>Bridge mode</h4><p>ISP-boxen slutar routa trafik och fungerar bara som länk. Din egen router tar över NAT, DHCP och brandvägg.</p></div>
-        <div class="card"><div class="icon">🏭</div><h4>CGNAT</h4><p>Carrier-Grade NAT – ISP:n kör ett extra NAT-lager. Du delar publik IPv4 med många andra kunder. Försvårar self-hosting och port forwarding.</p></div>
-        <div class="card"><div class="icon">🚪</div><h4>Port forwarding</h4><p>Routern skickar inkommande trafik på en port vidare till en intern enhet. Kräver publik IPv4 eller fungerande IPv6.</p></div>
+        <div class="card"><div class="icon">🔄</div><h3>NAT</h3><p>Network Address Translation – routern översätter dina privata IP-adresser till en enda publik IP. Alla hemenheter delar en publik adress.</p></div>
+        <div class="card"><div class="icon">🌉</div><h3>Bridge mode</h3><p>ISP-boxen slutar routa trafik och fungerar bara som länk. Din egen router tar över NAT, DHCP och brandvägg.</p></div>
+        <div class="card"><div class="icon">🏭</div><h3>CGNAT</h3><p>Carrier-Grade NAT – ISP:n kör ett extra NAT-lager. Du delar publik IPv4 med många andra kunder. Försvårar self-hosting och port forwarding.</p></div>
+        <div class="card"><div class="icon">🚪</div><h3>Port forwarding</h3><p>Routern skickar inkommande trafik på en port vidare till en intern enhet. Kräver publik IPv4 eller fungerande IPv6.</p></div>
       </div>
       <div class="diagram"><strong>ISP-router-läge (standard)</strong>
 
@@ -1156,9 +1160,9 @@ Internet kan inte nå din router direkt – det finns inget hål i ISP:s NAT.</d
       <h2>Transit, peering och IXP</h2>
       <p>ISP:er "skapar" inte internet – de kopplar sitt nät till andra nät. Det sker på två huvudsakliga sätt.</p>
       <div class="card-grid">
-        <div class="card"><div class="icon">💰</div><h4>IP Transit</h4><p>ISP:n betalar en större operatör för att bära trafiken vidare till hela internet. Enkel men dyrare modell.</p></div>
-        <div class="card"><div class="icon">🤝</div><h4>Peering</h4><p>Två nät kopplar ihop sig direkt och byter trafik utan att en tredje part transporterar den. Lägre kostnad och latens.</p></div>
-        <div class="card"><div class="icon">🏢</div><h4>IXP</h4><p>Internet Exchange Point – en fysisk mötesplats där många nät ansluter för att peera. Netnod är ett exempel i Sverige.</p></div>
+        <div class="card"><div class="icon">💰</div><h3>IP Transit</h3><p>ISP:n betalar en större operatör för att bära trafiken vidare till hela internet. Enkel men dyrare modell.</p></div>
+        <div class="card"><div class="icon">🤝</div><h3>Peering</h3><p>Två nät kopplar ihop sig direkt och byter trafik utan att en tredje part transporterar den. Lägre kostnad och latens.</p></div>
+        <div class="card"><div class="icon">🏢</div><h3>IXP</h3><p>Internet Exchange Point – en fysisk mötesplats där många nät ansluter för att peera. Netnod är ett exempel i Sverige.</p></div>
       </div>
       <div class="box warn"><strong>IXP ger inte full internetåtkomst</strong>En IXP som Netnod är en mötesplats för peering – inte en internetleverantör. Du når de nät som finns representerade där, men inte automatiskt hela internet. För full reachability krävs transit från en backbone-operatör.</div>
       <div class="diagram"><span class="hl">Din dator / mobil</span>
@@ -1196,9 +1200,9 @@ Internet kan inte nå din router direkt – det finns inget hål i ISP:s NAT.</d
       <h2>Tier 1-nät och backbone</h2>
       <p>Internet-hierarkin brukar delas in i tre nivåer baserat på hur ett nät når resten av internet.</p>
       <div class="card-grid">
-        <div class="card"><div class="icon">🌍</div><h4>Tier 1</h4><p>Globalt backbone-nät som når hela internet utan att köpa transit. Når andra nät via settlement-free peering. Exempel: Arelion (AS1299), Lumen (AS3356), Cogent, GTT.</p></div>
-        <div class="card"><div class="icon">🏙️</div><h4>Tier 2</h4><p>Regional eller nationell operatör. Köper transit från Tier 1 och peerar med andra nät. Säljer transit till Tier 3.</p></div>
-        <div class="card"><div class="icon">🏠</div><h4>Tier 3</h4><p>Lokal ISP som enbart köper transit. Ansluter slutanvändare och företag till internet.</p></div>
+        <div class="card"><div class="icon">🌍</div><h3>Tier 1</h3><p>Globalt backbone-nät som når hela internet utan att köpa transit. Når andra nät via settlement-free peering. Exempel: Arelion (AS1299), Lumen (AS3356), Cogent, GTT.</p></div>
+        <div class="card"><div class="icon">🏙️</div><h3>Tier 2</h3><p>Regional eller nationell operatör. Köper transit från Tier 1 och peerar med andra nät. Säljer transit till Tier 3.</p></div>
+        <div class="card"><div class="icon">🏠</div><h3>Tier 3</h3><p>Lokal ISP som enbart köper transit. Ansluter slutanvändare och företag till internet.</p></div>
       </div>
       <div class="diagram"><strong>Hela hierarkin från dig till servern</strong>
 
@@ -1241,10 +1245,10 @@ Internet kan inte nå din router direkt – det finns inget hål i ISP:s NAT.</d
       <h2>Internet-backbonet</h2>
       <p class="lead">Internet-backbonet är den centrala infrastrukturen i det globala nätverket – de största och snabbaste näten sammanlänkade via fiberoptiska kablar med extremt hög kapacitet. Det fungerar som "huvudvägen" för datatrafik mellan länder och kontinenter.</p>
       <div class="card-grid">
-        <div class="card"><div class="icon">💡</div><h4>Fiberoptik</h4><p>Möjliggör dataöverföring med ljusets hastighet och erbjuder nästan obegränsad bandbredd. Grunden för all modern stamnätsinfrastruktur.</p></div>
-        <div class="card"><div class="icon">🔀</div><h4>Routrar &amp; switchar</h4><p>Högpresterande enheter som analyserar datapaket och skickar dem vidare längs den mest effektiva vägen med hjälp av BGP.</p></div>
-        <div class="card"><div class="icon">🏗️</div><h4>Datacenter</h4><p>Centrala anläggningar som lagrar och bearbetar enorma mängder data. Anslutna till backbonet via höghastighetsfiber.</p></div>
-        <div class="card"><div class="icon">🌊</div><h4>Undervattenskablar</h4><p>Mer än 99 % av all interkontinental internettrafik färdas genom fiberoptiska kablar på havets botten.</p></div>
+        <div class="card"><div class="icon">💡</div><h3>Fiberoptik</h3><p>Möjliggör dataöverföring med ljusets hastighet och erbjuder nästan obegränsad bandbredd. Grunden för all modern stamnätsinfrastruktur.</p></div>
+        <div class="card"><div class="icon">🔀</div><h3>Routrar &amp; switchar</h3><p>Högpresterande enheter som analyserar datapaket och skickar dem vidare längs den mest effektiva vägen med hjälp av BGP.</p></div>
+        <div class="card"><div class="icon">🏗️</div><h3>Datacenter</h3><p>Centrala anläggningar som lagrar och bearbetar enorma mängder data. Anslutna till backbonet via höghastighetsfiber.</p></div>
+        <div class="card"><div class="icon">🌊</div><h3>Undervattenskablar</h3><p>Mer än 99 % av all interkontinental internettrafik färdas genom fiberoptiska kablar på havets botten.</p></div>
       </div>
       <h3>Hur det fungerar</h3>
       <table>
@@ -1381,10 +1385,10 @@ oberoende av om DNSSEC-signeringen fungerar eller inte.</div>
       <h2>Är internet en server?</h2>
       <p class="lead">Nej. Det finns ingen "internetserver" eller "internetcentral" som driver allting. Internet är ett globalt, distribuerat system av sammankopplade nät.</p>
       <div class="card-grid">
-        <div class="card"><div class="icon">🔀</div><h4>Routrar &amp; backbone</h4><p>Trafiken bärs av miljontals routrar, fiberkablar och backbone-nät. Inget enskilt centralt system.</p></div>
-        <div class="card"><div class="icon">🏢</div><h4>ISP:er</h4><p>Tusentals operatörer världen över kopplar upp sina nät till varandra. Ingen enskild äger "internet".</p></div>
-        <div class="card"><div class="icon">📖</div><h4>DNS-systemet</h4><p>Root-servrarna är distribuerade globalt via anycast – hundratals instanser i många länder bakom 13 namngivna identiteter.</p></div>
-        <div class="card"><div class="icon">🏗️</div><h4>Protokoll</h4><p>TCP/IP, BGP, DNS och andra öppna standarder gör att alla nät kan kommunicera utan central koordination.</p></div>
+        <div class="card"><div class="icon">🔀</div><h3>Routrar &amp; backbone</h3><p>Trafiken bärs av miljontals routrar, fiberkablar och backbone-nät. Inget enskilt centralt system.</p></div>
+        <div class="card"><div class="icon">🏢</div><h3>ISP:er</h3><p>Tusentals operatörer världen över kopplar upp sina nät till varandra. Ingen enskild äger "internet".</p></div>
+        <div class="card"><div class="icon">📖</div><h3>DNS-systemet</h3><p>Root-servrarna är distribuerade globalt via anycast – hundratals instanser i många länder bakom 13 namngivna identiteter.</p></div>
+        <div class="card"><div class="icon">🏗️</div><h3>Protokoll</h3><p>TCP/IP, BGP, DNS och andra öppna standarder gör att alla nät kan kommunicera utan central koordination.</p></div>
       </div>
       <div class="diagram"><strong>Myt vs verklighet</strong>
 
@@ -1413,9 +1417,9 @@ Internet = summan av sammankopplade nät, inte en plats.</div>
       <h2>Bli din egen internetleverantör</h2>
       <p>Det går att bygga ett eget nät och i praktiken agera som ISP. Du "skapar" inte internet från scratch – du kopplar ditt nät till det befintliga internet via transit och/eller peering.</p>
       <div class="card-grid">
-        <div class="card"><div class="icon">🏠</div><h4>Privat eget nät</h4><p>Eget AS för din organisation eller homelab. Ingen publik tjänst – kräver normalt inte PTS-anmälan men kräver RIPE NCC-resurser.</p></div>
-        <div class="card"><div class="icon">📡</div><h4>Liten lokal ISP / WISP</h4><p>Lokalt nät med radiolänk eller fiber till ett område. Kräver ASN, IP-resurser, upstream-transit och PTS-anmälan om publik tjänst.</p></div>
-        <div class="card"><div class="icon">🏢</div><h4>Full ISP</h4><p>Säljer internetaccess till kunder. Kräver juridiskt upplägg, PTS-anmälan, NOC-drift, abuse-hantering, support och ekonomisk modell.</p></div>
+        <div class="card"><div class="icon">🏠</div><h3>Privat eget nät</h3><p>Eget AS för din organisation eller homelab. Ingen publik tjänst – kräver normalt inte PTS-anmälan men kräver RIPE NCC-resurser.</p></div>
+        <div class="card"><div class="icon">📡</div><h3>Liten lokal ISP / WISP</h3><p>Lokalt nät med radiolänk eller fiber till ett område. Kräver ASN, IP-resurser, upstream-transit och PTS-anmälan om publik tjänst.</p></div>
+        <div class="card"><div class="icon">🏢</div><h3>Full ISP</h3><p>Säljer internetaccess till kunder. Kräver juridiskt upplägg, PTS-anmälan, NOC-drift, abuse-hantering, support och ekonomisk modell.</p></div>
       </div>
       <h3>Vad du behöver tekniskt</h3>
       <table>
@@ -1439,12 +1443,12 @@ Internet = summan av sammankopplade nät, inte en plats.</div>
       <h2>Nätverkstopologier</h2>
       <p>En nätverkstopologi beskriver hur enheter är kopplade till varandra – både fysiskt och logiskt.</p>
       <div class="card-grid">
-        <div class="card"><div class="icon">⭐</div><h4>Stjärntopologi</h4><p>Alla enheter ansluter till en central switch/router. Vanligast i hemmanätverk.</p></div>
-        <div class="card"><div class="icon">🔗</div><h4>Busstopologi</h4><p>Alla enheter delar ett gemensamt medium. Historisk – sällan används idag.</p></div>
-        <div class="card"><div class="icon">🔄</div><h4>Ringtopologi</h4><p>Enheter kopplade i en cirkel. Token Ring är det klassiska exemplet.</p></div>
-        <div class="card"><div class="icon">🕸️</div><h4>Mesh-topologi</h4><p>Varje nod ansluter till flera andra. Hög redundans – används i internet och mesh-wifi.</p></div>
-        <div class="card"><div class="icon">🌲</div><h4>Trädtopologi</h4><p>Hierarkisk struktur – kombinerar bus och stjärna. Vanlig i företagsnätverk.</p></div>
-        <div class="card"><div class="icon">🔀</div><h4>Hybridtopologi</h4><p>Kombination av flera topologier. Flexibel och skalbar.</p></div>
+        <div class="card"><div class="icon">⭐</div><h3>Stjärntopologi</h3><p>Alla enheter ansluter till en central switch/router. Vanligast i hemmanätverk.</p></div>
+        <div class="card"><div class="icon">🔗</div><h3>Busstopologi</h3><p>Alla enheter delar ett gemensamt medium. Historisk – sällan används idag.</p></div>
+        <div class="card"><div class="icon">🔄</div><h3>Ringtopologi</h3><p>Enheter kopplade i en cirkel. Token Ring är det klassiska exemplet.</p></div>
+        <div class="card"><div class="icon">🕸️</div><h3>Mesh-topologi</h3><p>Varje nod ansluter till flera andra. Hög redundans – används i internet och mesh-wifi.</p></div>
+        <div class="card"><div class="icon">🌲</div><h3>Trädtopologi</h3><p>Hierarkisk struktur – kombinerar bus och stjärna. Vanlig i företagsnätverk.</p></div>
+        <div class="card"><div class="icon">🔀</div><h3>Hybridtopologi</h3><p>Kombination av flera topologier. Flexibel och skalbar.</p></div>
       </div>
     </section>
 
@@ -1498,10 +1502,10 @@ Internet = summan av sammankopplade nät, inte en plats.</div>
                 │
     Spelare C ──┘</div>
       <div class="card-grid">
-        <div class="card"><div class="icon">⚡</div><h4>Fördel: Låg latens</h4><p>Direkt anslutning ger ofta lägre ping om spelarna befinner sig nära varandra.</p></div>
-        <div class="card"><div class="icon">💰</div><h4>Fördel: Lägre kostnad</h4><p>Speltillverkaren behöver inte driva dyra dedicated servrar.</p></div>
-        <div class="card"><div class="icon">🔓</div><h4>Nackdel: IP exponeras</h4><p>Spelarna ser varandras offentliga IP-adresser, vilket möjliggör DoS-attacker.</p></div>
-        <div class="card"><div class="icon">📶</div><h4>Nackdel: Nätverksberoende</h4><p>Upplevelsen beror på den svagaste spelarens uppkoppling.</p></div>
+        <div class="card"><div class="icon">⚡</div><h3>Fördel: Låg latens</h3><p>Direkt anslutning ger ofta lägre ping om spelarna befinner sig nära varandra.</p></div>
+        <div class="card"><div class="icon">💰</div><h3>Fördel: Lägre kostnad</h3><p>Speltillverkaren behöver inte driva dyra dedicated servrar.</p></div>
+        <div class="card"><div class="icon">🔓</div><h3>Nackdel: IP exponeras</h3><p>Spelarna ser varandras offentliga IP-adresser, vilket möjliggör DoS-attacker.</p></div>
+        <div class="card"><div class="icon">📶</div><h3>Nackdel: Nätverksberoende</h3><p>Upplevelsen beror på den svagaste spelarens uppkoppling.</p></div>
       </div>
     </section>
 
@@ -1638,9 +1642,9 @@ Med VPN:
       <h2>Steams mål för peer-to-peer-nätverk</h2>
       <p>Steam försöker skapa förhållanden där <strong>ingen behöver dela sin IP-adress för att upprätta en bra anslutning</strong>. Tills dess försöker Valve:</p>
       <div class="card-grid">
-        <div class="card"><div class="icon">🔒</div><h4>Dölja IP-adresser</h4><p>För så många spelare som möjligt via reläer och SDR-nätverket.</p></div>
-        <div class="card"><div class="icon">⚡</div><h4>Leverera bra nätverksupplevelse</h4><p>Balansera sekretess mot prestanda via intelligenta relä- och direktanslutningsbeslut.</p></div>
-        <div class="card"><div class="icon">🛡️</div><h4>Ge spelaren kontroll</h4><p>Inställningarna ger varje spelare möjlighet att bestämma sin sekretessnivå.</p></div>
+        <div class="card"><div class="icon">🔒</div><h3>Dölja IP-adresser</h3><p>För så många spelare som möjligt via reläer och SDR-nätverket.</p></div>
+        <div class="card"><div class="icon">⚡</div><h3>Leverera bra nätverksupplevelse</h3><p>Balansera sekretess mot prestanda via intelligenta relä- och direktanslutningsbeslut.</p></div>
+        <div class="card"><div class="icon">🛡️</div><h3>Ge spelaren kontroll</h3><p>Inställningarna ger varje spelare möjlighet att bestämma sin sekretessnivå.</p></div>
       </div>
     </section>
 
@@ -1798,10 +1802,10 @@ Ekonomiska incitament formar var i kedjan angriparen investerar mest.</div>
       <h2>2.4 Networking Basics</h2>
       <p class="lead">Networking Basics är den teoretiska grunden för hur värdar, nätsegment och tjänster kommunicerar. Utan nätverksförståelse går det inte att resonera korrekt om exponering, segmentering eller lateral movement.</p>
       <div class="card-grid">
-        <div class="card"><div class="icon">🔢</div><h4>IP-adressering</h4><p>Logisk adressering av värdar via IPv4/IPv6, subnetting och CIDR.</p></div>
-        <div class="card"><div class="icon">📡</div><h4>Routing & Switching</h4><p>Hur trafik vidarebefordras mellan nätsegment via router och switch.</p></div>
-        <div class="card"><div class="icon">🔄</div><h4>NAT & DHCP</h4><p>Adressöversättning och dynamisk IP-tilldelning i lokala nät.</p></div>
-        <div class="card"><div class="icon">📖</div><h4>DNS & Portar</h4><p>Namnupplösning och tjänsteidentifiering via portnummer.</p></div>
+        <div class="card"><div class="icon">🔢</div><h3>IP-adressering</h3><p>Logisk adressering av värdar via IPv4/IPv6, subnetting och CIDR.</p></div>
+        <div class="card"><div class="icon">📡</div><h3>Routing & Switching</h3><p>Hur trafik vidarebefordras mellan nätsegment via router och switch.</p></div>
+        <div class="card"><div class="icon">🔄</div><h3>NAT & DHCP</h3><p>Adressöversättning och dynamisk IP-tilldelning i lokala nät.</p></div>
+        <div class="card"><div class="icon">📖</div><h3>DNS & Portar</h3><p>Namnupplösning och tjänsteidentifiering via portnummer.</p></div>
       </div>
       <div class="box warn"><strong>Säkerhetsrelevans</strong>Många säkerhetsincidenter beror inte på kodfel utan på att system är kopplade på ett sätt som gör obehörig reachability möjlig. Nätverksmodellering är ett grundläggande analysverktyg.</div>
     </section>
@@ -2042,10 +2046,10 @@ Ekonomiska incitament formar var i kedjan angriparen investerar mest.</div>
       <h2>3. Hur allt hänger ihop</h2>
       <p class="lead">Cybersäkerhet kan förstås som fyra sammankopplade domäner. Brist i en domän kan neutralisera styrka i en annan.</p>
       <div class="card-grid">
-        <div class="card"><div class="icon">🌐</div><h4>Infrastruktursäkerhet</h4><p>Networking Basics, Network Layer, Transport, WiFi, Firewalls – reachability, policy och segmentering.</p></div>
-        <div class="card"><div class="icon">🪪</div><h4>Applikations- & identitetssäkerhet</h4><p>Web Applications, Web App Attacks, Passwords – sessioner, dataflöden och affärslogik.</p></div>
-        <div class="card"><div class="icon">🎭</div><h4>Hotaktörer & angreppsmodeller</h4><p>Cyber Crime, Money Making Threats, Dark Web, Social Engineering – motiv, ekosystem och operationsmodell.</p></div>
-        <div class="card"><div class="icon">🔍</div><h4>Verifiering & operationer</h4><p>Scanning, Pentest, Security Operations, Incident Response – exponering, detektion och återhämtning.</p></div>
+        <div class="card"><div class="icon">🌐</div><h3>Infrastruktursäkerhet</h3><p>Networking Basics, Network Layer, Transport, WiFi, Firewalls – reachability, policy och segmentering.</p></div>
+        <div class="card"><div class="icon">🪪</div><h3>Applikations- & identitetssäkerhet</h3><p>Web Applications, Web App Attacks, Passwords – sessioner, dataflöden och affärslogik.</p></div>
+        <div class="card"><div class="icon">🎭</div><h3>Hotaktörer & angreppsmodeller</h3><p>Cyber Crime, Money Making Threats, Dark Web, Social Engineering – motiv, ekosystem och operationsmodell.</p></div>
+        <div class="card"><div class="icon">🔍</div><h3>Verifiering & operationer</h3><p>Scanning, Pentest, Security Operations, Incident Response – exponering, detektion och återhämtning.</p></div>
       </div>
       <h3>Ömsesidiga beroenden</h3>
       <div class="diagram">Exempel på hur domänerna interagerar:
@@ -2075,11 +2079,11 @@ Ekonomiska incitament formar var i kedjan angriparen investerar mest.</div>
       <h2>5. Risker &amp; begränsningar</h2>
       <p class="lead">Förståelse av begrepp är inte detsamma som operativ kompetens. Kontroller misslyckas oftare i implementation än i teori.</p>
       <div class="card-grid">
-        <div class="card"><div class="icon">⚠️</div><h4>Teori ≠ operativ kompetens</h4><p>Man kan förstå begreppen och ändå sakna förmåga att läsa telemetri, tolka loggar eller bedöma blast radius.</p></div>
-        <div class="card"><div class="icon">⚠️</div><h4>Implementation vs. design</h4><p>Felplacerad brandväggsregel, dålig segmentering, inkonsekvent behörighetskontroll – kontroller misslyckas oftare i detaljer.</p></div>
-        <div class="card"><div class="icon">⚠️</div><h4>Frånvaro ≠ säkerhet</h4><p>Inget fynd vid pentest eller dark web-sökning betyder ofta bara att synligheten är ofullständig.</p></div>
-        <div class="card"><div class="icon">⚠️</div><h4>Människan är inte randfaktor</h4><p>Tekniskt välbyggda system komprometteras via processbrister, felaktig delegering och återanvända identiteter.</p></div>
-        <div class="card"><div class="icon">⚠️</div><h4>Säkerhet är dynamisk</h4><p>Välskyddat idag kan vara sårbart imorgon via nya integrationer, exponeringsytor eller förändrat användarbeteende.</p></div>
+        <div class="card"><div class="icon">⚠️</div><h3>Teori ≠ operativ kompetens</h3><p>Man kan förstå begreppen och ändå sakna förmåga att läsa telemetri, tolka loggar eller bedöma blast radius.</p></div>
+        <div class="card"><div class="icon">⚠️</div><h3>Implementation vs. design</h3><p>Felplacerad brandväggsregel, dålig segmentering, inkonsekvent behörighetskontroll – kontroller misslyckas oftare i detaljer.</p></div>
+        <div class="card"><div class="icon">⚠️</div><h3>Frånvaro ≠ säkerhet</h3><p>Inget fynd vid pentest eller dark web-sökning betyder ofta bara att synligheten är ofullständig.</p></div>
+        <div class="card"><div class="icon">⚠️</div><h3>Människan är inte randfaktor</h3><p>Tekniskt välbyggda system komprometteras via processbrister, felaktig delegering och återanvända identiteter.</p></div>
+        <div class="card"><div class="icon">⚠️</div><h3>Säkerhet är dynamisk</h3><p>Välskyddat idag kan vara sårbart imorgon via nya integrationer, exponeringsytor eller förändrat användarbeteende.</p></div>
       </div>
     </section>
 
@@ -2150,14 +2154,14 @@ Ekonomiska incitament formar var i kedjan angriparen investerar mest.</div>
       <h2>2.2 Defense in Depth</h2>
       <p class="lead">Modern säkerhet bygger på defense in depth – man litar inte på ett enda skydd utan använder flera lager. Om ett lager fallerar ska andra lager fortfarande minska skadan.</p>
       <div class="card-grid">
-        <div class="card"><div class="icon">🏢</div><h4>Fysisk säkerhet</h4><p>Skydd av hårdvara och lokaler.</p></div>
-        <div class="card"><div class="icon">💻</div><h4>OS-säkerhet</h4><p>Patchning, härdning, endpoint protection.</p></div>
-        <div class="card"><div class="icon">🌐</div><h4>Nätverkssegmentering</h4><p>Isolering av känsliga delar av miljön.</p></div>
-        <div class="card"><div class="icon">🧱</div><h4>Brandväggar</h4><p>Policykontroll på nätverksnivå.</p></div>
-        <div class="card"><div class="icon">🪪</div><h4>Autentisering & behörighet</h4><p>Vem som får logga in och vad de får göra.</p></div>
-        <div class="card"><div class="icon">📋</div><h4>Loggning & övervakning</h4><p>Synlighet i vad som faktiskt sker.</p></div>
-        <div class="card"><div class="icon">🔐</div><h4>Kryptering</h4><p>Skydd av data i vila och under transport.</p></div>
-        <div class="card"><div class="icon">💾</div><h4>Backup & återställning</h4><p>Förmåga att återhämta sig utan att ge efter för utpressning.</p></div>
+        <div class="card"><div class="icon">🏢</div><h3>Fysisk säkerhet</h3><p>Skydd av hårdvara och lokaler.</p></div>
+        <div class="card"><div class="icon">💻</div><h3>OS-säkerhet</h3><p>Patchning, härdning, endpoint protection.</p></div>
+        <div class="card"><div class="icon">🌐</div><h3>Nätverkssegmentering</h3><p>Isolering av känsliga delar av miljön.</p></div>
+        <div class="card"><div class="icon">🧱</div><h3>Brandväggar</h3><p>Policykontroll på nätverksnivå.</p></div>
+        <div class="card"><div class="icon">🪪</div><h3>Autentisering & behörighet</h3><p>Vem som får logga in och vad de får göra.</p></div>
+        <div class="card"><div class="icon">📋</div><h3>Loggning & övervakning</h3><p>Synlighet i vad som faktiskt sker.</p></div>
+        <div class="card"><div class="icon">🔐</div><h3>Kryptering</h3><p>Skydd av data i vila och under transport.</p></div>
+        <div class="card"><div class="icon">💾</div><h3>Backup & återställning</h3><p>Förmåga att återhämta sig utan att ge efter för utpressning.</p></div>
       </div>
       <div class="box info"><strong>Exempel</strong>Även om ett lösenord stjäls kan MFA, nätverksbegränsning, device trust, sessionskontroller och loggdetektion fortfarande stoppa angriparen.</div>
     </section>
@@ -2179,8 +2183,8 @@ Ekonomiska incitament formar var i kedjan angriparen investerar mest.</div>
       <h2>2.4 Minsta privilegium &amp; Trust Boundaries</h2>
       <p class="lead">Två centrala designprinciper för att begränsa skadan vid en kompromiss.</p>
       <div class="card-grid">
-        <div class="card"><div class="icon">🔑</div><h4>Least Privilege</h4><p>Varje användare, process eller tjänst ska bara ha exakt de rättigheter som krävs – inget mer.</p></div>
-        <div class="card"><div class="icon">🚧</div><h4>Trust Boundary</h4><p>En gräns där graden av tillit förändras. Säkerhetsdesign handlar om att identifiera dessa gränser och kontrollera vad som får passera dem.</p></div>
+        <div class="card"><div class="icon">🔑</div><h3>Least Privilege</h3><p>Varje användare, process eller tjänst ska bara ha exakt de rättigheter som krävs – inget mer.</p></div>
+        <div class="card"><div class="icon">🚧</div><h3>Trust Boundary</h3><p>En gräns där graden av tillit förändras. Säkerhetsdesign handlar om att identifiera dessa gränser och kontrollera vad som får passera dem.</p></div>
       </div>
       <h3>Exempel på trust boundaries</h3>
       <ul style="padding-left:20px; margin:10px 0; display:flex; flex-direction:column; gap:6px;">
@@ -2228,12 +2232,12 @@ Kombination ger både säker nyckelhantering och prestanda.</div>
       <h2>2.7 Säkerhet som sannolikhetsproblem</h2>
       <p class="lead">Ett vanligt missförstånd är att ett system kan bli "100 % säkert". Säkerhet är inte frånvaro av risk – det är hantering av risk.</p>
       <div class="card-grid">
-        <div class="card"><div class="icon">💰</div><h4>Attackkostnad</h4><p>Hur mycket tid, pengar och kompetens krävs för att lyckas?</p></div>
-        <div class="card"><div class="icon">📡</div><h4>Exponering</h4><p>Hur stor yta är nåbar och synlig för angripare?</p></div>
-        <div class="card"><div class="icon">🔓</div><h4>Sårbarhet</h4><p>Finns det kända eller okända brister att utnyttja?</p></div>
-        <div class="card"><div class="icon">🔍</div><h4>Detektionsförmåga</h4><p>Hur snabbt kan ett angrepp identifieras?</p></div>
-        <div class="card"><div class="icon">🔄</div><h4>Återställningsförmåga</h4><p>Hur snabbt kan normal drift återupprättas?</p></div>
-        <div class="card"><div class="icon">🎯</div><h4>Angriparens incitament</h4><p>Är det här målet tillräckligt värdefullt för att motivera angreppet?</p></div>
+        <div class="card"><div class="icon">💰</div><h3>Attackkostnad</h3><p>Hur mycket tid, pengar och kompetens krävs för att lyckas?</p></div>
+        <div class="card"><div class="icon">📡</div><h3>Exponering</h3><p>Hur stor yta är nåbar och synlig för angripare?</p></div>
+        <div class="card"><div class="icon">🔓</div><h3>Sårbarhet</h3><p>Finns det kända eller okända brister att utnyttja?</p></div>
+        <div class="card"><div class="icon">🔍</div><h3>Detektionsförmåga</h3><p>Hur snabbt kan ett angrepp identifieras?</p></div>
+        <div class="card"><div class="icon">🔄</div><h3>Återställningsförmåga</h3><p>Hur snabbt kan normal drift återupprättas?</p></div>
+        <div class="card"><div class="icon">🎯</div><h3>Angriparens incitament</h3><p>Är det här målet tillräckligt värdefullt för att motivera angreppet?</p></div>
       </div>
     </section>
 
@@ -2255,9 +2259,9 @@ Kombination ger både säker nyckelhantering och prestanda.</div>
       <h2>2.9 IP, Routing &amp; Nätverkslogik</h2>
       <p class="lead">En router skickar inte paket "intelligent" i mänsklig mening – den följer tabeller och protokoll.</p>
       <div class="card-grid">
-        <div class="card"><div class="icon">🔢</div><h4>IP-adress</h4><p>En logisk adress för att identifiera ett nätverksinterface – IPv4 (32 bit) eller IPv6 (128 bit).</p></div>
-        <div class="card"><div class="icon">🗺️</div><h4>Intern routing</h4><p>OSPF, IS-IS, RIP – routingprotokoll inom ett autonomt system.</p></div>
-        <div class="card"><div class="icon">🌍</div><h4>BGP</h4><p>Border Gateway Protocol – routning mellan autonoma system på internet.</p></div>
+        <div class="card"><div class="icon">🔢</div><h3>IP-adress</h3><p>En logisk adress för att identifiera ett nätverksinterface – IPv4 (32 bit) eller IPv6 (128 bit).</p></div>
+        <div class="card"><div class="icon">🗺️</div><h3>Intern routing</h3><p>OSPF, IS-IS, RIP – routingprotokoll inom ett autonomt system.</p></div>
+        <div class="card"><div class="icon">🌍</div><h3>BGP</h3><p>Border Gateway Protocol – routning mellan autonoma system på internet.</p></div>
       </div>
       <div class="box info"><strong>Viktig insikt</strong>Internet är inte ett enda nätverk utan ett nätverk av nätverk. BGP är limmet som håller ihop dem.</div>
     </section>
@@ -2308,10 +2312,10 @@ Kombination ger både säker nyckelhantering och prestanda.</div>
       <h2>2.13 DNS – Internetets telefonkatalog och en attackyta</h2>
       <p class="lead">DNS översätter domännamn till IP-adresser. DNS är ett utmärkt exempel på att tillgänglighet och autenticitet är lika viktiga som konfidentialitet.</p>
       <div class="card-grid">
-        <div class="card"><div class="icon">☠️</div><h4>DNS Spoofing</h4><p>Falska svar skickas till resolver för att styra om trafik.</p></div>
-        <div class="card"><div class="icon">☠️</div><h4>Cache Poisoning</h4><p>Felaktiga svar cachas och sprids vidare.</p></div>
-        <div class="card"><div class="icon">☠️</div><h4>DNS Tunneling</h4><p>Data exfiltreras eller kommandokanaler byggs i DNS-flödet.</p></div>
-        <div class="card"><div class="icon">☠️</div><h4>Domänkapning</h4><p>Kontroll över domänen tas via komprometterat registrator-konto.</p></div>
+        <div class="card"><div class="icon">☠️</div><h3>DNS Spoofing</h3><p>Falska svar skickas till resolver för att styra om trafik.</p></div>
+        <div class="card"><div class="icon">☠️</div><h3>Cache Poisoning</h3><p>Felaktiga svar cachas och sprids vidare.</p></div>
+        <div class="card"><div class="icon">☠️</div><h3>DNS Tunneling</h3><p>Data exfiltreras eller kommandokanaler byggs i DNS-flödet.</p></div>
+        <div class="card"><div class="icon">☠️</div><h3>Domänkapning</h3><p>Kontroll över domänen tas via komprometterat registrator-konto.</p></div>
       </div>
       <h3>Skydd</h3>
       <ul style="padding-left:20px; margin:10px 0; display:flex; flex-direction:column; gap:6px;">
@@ -2360,9 +2364,9 @@ Kombination ger både säker nyckelhantering och prestanda.</div>
       <h2>2.16 IDS, IPS &amp; Nätverksövervakning</h2>
       <p class="lead">Övervakning ska inte bara hitta kända signaturer utan även avvikande beteendemönster och laterala rörelser.</p>
       <div class="card-grid">
-        <div class="card"><div class="icon">👁️</div><h4>IDS</h4><p>Intrusion Detection System – identifierar misstänkt trafik men agerar inte automatiskt.</p></div>
-        <div class="card"><div class="icon">🛑</div><h4>IPS</h4><p>Intrusion Prevention System – kan blockera eller påverka trafik i realtid.</p></div>
-        <div class="card"><div class="icon">📊</div><h4>NDR</h4><p>Network Detection and Response – avancerad beteendeanalys av nätverksflöden.</p></div>
+        <div class="card"><div class="icon">👁️</div><h3>IDS</h3><p>Intrusion Detection System – identifierar misstänkt trafik men agerar inte automatiskt.</p></div>
+        <div class="card"><div class="icon">🛑</div><h3>IPS</h3><p>Intrusion Prevention System – kan blockera eller påverka trafik i realtid.</p></div>
+        <div class="card"><div class="icon">📊</div><h3>NDR</h3><p>Network Detection and Response – avancerad beteendeanalys av nätverksflöden.</p></div>
       </div>
       <h3>Vad man bör kunna detektera</h3>
       <ul style="padding-left:20px; margin:10px 0; display:flex; flex-direction:column; gap:6px;">
@@ -2441,11 +2445,11 @@ TLS  →  skyddar nättrafik mot avlyssning och manipulering under transport
     <section id="itsec-limits" data-cat="it-säkerhet">
       <h2>6. Risker &amp; begränsningar</h2>
       <div class="card-grid">
-        <div class="card"><div class="icon">⚠️</div><h4>Teknik löser inte allt</h4><p>Många incidenter börjar med phishing, felkonfiguration, svaga processer, bristande patchning eller dålig behörighetsmodell.</p></div>
-        <div class="card"><div class="icon">⚠️</div><h4>Komplexitet är en risk</h4><p>Fler säkerhetssystem ger fler policyfel, integrationsfel, falska positiva och driftproblem.</p></div>
-        <div class="card"><div class="icon">⚠️</div><h4>Kryptering skyddar inte mot allt</h4><p>TLS skyddar trafiken under transport, men inte mot komprometterad endpoint, stulen session eller felaktig applikationslogik.</p></div>
-        <div class="card"><div class="icon">⚠️</div><h4>Intern trafik är inte automatiskt säker</h4><p>Äldre miljöer antar ofta att interna nät är betrodda. Det är ett svagt antagande.</p></div>
-        <div class="card"><div class="icon">⚠️</div><h4>Detektion är aldrig perfekt</h4><p>Ingen IDS eller SIEM fångar allt. Därför behövs prevention + detection + response + recovery som ett system.</p></div>
+        <div class="card"><div class="icon">⚠️</div><h3>Teknik löser inte allt</h3><p>Många incidenter börjar med phishing, felkonfiguration, svaga processer, bristande patchning eller dålig behörighetsmodell.</p></div>
+        <div class="card"><div class="icon">⚠️</div><h3>Komplexitet är en risk</h3><p>Fler säkerhetssystem ger fler policyfel, integrationsfel, falska positiva och driftproblem.</p></div>
+        <div class="card"><div class="icon">⚠️</div><h3>Kryptering skyddar inte mot allt</h3><p>TLS skyddar trafiken under transport, men inte mot komprometterad endpoint, stulen session eller felaktig applikationslogik.</p></div>
+        <div class="card"><div class="icon">⚠️</div><h3>Intern trafik är inte automatiskt säker</h3><p>Äldre miljöer antar ofta att interna nät är betrodda. Det är ett svagt antagande.</p></div>
+        <div class="card"><div class="icon">⚠️</div><h3>Detektion är aldrig perfekt</h3><p>Ingen IDS eller SIEM fångar allt. Därför behövs prevention + detection + response + recovery som ett system.</p></div>
       </div>
     </section>
 
@@ -2465,8 +2469,8 @@ TLS  →  skyddar nättrafik mot avlyssning och manipulering under transport
       <h2>8. Sammanfattning</h2>
       <p class="lead">It-säkerhet och nätverk är oupplösligt sammankopplade. Nätverket utgör den operativa miljö där säkerhet antingen upprätthålls eller bryts.</p>
       <div class="card-grid">
-        <div class="card"><div class="icon">🛡️</div><h4>It-säkerhet</h4><p>Studiet och tillämpningen av metoder för att skydda information, identiteter, system och tjänster. Ett tvärvetenskapligt fält: kryptografi, operativsystem, nätverk, mänskliga faktorer, riskanalys, forensik och säker arkitektur.</p></div>
-        <div class="card"><div class="icon">🌐</div><h4>Nätverk</h4><p>Protokoll, strukturer och mekanismer som möjliggör digital kommunikation. Adressering, routning, segmentering, transport, namnupplösning och policykontroll – bäraren av legitim trafik och den primära vägen för många attacker.</p></div>
+        <div class="card"><div class="icon">🛡️</div><h3>It-säkerhet</h3><p>Studiet och tillämpningen av metoder för att skydda information, identiteter, system och tjänster. Ett tvärvetenskapligt fält: kryptografi, operativsystem, nätverk, mänskliga faktorer, riskanalys, forensik och säker arkitektur.</p></div>
+        <div class="card"><div class="icon">🌐</div><h3>Nätverk</h3><p>Protokoll, strukturer och mekanismer som möjliggör digital kommunikation. Adressering, routning, segmentering, transport, namnupplösning och policykontroll – bäraren av legitim trafik och den primära vägen för många attacker.</p></div>
       </div>
       <div class="box success"><strong>Sambandet</strong>It-säkerhet måste förstås som ett system av kontroller över identitet, kommunikation, kod, dataflöden och tillit mellan komponenter – inte som en samling separata produkter eller verktyg.</div>
     </section>

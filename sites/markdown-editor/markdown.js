@@ -111,7 +111,7 @@
         let text = it.text, box = "";
         const t = text.match(/^\[([ xX])\]\s+(.*)$/s);
         if (t) { box = `<input type="checkbox" disabled${t[1] !== " " ? " checked" : ""}> `; text = t[2]; }
-        let inner = box + inline(text);
+        let inner = box ? `<label>${box}${inline(text)}</label>` : inline(text);
         if (k < items.length && items[k].indent > it.indent) inner += build(items[k].indent);
         html += `<li${box ? ' class="task"' : ""}>${inner}</li>`;
       }

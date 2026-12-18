@@ -1,5 +1,5 @@
-:root{--bg:#0f1218;--panel:#161b24;--card:#1c2230;--fg:#e8edf5;--mut:#95a1b5;--line:#2a3243;--acc:#7c6cff;--acc2:#22c3a6;--bad:#ff5d6c;color-scheme:dark}
-[data-theme=light]{--bg:#eef1f6;--panel:#fff;--card:#f6f8fb;--fg:#18202b;--mut:#5b6678;--line:#dce2ea;--acc:#5b4cf0;--acc2:#0f9f86;--bad:#d9344a;color-scheme:light}
+:root{--bg:#0f1218;--panel:#161b24;--card:#1c2230;--fg:#e8edf5;--mut:#95a1b5;--line:#2a3243;--acc:#6a5cf0;--acc2:#22c3a6;--bad:#ff5d6c;color-scheme:dark}
+[data-theme=light]{--bg:#eef1f6;--panel:#fff;--card:#f6f8fb;--fg:#18202b;--mut:#5b6678;--line:#dce2ea;--acc:#5b4cf0;--acc2:#0b7a67;--bad:#d9344a;color-scheme:light}
 *{box-sizing:border-box}
 html,body{margin:0;height:100%}
 body{background:var(--bg);color:var(--fg);font:14px/1.45 system-ui,-apple-system,"Segoe UI",sans-serif;display:flex;flex-direction:column;overflow:hidden}

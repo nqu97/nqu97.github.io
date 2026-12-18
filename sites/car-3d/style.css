@@ -9,7 +9,7 @@ button[aria-pressed=true]{background:#2f6bff;color:#fff;border-color:#2f6bff}
 :focus-visible{outline:2px solid #2f6bff;outline-offset:2px}
 .top{position:fixed;top:0;left:0;right:0;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 16px;z-index:2}
 .top h1{font-size:18px;margin:0}
-.back{color:#2f6bff;text-decoration:none}.night .back{color:#8fb0ff}
+.back{color:#1a4cc0;text-decoration:none}.night .back{color:#8fb0ff}
 .lang{display:flex}.lang button{border-radius:0}.lang button:first-child{border-radius:8px 0 0 8px}.lang button:last-child{border-radius:0 8px 8px 0}
 .panel{position:fixed;top:56px;right:14px;width:260px;max-height:calc(100% - 110px);overflow:auto;padding:12px 14px;border-radius:14px;background:#ffffffb8;backdrop-filter:blur(10px);border:1px solid #0001;z-index:2}
 .night .panel{background:#0f1320c8;border-color:#fff2}

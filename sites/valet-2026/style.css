@@ -3,7 +3,7 @@
 .views{display:flex;flex-wrap:wrap;gap:.35rem;margin:.7rem 0 .5rem}
 .chip{border-radius:99px;padding:.3rem .8rem;font-size:13.5px;font-weight:600}
 .chip i{display:inline-block;width:.8em;height:.8em;border-radius:3px;margin-right:.35em;vertical-align:-.05em;box-shadow:0 0 0 1px #0004}
-.chip[aria-pressed=true]{background:var(--ac);border-color:var(--ac);color:#001224}
+.chip[aria-pressed=true]{background:var(--ac);border-color:var(--ac);color:var(--on-ac)}
 html[data-theme=light] .chip[aria-pressed=true]{color:#fff}
 .chk{display:inline-flex;gap:.4rem;align-items:center;font-size:14px}
 .layout{display:grid;grid-template-columns:minmax(300px,440px) minmax(0,1fr);gap:1rem;align-items:start}

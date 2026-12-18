@@ -39,7 +39,7 @@
   <section class="card">
     <h2 data-t="lzH">LZ77: hänvisa bakåt till upprepningar</h2>
     <p class="muted small" data-t="lzLead">Gå igenom texten. Finns samma bit text redan tidigare skrivs bara ”gå tillbaka X steg och kopiera Y tecken”.</p>
-    <div class="row"><button type="button" id="lzPrev" data-ta="prevA">◀</button><input type="range" id="lzStep" min="0" value="0"><button type="button" id="lzNext" data-ta="nextA">▶</button><span class="muted small" id="lzInfo"></span></div>
+    <div class="row"><button type="button" id="lzPrev" data-ta="prevA">◀</button><input type="range" id="lzStep" min="0" value="0" aria-label="Steg" data-ta="stepA"><button type="button" id="lzNext" data-ta="nextA">▶</button><span class="muted small" id="lzInfo"></span></div>
     <p class="lztext" id="lzText"></p>
     <ol class="tokens" id="tokens"></ol>
   </section>

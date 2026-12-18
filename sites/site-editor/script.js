@@ -3,7 +3,7 @@ const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAl
 
 /* ================================================================== text */
 const UI = {
-  en: { back: "All sites", site: "Site", page: "Page", more: "More", newSite: "＋ New site from template", rename: "✏️ Rename site", duplicate: "⧉ Duplicate site", backup: "💾 Back up site (.json)", import: "📂 Import site (.json)", delete: "🗑 Delete site",
+  en: { appTitle: "Site editor", back: "All sites", site: "Site", page: "Page", more: "More", newSite: "＋ New site from template", rename: "✏️ Rename site", duplicate: "⧉ Duplicate site", backup: "💾 Back up site (.json)", import: "📂 Import site (.json)", delete: "🗑 Delete site",
     undo: "Undo", redo: "Redo", device: "Preview size", desktop: "Desktop", tablet: "Tablet", mobile: "Mobile", zoom: "Zoom", fit: "Fit",
     code: "View code", codeL: "Code", preview: "Preview in new tab", previewL: "Preview", export: "ZIP", uiTheme: "Editor light/dark",
     tBlocks: "Blocks", tEdit: "Edit", tPages: "Pages", tTemplates: "Templates", tTheme: "Theme", tTools: "Tools",
@@ -27,7 +27,7 @@ const UI = {
     saved: "✓ Saved", zipped: n => `Downloaded ${n}`, quota: "Storage is full: remove large uploaded images.", added: n => `Added: ${n}`, imgBig: "Large image: it is stored inside the page and makes the ZIP bigger.",
     importBad: "That file is not a site backup.", imported: n => `Imported “${n}”`, linkQ: "Link address:",
     readme: n => `${n}\n\nMade with the Site editor (Bootstrap 5.3).\n\nOpen index.html in a browser. Everything works offline.\nFiles:\n  *.html                one file per page\n  assets/css/style.css  your theme (colours, fonts, rounding, extra CSS)\n  assets/css/bootstrap.min.css, assets/js/bootstrap.bundle.min.js  Bootstrap 5.3 (MIT licence)\n\nForms are only designs: connect them to a form service before using them.\n` },
-  sv: { back: "Alla sidor", site: "Webbplats", page: "Sida", more: "Mer", newSite: "＋ Ny webbplats från mall", rename: "✏️ Byt namn på webbplatsen", duplicate: "⧉ Duplicera webbplatsen", backup: "💾 Säkerhetskopiera (.json)", import: "📂 Importera webbplats (.json)", delete: "🗑 Ta bort webbplatsen",
+  sv: { appTitle: "Sajtredigeraren", back: "Alla sidor", site: "Webbplats", page: "Sida", more: "Mer", newSite: "＋ Ny webbplats från mall", rename: "✏️ Byt namn på webbplatsen", duplicate: "⧉ Duplicera webbplatsen", backup: "💾 Säkerhetskopiera (.json)", import: "📂 Importera webbplats (.json)", delete: "🗑 Ta bort webbplatsen",
     undo: "Ångra", redo: "Gör om", device: "Förhandsstorlek", desktop: "Dator", tablet: "Surfplatta", mobile: "Mobil", zoom: "Zoom", fit: "Anpassa",
     code: "Visa kod", codeL: "Kod", preview: "Förhandsvisa i ny flik", previewL: "Förhandsvisa", export: "ZIP", uiTheme: "Editor ljus/mörk",
     tBlocks: "Block", tEdit: "Redigera", tPages: "Sidor", tTemplates: "Mallar", tTheme: "Tema", tTools: "Verktyg",

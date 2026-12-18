@@ -1,5 +1,5 @@
 .ctl{margin-bottom:1rem;justify-content:space-between}
-.areas,.days{display:flex;border:1px solid var(--ln);border-radius:10px;overflow:hidden}.areas button,.days button{border:0;border-radius:0;background:none}.areas button[aria-pressed=true],.days button[aria-pressed=true]{background:var(--ac);color:#001224;font-weight:700}
+.areas,.days{display:flex;border:1px solid var(--ln);border-radius:10px;overflow:hidden}.areas button,.days button{border:0;border-radius:0;background:none}.areas button[aria-pressed=true],.days button[aria-pressed=true]{background:var(--ac);color:var(--on-ac);font-weight:700}
 .kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:.8rem;margin-bottom:1rem}
 .kpi{background:var(--pn);border:1px solid var(--ln);border-radius:14px;padding:.8rem 1rem}.kpi span{color:var(--mu);font-size:13px}.kpi b{display:block;font-size:1.6rem;font-variant-numeric:tabular-nums}.kpi small{color:var(--mu)}
 .kpi.now{border-color:var(--ac)}

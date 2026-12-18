@@ -11,7 +11,7 @@
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<header class="k-top"><a class="k-back" href="../../" data-t="back">← Alla sidor</a><span class="k-title" data-t="h">Nätverkslabbet</span><div class="k-langs" role="group" aria-label="Språk / Language"><button type="button" data-l="sv">SV</button><button type="button" data-l="en">EN</button></div></header>
+<header class="k-top"><a class="k-back" href="../../" data-t="back">← Alla sidor</a><h1 class="k-title" data-t="h">Nätverkslabbet</h1><div class="k-langs" role="group" aria-label="Språk / Language"><button type="button" data-l="sv">SV</button><button type="button" data-l="en">EN</button></div></header>
 <main class="k-main">
   <div class="card tools row">
     <button type="button" data-add="pc">🖥️ <span data-t="pc">Dator</span></button>
@@ -27,7 +27,7 @@
     <aside class="side">
       <section class="card"><h2 data-t="props">Egenskaper</h2><div id="props" class="props"></div></section>
       <section class="card"><h2>Ping</h2>
-        <div class="row"><select id="from" aria-label="from"></select><span>→</span><input id="to" data-tp="toP" placeholder="IP-adress" size="14"><button id="ping" class="primary" type="button">Ping</button></div>
+        <div class="row"><select id="from" aria-label="Från dator" data-ta="fromA"></select><span>→</span><input id="to" data-tp="toP" data-ta="toP" placeholder="IP-adress" size="14"><button id="ping" class="primary" type="button">Ping</button></div>
         <ol class="log" id="log"></ol>
       </section>
       <section class="card small muted" data-th="help"></section>
