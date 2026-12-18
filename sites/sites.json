@@ -1707,5 +1707,17 @@
     ],
     "status": "in progress",
     "created": "2026-12-18"
+  },
+  {
+    "slug": "space-timeline",
+    "title": "Rymdens tidslinje",
+    "description": "Rymdutforskningen från de första raketerna till i dag: Sputnik, Gagarin, månlandningarna, rymdstationerna, sonderna till planeterna och Artemis II. Filtrera, sök och följ Sveriges väg ut i rymden.",
+    "tags": [
+      "rymd",
+      "historia",
+      "sv-en"
+    ],
+    "status": "in progress",
+    "created": "2026-12-18"
   }
 ]
