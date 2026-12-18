@@ -1576,5 +1576,41 @@
     ],
     "status": "in progress",
     "created": "2026-12-18"
+  },
+  {
+    "slug": "sql-playground",
+    "title": "SQL-lekplatsen",
+    "description": "Lär dig SQL med riktig SQLite i webbläsaren och riktiga data om Sveriges kommuner, län och riksdagsvalet. Uppgifter från enkla urval till fönsterfunktioner rättas automatiskt.",
+    "tags": [
+      "data",
+      "lär",
+      "kod"
+    ],
+    "status": "in progress",
+    "created": "2026-12-18"
+  },
+  {
+    "slug": "data-explorer",
+    "title": "Datautforskaren",
+    "description": "Släpp in en CSV-fil och få statistik, fördelningar och diagram direkt. Filen läses bara i din webbläsare och skickas ingenstans.",
+    "tags": [
+      "data",
+      "verktyg",
+      "diagram"
+    ],
+    "status": "in progress",
+    "created": "2026-12-18"
+  },
+  {
+    "slug": "regex-inside",
+    "title": "Regex inifrån",
+    "description": "Se ett reguljärt uttryck förklarat bit för bit och som en automat, följ matchningen steg för steg och se varför vissa uttryck kan låsa en server.",
+    "tags": [
+      "kod",
+      "lär",
+      "säkerhet"
+    ],
+    "status": "in progress",
+    "created": "2026-12-18"
   }
 ]
