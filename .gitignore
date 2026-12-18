@@ -1,0 +1,3 @@
+# Python bytecode from running the build scripts in scripts/
+__pycache__/
+*.pyc
