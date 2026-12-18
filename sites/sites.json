@@ -1468,5 +1468,41 @@
     ],
     "status": "in progress",
     "created": "2026-12-18"
+  },
+  {
+    "slug": "color-vision",
+    "title": "Så ser andra färgerna",
+    "description": "Se en bild, kameran eller en färgpalett som personer med olika typer av färgseende ser dem. Paletten kontrolleras så att färger som går ihop och för låg kontrast varnas.",
+    "tags": [
+      "tillgänglighet",
+      "design",
+      "verktyg"
+    ],
+    "status": "in progress",
+    "created": "2026-12-18"
+  },
+  {
+    "slug": "screen-reader-sim",
+    "title": "Skärmläsarsimulatorn",
+    "description": "Klistra in HTML och se och hör hur en skärmläsare tolkar sidan: uppläsning, rubriker, landmärken, länkar och tabbordning, med problem markerade.",
+    "tags": [
+      "tillgänglighet",
+      "webb",
+      "lär"
+    ],
+    "status": "in progress",
+    "created": "2026-12-18"
+  },
+  {
+    "slug": "readability",
+    "title": "Läsbarhetskollen",
+    "description": "Räkna ut LIX och OVIX för en svensk eller engelsk text, se långa meningar och långa ord markerade och få klarspråkstips.",
+    "tags": [
+      "tillgänglighet",
+      "språk",
+      "verktyg"
+    ],
+    "status": "in progress",
+    "created": "2026-12-18"
   }
 ]
