@@ -1395,5 +1395,41 @@
     ],
     "status": "in progress",
     "created": "2026-12-17"
+  },
+  {
+    "slug": "browser-fingerprint",
+    "title": "Vad avslöjar din webbläsare?",
+    "description": "Se vilket fingeravtryck din webbläsare lämnar – skärm, typsnitt, tidszon, grafikkort, canvas och ljud – och ungefär hur unikt det är. Allt räknas ut lokalt och inget skickas.",
+    "tags": [
+      "integritet",
+      "säkerhet",
+      "webb"
+    ],
+    "status": "in progress",
+    "created": "2026-12-18"
+  },
+  {
+    "slug": "exif-cleaner",
+    "title": "Bildtvätten",
+    "description": "Visa dold metadata i bilder – GPS-position, kamera, datum och serienummer – och ta bort den utan att bilden förlorar kvalitet. Allt sker i webbläsaren.",
+    "tags": [
+      "integritet",
+      "verktyg",
+      "bild"
+    ],
+    "status": "in progress",
+    "created": "2026-12-18"
+  },
+  {
+    "slug": "secure-share",
+    "title": "Krypterad fildelning",
+    "description": "Kryptera filer och meddelanden med ett lösenord (AES-256-GCM) direkt i webbläsaren och dela dem var som helst. Bara den som har lösenordet kan öppna dem.",
+    "tags": [
+      "integritet",
+      "säkerhet",
+      "verktyg"
+    ],
+    "status": "in progress",
+    "created": "2026-12-18"
   }
 ]
