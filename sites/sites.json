@@ -1504,5 +1504,41 @@
     ],
     "status": "in progress",
     "created": "2026-12-18"
+  },
+  {
+    "slug": "unicode-inside",
+    "title": "Unicode inifrån",
+    "description": "Se vad text egentligen består av: tecken, kodpunkter och byte. Hitta osynliga tecken, falska domännamn med tecken som ser likadana ut och text som visas baklänges.",
+    "tags": [
+      "säkerhet",
+      "lär",
+      "verktyg"
+    ],
+    "status": "in progress",
+    "created": "2026-12-18"
+  },
+  {
+    "slug": "mail-security",
+    "title": "E-postsäkerhetskollen",
+    "description": "Skriv en domän och se hur väl den skyddar sig mot förfalskade mejl: SPF, DMARC, DKIM, MTA-STS, TLS-rapporter och DNSSEC, med betyg och förslag på rättningar.",
+    "tags": [
+      "säkerhet",
+      "nätverk",
+      "verktyg"
+    ],
+    "status": "in progress",
+    "created": "2026-12-18"
+  },
+  {
+    "slug": "xss-lab",
+    "title": "XSS-labbet",
+    "description": "Hitta och täpp till säkerhetshål i en låtsasapp som körs i en avskild sandlåda. Sex nivåer om cross-site scripting med ledtrådar och förklaringar.",
+    "tags": [
+      "säkerhet",
+      "lär",
+      "spel"
+    ],
+    "status": "in progress",
+    "created": "2026-12-18"
   }
 ]
