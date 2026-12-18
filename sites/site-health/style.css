@@ -38,3 +38,6 @@ html[data-theme=light] .g-Ap,html[data-theme=light] .g-A{background:#7ee2b8}html
 .ok{color:var(--ok)}.bad{color:var(--bad)}
 @media(max-width:640px){.pages .x{display:none}.tile b{font-size:1.1rem}}
 .checks li.na>span:first-child{color:var(--mu)}
+.a11ytiles{margin-top:.8rem;grid-template-columns:repeat(auto-fill,minmax(160px,1fr))}
+.a11y td,.a11y th{white-space:nowrap}.a11y td:first-child{white-space:normal;min-width:180px}
+#a11yCard h3{margin-top:1rem}

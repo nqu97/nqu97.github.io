@@ -243,6 +243,7 @@ function renderCommits() {
   renderTiles();
 }
 
-KIT.i18n(D, () => { fillTags(); renderAll(); renderCommits(); });
+KIT.i18n(D, () => { fillTags(); renderAll(); renderCommits(); if (window.A11Y && A11Y.render) A11Y.render(); });
+if (window.A11Y && A11Y.init) A11Y.init();
 loadCommits();
 run();
