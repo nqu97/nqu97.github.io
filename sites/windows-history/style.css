@@ -25,9 +25,10 @@ body.era-7{--desk:radial-gradient(circle at 50% 30%,#2d8fd6,#0b2f5a);--face:#f1f
 #menu{position:fixed;left:4px;bottom:44px;width:250px;max-height:70vh;overflow:auto;background:var(--face);border:2px solid;border-color:var(--hi) var(--lo) var(--lo) var(--hi);z-index:9500;box-shadow:2px 2px 0 #000}
 #menu button{all:unset;display:block;width:100%;box-sizing:border-box;padding:7px 12px;cursor:pointer}
 #menu button:hover,#menu button:focus-visible{background:var(--title);color:#fff}
-#menu h4{margin:0;padding:6px 12px;background:#0002;font-size:12px}
-.tl{display:flex;flex-direction:column;gap:6px}
-.tl button{all:unset;cursor:pointer;display:grid;grid-template-columns:52px 1fr auto;gap:8px;align-items:center;padding:6px 8px;border:1px solid #ccc;border-radius:4px}
+#menu .mh{margin:0;padding:6px 12px;background:#0002;font-size:12px;font-weight:700}
+#menu a.hub{display:block;padding:7px 12px;color:inherit;text-decoration:none;border-top:1px solid var(--lo)}#menu a.hub:hover,#menu a.hub:focus-visible{background:var(--title);color:#fff}
+.tlh{font-size:1.17em;margin:1em 0}.tl{display:flex;flex-direction:column;gap:6px}
+.tl button{all:unset;cursor:pointer;background:#fff;color:#000;display:grid;grid-template-columns:52px 1fr auto;gap:8px;align-items:center;padding:6px 8px;border:1px solid #ccc;border-radius:4px}
 .tl button:hover,.tl button:focus-visible{background:#eef3ff;border-color:var(--title)}
 .tag{font-size:11px;padding:1px 6px;border-radius:9px;color:#fff}.tag.dos{background:#a0522d}.tag.nt{background:#1d5fbf}
 dl{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;margin:.5rem 0}dt{font-weight:700}dd{margin:0}
@@ -37,3 +38,6 @@ dl{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;margin:.5rem 0}dt{fo
 .term input{all:unset;color:#fff;width:70%}
 .src{font-size:12px;color:#555}
 @media(max-width:600px){.win{left:2px!important;width:calc(100vw - 4px)!important}#clock{display:none}#icons{grid-auto-columns:80px}}
+
+/* visually hidden page heading for screen readers */
+.vh{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}

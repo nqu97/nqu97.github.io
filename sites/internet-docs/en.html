@@ -44,7 +44,10 @@
     }
     [data-theme="light"] .diagram .hl  { color: #0969da; }
     [data-theme="light"] .diagram .hl2 { color: #1a7f37; }
-    [data-theme="light"] .diagram .hl3 { color: #9a6700; }
+    [data-theme="light"] .diagram .hl3 { color: #7d5800; }
+    [data-theme="light"] .box.warn, [data-theme="light"] .pill.always { color: #7d5800; }
+    [data-theme="light"] .box.danger, [data-theme="light"] .pill.never { color: #b42318; }
+    [data-theme="light"] .cat-btn.all-btn.active, [data-theme="light"] .nav-sub a.active, [data-theme="light"] #toc-list a.active { color: #0969da; }
     [data-theme="light"] code { color: #0550ae; background: #eaf0f8; border-color: #c8d0da; }
     [data-theme="light"] #search-input { background: #f0f3f6; border-color: #8da3c0; color: #1f2328; }
     [data-theme="light"] .copy-btn.copied { color: #ffffff; }
@@ -72,6 +75,7 @@
       z-index: 100;
     }
     .topbar .brand {
+      margin: 0;
       font-size: 15px;
       font-weight: 700;
       color: var(--text-bright);
@@ -199,7 +203,7 @@
       background: none;
       border: none;
       cursor: pointer;
-      color: #627080;
+      color: var(--text-muted);
       font-size: 12.5px;
       text-align: left;
       border-left: 3px solid transparent;
@@ -247,7 +251,7 @@
       font-weight: 700;
       text-transform: uppercase;
       letter-spacing: .12em;
-      color: #3a4550;
+      color: var(--text-muted);
       padding: 18px 14px 5px;
       white-space: nowrap;
       overflow: hidden;
@@ -261,7 +265,7 @@
     .nav-sub a {
       display: block;
       padding: 5px 14px 5px 24px;
-      color: #5a6e7e;
+      color: var(--text-muted);
       text-decoration: none;
       font-size: 12px;
       border-left: 2px solid transparent;
@@ -348,7 +352,7 @@
       min-height: 100px;
     }
     .card .icon { font-size: 20px; margin-bottom: 8px; }
-    .card h4 { margin: 0 0 5px; font-size: 13.5px; color: var(--text-bright); }
+    .card h3, .card h4 { margin: 0 0 5px; font-size: 13.5px; color: var(--text-bright); }
     .card p { font-size: 12.5px; color: var(--text-muted); margin: 0; max-width: none; }
 
     /* Boxes */
@@ -483,11 +487,11 @@
       padding: 3px 8px;
       font-size: 11px;
       line-height: 1.45;
-      color: #5a6e7e;
+      color: var(--text-muted);
       text-decoration: none;
       border-left: 2px solid transparent;
       border-radius: 0 3px 3px 0;
-      opacity: .72;
+      opacity: .9;
       transition: color .12s, background .12s, border-color .12s, opacity .12s;
       word-break: normal;
     }
@@ -530,7 +534,7 @@
       border: 1px solid #2e3c4e;
       border-radius: 4px;
       font-size: 10px;
-      color: #4e6070;
+      color: #8b949e;
       padding: 1px 5px;
       font-family: inherit;
       line-height: 1.6;
@@ -749,7 +753,7 @@
     .back-hub:hover{color:inherit}
     .lang-sw{display:flex;border:1px solid var(--border);border-radius:999px;overflow:hidden;flex-shrink:0}
     .lang-sw a{padding:4px 10px;font-size:12px;font-weight:600;color:var(--text-muted);text-decoration:none}
-    .lang-sw a[aria-current]{background:var(--accent);color:#fff}
+    .lang-sw a[aria-current]{background:var(--accent);color:var(--bg)}
     .lang-sw a:hover{color:var(--text)}
   </style>
   <script src="boot.js"></script>
@@ -765,7 +769,7 @@
     <span class="bar"></span>
   </button>
   <a class="back-hub" href="../../" title="All sites">←</a>
-  <div class="brand">🌐 <span>Network</span> docs</div>
+  <h1 class="brand">🌐 <span>Network</span> docs</h1>
 
   <div class="search-wrap">
     <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
@@ -894,10 +898,10 @@
       <p class="lead">The internet is a global network of interconnected computers and devices that communicate using standardised protocols.</p>
       <p>The internet is made up of millions of networks – home networks, company networks, university networks and data-centre networks – all connected through <strong>Internet Service Providers (ISPs)</strong>. Data is sent as <strong>packets</strong> – small blocks of data that are routed independently and reassembled at the receiver.</p>
       <div class="card-grid">
-        <div class="card"><div class="icon">📦</div><h4>Packet switching</h4><p>Data is split into packets. Each packet takes its own path and is reassembled at the receiver.</p></div>
-        <div class="card"><div class="icon">🔗</div><h4>The TCP/IP model</h4><p>The fundamental protocol stack: IP handles addressing, TCP guarantees delivery.</p></div>
-        <div class="card"><div class="icon">🌐</div><h4>ISP hierarchy</h4><p>Tier 1 (global backbone), Tier 2 (regional) and Tier 3 (local providers).</p></div>
-        <div class="card"><div class="icon">🔄</div><h4>Routing</h4><p>Routers forward packets based on routing tables and find the most efficient path.</p></div>
+        <div class="card"><div class="icon">📦</div><h3>Packet switching</h3><p>Data is split into packets. Each packet takes its own path and is reassembled at the receiver.</p></div>
+        <div class="card"><div class="icon">🔗</div><h3>The TCP/IP model</h3><p>The fundamental protocol stack: IP handles addressing, TCP guarantees delivery.</p></div>
+        <div class="card"><div class="icon">🌐</div><h3>ISP hierarchy</h3><p>Tier 1 (global backbone), Tier 2 (regional) and Tier 3 (local providers).</p></div>
+        <div class="card"><div class="icon">🔄</div><h3>Routing</h3><p>Routers forward packets based on routing tables and find the most efficient path.</p></div>
       </div>
       <div class="diagram"><span class="hl">Your computer</span> ──── <span class="hl2">Home router</span> ──── <span class="hl3">ISP</span> ──── Internet ──── <span class="hl3">ISP</span> ──── <span class="hl2">Server router</span> ──── <span class="hl">Web server</span>
 
@@ -946,10 +950,10 @@ network conditions (speed, load, availability).</div>
       </ol>
       <div class="box warn"><strong>Port forwarding</strong>If you open ports in your router they are exposed directly to the internet. Only open the ports you really need.</div>
       <div class="card-grid">
-        <div class="card"><div class="icon">📡</div><h4>DHCP server</h4><p>Automatically assigns private IP addresses to devices on the home network.</p></div>
-        <div class="card"><div class="icon">🔒</div><h4>WPA3 encryption</h4><p>Encrypts wireless communication between the devices and the router.</p></div>
-        <div class="card"><div class="icon">📊</div><h4>QoS</h4><p>Prioritises some traffic (e.g. video calls) over other traffic.</p></div>
-        <div class="card"><div class="icon">🌐</div><h4>DNS forwarding</h4><p>Sends DNS queries on to the ISP's or your chosen DNS servers.</p></div>
+        <div class="card"><div class="icon">📡</div><h3>DHCP server</h3><p>Automatically assigns private IP addresses to devices on the home network.</p></div>
+        <div class="card"><div class="icon">🔒</div><h3>WPA3 encryption</h3><p>Encrypts wireless communication between the devices and the router.</p></div>
+        <div class="card"><div class="icon">📊</div><h3>QoS</h3><p>Prioritises some traffic (e.g. video calls) over other traffic.</p></div>
+        <div class="card"><div class="icon">🌐</div><h3>DNS forwarding</h3><p>Sends DNS queries on to the ISP's or your chosen DNS servers.</p></div>
       </div>
     </section>
 
@@ -996,9 +1000,9 @@ The router keeps a <span class="hl2">NAT table</span>:
       <h2>How internet service providers work</h2>
       <p class="lead">An ISP (Internet Service Provider) is the link between your home or business and the rest of the internet. It connects your network to the global network of networks.</p>
       <div class="card-grid">
-        <div class="card"><div class="icon">📡</div><h4>Connects you physically</h4><p>Via fibre, cable, mobile networks (4G/5G), DSL or fixed radio links, depending on the available infrastructure.</p></div>
-        <div class="card"><div class="icon">🔢</div><h4>Provides network access</h4><p>Assigns an IP address, handles routing and provides DNS servers.</p></div>
-        <div class="card"><div class="icon">🌐</div><h4>Connects to other networks</h4><p>Buys, swaps or leases capacity from larger networks via transit and peering to reach the whole internet.</p></div>
+        <div class="card"><div class="icon">📡</div><h3>Connects you physically</h3><p>Via fibre, cable, mobile networks (4G/5G), DSL or fixed radio links, depending on the available infrastructure.</p></div>
+        <div class="card"><div class="icon">🔢</div><h3>Provides network access</h3><p>Assigns an IP address, handles routing and provides DNS servers.</p></div>
+        <div class="card"><div class="icon">🌐</div><h3>Connects to other networks</h3><p>Buys, swaps or leases capacity from larger networks via transit and peering to reach the whole internet.</p></div>
       </div>
       <h3>Access types</h3>
       <table>
@@ -1075,10 +1079,10 @@ The router keeps a <span class="hl2">NAT table</span>:
     <section id="isp-nat-cgnat" data-cat="isp">
       <h2>NAT, bridge mode, CGNAT and port forwarding</h2>
       <div class="card-grid">
-        <div class="card"><div class="icon">🔄</div><h4>NAT</h4><p>Network Address Translation – the router translates your private IP addresses into a single public IP. All home devices share one public address.</p></div>
-        <div class="card"><div class="icon">🌉</div><h4>Bridge mode</h4><p>The ISP box stops routing traffic and only acts as a link. Your own router takes over NAT, DHCP and the firewall.</p></div>
-        <div class="card"><div class="icon">🏭</div><h4>CGNAT</h4><p>Carrier-Grade NAT – the ISP runs an extra NAT layer. You share a public IPv4 with many other customers. Makes self-hosting and port forwarding harder.</p></div>
-        <div class="card"><div class="icon">🚪</div><h4>Port forwarding</h4><p>The router passes incoming traffic on a port on to an internal device. Requires a public IPv4 or working IPv6.</p></div>
+        <div class="card"><div class="icon">🔄</div><h3>NAT</h3><p>Network Address Translation – the router translates your private IP addresses into a single public IP. All home devices share one public address.</p></div>
+        <div class="card"><div class="icon">🌉</div><h3>Bridge mode</h3><p>The ISP box stops routing traffic and only acts as a link. Your own router takes over NAT, DHCP and the firewall.</p></div>
+        <div class="card"><div class="icon">🏭</div><h3>CGNAT</h3><p>Carrier-Grade NAT – the ISP runs an extra NAT layer. You share a public IPv4 with many other customers. Makes self-hosting and port forwarding harder.</p></div>
+        <div class="card"><div class="icon">🚪</div><h3>Port forwarding</h3><p>The router passes incoming traffic on a port on to an internal device. Requires a public IPv4 or working IPv6.</p></div>
       </div>
       <div class="diagram"><strong>ISP router mode (default)</strong>
 
@@ -1154,9 +1158,9 @@ The internet cannot reach your router directly – there is no hole in the ISP's
       <h2>Transit, peering and IXPs</h2>
       <p>ISPs don't "create" the internet – they connect their network to other networks. This happens in two main ways.</p>
       <div class="card-grid">
-        <div class="card"><div class="icon">💰</div><h4>IP transit</h4><p>The ISP pays a larger operator to carry its traffic on to the whole internet. A simple but more expensive model.</p></div>
-        <div class="card"><div class="icon">🤝</div><h4>Peering</h4><p>Two networks connect directly and exchange traffic without a third party carrying it. Lower cost and latency.</p></div>
-        <div class="card"><div class="icon">🏢</div><h4>IXP</h4><p>Internet Exchange Point – a physical meeting place where many networks connect to peer. Netnod is an example in Sweden.</p></div>
+        <div class="card"><div class="icon">💰</div><h3>IP transit</h3><p>The ISP pays a larger operator to carry its traffic on to the whole internet. A simple but more expensive model.</p></div>
+        <div class="card"><div class="icon">🤝</div><h3>Peering</h3><p>Two networks connect directly and exchange traffic without a third party carrying it. Lower cost and latency.</p></div>
+        <div class="card"><div class="icon">🏢</div><h3>IXP</h3><p>Internet Exchange Point – a physical meeting place where many networks connect to peer. Netnod is an example in Sweden.</p></div>
       </div>
       <div class="box warn"><strong>An IXP doesn't give full internet access</strong>An IXP like Netnod is a meeting place for peering – not an internet provider. You reach the networks present there, but not automatically the whole internet. Full reachability requires transit from a backbone operator.</div>
       <div class="diagram"><span class="hl">Your computer / phone</span>
@@ -1194,9 +1198,9 @@ The internet cannot reach your router directly – there is no hole in the ISP's
       <h2>Tier 1 networks and the backbone</h2>
       <p>The internet hierarchy is usually split into three levels based on how a network reaches the rest of the internet.</p>
       <div class="card-grid">
-        <div class="card"><div class="icon">🌍</div><h4>Tier 1</h4><p>Global backbone network that reaches the whole internet without buying transit. Reaches other networks via settlement-free peering. Examples: Arelion (AS1299), Lumen (AS3356), Cogent, GTT.</p></div>
-        <div class="card"><div class="icon">🏙️</div><h4>Tier 2</h4><p>Regional or national operator. Buys transit from Tier 1 and peers with other networks. Sells transit to Tier 3.</p></div>
-        <div class="card"><div class="icon">🏠</div><h4>Tier 3</h4><p>Local ISP that only buys transit. Connects end users and businesses to the internet.</p></div>
+        <div class="card"><div class="icon">🌍</div><h3>Tier 1</h3><p>Global backbone network that reaches the whole internet without buying transit. Reaches other networks via settlement-free peering. Examples: Arelion (AS1299), Lumen (AS3356), Cogent, GTT.</p></div>
+        <div class="card"><div class="icon">🏙️</div><h3>Tier 2</h3><p>Regional or national operator. Buys transit from Tier 1 and peers with other networks. Sells transit to Tier 3.</p></div>
+        <div class="card"><div class="icon">🏠</div><h3>Tier 3</h3><p>Local ISP that only buys transit. Connects end users and businesses to the internet.</p></div>
       </div>
       <div class="diagram"><strong>The whole hierarchy from you to the server</strong>
 
@@ -1239,10 +1243,10 @@ The internet cannot reach your router directly – there is no hole in the ISP's
       <h2>The internet backbone</h2>
       <p class="lead">The internet backbone is the core infrastructure of the global network – the largest and fastest networks linked together by fibre-optic cables of extremely high capacity. It acts as the "main road" for data traffic between countries and continents.</p>
       <div class="card-grid">
-        <div class="card"><div class="icon">💡</div><h4>Fibre optics</h4><p>Transfers data at the speed of light and offers almost unlimited bandwidth. The foundation of all modern backbone infrastructure.</p></div>
-        <div class="card"><div class="icon">🔀</div><h4>Routers &amp; switches</h4><p>High-performance devices that inspect data packets and send them along the most efficient path using BGP.</p></div>
-        <div class="card"><div class="icon">🏗️</div><h4>Data centres</h4><p>Central facilities that store and process enormous amounts of data. Connected to the backbone via high-speed fibre.</p></div>
-        <div class="card"><div class="icon">🌊</div><h4>Undersea cables</h4><p>More than 99% of all intercontinental internet traffic travels through fibre-optic cables on the sea floor.</p></div>
+        <div class="card"><div class="icon">💡</div><h3>Fibre optics</h3><p>Transfers data at the speed of light and offers almost unlimited bandwidth. The foundation of all modern backbone infrastructure.</p></div>
+        <div class="card"><div class="icon">🔀</div><h3>Routers &amp; switches</h3><p>High-performance devices that inspect data packets and send them along the most efficient path using BGP.</p></div>
+        <div class="card"><div class="icon">🏗️</div><h3>Data centres</h3><p>Central facilities that store and process enormous amounts of data. Connected to the backbone via high-speed fibre.</p></div>
+        <div class="card"><div class="icon">🌊</div><h3>Undersea cables</h3><p>More than 99% of all intercontinental internet traffic travels through fibre-optic cables on the sea floor.</p></div>
       </div>
       <h3>How it works</h3>
       <table>
@@ -1379,10 +1383,10 @@ regardless of whether DNSSEC signing works or not.</div>
       <h2>Is the internet a server?</h2>
       <p class="lead">No. There is no "internet server" or "internet headquarters" that runs everything. The internet is a global, distributed system of interconnected networks.</p>
       <div class="card-grid">
-        <div class="card"><div class="icon">🔀</div><h4>Routers &amp; backbone</h4><p>Traffic is carried by millions of routers, fibre cables and backbone networks. No single central system.</p></div>
-        <div class="card"><div class="icon">🏢</div><h4>ISPs</h4><p>Thousands of operators around the world connect their networks to each other. Nobody owns "the internet".</p></div>
-        <div class="card"><div class="icon">📖</div><h4>The DNS system</h4><p>The root servers are distributed globally via anycast – hundreds of instances in many countries behind 13 named identities.</p></div>
-        <div class="card"><div class="icon">🏗️</div><h4>Protocols</h4><p>TCP/IP, BGP, DNS and other open standards let every network communicate without central coordination.</p></div>
+        <div class="card"><div class="icon">🔀</div><h3>Routers &amp; backbone</h3><p>Traffic is carried by millions of routers, fibre cables and backbone networks. No single central system.</p></div>
+        <div class="card"><div class="icon">🏢</div><h3>ISPs</h3><p>Thousands of operators around the world connect their networks to each other. Nobody owns "the internet".</p></div>
+        <div class="card"><div class="icon">📖</div><h3>The DNS system</h3><p>The root servers are distributed globally via anycast – hundreds of instances in many countries behind 13 named identities.</p></div>
+        <div class="card"><div class="icon">🏗️</div><h3>Protocols</h3><p>TCP/IP, BGP, DNS and other open standards let every network communicate without central coordination.</p></div>
       </div>
       <div class="diagram"><strong>Myth vs reality</strong>
 
@@ -1411,9 +1415,9 @@ Internet = the sum of interconnected networks, not a place.</div>
       <h2>Become your own internet provider</h2>
       <p>It is possible to build your own network and in practice act as an ISP. You don't "create" the internet from scratch – you connect your network to the existing internet via transit and/or peering.</p>
       <div class="card-grid">
-        <div class="card"><div class="icon">🏠</div><h4>Private own network</h4><p>Your own AS for your organisation or homelab. No public service – normally doesn't require registration with PTS, but does require RIPE NCC resources.</p></div>
-        <div class="card"><div class="icon">📡</div><h4>Small local ISP / WISP</h4><p>A local network with radio links or fibre to an area. Requires an ASN, IP resources, upstream transit and PTS registration if it is a public service.</p></div>
-        <div class="card"><div class="icon">🏢</div><h4>Full ISP</h4><p>Sells internet access to customers. Requires a legal setup, PTS registration, NOC operations, abuse handling, support and a business model.</p></div>
+        <div class="card"><div class="icon">🏠</div><h3>Private own network</h3><p>Your own AS for your organisation or homelab. No public service – normally doesn't require registration with PTS, but does require RIPE NCC resources.</p></div>
+        <div class="card"><div class="icon">📡</div><h3>Small local ISP / WISP</h3><p>A local network with radio links or fibre to an area. Requires an ASN, IP resources, upstream transit and PTS registration if it is a public service.</p></div>
+        <div class="card"><div class="icon">🏢</div><h3>Full ISP</h3><p>Sells internet access to customers. Requires a legal setup, PTS registration, NOC operations, abuse handling, support and a business model.</p></div>
       </div>
       <h3>What you need technically</h3>
       <table>
@@ -1437,12 +1441,12 @@ Internet = the sum of interconnected networks, not a place.</div>
       <h2>Network topologies</h2>
       <p>A network topology describes how devices are connected to each other – both physically and logically.</p>
       <div class="card-grid">
-        <div class="card"><div class="icon">⭐</div><h4>Star topology</h4><p>All devices connect to a central switch/router. Most common in home networks.</p></div>
-        <div class="card"><div class="icon">🔗</div><h4>Bus topology</h4><p>All devices share a common medium. Historic – rarely used today.</p></div>
-        <div class="card"><div class="icon">🔄</div><h4>Ring topology</h4><p>Devices connected in a circle. Token Ring is the classic example.</p></div>
-        <div class="card"><div class="icon">🕸️</div><h4>Mesh topology</h4><p>Each node connects to several others. High redundancy – used in the internet and mesh Wi-Fi.</p></div>
-        <div class="card"><div class="icon">🌲</div><h4>Tree topology</h4><p>A hierarchical structure – combines bus and star. Common in company networks.</p></div>
-        <div class="card"><div class="icon">🔀</div><h4>Hybrid topology</h4><p>A combination of several topologies. Flexible and scalable.</p></div>
+        <div class="card"><div class="icon">⭐</div><h3>Star topology</h3><p>All devices connect to a central switch/router. Most common in home networks.</p></div>
+        <div class="card"><div class="icon">🔗</div><h3>Bus topology</h3><p>All devices share a common medium. Historic – rarely used today.</p></div>
+        <div class="card"><div class="icon">🔄</div><h3>Ring topology</h3><p>Devices connected in a circle. Token Ring is the classic example.</p></div>
+        <div class="card"><div class="icon">🕸️</div><h3>Mesh topology</h3><p>Each node connects to several others. High redundancy – used in the internet and mesh Wi-Fi.</p></div>
+        <div class="card"><div class="icon">🌲</div><h3>Tree topology</h3><p>A hierarchical structure – combines bus and star. Common in company networks.</p></div>
+        <div class="card"><div class="icon">🔀</div><h3>Hybrid topology</h3><p>A combination of several topologies. Flexible and scalable.</p></div>
       </div>
     </section>
 
@@ -1496,10 +1500,10 @@ Internet = the sum of interconnected networks, not a place.</div>
                │
     Player C ──┘</div>
       <div class="card-grid">
-        <div class="card"><div class="icon">⚡</div><h4>Pro: Low latency</h4><p>A direct connection often gives lower ping if the players are close to each other.</p></div>
-        <div class="card"><div class="icon">💰</div><h4>Pro: Lower cost</h4><p>The game maker doesn't need to run expensive dedicated servers.</p></div>
-        <div class="card"><div class="icon">🔓</div><h4>Con: IP is exposed</h4><p>Players see each other's public IP addresses, which makes DoS attacks possible.</p></div>
-        <div class="card"><div class="icon">📶</div><h4>Con: Network dependence</h4><p>The experience depends on the weakest player's connection.</p></div>
+        <div class="card"><div class="icon">⚡</div><h3>Pro: Low latency</h3><p>A direct connection often gives lower ping if the players are close to each other.</p></div>
+        <div class="card"><div class="icon">💰</div><h3>Pro: Lower cost</h3><p>The game maker doesn't need to run expensive dedicated servers.</p></div>
+        <div class="card"><div class="icon">🔓</div><h3>Con: IP is exposed</h3><p>Players see each other's public IP addresses, which makes DoS attacks possible.</p></div>
+        <div class="card"><div class="icon">📶</div><h3>Con: Network dependence</h3><p>The experience depends on the weakest player's connection.</p></div>
       </div>
     </section>
 
@@ -1636,9 +1640,9 @@ With a VPN:
       <h2>Steam's goals for peer-to-peer networking</h2>
       <p>Steam is trying to create conditions where <strong>nobody has to share their IP address to get a good connection</strong>. Until then, Valve tries to:</p>
       <div class="card-grid">
-        <div class="card"><div class="icon">🔒</div><h4>Hide IP addresses</h4><p>For as many players as possible, via relays and the SDR network.</p></div>
-        <div class="card"><div class="icon">⚡</div><h4>Deliver a good network experience</h4><p>Balance privacy against performance through smart relay and direct-connection decisions.</p></div>
-        <div class="card"><div class="icon">🛡️</div><h4>Give players control</h4><p>The settings let every player decide their own level of privacy.</p></div>
+        <div class="card"><div class="icon">🔒</div><h3>Hide IP addresses</h3><p>For as many players as possible, via relays and the SDR network.</p></div>
+        <div class="card"><div class="icon">⚡</div><h3>Deliver a good network experience</h3><p>Balance privacy against performance through smart relay and direct-connection decisions.</p></div>
+        <div class="card"><div class="icon">🛡️</div><h3>Give players control</h3><p>The settings let every player decide their own level of privacy.</p></div>
       </div>
     </section>
 
@@ -1796,10 +1800,10 @@ Economic incentives shape where in the chain the attacker invests the most.</div
       <h2>2.4 Networking Basics</h2>
       <p class="lead">Networking basics are the theoretical foundation for how hosts, network segments and services communicate. Without understanding networks you can't reason correctly about exposure, segmentation or lateral movement.</p>
       <div class="card-grid">
-        <div class="card"><div class="icon">🔢</div><h4>IP addressing</h4><p>Logical addressing of hosts via IPv4/IPv6, subnetting and CIDR.</p></div>
-        <div class="card"><div class="icon">📡</div><h4>Routing & switching</h4><p>How traffic is forwarded between network segments via routers and switches.</p></div>
-        <div class="card"><div class="icon">🔄</div><h4>NAT & DHCP</h4><p>Address translation and dynamic IP assignment in local networks.</p></div>
-        <div class="card"><div class="icon">📖</div><h4>DNS & ports</h4><p>Name resolution and service identification via port numbers.</p></div>
+        <div class="card"><div class="icon">🔢</div><h3>IP addressing</h3><p>Logical addressing of hosts via IPv4/IPv6, subnetting and CIDR.</p></div>
+        <div class="card"><div class="icon">📡</div><h3>Routing & switching</h3><p>How traffic is forwarded between network segments via routers and switches.</p></div>
+        <div class="card"><div class="icon">🔄</div><h3>NAT & DHCP</h3><p>Address translation and dynamic IP assignment in local networks.</p></div>
+        <div class="card"><div class="icon">📖</div><h3>DNS & ports</h3><p>Name resolution and service identification via port numbers.</p></div>
       </div>
       <div class="box warn"><strong>Security relevance</strong>Many security incidents are not caused by code bugs but by systems being connected in a way that makes unauthorised reachability possible. Network modelling is a fundamental analysis tool.</div>
     </section>
@@ -2040,10 +2044,10 @@ Economic incentives shape where in the chain the attacker invests the most.</div
       <h2>3. How it all fits together</h2>
       <p class="lead">Cybersecurity can be understood as four interconnected domains. A weakness in one domain can cancel out strength in another.</p>
       <div class="card-grid">
-        <div class="card"><div class="icon">🌐</div><h4>Infrastructure security</h4><p>Networking Basics, Network Layer, Transport, WiFi, Firewalls – reachability, policy and segmentation.</p></div>
-        <div class="card"><div class="icon">🪪</div><h4>Application & identity security</h4><p>Web Applications, Web App Attacks, Passwords – sessions, data flows and business logic.</p></div>
-        <div class="card"><div class="icon">🎭</div><h4>Threat actors & attack models</h4><p>Cyber Crime, Money Making Threats, Dark Web, Social Engineering – motives, ecosystem and operating model.</p></div>
-        <div class="card"><div class="icon">🔍</div><h4>Verification & operations</h4><p>Scanning, Pentest, Security Operations, Incident Response – exposure, detection and recovery.</p></div>
+        <div class="card"><div class="icon">🌐</div><h3>Infrastructure security</h3><p>Networking Basics, Network Layer, Transport, WiFi, Firewalls – reachability, policy and segmentation.</p></div>
+        <div class="card"><div class="icon">🪪</div><h3>Application & identity security</h3><p>Web Applications, Web App Attacks, Passwords – sessions, data flows and business logic.</p></div>
+        <div class="card"><div class="icon">🎭</div><h3>Threat actors & attack models</h3><p>Cyber Crime, Money Making Threats, Dark Web, Social Engineering – motives, ecosystem and operating model.</p></div>
+        <div class="card"><div class="icon">🔍</div><h3>Verification & operations</h3><p>Scanning, Pentest, Security Operations, Incident Response – exposure, detection and recovery.</p></div>
       </div>
       <h3>Mutual dependencies</h3>
       <div class="diagram">Examples of how the domains interact:
@@ -2073,11 +2077,11 @@ Economic incentives shape where in the chain the attacker invests the most.</div
       <h2>5. Risks &amp; limitations</h2>
       <p class="lead">Understanding concepts is not the same as operational competence. Controls fail more often in implementation than in theory.</p>
       <div class="card-grid">
-        <div class="card"><div class="icon">⚠️</div><h4>Theory ≠ operational competence</h4><p>You can understand the concepts and still lack the ability to read telemetry, interpret logs or judge blast radius.</p></div>
-        <div class="card"><div class="icon">⚠️</div><h4>Implementation vs. design</h4><p>A misplaced firewall rule, poor segmentation, inconsistent permission checks – controls fail more often in the details.</p></div>
-        <div class="card"><div class="icon">⚠️</div><h4>Absence ≠ security</h4><p>No findings in a pentest or dark-web search often just means visibility is incomplete.</p></div>
-        <div class="card"><div class="icon">⚠️</div><h4>Humans are not a side factor</h4><p>Technically well-built systems are compromised through process gaps, faulty delegation and reused identities.</p></div>
-        <div class="card"><div class="icon">⚠️</div><h4>Security is dynamic</h4><p>Well protected today can be vulnerable tomorrow through new integrations, exposed surfaces or changed user behaviour.</p></div>
+        <div class="card"><div class="icon">⚠️</div><h3>Theory ≠ operational competence</h3><p>You can understand the concepts and still lack the ability to read telemetry, interpret logs or judge blast radius.</p></div>
+        <div class="card"><div class="icon">⚠️</div><h3>Implementation vs. design</h3><p>A misplaced firewall rule, poor segmentation, inconsistent permission checks – controls fail more often in the details.</p></div>
+        <div class="card"><div class="icon">⚠️</div><h3>Absence ≠ security</h3><p>No findings in a pentest or dark-web search often just means visibility is incomplete.</p></div>
+        <div class="card"><div class="icon">⚠️</div><h3>Humans are not a side factor</h3><p>Technically well-built systems are compromised through process gaps, faulty delegation and reused identities.</p></div>
+        <div class="card"><div class="icon">⚠️</div><h3>Security is dynamic</h3><p>Well protected today can be vulnerable tomorrow through new integrations, exposed surfaces or changed user behaviour.</p></div>
       </div>
     </section>
 
@@ -2148,14 +2152,14 @@ Economic incentives shape where in the chain the attacker invests the most.</div
       <h2>2.2 Defense in Depth</h2>
       <p class="lead">Modern security is built on defence in depth – you don't rely on a single protection but use several layers. If one layer fails, the others should still reduce the damage.</p>
       <div class="card-grid">
-        <div class="card"><div class="icon">🏢</div><h4>Physical security</h4><p>Protecting hardware and premises.</p></div>
-        <div class="card"><div class="icon">💻</div><h4>OS security</h4><p>Patching, hardening, endpoint protection.</p></div>
-        <div class="card"><div class="icon">🌐</div><h4>Network segmentation</h4><p>Isolating sensitive parts of the environment.</p></div>
-        <div class="card"><div class="icon">🧱</div><h4>Firewalls</h4><p>Policy control at the network level.</p></div>
-        <div class="card"><div class="icon">🪪</div><h4>Authentication & authorisation</h4><p>Who may log in and what they may do.</p></div>
-        <div class="card"><div class="icon">📋</div><h4>Logging & monitoring</h4><p>Visibility into what is actually happening.</p></div>
-        <div class="card"><div class="icon">🔐</div><h4>Encryption</h4><p>Protecting data at rest and in transit.</p></div>
-        <div class="card"><div class="icon">💾</div><h4>Backup & recovery</h4><p>The ability to recover without giving in to extortion.</p></div>
+        <div class="card"><div class="icon">🏢</div><h3>Physical security</h3><p>Protecting hardware and premises.</p></div>
+        <div class="card"><div class="icon">💻</div><h3>OS security</h3><p>Patching, hardening, endpoint protection.</p></div>
+        <div class="card"><div class="icon">🌐</div><h3>Network segmentation</h3><p>Isolating sensitive parts of the environment.</p></div>
+        <div class="card"><div class="icon">🧱</div><h3>Firewalls</h3><p>Policy control at the network level.</p></div>
+        <div class="card"><div class="icon">🪪</div><h3>Authentication & authorisation</h3><p>Who may log in and what they may do.</p></div>
+        <div class="card"><div class="icon">📋</div><h3>Logging & monitoring</h3><p>Visibility into what is actually happening.</p></div>
+        <div class="card"><div class="icon">🔐</div><h3>Encryption</h3><p>Protecting data at rest and in transit.</p></div>
+        <div class="card"><div class="icon">💾</div><h3>Backup & recovery</h3><p>The ability to recover without giving in to extortion.</p></div>
       </div>
       <div class="box info"><strong>Example</strong>Even if a password is stolen, MFA, network restrictions, device trust, session controls and log detection can still stop the attacker.</div>
     </section>
@@ -2177,8 +2181,8 @@ Economic incentives shape where in the chain the attacker invests the most.</div
       <h2>2.4 Least Privilege &amp; Trust Boundaries</h2>
       <p class="lead">Two central design principles for limiting the damage of a compromise.</p>
       <div class="card-grid">
-        <div class="card"><div class="icon">🔑</div><h4>Least privilege</h4><p>Every user, process or service should have exactly the rights it needs – nothing more.</p></div>
-        <div class="card"><div class="icon">🚧</div><h4>Trust boundary</h4><p>A boundary where the level of trust changes. Security design is about identifying these boundaries and controlling what may cross them.</p></div>
+        <div class="card"><div class="icon">🔑</div><h3>Least privilege</h3><p>Every user, process or service should have exactly the rights it needs – nothing more.</p></div>
+        <div class="card"><div class="icon">🚧</div><h3>Trust boundary</h3><p>A boundary where the level of trust changes. Security design is about identifying these boundaries and controlling what may cross them.</p></div>
       </div>
       <h3>Examples of trust boundaries</h3>
       <ul style="padding-left:20px; margin:10px 0; display:flex; flex-direction:column; gap:6px;">
@@ -2226,12 +2230,12 @@ The combination gives both secure key handling and performance.</div>
       <h2>2.7 Security as a probability problem</h2>
       <p class="lead">A common misunderstanding is that a system can be "100% secure". Security is not the absence of risk – it is the management of risk.</p>
       <div class="card-grid">
-        <div class="card"><div class="icon">💰</div><h4>Cost of attack</h4><p>How much time, money and skill does it take to succeed?</p></div>
-        <div class="card"><div class="icon">📡</div><h4>Exposure</h4><p>How much surface is reachable and visible to attackers?</p></div>
-        <div class="card"><div class="icon">🔓</div><h4>Vulnerability</h4><p>Are there known or unknown flaws to exploit?</p></div>
-        <div class="card"><div class="icon">🔍</div><h4>Detection capability</h4><p>How quickly can an attack be identified?</p></div>
-        <div class="card"><div class="icon">🔄</div><h4>Recovery capability</h4><p>How quickly can normal operation be restored?</p></div>
-        <div class="card"><div class="icon">🎯</div><h4>Attacker's incentive</h4><p>Is this target valuable enough to justify the attack?</p></div>
+        <div class="card"><div class="icon">💰</div><h3>Cost of attack</h3><p>How much time, money and skill does it take to succeed?</p></div>
+        <div class="card"><div class="icon">📡</div><h3>Exposure</h3><p>How much surface is reachable and visible to attackers?</p></div>
+        <div class="card"><div class="icon">🔓</div><h3>Vulnerability</h3><p>Are there known or unknown flaws to exploit?</p></div>
+        <div class="card"><div class="icon">🔍</div><h3>Detection capability</h3><p>How quickly can an attack be identified?</p></div>
+        <div class="card"><div class="icon">🔄</div><h3>Recovery capability</h3><p>How quickly can normal operation be restored?</p></div>
+        <div class="card"><div class="icon">🎯</div><h3>Attacker's incentive</h3><p>Is this target valuable enough to justify the attack?</p></div>
       </div>
     </section>
 
@@ -2253,9 +2257,9 @@ The combination gives both secure key handling and performance.</div>
       <h2>2.9 IP, Routing &amp; Network Logic</h2>
       <p class="lead">A router doesn't send packets "intelligently" in a human sense – it follows tables and protocols.</p>
       <div class="card-grid">
-        <div class="card"><div class="icon">🔢</div><h4>IP address</h4><p>A logical address identifying a network interface – IPv4 (32 bits) or IPv6 (128 bits).</p></div>
-        <div class="card"><div class="icon">🗺️</div><h4>Internal routing</h4><p>OSPF, IS-IS, RIP – routing protocols within an autonomous system.</p></div>
-        <div class="card"><div class="icon">🌍</div><h4>BGP</h4><p>Border Gateway Protocol – routing between autonomous systems on the internet.</p></div>
+        <div class="card"><div class="icon">🔢</div><h3>IP address</h3><p>A logical address identifying a network interface – IPv4 (32 bits) or IPv6 (128 bits).</p></div>
+        <div class="card"><div class="icon">🗺️</div><h3>Internal routing</h3><p>OSPF, IS-IS, RIP – routing protocols within an autonomous system.</p></div>
+        <div class="card"><div class="icon">🌍</div><h3>BGP</h3><p>Border Gateway Protocol – routing between autonomous systems on the internet.</p></div>
       </div>
       <div class="box info"><strong>Key insight</strong>The internet is not a single network but a network of networks. BGP is the glue that holds them together.</div>
     </section>
@@ -2306,10 +2310,10 @@ The combination gives both secure key handling and performance.</div>
       <h2>2.13 DNS – the internet's phone book and an attack surface</h2>
       <p class="lead">DNS translates domain names into IP addresses. DNS is an excellent example of availability and authenticity being just as important as confidentiality.</p>
       <div class="card-grid">
-        <div class="card"><div class="icon">☠️</div><h4>DNS spoofing</h4><p>Fake answers are sent to a resolver to redirect traffic.</p></div>
-        <div class="card"><div class="icon">☠️</div><h4>Cache poisoning</h4><p>Incorrect answers are cached and spread further.</p></div>
-        <div class="card"><div class="icon">☠️</div><h4>DNS tunnelling</h4><p>Data is exfiltrated or command channels are built inside the DNS flow.</p></div>
-        <div class="card"><div class="icon">☠️</div><h4>Domain hijacking</h4><p>Control of the domain is taken via a compromised registrar account.</p></div>
+        <div class="card"><div class="icon">☠️</div><h3>DNS spoofing</h3><p>Fake answers are sent to a resolver to redirect traffic.</p></div>
+        <div class="card"><div class="icon">☠️</div><h3>Cache poisoning</h3><p>Incorrect answers are cached and spread further.</p></div>
+        <div class="card"><div class="icon">☠️</div><h3>DNS tunnelling</h3><p>Data is exfiltrated or command channels are built inside the DNS flow.</p></div>
+        <div class="card"><div class="icon">☠️</div><h3>Domain hijacking</h3><p>Control of the domain is taken via a compromised registrar account.</p></div>
       </div>
       <h3>Protection</h3>
       <ul style="padding-left:20px; margin:10px 0; display:flex; flex-direction:column; gap:6px;">
@@ -2358,9 +2362,9 @@ The combination gives both secure key handling and performance.</div>
       <h2>2.16 IDS, IPS &amp; Network Monitoring</h2>
       <p class="lead">Monitoring should not only find known signatures but also anomalous behaviour patterns and lateral movement.</p>
       <div class="card-grid">
-        <div class="card"><div class="icon">👁️</div><h4>IDS</h4><p>Intrusion Detection System – identifies suspicious traffic but doesn't act automatically.</p></div>
-        <div class="card"><div class="icon">🛑</div><h4>IPS</h4><p>Intrusion Prevention System – can block or alter traffic in real time.</p></div>
-        <div class="card"><div class="icon">📊</div><h4>NDR</h4><p>Network Detection and Response – advanced behavioural analysis of network flows.</p></div>
+        <div class="card"><div class="icon">👁️</div><h3>IDS</h3><p>Intrusion Detection System – identifies suspicious traffic but doesn't act automatically.</p></div>
+        <div class="card"><div class="icon">🛑</div><h3>IPS</h3><p>Intrusion Prevention System – can block or alter traffic in real time.</p></div>
+        <div class="card"><div class="icon">📊</div><h3>NDR</h3><p>Network Detection and Response – advanced behavioural analysis of network flows.</p></div>
       </div>
       <h3>What you should be able to detect</h3>
       <ul style="padding-left:20px; margin:10px 0; display:flex; flex-direction:column; gap:6px;">
@@ -2439,11 +2443,11 @@ TLS  →  protects network traffic from eavesdropping and tampering in transit
     <section id="itsec-limits" data-cat="it-säkerhet">
       <h2>6. Risks &amp; limitations</h2>
       <div class="card-grid">
-        <div class="card"><div class="icon">⚠️</div><h4>Technology doesn't solve everything</h4><p>Many incidents start with phishing, misconfiguration, weak processes, missing patches or a poor permission model.</p></div>
-        <div class="card"><div class="icon">⚠️</div><h4>Complexity is a risk</h4><p>More security systems mean more policy errors, integration errors, false positives and operational problems.</p></div>
-        <div class="card"><div class="icon">⚠️</div><h4>Encryption doesn't protect against everything</h4><p>TLS protects traffic in transit, but not against a compromised endpoint, a stolen session or faulty application logic.</p></div>
-        <div class="card"><div class="icon">⚠️</div><h4>Internal traffic is not automatically safe</h4><p>Older environments often assume internal networks are trusted. That is a weak assumption.</p></div>
-        <div class="card"><div class="icon">⚠️</div><h4>Detection is never perfect</h4><p>No IDS or SIEM catches everything. That is why prevention + detection + response + recovery are needed as one system.</p></div>
+        <div class="card"><div class="icon">⚠️</div><h3>Technology doesn't solve everything</h3><p>Many incidents start with phishing, misconfiguration, weak processes, missing patches or a poor permission model.</p></div>
+        <div class="card"><div class="icon">⚠️</div><h3>Complexity is a risk</h3><p>More security systems mean more policy errors, integration errors, false positives and operational problems.</p></div>
+        <div class="card"><div class="icon">⚠️</div><h3>Encryption doesn't protect against everything</h3><p>TLS protects traffic in transit, but not against a compromised endpoint, a stolen session or faulty application logic.</p></div>
+        <div class="card"><div class="icon">⚠️</div><h3>Internal traffic is not automatically safe</h3><p>Older environments often assume internal networks are trusted. That is a weak assumption.</p></div>
+        <div class="card"><div class="icon">⚠️</div><h3>Detection is never perfect</h3><p>No IDS or SIEM catches everything. That is why prevention + detection + response + recovery are needed as one system.</p></div>
       </div>
     </section>
 
@@ -2463,8 +2467,8 @@ TLS  →  protects network traffic from eavesdropping and tampering in transit
       <h2>8. Summary</h2>
       <p class="lead">IT security and networks are inseparably linked. The network is the operational environment where security is either upheld or broken.</p>
       <div class="card-grid">
-        <div class="card"><div class="icon">🛡️</div><h4>IT security</h4><p>The study and application of methods for protecting information, identities, systems and services. An interdisciplinary field: cryptography, operating systems, networks, human factors, risk analysis, forensics and secure architecture.</p></div>
-        <div class="card"><div class="icon">🌐</div><h4>Networks</h4><p>The protocols, structures and mechanisms that make digital communication possible. Addressing, routing, segmentation, transport, name resolution and policy control – the carrier of legitimate traffic and the main path for many attacks.</p></div>
+        <div class="card"><div class="icon">🛡️</div><h3>IT security</h3><p>The study and application of methods for protecting information, identities, systems and services. An interdisciplinary field: cryptography, operating systems, networks, human factors, risk analysis, forensics and secure architecture.</p></div>
+        <div class="card"><div class="icon">🌐</div><h3>Networks</h3><p>The protocols, structures and mechanisms that make digital communication possible. Addressing, routing, segmentation, transport, name resolution and policy control – the carrier of legitimate traffic and the main path for many attacks.</p></div>
       </div>
       <div class="box success"><strong>The connection</strong>IT security must be understood as a system of controls over identity, communication, code, data flows and trust between components – not as a collection of separate products or tools.</div>
     </section>

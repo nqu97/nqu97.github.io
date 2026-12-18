@@ -2,7 +2,7 @@
 .k-main>*{margin:0}
 .acts{margin-top:.6rem;gap:.6rem}
 .filebtn{position:relative;overflow:hidden;display:inline-flex;align-items:center;border-radius:9px;padding:.5rem 1rem;cursor:pointer;border:1px solid var(--ln);background:var(--pn2)}
-.filebtn.primary{background:var(--ac);border-color:var(--ac);color:#001224;font-weight:700}
+.filebtn.primary{background:var(--ac);border-color:var(--ac);color:var(--on-ac);font-weight:700}
 html[data-theme=light] .filebtn.primary{color:#fff}
 .filebtn input{position:absolute;inset:0;opacity:0;cursor:pointer}
 .filebtn:focus-within{outline:2px solid var(--ac);outline-offset:2px}

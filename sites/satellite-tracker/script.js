@@ -6,7 +6,7 @@ const RE = 6371, D2R = Math.PI / 180;
 const GROUPS = [["stations", "#fbbf24"], ["visual", "#7dd3fc"], ["starlink", "#a78bfa"], ["gps-ops", "#34d399"], ["galileo", "#2dd4bf"], ["weather", "#f472b6"], ["last-30-days", "#fb923c"]];
 const PLACES = [["Stockholm", 59.33, 18.07], ["Göteborg", 57.71, 11.97], ["Malmö", 55.6, 13.0], ["Uppsala", 59.86, 17.64], ["Umeå", 63.83, 20.26], ["Luleå", 65.58, 22.15], ["Kiruna", 67.86, 20.23], ["Helsinki", 60.17, 24.94], ["Oslo", 59.91, 10.75], ["London", 51.51, -0.13]];
 const D = {
-  sv: { title: "Satellitspåraren", h: "Satellitspåraren", back: "← Alla sidor", groupL: "Visa", searchP: "Sök satellit, t.ex. ISS eller HUBBLE", spin: "Rotera", globeA: "Jordglob med satelliter",
+  sv: { placeA: "Plats", title: "Satellitspåraren", h: "Satellitspåraren", back: "← Alla sidor", groupL: "Visa", searchP: "Sök satellit, t.ex. ISS eller HUBBLE", spin: "Rotera", globeA: "Jordglob med satelliter",
     hint: "Dra för att vrida, scrolla eller nyp för att zooma, klicka på en satellit.", passH: "När syns den över dig?", geo: "📍",
     passNote: "Synlig betyder att satelliten är solbelyst medan det är mörkt där du står. ISS är då ljusare än nästan alla stjärnor.",
     about: "Banelement från CelesTrak (uppdateras flera gånger per dag). Positionerna räknas med SGP4 i webbläsaren med satellite.js (MIT-licens). Jordens landkonturer: Natural Earth.",
@@ -15,7 +15,7 @@ const D = {
     alt: "Höjd", speed: "Fart", inc: "Lutning", period: "Varv", pos: "Position", id: "NORAD-nr", launched: "Uppskjuten", min: "min", over: "över {p}",
     noPass: "Inga passager över 10° de närmaste tre dygnen.", visible: "👀 synlig", notVis: "ej synlig", maxEl: "högst {e}°", from: "från {a} till {b}", pick: "Klicka på en satellit eller sök efter en.", follow: "Följ", geoErr: "Kunde inte hämta din position.", myPos: "Min position",
     dirs: ["N", "NO", "O", "SO", "S", "SV", "V", "NV"] },
-  en: { title: "Satellite tracker", h: "Satellite tracker", back: "← All sites", groupL: "Show", searchP: "Search a satellite, e.g. ISS or HUBBLE", spin: "Rotate", globeA: "Globe with satellites",
+  en: { placeA: "Location", title: "Satellite tracker", h: "Satellite tracker", back: "← All sites", groupL: "Show", searchP: "Search a satellite, e.g. ISS or HUBBLE", spin: "Rotate", globeA: "Globe with satellites",
     hint: "Drag to turn, scroll or pinch to zoom, click a satellite.", passH: "When can you see it?", geo: "📍",
     passNote: "Visible means the satellite is lit by the Sun while it is dark where you are. The ISS is then brighter than almost every star.",
     about: "Orbital elements from CelesTrak (updated several times a day). Positions are computed with SGP4 in your browser using satellite.js (MIT licence). Land outlines: Natural Earth.",

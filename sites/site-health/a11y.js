@@ -31,7 +31,7 @@ window.A11Y = {
       const cs = win.getComputedStyle(n);
       if (n !== el && n !== n.ownerDocument.body && n !== n.ownerDocument.documentElement) {
         const b = n.getBoundingClientRect(); // a layer only counts if it is really under the text (absolutely placed labels sit outside their parent)
-        if (cx < b.left || cx > b.right || cy < b.top || cy > b.bottom) continue;
+        if ((cx < b.left || cx > b.right || cy < b.top || cy > b.bottom) && !/hidden|auto|scroll|clip/.test(cs.overflowX + cs.overflowY)) continue; // scrolled content still sits on its scroll box
       }
       if (cs.backgroundImage && cs.backgroundImage !== "none") return null; // image or gradient: cannot tell
       const c = parse(cs.backgroundColor); if (c && c[3] > 0) { layers.push(c); if (c[3] >= 1) break; }
@@ -59,6 +59,9 @@ window.A11Y = {
     while (walker.nextNode() && seen < 400) {
       const el = walker.currentNode.parentElement; if (!el || done.has(el) || /^(SCRIPT|STYLE|NOSCRIPT|OPTION|TEXTAREA|CANVAS|SVG)$/i.test(el.tagName) || el.closest("svg,[aria-hidden=true]")) continue;
       done.add(el); if (!vis(el)) continue;
+      if (el.closest("[data-a11y-demo]")) continue; // colour samples that show the visitor's own palette on purpose
+      if (!/[\p{L}\p{N}]/u.test(walker.currentNode.nodeValue)) continue; // emoji and symbols carry their own colours
+      const er = el.getBoundingClientRect(); if (er.width <= 2 || er.height <= 2) continue; // visually hidden screen-reader text
       const cs = win.getComputedStyle(el); if (parseFloat(cs.opacity) === 0) continue;
       const fg = parse(cs.color); if (!fg) continue;
       const bg = background(el, win); if (!bg) continue;
@@ -70,6 +73,7 @@ window.A11Y = {
     doc.querySelectorAll("img").forEach(i => { if (!i.hasAttribute("alt") && vis(i)) r.alt.push(short(i) + " " + (i.getAttribute("src") || "").split("/").pop().slice(0, 30)); });
     doc.querySelectorAll("button, a[href], [role=button], [role=tab], [role=link]").forEach(el => { if (vis(el) && !accName(el, doc)) r.name.push({ e: el.tagName === "A" ? "a" : "button", s: short(el) }); });
     doc.querySelectorAll("input:not([type=hidden]):not([type=submit]):not([type=button]):not([type=reset]), select, textarea").forEach(el => {
+      if (el.closest("[hidden]")) return; // hidden on purpose (a styled button opens it), so not in the accessibility tree
       if (!vis(el) && !(el.type === "file" || el.type === "checkbox" || el.type === "radio")) return;
       const ok = el.getAttribute("aria-label") || el.getAttribute("aria-labelledby") || el.closest("label") || (el.id && doc.querySelector(`label[for="${win.CSS.escape(el.id)}"]`)) || el.getAttribute("title");
       if (!ok) r.label.push(short(el));

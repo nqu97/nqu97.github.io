@@ -660,10 +660,10 @@ function renderStatic() {
     ? ["2^10/4", "5 km to miles", "100 usd to sek", "weather in tokyo", "time in new york", "define serendipity", "days until christmas", "#38d6c4", "roll a die", "3d6", "random 1-100", "password", "uuid"]
     : ["2^10/4", "5 km i miles", "100 usd i sek", "väder i tokyo", "tid i new york", "vad betyder hygge", "dagar till julafton", "#38d6c4", "kasta tärning", "3d6", "slumpa 1-100", "lösenord", "uuid"];
   const bangs = Object.entries(CL.BANGS).map(([k, v]) => `<li><code>!${E(k)}</code> ${E(v[0])}</li>`).join("");
-  $("#aboutBody").innerHTML = `<h3>${E(t("aboutH"))}</h3><p>${E(t("about1"))}</p>
-    <h4>${E(t("aboutSrc"))}</h4><ul>${["srcAll", "srcImg", "srcNews", "srcCode", "srcBooks", "srcSci", "srcIA"].map(k => `<li>${E(t(k))}</li>`).join("")}</ul>
-    <h4>${E(t("aboutIA"))}</h4><p class="chips left">${ex.map(x => `<button type="button" class="chip" data-q="${E(x)}">${E(x)}</button>`).join("")}</p>
-    <h4>${E(t("aboutBang"))}</h4><ul class="bangs">${bangs}</ul>
+  $("#aboutBody").innerHTML = `<h2>${E(t("aboutH"))}</h2><p>${E(t("about1"))}</p>
+    <h3>${E(t("aboutSrc"))}</h3><ul>${["srcAll", "srcImg", "srcNews", "srcCode", "srcBooks", "srcSci", "srcIA"].map(k => `<li>${E(t(k))}</li>`).join("")}</ul>
+    <h3>${E(t("aboutIA"))}</h3><p class="chips left">${ex.map(x => `<button type="button" class="chip" data-q="${E(x)}">${E(x)}</button>`).join("")}</p>
+    <h3>${E(t("aboutBang"))}</h3><ul class="bangs">${bangs}</ul>
     <p>${E(t("aboutRank"))}</p><p>${E(t("aboutPriv"))}</p><p class="muted">${E(t("aboutAdd"))}</p>`;
   $("#optHist").checked = set.hist; $("#optNew").checked = set.newTab; $("#optWiki").value = set.wiki; $("#optSem").checked = set.sem !== false;
   $("#mic").title = t("micTitle");

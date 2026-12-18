@@ -34,7 +34,7 @@
 .mc.m-code{background:color-mix(in srgb,var(--ac) 18%,var(--well));color:var(--tx)}
 .mc.m-scr{background:color-mix(in srgb,var(--ok) 14%,var(--well));color:var(--tx)}
 .mc.m-sp{outline:2px solid #c084fc;outline-offset:-2px}
-.mc.m-pc{background:var(--ac);color:#04121f;font-weight:700}
+.mc.m-pc{background:var(--ac);color:var(--on-ac);font-weight:700}
 .mc.m-w{background:var(--ac2);color:#1b0d00;font-weight:700}
 .legend{display:flex;flex-wrap:wrap;gap:.3rem .9rem;margin:0 0 .5rem;color:var(--mu)}
 .legend i{display:inline-block;width:.85em;height:.85em;border-radius:3px;margin-right:.3em;vertical-align:-.1em}

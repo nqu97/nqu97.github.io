@@ -1,6 +1,6 @@
 section.card+section.card{margin-top:1rem}
 .top{justify-content:space-between}
-#levels button[aria-pressed=true]{background:var(--ac);color:#001224;border-color:var(--ac);font-weight:700}
+#levels button[aria-pressed=true]{background:var(--ac);color:var(--on-ac);border-color:var(--ac);font-weight:700}
 .score{font-weight:700;color:var(--ac2)}
 .q{font-size:1.25rem;margin:1rem 0;line-height:1.5}.q code{font-size:1.35rem;color:var(--ac);font-weight:700}
 #f input{flex:1;min-width:9rem;font-family:ui-monospace,monospace;font-size:1.1rem}

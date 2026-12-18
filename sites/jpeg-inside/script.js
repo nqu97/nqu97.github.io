@@ -138,8 +138,8 @@ function cellsHtml(arr, kind, qt) {
     const v = arr[i];
     let bg, txt;
     if (kind === "pix") { const c = Math.round(Math.max(0, Math.min(255, v))); bg = `rgb(${c},${c},${c})`; txt = c; return `<span style="background:${bg};color:${c > 128 ? "#000" : "#fff"}">${txt}</span>`; }
-    if (kind === "q") { const a = Math.min(1, v / 120); return `<span style="background:rgba(255,179,90,${(0.15 + a * 0.6).toFixed(2)})">${v}</span>`; }
-    const r = Math.round(v), a = i === 0 ? 0.6 : Math.min(1, Math.abs(v) / max) * 0.85;
+    if (kind === "q") { const a = Math.min(1, v / 120); return `<span style="background:rgba(255,179,90,${(0.12 + a * 0.28).toFixed(2)})">${v}</span>`; }
+    const r = Math.round(v), a = i === 0 ? 0.36 : Math.min(1, Math.abs(v) / max) * 0.4; // capped so the light digits stay readable
     bg = r === 0 ? "transparent" : v > 0 ? `rgba(90,176,255,${(0.12 + a).toFixed(2)})` : `rgba(255,122,133,${(0.12 + a).toFixed(2)})`;
     return `<span class="${r === 0 ? "z" : ""}" style="background:${bg}">${r}</span>`;
   }).join("");

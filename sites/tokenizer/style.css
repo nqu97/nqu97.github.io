@@ -11,7 +11,7 @@
 .toks{display:flex;flex-wrap:wrap;gap:3px;line-height:1}
 .tk{display:inline-flex;flex-direction:column;align-items:center;border-radius:6px;padding:.3rem .35rem .2rem;border:1px solid transparent}
 .tt{font:15px ui-monospace,monospace;white-space:pre;color:var(--tx)}
-.tk small{font:10px ui-monospace,monospace;color:var(--mu);margin-top:.2rem}
+.tk small{font:10px ui-monospace,monospace;color:var(--tx);opacity:.85;margin-top:.2rem}
 .c0{background:#5ab0ff2e;border-color:#5ab0ff66}.c1{background:#46e0a02e;border-color:#46e0a066}.c2{background:#ffb35a2e;border-color:#ffb35a66}.c3{background:#c084fc2e;border-color:#c084fc66}.c4{background:#ff7a852e;border-color:#ff7a8566}.c5{background:#ffd1662e;border-color:#ffd16666}
 .tablewrap{overflow-x:auto;margin-top:.5rem}
 table{width:100%;border-collapse:collapse;font-size:14px}

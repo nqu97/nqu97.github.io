@@ -1,4 +1,4 @@
-.tabs{margin-bottom:1rem}.tabs button[aria-selected=true],#band button[aria-pressed=true],#band2 button[aria-pressed=true]{background:var(--ac);color:#001224;border-color:var(--ac);font-weight:700}
+.tabs{margin-bottom:1rem}.tabs button[aria-selected=true],#band button[aria-pressed=true],#band2 button[aria-pressed=true]{background:var(--ac);color:var(--on-ac);border-color:var(--ac);font-weight:700}
 #spec{width:100%;height:280px;display:block;background:#05080f;border-radius:10px;margin:.8rem 0}
 #map{width:100%;max-width:760px;aspect-ratio:760/440;display:block;border-radius:10px;margin:.8rem 0;touch-action:none;cursor:pointer}
 .advice{font-weight:700;color:var(--ok)}

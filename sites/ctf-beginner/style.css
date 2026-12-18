@@ -4,7 +4,7 @@
 .chals{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:.8rem}
 .chal{display:flex;flex-direction:column;gap:.5rem}
 .chal.done{border-color:#46e0a066;background:linear-gradient(#11251f,var(--pn))}
-.chal header{display:flex;justify-content:space-between;align-items:center;gap:.5rem}.chal h3{margin:0;font-size:1rem}
+.chal header{display:flex;justify-content:space-between;align-items:center;gap:.5rem}.chal h2{margin:0;font-size:1rem}
 .chal .data{font:13px ui-monospace,monospace;background:var(--well);border:1px solid var(--ln);border-radius:8px;padding:.5rem;white-space:pre-wrap;word-break:break-all;max-height:170px;overflow:auto;user-select:all}
 .chal form{display:flex;gap:.4rem}.chal form input{flex:1}
 .chal .msg{min-height:1.2em;font-size:13px}

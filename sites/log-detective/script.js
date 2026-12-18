@@ -65,7 +65,7 @@ function render(){
 }
 function qs(){
   const QS = [[t("q")[0], "ip"], [t("q")[1], "user"], [t("q")[2], "time"], [t("q")[3], "file"], [t("qx")[ci], "first"]];
-  $("#qs").innerHTML = QS.map(([q, k]) => `<div class="q"><p>${E(q)}</p><form class="row" data-k="${k}">${k === "first" ? `<select>${Object.entries(t("opts")).map(([v, l]) => `<option value="${v}" ${solved[k] === v ? "selected" : ""}>${E(l)}</option>`).join("")}</select>` : `<input autocomplete="off" spellcheck="false" placeholder="${E(t("ans"))}" value="${E(solved[k] || "")}">`}<button>${E(t("check"))}</button></form><div class="res">${solved[k] ? `<span class="ok">${E(t("right"))}</span>` : ""}</div></div>`).join("") + (Object.keys(solved).length === 5 ? `<p class="ok"><b>${E(t("done"))}</b></p>` : "");
+  $("#qs").innerHTML = QS.map(([q, k]) => `<div class="q"><p>${E(q)}</p><form class="row" data-k="${k}">${k === "first" ? `<select aria-label="${E(q)}">${Object.entries(t("opts")).map(([v, l]) => `<option value="${v}" ${solved[k] === v ? "selected" : ""}>${E(l)}</option>`).join("")}</select>` : `<input aria-label="${E(q)}" autocomplete="off" spellcheck="false" placeholder="${E(t("ans"))}" value="${E(solved[k] || "")}">`}<button>${E(t("check"))}</button></form><div class="res">${solved[k] ? `<span class="ok">${E(t("right"))}</span>` : ""}</div></div>`).join("") + (Object.keys(solved).length === 5 ? `<p class="ok"><b>${E(t("done"))}</b></p>` : "");
   $("#score").textContent = t("score", { n:Object.keys(solved).length, t:5 });
 }
 function correct(k, v){ v = v.trim().toLowerCase();

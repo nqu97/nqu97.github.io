@@ -43,16 +43,16 @@ const L = v => (v && typeof v === "object" && !Array.isArray(v) ? v[lang] : v);
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 const u = k => UI[lang][k];
 function fmt(d){ if (!d) return u("present"); if (d.length === 4) return d; const [y, m] = d.split("-"); return new Date(+y, +m - 1).toLocaleDateString(lang === "sv" ? "sv-SE" : "en-GB", { month: "short", year: "numeric" }); }
-const entry = j => `<article class="job"><header><div><h4>${esc(L(j.title))}</h4><div class="org">${esc(L(j.org))}</div></div><time>${fmt(j.from)} – ${fmt(j.to)}</time></header>
+const entry = j => `<article class="job"><header><div><h3>${esc(L(j.title))}</h3><div class="org">${esc(L(j.org))}</div></div><time>${fmt(j.from)} – ${fmt(j.to)}</time></header>
   <ul>${L(j.points).map(p => `<li>${p}</li>`).join("")}</ul>${j.tags ? `<div class="chips">${j.tags.map(t => `<span class="chip">${esc(t)}</span>`).join("")}</div>` : ""}</article>`;
 function render(){
   $("#cv").innerHTML = `<aside class="side"><div class="avatar" aria-hidden="true">${CV.initials}</div><h1>${CV.name}</h1><p class="role">${esc(L(CV.role))}</p>
-    <h3>${u("contact")}</h3><ul class="contact">${CV.contact.map(([i, v, href]) => `<li><span aria-hidden="true">${i}</span> ${href ? `<a href="${href}">${esc(L(v))}</a>` : esc(L(v))}</li>`).join("")}</ul>
-    <h3>${u("skills")}</h3>${CV.skills.map(([n, p]) => `<div class="skill">${esc(n)}<div class="bar" role="meter" aria-label="${esc(n)}" aria-valuenow="${p}" aria-valuemin="0" aria-valuemax="100"><i style="width:${p}%"></i></div></div>`).join("")}
-    <h3>${u("languages")}</h3><ul class="langs">${CV.languages.map(([a, b]) => `<li>${esc(L(a))}<span>${esc(L(b))}</span></li>`).join("")}</ul></aside>
+    <h2>${u("contact")}</h2><ul class="contact">${CV.contact.map(([i, v, href]) => `<li><span aria-hidden="true">${i}</span> ${href ? `<a href="${href}">${esc(L(v))}</a>` : esc(L(v))}</li>`).join("")}</ul>
+    <h2>${u("skills")}</h2>${CV.skills.map(([n, p]) => `<div class="skill">${esc(n)}<div class="bar" role="meter" aria-label="${esc(n)}" aria-valuenow="${p}" aria-valuemin="0" aria-valuemax="100"><i style="width:${p}%"></i></div></div>`).join("")}
+    <h2>${u("languages")}</h2><ul class="langs">${CV.languages.map(([a, b]) => `<li>${esc(L(a))}<span>${esc(L(b))}</span></li>`).join("")}</ul></aside>
   <div class="main"><h2>${u("profile")}</h2><p class="summary">${esc(L(CV.profile))}</p>
     <h2>${u("experience")}</h2>${CV.jobs.map(entry).join("")}
-    <h2>${u("projects")}</h2><div class="projects">${CV.projects.map(p => `<div class="proj"><h4>${esc(L(p.name))}</h4><p>${esc(L(p.desc))}</p></div>`).join("")}</div>
+    <h2>${u("projects")}</h2><div class="projects">${CV.projects.map(p => `<div class="proj"><h3>${esc(L(p.name))}</h3><p>${esc(L(p.desc))}</p></div>`).join("")}</div>
     <h2>${u("education")}</h2>${CV.education.map(entry).join("")}
     <h2>${u("certs")}</h2><ul class="certs">${CV.certs.map(([n, y]) => `<li>${esc(n)}<time>${y}</time></li>`).join("")}</ul></div>`;
 }

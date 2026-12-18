@@ -27,3 +27,6 @@ html,body{height:100%;overflow:hidden;background:#000;color:#e8eefc;font-family:
   .back{display:inline-block;padding:.45em 0}
   input[type=checkbox],input[type=radio]{width:20px;height:20px}
 }
+
+/* visually hidden page heading for screen readers */
+.vh{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}

@@ -18,17 +18,17 @@
   <section class="hello">
     <div class="clock" id="clock"></div>
     <h1 id="greet"></h1>
-    <form class="search" id="search"><select id="engine" aria-label="engine"><option value="ddg">DuckDuckGo</option><option value="g">Google</option><option value="wiki">Wikipedia</option></select><input id="q" type="search" data-tp="searchP" autocomplete="off"><button class="primary" data-t="go">Sök</button></form>
+    <form class="search" id="search"><select id="engine" aria-label="Sökmotor" data-ta="engineA"><option value="ddg">DuckDuckGo</option><option value="g">Google</option><option value="wiki">Wikipedia</option></select><input id="q" type="search" data-tp="searchP" data-ta="searchP" autocomplete="off"><button class="primary" data-t="go">Sök</button></form>
   </section>
   <section class="card"><div class="head"><h2 data-t="bm">Bokmärken</h2><button id="bmAdd" type="button">＋</button></div>
     <form id="bmForm" class="row" hidden><input id="bmName" data-tp="nameP" maxlength="30" required><input id="bmUrl" type="url" placeholder="https://…" required><button class="primary" data-t="save">Spara</button></form>
     <div class="bms" id="bms"></div></section>
   <div class="grid2">
     <section class="card"><div class="head"><h2 data-t="todo">Att göra</h2><span class="muted small" id="todoN"></span></div>
-      <form id="todoForm" class="row"><input id="todoIn" data-tp="todoP" maxlength="120"><button class="primary">＋</button></form>
+      <form id="todoForm" class="row"><input id="todoIn" data-tp="todoP" data-ta="todoP" maxlength="120"><button class="primary">＋</button></form>
       <ul class="todos" id="todos"></ul><button id="clearDone" type="button" class="small" data-t="clearDone">Rensa klara</button></section>
     <section class="card"><div class="head"><h2 data-t="notes">Anteckningar</h2><span class="muted small" id="saved"></span></div>
-      <textarea id="notes" rows="9" data-tp="notesP"></textarea></section>
+      <textarea id="notes" rows="9" data-tp="notesP" data-ta="notesP"></textarea></section>
   </div>
   <div class="grid2">
     <section class="card"><div class="head"><h2 data-t="wx">Väder</h2><select id="city" aria-label="city"></select></div><div id="wx" class="wx"></div></section>

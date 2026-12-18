@@ -9,7 +9,7 @@
 @media(max-width:860px){.lab{grid-template-columns:1fr}#cv{height:60vh}}
 .zoom{position:absolute;right:.9rem;top:.9rem;display:flex;flex-direction:column;gap:4px}.zoom button{width:36px;height:36px;justify-content:center;padding:0;background:#0f1624cc}
 .modes{border:0;padding:0;margin:0}.modes legend{font-size:13px;color:var(--mu);padding:0;margin-bottom:4px}
-.modes button[aria-pressed=true],.info button[aria-pressed=true]{background:var(--ac);color:#001224;border-color:var(--ac);font-weight:700}
+.modes button[aria-pressed=true],.info button[aria-pressed=true]{background:var(--ac);color:var(--on-ac);border-color:var(--ac);font-weight:700}
 .modes button{font-size:13px;padding:.35rem .6rem}
 .checks{gap:.2rem .9rem}.checks label{font-size:13px}
 .info{background:var(--well);border:1px solid var(--ln);border-radius:10px;padding:.7rem;display:grid;gap:.5rem}

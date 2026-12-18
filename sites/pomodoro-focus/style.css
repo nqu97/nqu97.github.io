@@ -1,7 +1,7 @@
 .layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:1rem;align-items:start}
 .timer{display:flex;flex-direction:column;align-items:center;gap:.8rem;transition:background .6s}
 .timer.focus{background:linear-gradient(160deg,#2a1420,#0f1624)}.timer.short{background:linear-gradient(160deg,#10302a,#0f1624)}.timer.long{background:linear-gradient(160deg,#12264a,#0f1624)}
-.modes button[aria-pressed=true]{background:var(--ac);color:#001224;border-color:var(--ac);font-weight:700}
+.modes button[aria-pressed=true]{background:var(--ac);color:var(--on-ac);border-color:var(--ac);font-weight:700}
 .dial{position:relative;width:min(78vw,280px);aspect-ratio:1}.dial svg{width:100%;height:100%;transform:rotate(-90deg)}
 .trk{fill:none;stroke:#1f2b40;stroke-width:10}.prog{fill:none;stroke:var(--c,#ff7a85);stroke-width:10;stroke-linecap:round;stroke-dasharray:565.5;transition:stroke-dashoffset .5s linear}
 .time{position:absolute;inset:0;display:grid;place-items:center;font-size:clamp(2.6rem,12vw,4rem);font-weight:800;font-variant-numeric:tabular-nums}

@@ -13,7 +13,7 @@
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<header class="k-top"><a class="k-back" href="../../" data-t="back">← Alla sidor</a><span class="k-title" data-t="h">JWT-avkodaren</span><div class="k-langs" role="group" aria-label="Språk / Language"><button type="button" data-l="sv">SV</button><button type="button" data-l="en">EN</button></div></header>
+<header class="k-top"><a class="k-back" href="../../" data-t="back">← Alla sidor</a><h1 class="k-title" data-t="h">JWT-avkodaren</h1><div class="k-langs" role="group" aria-label="Språk / Language"><button type="button" data-l="sv">SV</button><button type="button" data-l="en">EN</button></div></header>
 <main class="k-main">
   <p class="muted small" data-t="local">Allt sker lokalt i din webbläsare – token skickas aldrig någonstans. Klistra ändå inte in riktiga token från produktion.</p>
   <section class="card">
@@ -27,7 +27,7 @@
   </div>
   <section class="card"><h2><span class="dotS"></span><span data-t="sigH">Verifiera signaturen</span></h2>
     <p class="small muted" data-t="sigIntro">HS256/384/512: skriv den hemliga nyckeln. RS/PS/ES: klistra in den publika nyckeln (PEM eller JWK).</p>
-    <textarea id="key" rows="3" spellcheck="false" data-tp="keyPh"></textarea>
+    <textarea id="key" rows="3" spellcheck="false" data-tp="keyPh" data-ta="keyPh"></textarea>
     <div class="row"><button type="button" class="primary" id="verify" data-t="verifyB">Verifiera</button><button type="button" id="crack" data-t="crackB">Testa vanliga svaga nycklar</button></div>
     <p id="vres" aria-live="polite"></p></section>
   <section class="card"><h2 data-t="makeH">Skapa en egen test-token (HS256)</h2>

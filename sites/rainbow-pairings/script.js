@@ -69,7 +69,7 @@ function render(){
   // swatches
   $("#swatches").innerHTML = "";
   [P.primary, P.secondary, P.accent, P.bg, P.text].forEach((c, i) => { const b = document.createElement("button"); b.className = "sw"; b.style.background = c; b.style.color = onColor(c);
-    if (i === 3) b.style.boxShadow = "inset 0 0 0 1px #0002"; b.innerHTML = `<small>${t("roles")[i]}</small>${c}`; b.title = c; b.setAttribute("aria-label", `${t("roles")[i]} ${c}`);
+    if (i === 3) b.style.boxShadow = "inset 0 0 0 1px #0002"; b.innerHTML = `<span class="lab${Math.max(ratio(c, "#ffffff"), ratio(c, "#111111")) < 4.5 ? " chip" : ""}"><small>${t("roles")[i]}</small>${c}</span>`; b.title = c; b.setAttribute("aria-label", `${t("roles")[i]} ${c}`);
     b.addEventListener("click", async () => { try { await navigator.clipboard.writeText(c); $("#status").textContent = c; } catch (e) {} }); $("#swatches").append(b); });
   const btnTxt = onColor(P.primary), hd = `font-family:${F.h};font-weight:${F.w}`, bd = `font-family:${F.b}`;
   $("#pv1").setAttribute("style", `background:${P.bg};color:${P.text};${bd}`);
@@ -117,7 +117,7 @@ function applyLang(){
   $$("[data-i18n]").forEach(el => el.textContent = t(el.dataset.i18n));
   $$("[data-i18n-aria]").forEach(el => el.setAttribute("aria-label", t(el.dataset.i18nAria)));
   $$("[data-lang]").forEach(b => b.setAttribute("aria-pressed", b.dataset.lang === lang));
-  $("#bands").innerHTML = ""; BANDS.forEach((h, i) => { const b = document.createElement("button"); b.textContent = t("bands")[i]; b.style.background = hslHex(h, 85, 45); b.addEventListener("click", () => { st.hue = h; render(); }); $("#bands").append(b); });
+  $("#bands").innerHTML = ""; BANDS.forEach((h, i) => { const b = document.createElement("button"); b.textContent = t("bands")[i]; const bc = hslHex(h, 85, 45); b.style.background = bc; b.style.color = onColor(bc); b.style.textShadow = onColor(bc) === "#111111" ? "none" : ""; b.addEventListener("click", () => { st.hue = h; render(); }); $("#bands").append(b); });
   fillSelect("#harmony", t("harmonies"), "harmony"); fillSelect("#mood", t("moods"), "mood"); fillSelect("#bg", t("bgs"), "bg");
   fillSelect("#font", Object.fromEntries(Object.entries(FONTS).map(([k, v]) => [k, v.n[lang]])), "font");
   $("#status").textContent = ""; render(); renderSaved();
