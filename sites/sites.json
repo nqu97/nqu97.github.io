@@ -1612,5 +1612,41 @@
     ],
     "status": "in progress",
     "created": "2026-12-18"
+  },
+  {
+    "slug": "translator",
+    "title": "Översättaren",
+    "description": "Översätt mellan svenska och engelska helt i webbläsaren. Texten skickas ingenstans. Modellerna laddas ner en gång och sparas sedan i webbläsaren.",
+    "tags": [
+      "ai",
+      "språk",
+      "verktyg"
+    ],
+    "status": "in progress",
+    "created": "2026-12-18"
+  },
+  {
+    "slug": "bg-remover",
+    "title": "Bakgrundsborttagaren",
+    "description": "Ta bort bakgrunden från ett foto med en AI-modell som körs i webbläsaren. Bilden laddas aldrig upp. Välj ny bakgrund och spara som PNG.",
+    "tags": [
+      "ai",
+      "bild",
+      "verktyg"
+    ],
+    "status": "in progress",
+    "created": "2026-12-18"
+  },
+  {
+    "slug": "digit-draw",
+    "title": "Rita en siffra",
+    "description": "Rita en siffra och se ett litet neuralt nät gissa vilken det är. Träna ditt eget nät i webbläsaren och se vad det lär sig.",
+    "tags": [
+      "ai",
+      "lär",
+      "kul"
+    ],
+    "status": "in progress",
+    "created": "2026-12-18"
   }
 ]
