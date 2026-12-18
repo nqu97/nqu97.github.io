@@ -1648,5 +1648,41 @@
     ],
     "status": "in progress",
     "created": "2026-12-18"
+  },
+  {
+    "slug": "price-then",
+    "title": "Vad kostade det förr?",
+    "description": "Räkna om pengar mellan två år med konsumentprisindex från SCB, från 1914 till i dag. Se hur kronans värde har förändrats och när inflationen var som högst.",
+    "tags": [
+      "sverige",
+      "data",
+      "ekonomi"
+    ],
+    "status": "in progress",
+    "created": "2026-12-18"
+  },
+  {
+    "slug": "population-pyramid",
+    "title": "Befolkningspyramiden",
+    "description": "Sveriges befolkning efter ålder och kön år för år från 1860 till 2025, och SCB:s framskrivning till 2070. Välj även ett län eller en kommun.",
+    "tags": [
+      "sverige",
+      "data",
+      "diagram"
+    ],
+    "status": "in progress",
+    "created": "2026-12-18"
+  },
+  {
+    "slug": "weather-history",
+    "title": "Sveriges väder förr",
+    "description": "Över 250 år av temperaturmätningar från SMHI: årsmedeltemperatur, klimatrandar, varje månad genom åren och hur dagens datum har varit i Stockholm sedan 1859.",
+    "tags": [
+      "väder",
+      "klimat",
+      "data"
+    ],
+    "status": "in progress",
+    "created": "2026-12-18"
   }
 ]
