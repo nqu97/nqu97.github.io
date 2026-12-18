@@ -27,3 +27,28 @@ En hälsokoll för hela nqu97.github.io som körs i webbläsaren.
 Panelen hittar sin egen repo från adressen (`<namn>.github.io`), så den fungerar även om sajten kopieras till ett annat konto.
 
 Sidan har en Content-Security-Policy som bara tillåter anrop till den egna webbplatsen och `api.github.com`.
+
+## Del 2: tillgänglighet och laddtid (`a11y.js`)
+
+Knappen **Kör tillgänglighetskollen** öppnar varje sida i en osynlig ram på samma webbplats (tre åt gången) och kontrollerar den efter laddning:
+
+- **Kontrast:** WCAG 2.2, 4,5:1 för vanlig text och 3:1 för stor text, för upp till 400 textstycken per sida. Bakgrunden räknas ut genom de lager som verkligen ligger under texten, så att absolut placerade etiketter inte ger falsklarm. Text på bilder och övertoningar hoppas över.
+- **Bilder utan `alt`**, knappar och länkar utan tillgängligt namn, samt formulärfält utan etikett.
+- **Rubriker:** exakt en `h1` och inga överhoppade nivåer.
+- **Övrigt:** `lang` på `html`, zoom som blockeras i viewport, dubbla `id` och `tabindex` större än 0.
+- **Laddtid och storlek:** Navigation Timing och Resource Timing.
+
+Varje sida får ett betyg (0–100) med exempel på problemen. Sidan visar också en sammanställning och en lista över de vanligaste problemen.
+
+Första körningen gav följande för 118 sidor (cirka 78 s):
+
+| Kontroll | Resultat |
+|---|---|
+| Snittbetyg | A (88) |
+| Bilder utan alt | 0 |
+| Knappar och länkar utan namn | 0 |
+| Kontrastfel | 380, på 59 sidor |
+| Sidor utan exakt en h1 | 59 |
+| Sidor med fält utan etikett | 14 |
+| Sidor som hindrar zoom | 4 |
+| Snittladdtid lokalt | cirka 110 ms |

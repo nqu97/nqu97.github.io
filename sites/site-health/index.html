@@ -54,6 +54,15 @@
   </table></div>
   <p class="muted small" id="shown"></p>
 </section>
+<section class="card" id="a11yCard">
+  <h2 id="aH">Tillgänglighet och laddtid</h2>
+  <p class="muted small" id="aLead"></p>
+  <div class="row"><button type="button" class="primary" id="aRun">Kör tillgänglighetskollen</button><span class="muted small" id="aProg" aria-live="polite"></span></div>
+  <div class="tiles a11ytiles" id="aTiles"></div>
+  <h3 id="aFixH">Vanligaste problemen</h3><ul class="fixes" id="aFixes"></ul>
+  <div class="tablewrap"><table class="pages a11y"><thead id="aHead"></thead><tbody id="aRows"></tbody></table></div>
+  <p class="muted small" id="aHow"></p>
+</section>
 <section class="card small muted">
   <h2 data-t="howH">Så fungerar det</h2>
   <p data-t="how1">Listan över sidor kommer från sites/sites.json. Varje sida hämtas från samma webbplats som panelen, sex åt gången, och granskas i webbläsaren. De senaste ändringarna kommer från GitHubs öppna API och sparas i tio minuter.</p>
@@ -61,6 +70,7 @@
 </section>
 </main>
 <script src="../_kit/kit.js"></script>
+<script src="a11y.js"></script>
 <script src="script.js"></script>
 </body>
 </html>
