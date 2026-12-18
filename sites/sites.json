@@ -1431,5 +1431,42 @@
     ],
     "status": "in progress",
     "created": "2026-12-18"
+  },
+  {
+    "slug": "smhi-now",
+    "title": "Sverige just nu",
+    "description": "Temperatur, vind, byvind, nederbörd, luftfuktighet och lufttryck från SMHI:s mätstationer den senaste timmen, på en karta över Sverige.",
+    "tags": [
+      "väder",
+      "data",
+      "karta"
+    ],
+    "status": "in progress",
+    "created": "2026-12-18"
+  },
+  {
+    "slug": "name-stats",
+    "title": "Hur många heter som du?",
+    "description": "Sök ett förnamn eller efternamn och se hur många i Sverige som heter så, hur populärt namnet varit bland nyfödda sedan 1998 och medelåldern för dem som bär det. Data från SCB.",
+    "tags": [
+      "sverige",
+      "data",
+      "kul"
+    ],
+    "status": "in progress",
+    "created": "2026-12-18"
+  },
+  {
+    "slug": "valet-2026",
+    "title": "Valet 2026 på kartan",
+    "description": "Riksdagsvalet 2026 per kommun: största parti, varje partis stöd och förändringen sedan 2022 på en karta över alla 290 kommuner. Slutligt resultat från Valmyndigheten.",
+    "tags": [
+      "sverige",
+      "data",
+      "karta",
+      "politik"
+    ],
+    "status": "in progress",
+    "created": "2026-12-18"
   }
 ]
