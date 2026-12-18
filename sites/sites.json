@@ -1684,5 +1684,28 @@
     ],
     "status": "in progress",
     "created": "2026-12-18"
+  },
+  {
+    "slug": "networkluki-site",
+    "title": "networkluki — Who I am",
+    "description": "Fullscreen landing page with a space slideshow: self-taught developer focused on Linux, backend systems, automation and defensive security.",
+    "tags": [
+      "profile",
+      "slideshow"
+    ],
+    "status": "in progress",
+    "created": "2026-12-18"
+  },
+  {
+    "slug": "networkluki-terminal",
+    "title": "networkluki terminal",
+    "description": "Interactive, simulated terminal: practise Linux/Unix, Windows CMD and PowerShell commands safely in the browser, with man pages that show the same task in every shell.",
+    "tags": [
+      "terminal",
+      "learning",
+      "linux"
+    ],
+    "status": "in progress",
+    "created": "2026-12-18"
   }
 ]
