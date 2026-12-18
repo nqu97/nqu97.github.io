@@ -1540,5 +1540,41 @@
     ],
     "status": "in progress",
     "created": "2026-12-18"
+  },
+  {
+    "slug": "fourier-draw",
+    "title": "Fourier-ritaren",
+    "description": "Rita en figur och se snurrande cirklar rita om den. Varje sluten kurva kan byggas av cirklar som roterar i olika takt, och fler cirklar ger en noggrannare bild.",
+    "tags": [
+      "matte",
+      "lär",
+      "kul"
+    ],
+    "status": "in progress",
+    "created": "2026-12-18"
+  },
+  {
+    "slug": "fractal-zoom",
+    "title": "Fraktalzoomen",
+    "description": "Zooma in i Mandelbrotmängden och Juliamängder nästan hur långt som helst. Varje bildpunkt räknas ut i din webbläsare, fördelat på flera trådar.",
+    "tags": [
+      "matte",
+      "grafik",
+      "kul"
+    ],
+    "status": "in progress",
+    "created": "2026-12-18"
+  },
+  {
+    "slug": "phantom-jam",
+    "title": "Fantomköer",
+    "description": "Se hur köer uppstår ur ingenting när bilar kör i ring, varför de vandrar bakåt och hur jämnare körning eller en självkörande bil kan lösa upp dem.",
+    "tags": [
+      "fysik",
+      "simulering",
+      "lär"
+    ],
+    "status": "in progress",
+    "created": "2026-12-18"
   }
 ]
